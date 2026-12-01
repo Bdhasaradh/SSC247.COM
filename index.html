@@ -1,97 +1,1600 @@
----
-layout: null
----
+```html
 <!DOCTYPE html>
-<html lang="te">
+<html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>SSC247.COM - Telugu Free Mock Tests & Study Portal</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ssc247.com — Telugu Free Mock Tests & Exam Preparation Portal</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & Noto Sans Telugu -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Telugu:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'Noto Sans Telugu', 'sans-serif'],
+            telugu: ['Noto Sans Telugu', 'Inter', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              blue: '#1259a8',
+              dark: '#0b3b75',
+              light: '#e3f0fc',
+              tint: '#f3f7fc',
+              amber: '#f59e0b',
+              amberHover: '#d97706',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
-    body { background-color: #f4f6f9; color: #1f2937; line-height: 1.6; }
-    
-    /* Header */
-    header { background: #1e3a8a; color: #ffffff; padding: 20px 15px; text-align: center; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
-    header h1 { font-size: 1.8rem; margin-bottom: 5px; }
-    header p { font-size: 0.95rem; color: #dbeafe; }
-
-    /* Main Container */
-    .container { max-width: 850px; margin: 25px auto; padding: 0 15px; }
-    
-    /* Search Box */
-    .search-box { margin-bottom: 20px; }
-    .search-box input { width: 100%; padding: 12px 15px; border: 1px solid #d1d5db; border-radius: 8px; font-size: 1rem; outline: none; }
-    .search-box input:focus { border-color: #2563eb; box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1); }
-
-    /* Post Cards */
-    .post-card { background: #ffffff; border-radius: 10px; padding: 20px; margin-bottom: 18px; box-shadow: 0 1px 3px rgba(0,0,0,0.08); transition: transform 0.2s, box-shadow 0.2s; border-left: 4px solid #2563eb; }
-    .post-card:hover { transform: translateY(-2px); box-shadow: 0 4px 10px rgba(0,0,0,0.12); }
-    .post-date { font-size: 0.85rem; color: #6b7280; margin-bottom: 6px; display: block; }
-    .post-title { font-size: 1.3rem; margin-bottom: 10px; }
-    .post-title a { text-decoration: none; color: #111827; font-weight: 700; }
-    .post-title a:hover { color: #2563eb; }
-    .post-excerpt { color: #4b5563; font-size: 0.95rem; margin-bottom: 14px; }
-    .read-more { display: inline-block; background: #2563eb; color: #ffffff; padding: 8px 16px; border-radius: 6px; text-decoration: none; font-size: 0.9rem; font-weight: 600; }
-    .read-more:hover { background: #1d4ed8; }
-
-    /* Empty State */
-    .no-posts { text-align: center; padding: 40px; background: #fff; border-radius: 10px; color: #6b7280; }
-
-    /* Footer */
-    footer { text-align: center; padding: 20px; margin-top: 40px; color: #6b7280; font-size: 0.9rem; border-top: 1px solid #e5e7eb; }
+    body {
+      font-family: 'Inter', 'Noto Sans Telugu', sans-serif;
+      background-color: #eef4fb;
+      color: #0f172a;
+      overflow-x: hidden;
+    }
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #e2e8f0;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #94a3b8;
+      border-radius: 9999px;
+    }
+    .hero-gradient {
+      background: linear-gradient(135deg, #1259a8 0%, #0b3b75 100%);
+    }
+    .header-curve {
+      background: linear-gradient(90deg, #b9dcfa 0%, #99cbf7 100%);
+      border-bottom-right-radius: 28px;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade {
+      animation: fadeIn 0.25s ease-out forwards;
+    }
   </style>
 </head>
-<body>
+<body class="min-h-screen flex flex-col">
 
-  <header>
-    <h1>SSC247.COM</h1>
-    <p>Telugu Free Mock Tests & Exam Preparation Portal</p>
+  <!-- ==================== TOP HEADER BAR ==================== -->
+  <header class="sticky top-0 z-40 shadow-md bg-[#0f4c92] text-white">
+    <div class="flex flex-wrap items-center justify-between">
+      
+      <!-- Left Brand Block (Matches mockup light-blue curved badge) -->
+      <div class="header-curve text-slate-900 px-3 sm:px-5 py-2.5 sm:py-3 flex items-center gap-3 sm:gap-4 shadow-sm w-full lg:w-auto justify-between lg:justify-start">
+        <div class="flex items-center gap-3">
+          <!-- Hamburger Menu Toggle -->
+          <button id="sidebarToggleBtn" onclick="toggleSidebar()" aria-label="Toggle Side Navigation"
+            class="w-10 h-10 rounded-xl bg-[#1259a8] hover:bg-[#0b3b75] text-white flex items-center justify-center shadow transition active:scale-95">
+            <i class="fa-solid fa-bars text-lg"></i>
+          </button>
+
+          <!-- Brand Logo & Tagline -->
+          <div onclick="navigateTo('home')" class="cursor-pointer select-none">
+            <div class="flex items-center gap-2">
+              <span class="text-xl sm:text-2xl font-extrabold tracking-tight text-slate-900">ssc247.com</span>
+              <span class="hidden sm:inline-block text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-[#1259a8] text-white">FREE</span>
+            </div>
+            <p id="headerTagline" class="text-[11px] sm:text-xs font-semibold text-slate-800 leading-tight">
+              Telugu Free Mock Tests &amp; Exam Preparation Portal
+            </p>
+          </div>
+        </div>
+
+        <!-- Mobile Quick Admin Icon -->
+        <button onclick="navigateTo('admin')" class="lg:hidden flex items-center gap-1.5 bg-[#1259a8] text-white px-3 py-1.5 rounded-full text-xs font-semibold shadow">
+          <i class="fa-solid fa-user-shield"></i>
+          <span>Admin</span>
+        </button>
+      </div>
+
+      <!-- Right Action Controls (Language, Request Content, Admin Panel) -->
+      <div class="flex flex-wrap items-center justify-between lg:justify-end gap-2 sm:gap-3 px-3 sm:px-6 py-2 w-full lg:w-auto bg-[#0f4c92]">
+        
+        <!-- Language Toggle -->
+        <div class="flex items-center bg-[#093263] p-1 rounded-xl border border-blue-400/30 text-xs font-semibold">
+          <button onclick="setLanguage('te')" id="lang-te" class="px-2.5 py-1 rounded-lg transition">తెలుగు</button>
+          <button onclick="setLanguage('en')" id="lang-en" class="px-2.5 py-1 rounded-lg transition">English</button>
+          <button onclick="setLanguage('bi')" id="lang-bi" class="px-2.5 py-1 rounded-lg bg-amber-500 text-slate-950 shadow transition">Bilingual</button>
+        </div>
+
+        <!-- Request Content / Exam Button (Matches Mockup) -->
+        <button onclick="openRequestModal()"
+          class="bg-white hover:bg-amber-50 text-slate-900 font-bold text-xs sm:text-sm px-3.5 py-2 rounded-xl shadow flex items-center gap-2 transition active:scale-95">
+          <i class="fa-solid fa-paper-plane text-amber-500"></i>
+          <span id="reqBtnLabel">Request Content / Exam</span>
+        </button>
+
+        <!-- Admin Panel Button (Matches Mockup) -->
+        <button onclick="navigateTo('admin')"
+          class="hidden lg:flex items-center gap-2.5 bg-[#1259a8] hover:bg-[#196bc7] border border-blue-300/30 text-white px-3.5 py-1.5 rounded-xl text-sm font-semibold shadow transition active:scale-95">
+          <span id="adminBtnLabel">Admin Panel</span>
+          <span class="w-7 h-7 rounded-full bg-blue-200 text-[#0b3b75] flex items-center justify-center">
+            <i class="fa-solid fa-user text-xs"></i>
+          </span>
+          <span id="pendingReqBadge" class="bg-amber-500 text-slate-950 text-[11px] font-extrabold px-1.5 py-0.2 rounded-full">2</span>
+        </button>
+      </div>
+    </div>
   </header>
 
-  <div class="container">
-    <div class="search-box">
-      <input type="text" id="searchInput" onkeyup="filterPosts()" placeholder="Search mock tests or posts (ఉదా: SI, Police, Reasoning)...">
-    </div>
+  <!-- ==================== MAIN WORKSPACE (SIDEBAR + CONTENT) ==================== -->
+  <div class="flex flex-1 relative">
 
-    <div id="postsList">
-      {% if site.posts.size > 0 %}
-        {% for post in site.posts %}
-          <article class="post-card">
-            <span class="post-date">{{ post.date | date: "%d %b %Y" }}</span>
-            <h2 class="post-title">
-              <a href="{{ post.url | relative_url }}">{{ post.title }}</a>
-            </h2>
-            <p class="post-excerpt">
-              {{ post.excerpt | strip_html | truncatewords: 35 }}
-            </p>
-            <a href="{{ post.url | relative_url }}" class="read-more">Read More / Start Test →</a>
-          </article>
-        {% endfor %}
-      {% else %}
-        <div class="no-posts">
-          <h3>ప్రస్తుతం పోస్టులు ఏవీ లేవు.</h3>
-          <p>_posts ఫోల్డర్‌లో కొత్త పోస్టులను యాడ్ చేయండి.</p>
+    <!-- Mobile Backdrop -->
+    <div id="sidebarBackdrop" onclick="toggleSidebar()" class="fixed inset-0 bg-slate-900/50 z-30 hidden lg:hidden"></div>
+
+    <!-- LEFT SIDE NAVIGATION BAR (Matches Sketch & Mockup) -->
+    <aside id="sideNav"
+      class="fixed lg:static inset-y-0 left-0 z-30 w-64 bg-gradient-to-b from-white via-[#f7fafd] to-[#fdf8f0] border-r border-slate-200 shadow-lg lg:shadow-sm transform -translate-x-full lg:translate-x-0 transition-transform duration-200 ease-in-out flex flex-col justify-between pt-16 lg:pt-4 pb-6 overflow-y-auto">
+      
+      <div class="px-3 space-y-5">
+        <!-- Core Pages (From User Sketch) -->
+        <div>
+          <p class="px-3 text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-2" data-i18n="navCoreTitle">Menu</p>
+          <nav class="space-y-1">
+            <button onclick="navigateTo('home')" id="nav-home"
+              class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold text-[#1259a8] bg-blue-50 border-l-4 border-[#1259a8] transition">
+              <i class="fa-solid fa-house w-4 text-center"></i>
+              <span data-i18n="navHome">Home</span>
+            </button>
+            <button onclick="navigateTo('tests')" id="nav-tests"
+              class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-700 hover:bg-blue-50/70 transition">
+              <i class="fa-solid fa-clipboard-check w-4 text-center text-amber-500"></i>
+              <span data-i18n="navTests">Mock Tests Hub</span>
+            </button>
+            <button onclick="navigateTo('pdfs')" id="nav-pdfs"
+              class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-700 hover:bg-blue-50/70 transition">
+              <i class="fa-solid fa-file-pdf w-4 text-center text-blue-600"></i>
+              <span data-i18n="navPdfs">Study PDFs &amp; PYQs</span>
+            </button>
+            <button onclick="navigateTo('about')" id="nav-about"
+              class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-700 hover:bg-blue-50/70 transition">
+              <i class="fa-solid fa-circle-info w-4 text-center text-slate-400"></i>
+              <span data-i18n="navAbout">About Us</span>
+            </button>
+            <button onclick="navigateTo('contact')" id="nav-contact"
+              class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-700 hover:bg-blue-50/70 transition">
+              <i class="fa-solid fa-envelope w-4 text-center text-slate-400"></i>
+              <span data-i18n="navContact">Contact Us</span>
+            </button>
+            <button onclick="navigateTo('privacy')" id="nav-privacy"
+              class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-700 hover:bg-blue-50/70 transition">
+              <i class="fa-solid fa-shield-halved w-4 text-center text-slate-400"></i>
+              <span data-i18n="navPrivacy">Privacy Policy</span>
+            </button>
+            <button onclick="navigateTo('terms')" id="nav-terms"
+              class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-700 hover:bg-blue-50/70 transition">
+              <i class="fa-solid fa-file-contract w-4 text-center text-slate-400"></i>
+              <span data-i18n="navTerms">Terms &amp; Conditions</span>
+            </button>
+          </nav>
         </div>
-      {% endif %}
+
+        <!-- Exam Categories Sub-divisions -->
+        <div class="pt-3 border-t border-slate-200/80">
+          <p class="px-3 text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-2">Exam Categories</p>
+          
+          <!-- Telangana State Exams -->
+          <div class="mb-3">
+            <p class="px-3 text-xs font-bold text-[#1259a8] mb-1 flex items-center gap-1.5">
+              <i class="fa-solid fa-landmark text-[11px]"></i> Telangana State Exams
+            </p>
+            <div class="space-y-0.5 pl-2">
+              <button onclick="filterByExam('TSLPRB SI & Constable')" class="w-full text-left px-3 py-1.5 rounded-lg text-xs font-medium text-slate-600 hover:bg-amber-50 hover:text-amber-700 transition">
+                • TSLPRB (SI &amp; Constable)
+              </button>
+              <button onclick="filterByExam('TGPSC Group 1-4')" class="w-full text-left px-3 py-1.5 rounded-lg text-xs font-medium text-slate-600 hover:bg-amber-50 hover:text-amber-700 transition">
+                • TGPSC (Group 1, 2, 3, 4)
+              </button>
+              <button onclick="filterByExam('TS DSC / TET')" class="w-full text-left px-3 py-1.5 rounded-lg text-xs font-medium text-slate-600 hover:bg-amber-50 hover:text-amber-700 transition">
+                • TS DSC / TET
+              </button>
+            </div>
+          </div>
+
+          <!-- Central Govt Exams -->
+          <div>
+            <p class="px-3 text-xs font-bold text-[#1259a8] mb-1 flex items-center gap-1.5">
+              <i class="fa-solid fa-building-columns text-[11px]"></i> Central Govt Exams
+            </p>
+            <div class="space-y-0.5 pl-2">
+              <button onclick="filterByExam('SSC CGL / CHSL / GD')" class="w-full text-left px-3 py-1.5 rounded-lg text-xs font-medium text-slate-600 hover:bg-amber-50 hover:text-amber-700 transition">
+                • SSC (CGL, CHSL, GD, MTS)
+              </button>
+              <button onclick="filterByExam('RRB NTPC / Group D')" class="w-full text-left px-3 py-1.5 rounded-lg text-xs font-medium text-slate-600 hover:bg-amber-50 hover:text-amber-700 transition">
+                • RRB (NTPC, Group D, ALP)
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Quick Stats Box -->
+      <div class="mx-3 mt-6 p-3.5 rounded-2xl bg-[#1259a8] text-white shadow">
+        <div class="flex items-center justify-between text-xs font-semibold text-blue-100 mb-1">
+          <span>100% Free Portal</span>
+          <i class="fa-solid fa-graduation-cap text-amber-400"></i>
+        </div>
+        <p class="text-xs leading-relaxed text-white/90">
+          తెలుగు &amp; English మాధ్యమ అభ్యర్థుల కోసం ఉచిత మాక్ టెస్టులు &amp; PDF మెటీరియల్.
+        </p>
+      </div>
+    </aside>
+
+    <!-- ==================== MAIN CONTENT AREA ==================== -->
+    <main class="flex-1 p-4 sm:p-6 lg:p-8 max-w-6xl mx-auto w-full space-y-6">
+
+      <!-- Latest Announcement Ticker Bar -->
+      <div class="bg-white rounded-2xl px-4 py-2.5 shadow-sm border border-slate-200/80 flex items-center gap-3 overflow-hidden">
+        <span class="shrink-0 bg-amber-500 text-slate-950 text-[11px] font-extrabold uppercase px-2.5 py-1 rounded-lg flex items-center gap-1.5">
+          <i class="fa-solid fa-bolt"></i> Latest
+        </span>
+        <p id="announcementText" class="text-xs sm:text-sm font-medium text-slate-700 truncate">
+          TSLPRB SI &amp; Constable Prelims Grand Mock Test #04 (Bilingual తెలుగు + English) is now LIVE!
+        </p>
+        <button onclick="navigateTo('tests')" class="ml-auto shrink-0 text-xs font-bold text-[#1259a8] hover:underline">
+          Attempt Now →
+        </button>
+      </div>
+
+      <!-- ========================================================= -->
+      <!-- VIEW 1: HOME DASHBOARD (Matches Mockup Layout)            -->
+      <!-- ========================================================= -->
+      <section id="view-home" class="space-y-6 animate-fade">
+
+        <!-- HERO SLIDE BAR (Carousel from Sketch & Mockup) -->
+        <div class="relative hero-gradient rounded-3xl p-6 sm:p-8 text-white shadow-lg overflow-hidden">
+          <!-- Decorative Circles -->
+          <div class="absolute -right-10 -top-10 w-48 h-48 rounded-full bg-white/5 pointer-events-none"></div>
+          <div class="absolute right-24 -bottom-16 w-40 h-40 rounded-full bg-amber-400/10 pointer-events-none"></div>
+
+          <!-- Left Arrow -->
+          <button onclick="prevSlide()" aria-label="Previous Slide"
+            class="absolute left-3 top-1/2 -translate-y-1/2 z-10 w-9 h-9 rounded-full bg-white/15 hover:bg-white/30 text-white flex items-center justify-center backdrop-blur-sm transition">
+            <i class="fa-solid fa-chevron-left text-sm"></i>
+          </button>
+
+          <!-- Right Arrow -->
+          <button onclick="nextSlide()" aria-label="Next Slide"
+            class="absolute right-3 top-1/2 -translate-y-1/2 z-10 w-9 h-9 rounded-full bg-white/15 hover:bg-white/30 text-white flex items-center justify-center backdrop-blur-sm transition">
+            <i class="fa-solid fa-chevron-right text-sm"></i>
+          </button>
+
+          <!-- Slide Content Container -->
+          <div id="heroSlideContent" class="px-6 sm:px-10 flex flex-col md:flex-row items-center justify-between gap-6">
+            <!-- Populated dynamically by JS -->
+          </div>
+
+          <!-- Pagination Dots -->
+          <div id="heroDots" class="flex items-center justify-center gap-2 mt-5">
+            <!-- Dots populated by JS -->
+          </div>
+        </div>
+
+        <!-- PRIMARY FEATURE CARDS: TESTS & PDFs (Matches Mockup 2-Card Grid) -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          
+          <!-- Card 1: TESTS -->
+          <div onclick="navigateTo('tests')"
+            class="group cursor-pointer bg-white rounded-3xl p-7 shadow-md hover:shadow-xl border border-slate-100 transition-all duration-200 flex flex-col items-center text-center relative overflow-hidden">
+            <div class="absolute top-0 inset-x-0 h-1.5 bg-[#1259a8] group-hover:bg-amber-500 transition-colors"></div>
+            
+            <div class="flex items-center justify-center gap-5 my-3">
+              <!-- Custom Clipboard SVG Icon matching mockup -->
+              <div class="w-20 h-20 rounded-2xl bg-blue-50 flex items-center justify-center shadow-inner group-hover:scale-105 transition-transform">
+                <svg class="w-12 h-12" viewBox="0 0 64 64" fill="none">
+                  <rect x="14" y="10" width="36" height="46" rx="6" fill="#E3F0FC" stroke="#0B3B75" stroke-width="3"/>
+                  <rect x="23" y="6" width="18" height="8" rx="3" fill="#F59E0B" stroke="#0B3B75" stroke-width="2.5"/>
+                  <path d="M21 25L25 29L31 22" stroke="#1259A8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                  <line x1="35" y1="26" x2="43" y2="26" stroke="#0B3B75" stroke-width="3" stroke-linecap="round"/>
+                  <path d="M21 36L25 40L31 33" stroke="#1259A8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                  <line x1="35" y1="37" x2="43" y2="37" stroke="#0B3B75" stroke-width="3" stroke-linecap="round"/>
+                  <line x1="21" y1="47" x2="43" y2="47" stroke="#0B3B75" stroke-width="3" stroke-linecap="round"/>
+                </svg>
+              </div>
+              <div class="text-left">
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight" data-i18n="cardTestsTitle">Tests</h2>
+                <p class="text-xs sm:text-sm text-slate-500 font-medium mt-0.5" data-i18n="cardTestsSub">
+                  Full-Length Mocks, Subject Quizzes &amp; PYQs
+                </p>
+              </div>
+            </div>
+
+            <!-- Sub-division pills preview -->
+            <div class="flex flex-wrap justify-center gap-1.5 mt-2 mb-5">
+              <span class="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-slate-100 text-slate-600">Full Mocks</span>
+              <span class="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-slate-100 text-slate-600">Arithmetic &amp; Reasoning</span>
+              <span class="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-slate-100 text-slate-600">Telangana GK</span>
+            </div>
+
+            <!-- Warm Amber 'Click' Button matching mockup -->
+            <button type="button"
+              class="w-full max-w-[220px] py-2.5 px-6 rounded-xl bg-amber-500 group-hover:bg-amber-600 text-slate-950 font-extrabold text-sm shadow-sm transition">
+              <span data-i18n="clickBtn">Click</span> <i class="fa-solid fa-arrow-right ml-1.5 text-xs"></i>
+            </button>
+          </div>
+
+          <!-- Card 2: PDFs -->
+          <div onclick="navigateTo('pdfs')"
+            class="group cursor-pointer bg-white rounded-3xl p-7 shadow-md hover:shadow-xl border border-slate-100 transition-all duration-200 flex flex-col items-center text-center relative overflow-hidden">
+            <div class="absolute top-0 inset-x-0 h-1.5 bg-amber-500 group-hover:bg-[#1259a8] transition-colors"></div>
+
+            <div class="flex items-center justify-center gap-5 my-3">
+              <!-- Custom PDF Document SVG Icon matching mockup -->
+              <div class="w-20 h-20 rounded-2xl bg-amber-50 flex items-center justify-center shadow-inner group-hover:scale-105 transition-transform">
+                <svg class="w-12 h-12" viewBox="0 0 64 64" fill="none">
+                  <path d="M16 8H38L50 20V52C50 54.2091 48.2091 56 46 56H16C13.7909 56 12 54.2091 12 52V12C12 9.79086 13.7909 8 16 8Z" fill="#7FB5EC" stroke="#0B3B75" stroke-width="3"/>
+                  <path d="M38 8V20H50" fill="#E3F0FC"/>
+                  <path d="M38 8V20H50" stroke="#0B3B75" stroke-width="3" stroke-linejoin="round"/>
+                  <line x1="20" y1="30" x2="42" y2="30" stroke="#0B3B75" stroke-width="3" stroke-linecap="round"/>
+                  <line x1="20" y1="38" x2="42" y2="38" stroke="#0B3B75" stroke-width="3" stroke-linecap="round"/>
+                  <line x1="20" y1="46" x2="33" y2="46" stroke="#0B3B75" stroke-width="3" stroke-linecap="round"/>
+                </svg>
+              </div>
+              <div class="text-left">
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight" data-i18n="cardPdfsTitle">PDFs</h2>
+                <p class="text-xs sm:text-sm text-slate-500 font-medium mt-0.5" data-i18n="cardPdfsSub">
+                  Handwritten Notes, PYQ Papers &amp; Current Affairs
+                </p>
+              </div>
+            </div>
+
+            <!-- Sub-division pills preview -->
+            <div class="flex flex-wrap justify-center gap-1.5 mt-2 mb-5">
+              <span class="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-slate-100 text-slate-600">Telugu Notes</span>
+              <span class="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-slate-100 text-slate-600">PYQ Papers</span>
+              <span class="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-slate-100 text-slate-600">Monthly CA</span>
+            </div>
+
+            <!-- Warm Amber 'Click' Button matching mockup -->
+            <button type="button"
+              class="w-full max-w-[220px] py-2.5 px-6 rounded-xl bg-amber-500 group-hover:bg-amber-600 text-slate-950 font-extrabold text-sm shadow-sm transition">
+              <span data-i18n="clickBtn">Click</span> <i class="fa-solid fa-arrow-right ml-1.5 text-xs"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- POPULAR EXAM HUBS (Quick Filter Grid) -->
+        <div class="bg-white rounded-3xl p-5 sm:p-6 shadow-sm border border-slate-200/70">
+          <div class="flex items-center justify-between mb-4">
+            <h3 class="text-base sm:text-lg font-extrabold text-slate-900 flex items-center gap-2">
+              <i class="fa-solid fa-layer-group text-[#1259a8]"></i>
+              <span>Popular Exam Hubs</span>
+            </h3>
+            <span class="text-xs text-slate-500 font-medium">Filter Tests &amp; PDFs by Exam</span>
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+            <button onclick="filterByExam('TSLPRB SI & Constable')" class="p-3.5 rounded-2xl border border-slate-200 hover:border-[#1259a8] hover:bg-blue-50/50 text-left transition group">
+              <div class="w-9 h-9 rounded-xl bg-blue-100 text-[#1259a8] flex items-center justify-center mb-2 group-hover:bg-[#1259a8] group-hover:text-white transition">
+                <i class="fa-solid fa-shield"></i>
+              </div>
+              <p class="font-bold text-sm text-slate-900">TSLPRB SI / PC</p>
+              <p class="text-[11px] text-slate-500">Prelims &amp; Mains</p>
+            </button>
+
+            <button onclick="filterByExam('TGPSC Group 1-4')" class="p-3.5 rounded-2xl border border-slate-200 hover:border-[#1259a8] hover:bg-blue-50/50 text-left transition group">
+              <div class="w-9 h-9 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center mb-2 group-hover:bg-amber-500 group-hover:text-slate-950 transition">
+                <i class="fa-solid fa-landmark"></i>
+              </div>
+              <p class="font-bold text-sm text-slate-900">TGPSC Groups</p>
+              <p class="text-[11px] text-slate-500">Group 1, 2, 3 &amp; 4</p>
+            </button>
+
+            <button onclick="filterByExam('SSC CGL / CHSL / GD')" class="p-3.5 rounded-2xl border border-slate-200 hover:border-[#1259a8] hover:bg-blue-50/50 text-left transition group">
+              <div class="w-9 h-9 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center mb-2 group-hover:bg-emerald-600 group-hover:text-white transition">
+                <i class="fa-solid fa-building-columns"></i>
+              </div>
+              <p class="font-bold text-sm text-slate-900">SSC Exams</p>
+              <p class="text-[11px] text-slate-500">CGL, CHSL, GD, MTS</p>
+            </button>
+
+            <button onclick="filterByExam('RRB NTPC / Group D')" class="p-3.5 rounded-2xl border border-slate-200 hover:border-[#1259a8] hover:bg-blue-50/50 text-left transition group">
+              <div class="w-9 h-9 rounded-xl bg-purple-100 text-purple-700 flex items-center justify-center mb-2 group-hover:bg-purple-600 group-hover:text-white transition">
+                <i class="fa-solid fa-train"></i>
+              </div>
+              <p class="font-bold text-sm text-slate-900">RRB Railways</p>
+              <p class="text-[11px] text-slate-500">NTPC, Group D, ALP</p>
+            </button>
+          </div>
+        </div>
+
+        <!-- DAILY QUESTION OF THE DAY (Interactive Telugu/English MCQ) -->
+        <div class="bg-white rounded-3xl p-5 sm:p-7 shadow-sm border border-slate-200/70">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <div class="flex items-center gap-2">
+              <span class="px-3 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-extrabold">
+                <i class="fa-solid fa-lightbulb mr-1"></i> Question of the Day
+              </span>
+              <span class="text-xs font-semibold text-slate-500">Telangana History &amp; Movement</span>
+            </div>
+            <span class="text-xs font-bold text-[#1259a8]">+1 Mark | Free Practice</span>
+          </div>
+
+          <p id="qotdQuestion" class="text-sm sm:text-base font-bold text-slate-900 leading-relaxed mb-4">
+            <!-- Populated by JS based on selected language -->
+          </p>
+
+          <div id="qotdOptions" class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-4">
+            <!-- Options populated by JS -->
+          </div>
+
+          <!-- Instant Option-by-Option Explanation Box -->
+          <div id="qotdExplanation" class="hidden rounded-2xl bg-blue-50/80 border border-blue-200 p-4 text-xs sm:text-sm text-slate-800 space-y-1.5">
+            <!-- Populated when user clicks an option -->
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- VIEW 2: TESTS HUB & INTERACTIVE MOCK TEST RUNNER          -->
+      <!-- ========================================================= -->
+      <section id="view-tests" class="hidden space-y-6 animate-fade">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <button onclick="navigateTo('home')" class="text-xs font-bold text-[#1259a8] hover:underline mb-1 inline-flex items-center gap-1">
+              <i class="fa-solid fa-arrow-left"></i> Back to Home
+            </button>
+            <h1 class="text-2xl font-extrabold text-slate-900">Free Mock Tests Hub</h1>
+            <p class="text-xs sm:text-sm text-slate-600">Select a sub-division below or launch our interactive bilingual mock test.</p>
+          </div>
+          <div id="activeExamBadgeTests" class="hidden items-center gap-2 bg-amber-100 text-amber-900 px-3 py-1.5 rounded-xl text-xs font-bold">
+            <span>Filtered: <strong id="activeExamNameTests"></strong></span>
+            <button onclick="clearExamFilter()" class="hover:text-red-600"><i class="fa-solid fa-xmark"></i></button>
+          </div>
+        </div>
+
+        <!-- Tests Sub-Division Filter Tabs -->
+        <div class="flex flex-wrap gap-2">
+          <button onclick="filterTestsTab('all')" id="tab-test-all" class="test-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-[#1259a8] text-white shadow-sm">All Tests</button>
+          <button onclick="filterTestsTab('Full-Length Mock')" id="tab-test-Full-Length Mock" class="test-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white text-slate-700 hover:bg-blue-50 border border-slate-200">Full-Length Mocks</button>
+          <button onclick="filterTestsTab('Subject-Wise Quiz')" id="tab-test-Subject-Wise Quiz" class="test-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white text-slate-700 hover:bg-blue-50 border border-slate-200">Subject &amp; Topic Quizzes</button>
+          <button onclick="filterTestsTab('PYQ Test')" id="tab-test-PYQ Test" class="test-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white text-slate-700 hover:bg-blue-50 border border-slate-200">Previous Year Papers (PYQ)</button>
+          <button onclick="filterTestsTab('Current Affairs')" id="tab-test-Current Affairs" class="test-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white text-slate-700 hover:bg-blue-50 border border-slate-200">Daily Current Affairs</button>
+        </div>
+
+        <!-- Tests List Grid -->
+        <div id="testsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <!-- Populated dynamically by JS -->
+        </div>
+
+        <!-- LIVE INTERACTIVE MOCK TEST RUNNER PANEL -->
+        <div id="mockRunnerContainer" class="hidden bg-white rounded-3xl p-5 sm:p-7 shadow-lg border-2 border-[#1259a8]">
+          <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-slate-200">
+            <div>
+              <span class="text-[11px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-blue-100 text-[#1259a8]">Live Test Engine</span>
+              <h2 id="runnerTitle" class="text-lg sm:text-xl font-extrabold text-slate-900 mt-1">Mock Test</h2>
+            </div>
+            <div class="flex items-center gap-3">
+              <div class="bg-slate-900 text-amber-400 font-mono font-bold px-3.5 py-1.5 rounded-xl text-sm flex items-center gap-2">
+                <i class="fa-regular fa-clock"></i>
+                <span id="runnerTimer">05:00</span>
+              </div>
+              <button onclick="closeMockRunner()" class="text-xs font-bold text-slate-500 hover:text-red-600 px-2.5 py-1.5 rounded-lg border border-slate-200">
+                Exit Test
+              </button>
+            </div>
+          </div>
+
+          <!-- Questions List inside Runner -->
+          <div id="runnerQuestionsArea" class="py-5 space-y-6">
+            <!-- Questions rendered here -->
+          </div>
+
+          <!-- Submit Test Footer -->
+          <div id="runnerSubmitBar" class="pt-4 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3">
+            <p class="text-xs text-slate-500">Select your answers above and click Submit to view option-by-option explanations.</p>
+            <button onclick="submitMockTest()" class="px-6 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 font-extrabold text-sm shadow">
+              Submit Test &amp; View Results
+            </button>
+          </div>
+
+          <!-- Score & Detailed Explanations Summary -->
+          <div id="runnerResultsSummary" class="hidden mt-6 p-5 rounded-2xl bg-blue-50 border border-blue-200 space-y-3">
+            <!-- Results rendered here -->
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- VIEW 3: PDFs & STUDY MATERIAL HUB                         -->
+      <!-- ========================================================= -->
+      <section id="view-pdfs" class="hidden space-y-6 animate-fade">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <button onclick="navigateTo('home')" class="text-xs font-bold text-[#1259a8] hover:underline mb-1 inline-flex items-center gap-1">
+              <i class="fa-solid fa-arrow-left"></i> Back to Home
+            </button>
+            <h1 class="text-2xl font-extrabold text-slate-900">Free Study PDFs &amp; Notes</h1>
+            <p class="text-xs sm:text-sm text-slate-600">Download handwritten Telugu notes, shift-wise PYQs, and monthly current affairs capsules.</p>
+          </div>
+          <div id="activeExamBadgePdfs" class="hidden items-center gap-2 bg-amber-100 text-amber-900 px-3 py-1.5 rounded-xl text-xs font-bold">
+            <span>Filtered: <strong id="activeExamNamePdfs"></strong></span>
+            <button onclick="clearExamFilter()" class="hover:text-red-600"><i class="fa-solid fa-xmark"></i></button>
+          </div>
+        </div>
+
+        <!-- PDFs Sub-Division Tabs -->
+        <div class="flex flex-wrap gap-2">
+          <button onclick="filterPdfsTab('all')" id="tab-pdf-all" class="pdf-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-[#1259a8] text-white shadow-sm">All PDFs</button>
+          <button onclick="filterPdfsTab('Handwritten Notes')" id="tab-pdf-Handwritten Notes" class="pdf-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white text-slate-700 hover:bg-blue-50 border border-slate-200">Handwritten &amp; Class Notes</button>
+          <button onclick="filterPdfsTab('PYQ Paper')" id="tab-pdf-PYQ Paper" class="pdf-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white text-slate-700 hover:bg-blue-50 border border-slate-200">Previous Year Papers (PDF)</button>
+          <button onclick="filterPdfsTab('Monthly Current Affairs')" id="tab-pdf-Monthly Current Affairs" class="pdf-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white text-slate-700 hover:bg-blue-50 border border-slate-200">Monthly Current Affairs</button>
+          <button onclick="filterPdfsTab('Syllabus Guide')" id="tab-pdf-Syllabus Guide" class="pdf-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white text-slate-700 hover:bg-blue-50 border border-slate-200">Syllabus &amp; Exam Pattern</button>
+        </div>
+
+        <!-- PDFs Grid -->
+        <div id="pdfsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <!-- Populated dynamically by JS -->
+        </div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- VIEW 4: ADMIN PANEL (Matches Sketch & Mockup Top-Right)   -->
+      <!-- ========================================================= -->
+      <section id="view-admin" class="hidden space-y-6 animate-fade">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <button onclick="navigateTo('home')" class="text-xs font-bold text-[#1259a8] hover:underline mb-1 inline-flex items-center gap-1">
+              <i class="fa-solid fa-arrow-left"></i> Back to Portal
+            </button>
+            <h1 class="text-2xl font-extrabold text-slate-900 flex items-center gap-2">
+              <i class="fa-solid fa-user-shield text-[#1259a8]"></i> Admin Control Panel
+            </h1>
+            <p class="text-xs sm:text-sm text-slate-600">Manage mock tests, upload study PDFs, update ticker announcements, and resolve student requests.</p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          
+          <!-- Admin Card 1: Add New Mock Test or PDF -->
+          <div class="bg-white rounded-3xl p-6 shadow-sm border border-slate-200 space-y-4">
+            <h2 class="text-base font-extrabold text-slate-900 flex items-center gap-2">
+              <i class="fa-solid fa-plus-circle text-amber-500"></i> Publish New Content
+            </h2>
+            <form onsubmit="handleAdminPublish(event)" class="space-y-3 text-sm">
+              <div class="grid grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-xs font-bold text-slate-700 mb-1">Content Type</label>
+                  <select id="adminContentType" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs font-semibold focus:outline-none focus:border-[#1259a8]">
+                    <option value="test">Mock Test</option>
+                    <option value="pdf">Study PDF</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-slate-700 mb-1">Exam Category</label>
+                  <select id="adminExamCat" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs font-semibold focus:outline-none focus:border-[#1259a8]">
+                    <option value="TSLPRB SI & Constable">TSLPRB SI &amp; Constable</option>
+                    <option value="TGPSC Group 1-4">TGPSC Group 1-4</option>
+                    <option value="SSC CGL / CHSL / GD">SSC CGL / CHSL / GD</option>
+                    <option value="RRB NTPC / Group D">RRB NTPC / Group D</option>
+                  </select>
+                </div>
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">Title (English / తెలుగు)</label>
+                <input id="adminTitleInput" type="text" required placeholder="e.g., Telangana Movement 50 MCQs (తెలుగు)"
+                  class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-xs focus:outline-none focus:border-[#1259a8]" />
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">Sub-division / Tag</label>
+                <input id="adminSubInput" type="text" required placeholder="e.g., Subject-Wise Quiz or Handwritten Notes"
+                  class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-xs focus:outline-none focus:border-[#1259a8]" />
+              </div>
+
+              <button type="submit" class="w-full py-2.5 rounded-xl bg-[#1259a8] hover:bg-[#0b3b75] text-white font-bold text-xs sm:text-sm shadow transition">
+                Publish to Live Portal
+              </button>
+            </form>
+          </div>
+
+          <!-- Admin Card 2: Student Content Requests (From Request Modal) -->
+          <div class="bg-white rounded-3xl p-6 shadow-sm border border-slate-200 space-y-4">
+            <div class="flex items-center justify-between">
+              <h2 class="text-base font-extrabold text-slate-900 flex items-center gap-2">
+                <i class="fa-solid fa-inbox text-[#1259a8]"></i> Student Content Requests
+              </h2>
+              <span class="text-xs font-bold text-slate-500">Live Queue</span>
+            </div>
+
+            <div id="adminRequestsList" class="space-y-2.5 max-h-64 overflow-y-auto pr-1">
+              <!-- Populated dynamically by JS -->
+            </div>
+          </div>
+
+          <!-- Admin Card 3: Update Homepage Announcement -->
+          <div class="bg-white rounded-3xl p-6 shadow-sm border border-slate-200 space-y-3 lg:col-span-2">
+            <h2 class="text-base font-extrabold text-slate-900 flex items-center gap-2">
+              <i class="fa-solid fa-bullhorn text-amber-500"></i> Update Homepage Latest Ticker
+            </h2>
+            <div class="flex flex-col sm:flex-row gap-3">
+              <input id="adminTickerInput" type="text"
+                value="TSLPRB SI & Constable Prelims Grand Mock Test #04 (Bilingual తెలుగు + English) is now LIVE!"
+                class="flex-1 rounded-xl border border-slate-300 px-3.5 py-2 text-xs sm:text-sm focus:outline-none focus:border-[#1259a8]" />
+              <button onclick="updateTicker()" class="px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 font-extrabold text-xs sm:text-sm shadow">
+                Update Banner
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- VIEW 5: CORE STATIC INFO PAGES (About, Contact, Policy)   -->
+      <!-- ========================================================= -->
+      <section id="view-info" class="hidden bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-slate-200 space-y-4 animate-fade">
+        <button onclick="navigateTo('home')" class="text-xs font-bold text-[#1259a8] hover:underline inline-flex items-center gap-1">
+          <i class="fa-solid fa-arrow-left"></i> Back to Home
+        </button>
+        <h1 id="infoPageTitle" class="text-2xl font-extrabold text-slate-900">About Us</h1>
+        <div id="infoPageBody" class="text-sm text-slate-700 leading-relaxed space-y-3">
+          <!-- Populated dynamically -->
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="bg-white border-t border-slate-200 mt-10 py-5 px-4 text-center text-xs text-slate-500">
+    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3">
+      <p class="font-semibold text-slate-700">© 2026 <span class="text-[#1259a8] font-bold">ssc247.com</span> — Telugu Free Mock Tests &amp; Exam Preparation Portal</p>
+      <div class="flex flex-wrap justify-center gap-4 font-medium">
+        <button onclick="navigateTo('home')" class="hover:text-[#1259a8]">Home</button>
+        <button onclick="navigateTo('about')" class="hover:text-[#1259a8]">About Us</button>
+        <button onclick="navigateTo('contact')" class="hover:text-[#1259a8]">Contact Us</button>
+        <button onclick="navigateTo('privacy')" class="hover:text-[#1259a8]">Privacy Policy</button>
+        <button onclick="navigateTo('terms')" class="hover:text-[#1259a8]">Terms &amp; Conditions</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== REQUEST CONTENT / EXAM MODAL ==================== -->
+  <div id="requestModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-xs p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-slate-100 animate-fade">
+      <div class="flex items-center justify-between pb-3 border-b border-slate-100">
+        <h3 class="text-lg font-extrabold text-slate-900 flex items-center gap-2">
+          <i class="fa-solid fa-paper-plane text-amber-500"></i> Request Content / Exam
+        </h3>
+        <button onclick="closeRequestModal()" class="w-8 h-8 rounded-full hover:bg-slate-100 text-slate-500 flex items-center justify-center">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <form onsubmit="submitContentRequest(event)" class="mt-4 space-y-3.5 text-sm">
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Target Exam Name *</label>
+          <input id="reqExamInput" type="text" required placeholder="e.g., TSLPRB SI, TGPSC Group-2, SSC GD..."
+            class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-xs sm:text-sm focus:outline-none focus:border-[#1259a8]" />
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Subject / Specific Topic *</label>
+          <input id="reqTopicInput" type="text" required placeholder="e.g., Arithmetic Time & Work in Telugu"
+            class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-xs sm:text-sm focus:outline-none focus:border-[#1259a8]" />
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Content Type</label>
+            <select id="reqTypeInput" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs font-semibold">
+              <option value="Mock Test">Online Mock Test</option>
+              <option value="Study PDF">Study PDF / Notes</option>
+              <option value="PYQ Paper">Previous Year Paper</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Preferred Medium</label>
+            <select id="reqMediumInput" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs font-semibold">
+              <option value="Bilingual (తెలుగు + Eng)">Bilingual (తెలుగు + Eng)</option>
+              <option value="తెలుగు Only">తెలుగు Only</option>
+              <option value="English Only">English Only</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="pt-2 flex items-center justify-end gap-2">
+          <button type="button" onclick="closeRequestModal()" class="px-4 py-2 rounded-xl text-xs font-bold text-slate-600 hover:bg-slate-100">Cancel</button>
+          <button type="submit" class="px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 font-extrabold text-xs sm:text-sm shadow">
+            Submit Request
+          </button>
+        </div>
+      </form>
     </div>
   </div>
 
-  <footer>
-    &copy; {{ 'now' | date: "%Y" }} SSC247.COM. All rights reserved.
-  </footer>
+  <!-- ==================== PDF PREVIEW / DOWNLOAD MODAL ==================== -->
+  <div id="pdfPreviewModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-xs p-4">
+    <div class="bg-white rounded-3xl max-w-lg w-full p-6 shadow-2xl border border-slate-100 animate-fade space-y-4">
+      <div class="flex items-center justify-between pb-3 border-b border-slate-100">
+        <div class="flex items-center gap-2.5">
+          <span class="w-9 h-9 rounded-xl bg-blue-100 text-[#1259a8] flex items-center justify-center">
+            <i class="fa-solid fa-file-pdf"></i>
+          </span>
+          <div>
+            <h3 id="pdfModalTitle" class="text-base font-extrabold text-slate-900">PDF Document</h3>
+            <p id="pdfModalMeta" class="text-xs text-slate-500">Category • Pages</p>
+          </div>
+        </div>
+        <button onclick="closePdfModal()" class="w-8 h-8 rounded-full hover:bg-slate-100 text-slate-500 flex items-center justify-center">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
 
+      <div class="bg-slate-50 rounded-2xl p-4 border border-slate-200 text-xs sm:text-sm text-slate-700 space-y-2 max-h-60 overflow-y-auto">
+        <p class="font-bold text-[#1259a8]">Document Summary &amp; Sample Notes:</p>
+        <p id="pdfModalExcerpt">
+          <!-- Populated dynamically -->
+        </p>
+      </div>
+
+      <div class="flex items-center justify-end gap-2">
+        <button onclick="closePdfModal()" class="px-4 py-2 rounded-xl text-xs font-bold text-slate-600 hover:bg-slate-100">Close</button>
+        <button onclick="triggerPdfDownload()" class="px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 font-extrabold text-xs sm:text-sm shadow flex items-center gap-2">
+          <i class="fa-solid fa-download"></i> Download Free PDF
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== TOAST NOTIFICATION ==================== -->
+  <div id="toastBox" class="fixed bottom-5 right-5 z-50 hidden items-center gap-2.5 bg-slate-900 text-white px-4 py-3 rounded-2xl shadow-xl text-xs sm:text-sm font-semibold animate-fade">
+    <i class="fa-solid fa-circle-check text-amber-400"></i>
+    <span id="toastMessage">Action completed!</span>
+  </div>
+
+  <!-- ==================== APPLICATION LOGIC ==================== -->
   <script>
-    function filterPosts() {
-      const input = document.getElementById('searchInput').value.toLowerCase();
-      const cards = document.getElementsByClassName('post-card');
-      for (let i = 0; i < cards.length; i++) {
-        const title = cards[i].querySelector('.post-title').innerText.toLowerCase();
-        const excerpt = cards[i].querySelector('.post-excerpt').innerText.toLowerCase();
-        cards[i].style.display = (title.includes(input) || excerpt.includes(input)) ? '' : 'none';
+    // -------------------- STATE --------------------
+    let currentLang = 'bi'; // 'te', 'en', 'bi'
+    let currentSlideIdx = 0;
+    let activeExamFilter = null;
+    let activeTestSubTab = 'all';
+    let activePdfSubTab = 'all';
+    let timerInterval = null;
+    let remainingSeconds = 300;
+    let activeTestQuestions = [];
+    let userAnswers = {};
+
+    // -------------------- HERO SLIDES DATA --------------------
+    const heroSlides = [
+      {
+        badge: 'Home • Welcome Portal',
+        titleEn: 'Free Telugu & Bilingual Mock Tests',
+        titleTe: 'తెలుగు & ఇంగ్లీష్ ఉచిత మాక్ టెస్టుల పోర్టల్',
+        desc: 'Practice exam-pattern tests & download handwritten notes for TSLPRB, TGPSC, SSC & RRB — 100% Free.',
+        ctaText: 'Start Free Mock Test',
+        action: () => navigateTo('tests'),
+        icon: 'fa-laptop-code'
+      },
+      {
+        badge: 'Trending Series',
+        titleEn: 'TSLPRB SI & Constable Prelims Series',
+        titleTe: 'తెలంగాణ పోలీస్ SI & కానిస్టేబుల్ గ్రాండ్ టెస్టులు',
+        desc: 'Full-length 200-question simulated papers with Arithmetic, Reasoning & Telangana Movement explanations.',
+        ctaText: 'Explore SI/PC Tests',
+        action: () => filterByExam('TSLPRB SI & Constable'),
+        icon: 'fa-shield-halved'
+      },
+      {
+        badge: 'Study Material',
+        titleEn: 'Bilingual Handwritten PDF Notes & PYQs',
+        titleTe: 'ముఖ్యమైన షార్ట్ నోట్స్ & గత ప్రశ్నాపత్రాల PDFలు',
+        desc: 'Download shift-wise previous papers and monthly Telangana & National current affairs capsules.',
+        ctaText: 'Browse Free PDFs',
+        action: () => navigateTo('pdfs'),
+        icon: 'fa-file-lines'
+      }
+    ];
+
+    // -------------------- SAMPLE TESTS DATA --------------------
+    const testsData = [
+      {
+        id: 't1',
+        titleEn: 'TSLPRB SI Prelims Full-Length Mock #01',
+        titleTe: 'తెలంగాణ SI ప్రిలిమ్స్ ఫుల్ మాక్ టెస్ట్ #01',
+        exam: 'TSLPRB SI & Constable',
+        category: 'Full-Length Mock',
+        questionsCount: 3,
+        durationMins: 5,
+        medium: 'Bilingual (తెలుగు + Eng)',
+        isLiveDemo: true
+      },
+      {
+        id: 't2',
+        titleEn: 'Arithmetic & Reasoning Speed Booster Quiz',
+        titleTe: 'అంకగణితం & రీజనింగ్ స్పీడ్ క్విజ్',
+        exam: 'SSC CGL / CHSL / GD',
+        category: 'Subject-Wise Quiz',
+        questionsCount: 3,
+        durationMins: 5,
+        medium: 'Bilingual (తెలుగు + Eng)',
+        isLiveDemo: true
+      },
+      {
+        id: 't3',
+        titleEn: 'TGPSC Group-2 Telangana Movement & History PYQ',
+        titleTe: 'TGPSC గ్రూప్-2 తెలంగాణ ఉద్యమ చరిత్ర గత ప్రశ్నలు',
+        exam: 'TGPSC Group 1-4',
+        category: 'PYQ Test',
+        questionsCount: 3,
+        durationMins: 5,
+        medium: 'తెలుగు & English',
+        isLiveDemo: true
+      },
+      {
+        id: 't4',
+        titleEn: 'Daily Telangana & National Current Affairs Quiz',
+        titleTe: 'డైలీ కరెంట్ అఫైర్స్ ప్రాక్టీస్ క్విజ్',
+        exam: 'RRB NTPC / Group D',
+        category: 'Current Affairs',
+        questionsCount: 3,
+        durationMins: 5,
+        medium: 'తెలుగు',
+        isLiveDemo: true
+      }
+    ];
+
+    // -------------------- SAMPLE PDFs DATA --------------------
+    const pdfsData = [
+      {
+        id: 'p1',
+        titleEn: 'Telangana Movement (1948–2014) Complete Handwritten Notes',
+        titleTe: 'తెలంగాణ ఉద్యమ చరిత్ర పూర్తి హ్యాండ్ రిటన్ నోట్స్',
+        exam: 'TGPSC Group 1-4',
+        category: 'Handwritten Notes',
+        pages: '48 Pages',
+        size: '3.4 MB',
+        excerpt: 'Covers Mulki Rules, 1969 Jai Telangana Agitation, 6-Point Formula, 2001–2014 phase, and key committees with chronological tables in Telugu & English.'
+      },
+      {
+        id: 'p2',
+        titleEn: 'TSLPRB Constable & SI Official Previous Year Paper + Key',
+        titleTe: 'TSLPRB కానిస్టేబుల్ & SI గత ప్రశ్నాపత్రం (కీ తో సహా)',
+        exam: 'TSLPRB SI & Constable',
+        category: 'PYQ Paper',
+        pages: '32 Pages',
+        size: '2.8 MB',
+        excerpt: 'Complete 200-question bilingual paper with official TSLPRB final answer key and shortcut solutions for Arithmetic questions.'
+      },
+      {
+        id: 'p3',
+        titleEn: 'Monthly Current Affairs Capsule (Telangana & National)',
+        titleTe: 'మంత్లీ కరెంట్ అఫైర్స్ ప్రత్యేక సంచిక (తెలుగు)',
+        exam: 'RRB NTPC / Group D',
+        category: 'Monthly Current Affairs',
+        pages: '26 Pages',
+        size: '1.9 MB',
+        excerpt: 'State welfare schemes, awards, sports highlights, appointments, and 100 one-liner revision points.'
+      },
+      {
+        id: 'p4',
+        titleEn: 'SSC GD & CHSL Complete Syllabus & Physical Standards Guide',
+        titleTe: 'SSC GD & CHSL పూర్తి సిలబస్ మరియు పరీక్షా విధానం',
+        exam: 'SSC CGL / CHSL / GD',
+        category: 'Syllabus Guide',
+        pages: '14 Pages',
+        size: '1.1 MB',
+        excerpt: 'Topic-wise weightage breakdown for Quantitative Aptitude, General Intelligence, General Awareness, and English/Hindi.'
+      }
+    ];
+
+    // -------------------- BILINGUAL MOCK QUESTIONS BANK --------------------
+    const sampleMockQuestions = [
+      {
+        qEn: 'Which article of the Indian Constitution deals with the formation of new States and alteration of areas, boundaries or names of existing States?',
+        qTe: 'కొత్త రాష్ట్రాల ఏర్పాటు మరియు ప్రస్తుత రాష్ట్రాల సరిహద్దులు లేదా పేర్ల మార్పు గురించి తెలిపే భారత రాజ్యాంగ అధికరణం ఏది?',
+        options: [
+          { en: 'Article 1', te: 'అధికరణం 1' },
+          { en: 'Article 2', te: 'అధికరణం 2' },
+          { en: 'Article 3', te: 'అధికరణం 3' },
+          { en: 'Article 4', te: 'అధికరణం 4' }
+        ],
+        correctIndex: 2,
+        explanations: [
+          'Option A (Article 1): Describes India, that is Bharat, as a Union of States.',
+          'Option B (Article 2): Relates to admission or establishment of new States that were not previously part of India.',
+          'Option C (Article 3 - Correct): Empowers Parliament to form a new state by separation of territory (used during Telangana formation).',
+          'Option D (Article 4): States that laws made under Articles 2 and 3 are not to be considered Constitutional Amendments under Article 368.'
+        ]
+      },
+      {
+        qEn: 'A train 150 meters long passes a pole in 15 seconds. What is the speed of the train in km/hr?',
+        qTe: '150 మీటర్ల పొడవున్న ఒక రైలు ఒక స్తంభాన్ని 15 సెకన్లలో దాటుతుంది. అయినా ఆ రైలు వేగం కి.మీ./గంటలలో ఎంత?',
+        options: [
+          { en: '30 km/hr', te: '30 కి.మీ./గం' },
+          { en: '36 km/hr', te: '36 కి.మీ./గం' },
+          { en: '45 km/hr', te: '45 కి.మీ./గం' },
+          { en: '54 km/hr', te: '54 కి.మీ./గం' }
+        ],
+        correctIndex: 1,
+        explanations: [
+          'Option A (30 km/hr): Incorrect. Speed in m/s = 150 / 15 = 10 m/s.',
+          'Option B (36 km/hr - Correct): Speed = (150 / 15) m/s = 10 m/s. Multiply by 18/5 -> 10 × (18/5) = 36 km/hr.',
+          'Option C (45 km/hr): Incorrect conversion factor applied.',
+          'Option D (54 km/hr): Corresponds to 15 m/s, not 10 m/s.'
+        ]
+      },
+      {
+        qEn: 'Who among the following led the famous "Mulki Agitation" of 1952 in Hyderabad State?',
+        qTe: '1952లో హైదరాబాద్ రాష్ట్రంలో జరిగిన ప్రసిద్ధ "ముల్కీ ఉద్యమం"లో కీలక పాత్ర పోషించిన నినాదం ఏది?',
+        options: [
+          { en: 'Idli Sambar Go Back', te: 'ఇడ్లీ సాంబార్ గో బ్యాక్' },
+          { en: 'Jai Telangana', te: 'జై తెలంగాణ' },
+          { en: 'Vande Mataram', te: 'వందేమాతరం' },
+          { en: 'Do or Die', te: 'చేయండి లేదా చావండి' }
+        ],
+        correctIndex: 0,
+        explanations: [
+          'Option A (Correct): Students in Warangal and Hyderabad raised "Idli Sambar Go Back" and "Non-Mulki Go Back" demanding local job safeguards.',
+          'Option B (Jai Telangana): Became the primary slogan during the 1969 Telangana agitation.',
+          'Option C (Vande Mataram): Associated with the 1938 Osmania University Vandemataram movement against Nizam rule.',
+          'Option D (Do or Die): Mahatma Gandhi’s slogan during the 1942 Quit India Movement.'
+        ]
+      }
+    ];
+
+    // -------------------- ADMIN REQUESTS QUEUE --------------------
+    let studentRequests = [
+      { id: 101, exam: 'TSLPRB SI Mains', topic: 'Paper-IV Telangana Movement 100 MCQs', type: 'Mock Test', medium: 'Bilingual', status: 'Pending' },
+      { id: 102, exam: 'SSC GD 2026', topic: 'Static GK & Folk Dances PDF', type: 'Study PDF', medium: 'తెలుగు Only', status: 'Pending' }
+    ];
+
+    // -------------------- INITIALIZATION --------------------
+    window.onload = () => {
+      renderHeroSlide();
+      renderQOTD();
+      renderTestsGrid();
+      renderPdfsGrid();
+      renderAdminRequests();
+    };
+
+    // -------------------- SIDEBAR & NAVIGATION --------------------
+    function toggleSidebar() {
+      const nav = document.getElementById('sideNav');
+      const backdrop = document.getElementById('sidebarBackdrop');
+      const isClosed = nav.classList.contains('-translate-x-full');
+      if (isClosed) {
+        nav.classList.remove('-translate-x-full');
+        backdrop.classList.remove('hidden');
+      } else {
+        nav.classList.add('-translate-x-full');
+        backdrop.classList.add('hidden');
       }
     }
-  </script>
 
+    function navigateTo(viewName) {
+      // Hide mobile sidebar if open
+      const nav = document.getElementById('sideNav');
+      const backdrop = document.getElementById('sidebarBackdrop');
+      if (!nav.classList.contains('-translate-x-full') && window.innerWidth < 1024) {
+        nav.classList.add('-translate-x-full');
+        backdrop.classList.add('hidden');
+      }
+
+      // Hide all views
+      ['view-home', 'view-tests', 'view-pdfs', 'view-admin', 'view-info'].forEach(id => {
+        document.getElementById(id).classList.add('hidden');
+      });
+
+      // Reset nav item active styles
+      document.querySelectorAll('.nav-item').forEach(btn => {
+        btn.classList.remove('text-[#1259a8]', 'bg-blue-50', 'border-l-4', 'border-[#1259a8]', 'font-semibold');
+        btn.classList.add('text-slate-700', 'font-medium');
+      });
+
+      const activeBtn = document.getElementById(`nav-${viewName}`);
+      if (activeBtn) {
+        activeBtn.classList.remove('text-slate-700', 'font-medium');
+        activeBtn.classList.add('text-[#1259a8]', 'bg-blue-50', 'border-l-4', 'border-[#1259a8]', 'font-semibold');
+      }
+
+      // Show selected view
+      if (['home', 'tests', 'pdfs', 'admin'].includes(viewName)) {
+        document.getElementById(`view-${viewName}`).classList.remove('hidden');
+      } else {
+        // Static info views: about, contact, privacy, terms
+        document.getElementById('view-info').classList.remove('hidden');
+        populateInfoPage(viewName);
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function populateInfoPage(type) {
+      const titleEl = document.getElementById('infoPageTitle');
+      const bodyEl = document.getElementById('infoPageBody');
+      const contentMap = {
+        about: {
+          title: 'About ssc247.com',
+          html: `<p><strong>ssc247.com</strong> is a dedicated Telugu & Bilingual Free Mock Tests and Exam Preparation Portal built for competitive exam aspirants across Telangana, Andhra Pradesh, and India.</p>
+                 <p>Our mission is to remove paywalls from quality exam preparation by providing free full-length simulated mock tests, topic-wise quizzes, and handwritten Telugu-English study PDFs for TSLPRB, TGPSC, SSC, and RRB exams.</p>`
+        },
+        contact: {
+          title: 'Contact Us',
+          html: `<p>Have a question, feedback, or want to contribute Telugu study notes?</p>
+                 <div class="p-4 rounded-2xl bg-blue-50 border border-blue-100 space-y-1">
+                   <p><strong>Email:</strong> support@ssc247.com</p>
+                   <p><strong>Telegram Channel:</strong> @ssc247_telugu</p>
+                   <p><strong>Content Requests:</strong> Use the <em>"Request Content / Exam"</em> button in the top bar for fastest response.</p>
+                 </div>`
+        },
+        privacy: {
+          title: 'Privacy Policy',
+          html: `<p>At <strong>ssc247.com</strong>, your privacy is respected. All mock tests and PDF downloads are accessible without mandatory personal data collection.</p>
+                 <p>Any exam or topic requests submitted through our request form are used solely to prioritize new study materials for students.</p>`
+        },
+        terms: {
+          title: 'Terms & Conditions',
+          html: `<p>All mock tests, explanatory notes, and PDF resources provided on <strong>ssc247.com</strong> are for personal educational and exam preparation purposes only.</p>
+                 <p>Commercial redistribution or resale of our free materials is strictly prohibited.</p>`
+        }
+      };
+      const entry = contentMap[type] || contentMap.about;
+      titleEl.textContent = entry.title;
+      bodyEl.innerHTML = entry.html;
+    }
+
+    // -------------------- LANGUAGE SWITCHER --------------------
+    function setLanguage(lang) {
+      currentLang = lang;
+      ['te', 'en', 'bi'].forEach(l => {
+        const btn = document.getElementById(`lang-${l}`);
+        if (l === lang) {
+          btn.className = 'px-2.5 py-1 rounded-lg bg-amber-500 text-slate-950 shadow transition';
+        } else {
+          btn.className = 'px-2.5 py-1 rounded-lg text-blue-100 hover:text-white transition';
+        }
+      });
+
+      const i18nMap = {
+        te: {
+          headerTagline: 'తెలుగు ఉచిత మాక్ టెస్టులు & పరీక్షల ప్రిపరేషన్ పోర్టల్',
+          cardTestsTitle: 'మాక్ టెస్టులు (Tests)',
+          cardTestsSub: 'ఫుల్ మాక్ టెస్టులు, సబ్జెక్ట్ క్విజ్‌లు & PYQలు',
+          cardPdfsTitle: 'స్టడీ PDFలు (PDFs)',
+          cardPdfsSub: 'హ్యాండ్ రిటన్ నోట్స్, గత పేపర్లు & కరెంట్ అఫైర్స్',
+          clickBtn: 'ఓపెన్ చేయండి (Click)'
+        },
+        en: {
+          headerTagline: 'Telugu Free Mock Tests & Exam Preparation Portal',
+          cardTestsTitle: 'Tests',
+          cardTestsSub: 'Full-Length Mocks, Subject Quizzes & PYQs',
+          cardPdfsTitle: 'PDFs',
+          cardPdfsSub: 'Handwritten Notes, PYQ Papers & Current Affairs',
+          clickBtn: 'Click'
+        },
+        bi: {
+          headerTagline: 'Telugu Free Mock Tests & Exam Preparation Portal',
+          cardTestsTitle: 'Tests • మాక్ టెస్టులు',
+          cardTestsSub: 'Full-Length Mocks, Subject Quizzes & PYQs',
+          cardPdfsTitle: 'PDFs • స్టడీ మెటీరియల్',
+          cardPdfsSub: 'Handwritten Notes, PYQ Papers & Current Affairs',
+          clickBtn: 'Click'
+        }
+      };
+
+      const dict = i18nMap[lang];
+      document.getElementById('headerTagline').textContent = dict.headerTagline;
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (dict[key]) el.textContent = dict[key];
+      });
+
+      renderHeroSlide();
+      renderQOTD();
+      renderTestsGrid();
+      renderPdfsGrid();
+    }
+
+    // -------------------- HERO CAROUSEL --------------------
+    function renderHeroSlide() {
+      const slide = heroSlides[currentSlideIdx];
+      const container = document.getElementById('heroSlideContent');
+      const titleDisplay = currentLang === 'te' ? slide.titleTe : (currentLang === 'en' ? slide.titleEn : `${slide.titleEn}`);
+      const subTelugu = currentLang === 'bi' ? `<p class="text-sm sm:text-base font-semibold text-amber-300 mt-1">${slide.titleTe}</p>` : '';
+
+      container.innerHTML = `
+        <div class="space-y-2.5 max-w-xl text-center md:text-left">
+          <span class="inline-block px-3 py-1 rounded-full bg-white/15 text-amber-300 text-xs font-bold tracking-wide">
+            ${slide.badge}
+          </span>
+          <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight leading-snug">
+            ${titleDisplay}
+          </h1>
+          ${subTelugu}
+          <p class="text-xs sm:text-sm text-blue-100 leading-relaxed">
+            ${slide.desc}
+          </p>
+          <div class="pt-2">
+            <button id="heroCtaBtn" class="px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-xs sm:text-sm shadow-md transition active:scale-95">
+              ${slide.ctaText} <i class="fa-solid fa-arrow-right ml-1.5"></i>
+            </button>
+          </div>
+        </div>
+        <div class="hidden md:flex w-36 h-36 rounded-3xl bg-white/10 border border-white/15 items-center justify-center shrink-0 shadow-inner">
+          <i class="fa-solid ${slide.icon} text-6xl text-amber-400"></i>
+        </div>
+      `;
+
+      document.getElementById('heroCtaBtn').onclick = slide.action;
+
+      // Render pagination dots
+      const dotsEl = document.getElementById('heroDots');
+      dotsEl.innerHTML = heroSlides.map((_, idx) => `
+        <button onclick="goToSlide(${idx})" aria-label="Slide ${idx + 1}"
+          class="h-2.5 rounded-full transition-all ${idx === currentSlideIdx ? 'w-7 bg-amber-400' : 'w-2.5 bg-white/35 hover:bg-white/60'}">
+        </button>
+      `).join('');
+    }
+
+    function nextSlide() {
+      currentSlideIdx = (currentSlideIdx + 1) % heroSlides.length;
+      renderHeroSlide();
+    }
+
+    function prevSlide() {
+      currentSlideIdx = (currentSlideIdx - 1 + heroSlides.length) % heroSlides.length;
+      renderHeroSlide();
+    }
+
+    function goToSlide(idx) {
+      currentSlideIdx = idx;
+      renderHeroSlide();
+    }
+
+    // -------------------- QUESTION OF THE DAY --------------------
+    const qotdData = {
+      qEn: 'In which year was the "Gentlemen’s Agreement" signed between the leaders of Telangana and Andhra regions?',
+      qTe: 'తెలంగాణ మరియు ఆంధ్ర ప్రాంత నాయకుల మధ్య "పెద్దమనుషుల ఒప్పందం" (Gentlemen’s Agreement) ఏ సంవత్సరంలో జరిగింది?',
+      options: [
+        { en: '1952', te: '1952' },
+        { en: '1956', te: '1956' },
+        { en: '1969', te: '1969' },
+        { en: '1973', te: '1973' }
+      ],
+      correctIndex: 1,
+      optionDetails: [
+        'Option A (1952): Incorrect — 1952 was the year of the Mulki Agitation and the formation of the first elected Hyderabad State Ministry.',
+        'Option B (1956 - Correct): Signed on February 20, 1956, at Hyderabad House in New Delhi to safeguard Telangana’s interests before merging with Andhra State.',
+        'Option C (1969): Incorrect — 1969 marked the major Jai Telangana agitation and the Eight-Point Formula.',
+        'Option D (1973): Incorrect — 1973 was the year of the Six-Point Formula (Article 371-D).'
+      ]
+    };
+
+    function renderQOTD() {
+      const qEl = document.getElementById('qotdQuestion');
+      const optsEl = document.getElementById('qotdOptions');
+      const expEl = document.getElementById('qotdExplanation');
+      expEl.classList.add('hidden');
+
+      if (currentLang === 'te') {
+        qEl.textContent = qotdData.qTe;
+      } else if (currentLang === 'en') {
+        qEl.textContent = qotdData.qEn;
+      } else {
+        qEl.innerHTML = `${qotdData.qEn}<br><span class="text-[#1259a8] font-semibold text-sm">${qotdData.qTe}</span>`;
+      }
+
+      optsEl.innerHTML = qotdData.options.map((opt, idx) => {
+        const label = currentLang === 'te' ? opt.te : (currentLang === 'en' ? opt.en : `${opt.en} (${opt.te})`);
+        return `
+          <button onclick="answerQOTD(${idx}, this)"
+            class="qotd-opt-btn text-left px-4 py-3 rounded-2xl border border-slate-200 hover:border-[#1259a8] hover:bg-blue-50/50 text-xs sm:text-sm font-semibold text-slate-800 transition flex items-center gap-3">
+            <span class="w-6 h-6 rounded-full bg-slate-100 text-slate-700 font-bold text-xs flex items-center justify-center shrink-0">
+              ${String.fromCharCode(65 + idx)}
+            </span>
+            <span>${label}</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function answerQOTD(selectedIdx, btnEl) {
+      const buttons = document.querySelectorAll('.qotd-opt-btn');
+      buttons.forEach((b, i) => {
+        b.disabled = true;
+        b.classList.remove('hover:border-[#1259a8]', 'hover:bg-blue-50/50');
+        if (i === qotdData.correctIndex) {
+          b.classList.add('bg-emerald-50', 'border-emerald-500', 'text-emerald-900');
+        } else if (i === selectedIdx) {
+          b.classList.add('bg-red-50', 'border-red-400', 'text-red-900');
+        }
+      });
+
+      const expEl = document.getElementById('qotdExplanation');
+      expEl.classList.remove('hidden');
+      expEl.innerHTML = `
+        <p class="font-extrabold text-[#1259a8] mb-1">
+          ${selectedIdx === qotdData.correctIndex ? '✅ Correct Answer!' : '❌ Incorrect — Review all 4 options below:'}
+        </p>
+        ${qotdData.optionDetails.map(line => `<p>• ${line}</p>`).join('')}
+      `;
+    }
+
+    // -------------------- EXAM FILTERING --------------------
+    function filterByExam(examName) {
+      activeExamFilter = examName;
+      document.getElementById('activeExamBadgeTests').classList.remove('hidden');
+      document.getElementById('activeExamBadgeTests').classList.add('flex');
+      document.getElementById('activeExamNameTests').textContent = examName;
+
+      document.getElementById('activeExamBadgePdfs').classList.remove('hidden');
+      document.getElementById('activeExamBadgePdfs').classList.add('flex');
+      document.getElementById('activeExamNamePdfs').textContent = examName;
+
+      navigateTo('tests');
+      renderTestsGrid();
+      renderPdfsGrid();
+      showToast(`Filtered content for ${examName}`);
+    }
+
+    function clearExamFilter() {
+      activeExamFilter = null;
+      document.getElementById('activeExamBadgeTests').classList.add('hidden');
+      document.getElementById('activeExamBadgePdfs').classList.add('hidden');
+      renderTestsGrid();
+      renderPdfsGrid();
+    }
+
+    // -------------------- TESTS HUB & LIVE MOCK RUNNER --------------------
+    function filterTestsTab(tabName) {
+      activeTestSubTab = tabName;
+      document.querySelectorAll('.test-tab').forEach(btn => {
+        btn.className = 'test-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white text-slate-700 hover:bg-blue-50 border border-slate-200';
+      });
+      const active = document.getElementById(`tab-test-${tabName}`);
+      if (active) {
+        active.className = 'test-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-[#1259a8] text-white shadow-sm';
+      }
+      renderTestsGrid();
+    }
+
+    function renderTestsGrid() {
+      const grid = document.getElementById('testsGrid');
+      const filtered = testsData.filter(t => {
+        const matchExam = !activeExamFilter || t.exam === activeExamFilter;
+        const matchTab = activeTestSubTab === 'all' || t.category === activeTestSubTab;
+        return matchExam && matchTab;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div class="col-span-2 bg-white rounded-2xl p-8 text-center text-sm text-slate-500">No tests match this filter yet. Click "Request Content / Exam" to request it!</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(test => {
+        const title = currentLang === 'te' ? test.titleTe : (currentLang === 'en' ? test.titleEn : `${test.titleEn} (${test.titleTe})`);
+        return `
+          <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200/80 flex flex-col justify-between gap-4 hover:border-[#1259a8] transition">
+            <div>
+              <div class="flex flex-wrap items-center gap-2 mb-2">
+                <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-blue-50 text-[#1259a8]">${test.category}</span>
+                <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-600">${test.exam}</span>
+              </div>
+              <h3 class="font-extrabold text-slate-900 text-sm sm:text-base leading-snug">${title}</h3>
+              <div class="flex flex-wrap items-center gap-3 text-xs text-slate-500 mt-2 font-medium">
+                <span><i class="fa-regular fa-circle-question text-[#1259a8] mr-1"></i> ${test.questionsCount} Demo Qs</span>
+                <span><i class="fa-regular fa-clock text-amber-500 mr-1"></i> ${test.durationMins} Mins</span>
+                <span><i class="fa-solid fa-language text-slate-400 mr-1"></i> ${test.medium}</span>
+              </div>
+            </div>
+            <button onclick="startMockTest('${test.id}')"
+              class="w-full py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 font-extrabold text-xs sm:text-sm shadow-xs transition">
+              Start Free Test <i class="fa-solid fa-play ml-1 text-xs"></i>
+            </button>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function startMockTest(testId) {
+      const test = testsData.find(t => t.id === testId) || testsData[0];
+      activeTestQuestions = sampleMockQuestions;
+      userAnswers = {};
+      remainingSeconds = test.durationMins * 60;
+
+      document.getElementById('runnerTitle').textContent = test.titleEn;
+      document.getElementById('runnerResultsSummary').classList.add('hidden');
+      document.getElementById('runnerSubmitBar').classList.remove('hidden');
+
+      const qArea = document.getElementById('runnerQuestionsArea');
+      qArea.innerHTML = activeTestQuestions.map((q, qIdx) => `
+        <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-3" id="runner-q-block-${qIdx}">
+          <p class="text-sm font-extrabold text-slate-900">
+            <span class="text-[#1259a8] mr-1">Q${qIdx + 1}.</span> ${q.qEn}
+          </p>
+          <p class="text-xs sm:text-sm font-semibold text-[#1259a8]">${q.qTe}</p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1">
+            ${q.options.map((opt, oIdx) => `
+              <label class="cursor-pointer flex items-center gap-2.5 p-2.5 rounded-xl bg-white border border-slate-200 hover:border-[#1259a8] text-xs sm:text-sm font-medium">
+                <input type="radio" name="mock_q_${qIdx}" value="${oIdx}" onchange="selectMockOption(${qIdx}, ${oIdx})" class="accent-[#1259a8]" />
+                <span><strong>${String.fromCharCode(65 + oIdx)}.</strong> ${opt.en} / ${opt.te}</span>
+              </label>
+            `).join('')}
+          </div>
+          <div id="runner-exp-${qIdx}" class="hidden mt-2 p-3 rounded-xl bg-blue-50 border border-blue-200 text-xs text-slate-800 space-y-1"></div>
+        </div>
+      `).join('');
+
+      const runnerEl = document.getElementById('mockRunnerContainer');
+      runnerEl.classList.remove('hidden');
+      runnerEl.scrollIntoView({ behavior: 'smooth' });
+
+      clearInterval(timerInterval);
+      updateTimerDisplay();
+      timerInterval = setInterval(() => {
+        remainingSeconds--;
+        updateTimerDisplay();
+        if (remainingSeconds <= 0) {
+          clearInterval(timerInterval);
+          submitMockTest();
+        }
+      }, 1000);
+    }
+
+    function updateTimerDisplay() {
+      const mins = String(Math.floor(remainingSeconds / 60)).padStart(2, '0');
+      const secs = String(remainingSeconds % 60).padStart(2, '0');
+      document.getElementById('runnerTimer').textContent = `${mins}:${secs}`;
+    }
+
+    function selectMockOption(qIdx, oIdx) {
+      userAnswers[qIdx] = oIdx;
+    }
+
+    function submitMockTest() {
+      clearInterval(timerInterval);
+      let score = 0;
+
+      activeTestQuestions.forEach((q, qIdx) => {
+        const chosen = userAnswers[qIdx];
+        if (chosen === q.correctIndex) score++;
+
+        // Disable radios & show option-by-option explanation
+        document.querySelectorAll(`input[name="mock_q_${qIdx}"]`).forEach(r => r.disabled = true);
+        const expBox = document.getElementById(`runner-exp-${qIdx}`);
+        expBox.classList.remove('hidden');
+        expBox.innerHTML = `
+          <p class="font-extrabold text-[#1259a8]">
+            ${chosen === q.correctIndex ? '✅ Your Answer is Correct!' : `❌ Correct Answer: Option ${String.fromCharCode(65 + q.correctIndex)}`}
+          </p>
+          ${q.explanations.map(ex => `<p>• ${ex}</p>`).join('')}
+        `;
+      });
+
+      document.getElementById('runnerSubmitBar').classList.add('hidden');
+      const resEl = document.getElementById('runnerResultsSummary');
+      resEl.classList.remove('hidden');
+      resEl.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h3 class="text-lg font-extrabold text-slate-900">Test Completed! Score: ${score} / ${activeTestQuestions.length}</h3>
+            <p class="text-xs text-slate-600">Scroll up to review the detailed option-by-option explanations for every question.</p>
+          </div>
+          <button onclick="closeMockRunner()" class="px-4 py-2 rounded-xl bg-[#1259a8] text-white text-xs font-bold">Done</button>
+        </div>
+      `;
+      showToast(`Test submitted! You scored ${score}/${activeTestQuestions.length}`);
+    }
+
+    function closeMockRunner() {
+      clearInterval(timerInterval);
+      document.getElementById('mockRunnerContainer').classList.add('hidden');
+    }
+
+    // -------------------- PDFs HUB & PREVIEW MODAL --------------------
+    function filterPdfsTab(tabName) {
+      activePdfSubTab = tabName;
+      document.querySelectorAll('.pdf-tab').forEach(btn => {
+        btn.className = 'pdf-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white text-slate-700 hover:bg-blue-50 border border-slate-200';
+      });
+      const active = document.getElementById(`tab-pdf-${tabName}`);
+      if (active) {
+        active.className = 'pdf-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-[#1259a8] text-white shadow-sm';
+      }
+      renderPdfsGrid();
+    }
+
+    function renderPdfsGrid() {
+      const grid = document.getElementById('pdfsGrid');
+      const filtered = pdfsData.filter(p => {
+        const matchExam = !activeExamFilter || p.exam === activeExamFilter;
+        const matchTab = activePdfSubTab === 'all' || p.category === activePdfSubTab;
+        return matchExam && matchTab;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div class="col-span-2 bg-white rounded-2xl p-8 text-center text-sm text-slate-500">No PDFs match this filter yet. Click "Request Content / Exam" to request it!</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(pdf => {
+        const title = currentLang === 'te' ? pdf.titleTe : (currentLang === 'en' ? pdf.titleEn : `${pdf.titleEn} (${pdf.titleTe})`);
+        return `
+          <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200/80 flex flex-col justify-between gap-4 hover:border-amber-500 transition">
+            <div>
+              <div class="flex flex-wrap items-center gap-2 mb-2">
+                <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-900">${pdf.category}</span>
+                <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-600">${pdf.exam}</span>
+              </div>
+              <h3 class="font-extrabold text-slate-900 text-sm sm:text-base leading-snug">${title}</h3>
+              <div class="flex items-center gap-4 text-xs text-slate-500 mt-2 font-medium">
+                <span><i class="fa-regular fa-file-lines text-blue-600 mr-1"></i> ${pdf.pages}</span>
+                <span><i class="fa-solid fa-hard-drive text-slate-400 mr-1"></i> ${pdf.size}</span>
+                <span class="text-emerald-600 font-bold">FREE</span>
+              </div>
+            </div>
+            <button onclick="openPdfModal('${pdf.id}')"
+              class="w-full py-2.5 rounded-xl bg-[#1259a8] hover:bg-[#0b3b75] text-white font-bold text-xs sm:text-sm shadow-xs transition">
+              Preview &amp; Download PDF <i class="fa-solid fa-download ml-1 text-xs"></i>
+            </button>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function openPdfModal(pdfId) {
+      const pdf = pdfsData.find(p => p.id === pdfId);
+      if (!pdf) return;
+      document.getElementById('pdfModalTitle').textContent = pdf.titleEn;
+      document.getElementById('pdfModalMeta').textContent = `${pdf.exam} • ${pdf.category} • ${pdf.pages} (${pdf.size})`;
+      document.getElementById('pdfModalExcerpt').textContent = pdf.excerpt;
+      const modal = document.getElementById('pdfPreviewModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closePdfModal() {
+      const modal = document.getElementById('pdfPreviewModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function triggerPdfDownload() {
+      closePdfModal();
+      showToast('Free PDF download started!');
+    }
+
+    // -------------------- REQUEST CONTENT MODAL --------------------
+    function openRequestModal() {
+      const modal = document.getElementById('requestModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeRequestModal() {
+      const modal = document.getElementById('requestModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function submitContentRequest(e) {
+      e.preventDefault();
+      const exam = document.getElementById('reqExamInput').value.trim();
+      const topic = document.getElementById('reqTopicInput').value.trim();
+      const type = document.getElementById('reqTypeInput').value;
+      const medium = document.getElementById('reqMediumInput').value;
+
+      studentRequests.unshift({
+        id: Date.now(),
+        exam,
+        topic,
+        type,
+        medium,
+        status: 'Pending'
+      });
+
+      e.target.reset();
+      closeRequestModal();
+      renderAdminRequests();
+      showToast('Request sent to Admin Panel!');
+    }
+
+    // -------------------- ADMIN PANEL ACTIONS --------------------
+    function renderAdminRequests() {
+      const listEl = document.getElementById('adminRequestsList');
+      const pendingCount = studentRequests.filter(r => r.status === 'Pending').length;
+      document.getElementById('pendingReqBadge').textContent = pendingCount;
+
+      listEl.innerHTML = studentRequests.map(req => `
+        <div class="p-3 rounded-2xl border ${req.status === 'Completed' ? 'bg-emerald-50/50 border-emerald-200' : 'bg-slate-50 border-slate-200'} flex items-center justify-between gap-3">
+          <div class="text-xs space-y-0.5">
+            <p class="font-extrabold text-slate-900">${req.exam} — <span class="text-[#1259a8]">${req.type}</span></p>
+            <p class="text-slate-600">${req.topic} (${req.medium})</p>
+          </div>
+          ${req.status === 'Pending'
+            ? `<button onclick="resolveRequest(${req.id})" class="shrink-0 px-3 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold text-[11px]">Mark Done</button>`
+            : `<span class="shrink-0 text-[11px] font-extrabold text-emerald-700"><i class="fa-solid fa-check"></i> Added</span>`
+          }
+        </div>
+      `).join('');
+    }
+
+    function resolveRequest(id) {
+      const item = studentRequests.find(r => r.id === id);
+      if (item) item.status = 'Completed';
+      renderAdminRequests();
+      showToast('Student request marked as completed!');
+    }
+
+    function handleAdminPublish(e) {
+      e.preventDefault();
+      const type = document.getElementById('adminContentType').value;
+      const exam = document.getElementById('adminExamCat').value;
+      const title = document.getElementById('adminTitleInput').value.trim();
+      const sub = document.getElementById('adminSubInput').value.trim();
+
+      if (type === 'test') {
+        testsData.unshift({
+          id: 't_' + Date.now(),
+          titleEn: title,
+          titleTe: title,
+          exam,
+          category: sub || 'Subject-Wise Quiz',
+          questionsCount: 3,
+          durationMins: 5,
+          medium: 'Bilingual (తెలుగు + Eng)',
+          isLiveDemo: true
+        });
+        renderTestsGrid();
+      } else {
+        pdfsData.unshift({
+          id: 'p_' + Date.now(),
+          titleEn: title,
+          titleTe: title,
+          exam,
+          category: sub || 'Handwritten Notes',
+          pages: '20 Pages',
+          size: '1.8 MB',
+          excerpt: 'Newly uploaded study material by Admin.'
+        });
+        renderPdfsGrid();
+      }
+
+      e.target.reset();
+      showToast(`New ${type === 'test' ? 'Mock Test' : 'Study PDF'} published live!`);
+    }
+
+    function updateTicker() {
+      const val = document.getElementById('adminTickerInput').value.trim();
+      if (val) {
+        document.getElementById('announcementText').textContent = val;
+        showToast('Homepage ticker updated!');
+      }
+    }
+
+    // -------------------- TOAST HELPER --------------------
+    function showToast(msg) {
+      const box = document.getElementById('toastBox');
+      document.getElementById('toastMessage').textContent = msg;
+      box.classList.remove('hidden');
+      box.classList.add('flex');
+      setTimeout(() => {
+        box.classList.add('hidden');
+        box.classList.remove('flex');
+      }, 3000);
+    }
+  </script>
 </body>
 </html>
+```

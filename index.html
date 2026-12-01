@@ -1,3 +1,97 @@
 ---
-layout:home
+layout: null
 ---
+<!DOCTYPE html>
+<html lang="te">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SSC247.COM - Telugu Free Mock Tests & Study Portal</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
+    body { background-color: #f4f6f9; color: #1f2937; line-height: 1.6; }
+    
+    /* Header */
+    header { background: #1e3a8a; color: #ffffff; padding: 20px 15px; text-align: center; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+    header h1 { font-size: 1.8rem; margin-bottom: 5px; }
+    header p { font-size: 0.95rem; color: #dbeafe; }
+
+    /* Main Container */
+    .container { max-width: 850px; margin: 25px auto; padding: 0 15px; }
+    
+    /* Search Box */
+    .search-box { margin-bottom: 20px; }
+    .search-box input { width: 100%; padding: 12px 15px; border: 1px solid #d1d5db; border-radius: 8px; font-size: 1rem; outline: none; }
+    .search-box input:focus { border-color: #2563eb; box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1); }
+
+    /* Post Cards */
+    .post-card { background: #ffffff; border-radius: 10px; padding: 20px; margin-bottom: 18px; box-shadow: 0 1px 3px rgba(0,0,0,0.08); transition: transform 0.2s, box-shadow 0.2s; border-left: 4px solid #2563eb; }
+    .post-card:hover { transform: translateY(-2px); box-shadow: 0 4px 10px rgba(0,0,0,0.12); }
+    .post-date { font-size: 0.85rem; color: #6b7280; margin-bottom: 6px; display: block; }
+    .post-title { font-size: 1.3rem; margin-bottom: 10px; }
+    .post-title a { text-decoration: none; color: #111827; font-weight: 700; }
+    .post-title a:hover { color: #2563eb; }
+    .post-excerpt { color: #4b5563; font-size: 0.95rem; margin-bottom: 14px; }
+    .read-more { display: inline-block; background: #2563eb; color: #ffffff; padding: 8px 16px; border-radius: 6px; text-decoration: none; font-size: 0.9rem; font-weight: 600; }
+    .read-more:hover { background: #1d4ed8; }
+
+    /* Empty State */
+    .no-posts { text-align: center; padding: 40px; background: #fff; border-radius: 10px; color: #6b7280; }
+
+    /* Footer */
+    footer { text-align: center; padding: 20px; margin-top: 40px; color: #6b7280; font-size: 0.9rem; border-top: 1px solid #e5e7eb; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>SSC247.COM</h1>
+    <p>Telugu Free Mock Tests & Exam Preparation Portal</p>
+  </header>
+
+  <div class="container">
+    <div class="search-box">
+      <input type="text" id="searchInput" onkeyup="filterPosts()" placeholder="Search mock tests or posts (ఉదా: SI, Police, Reasoning)...">
+    </div>
+
+    <div id="postsList">
+      {% if site.posts.size > 0 %}
+        {% for post in site.posts %}
+          <article class="post-card">
+            <span class="post-date">{{ post.date | date: "%d %b %Y" }}</span>
+            <h2 class="post-title">
+              <a href="{{ post.url | relative_url }}">{{ post.title }}</a>
+            </h2>
+            <p class="post-excerpt">
+              {{ post.excerpt | strip_html | truncatewords: 35 }}
+            </p>
+            <a href="{{ post.url | relative_url }}" class="read-more">Read More / Start Test →</a>
+          </article>
+        {% endfor %}
+      {% else %}
+        <div class="no-posts">
+          <h3>ప్రస్తుతం పోస్టులు ఏవీ లేవు.</h3>
+          <p>_posts ఫోల్డర్‌లో కొత్త పోస్టులను యాడ్ చేయండి.</p>
+        </div>
+      {% endif %}
+    </div>
+  </div>
+
+  <footer>
+    &copy; {{ 'now' | date: "%Y" }} SSC247.COM. All rights reserved.
+  </footer>
+
+  <script>
+    function filterPosts() {
+      const input = document.getElementById('searchInput').value.toLowerCase();
+      const cards = document.getElementsByClassName('post-card');
+      for (let i = 0; i < cards.length; i++) {
+        const title = cards[i].querySelector('.post-title').innerText.toLowerCase();
+        const excerpt = cards[i].querySelector('.post-excerpt').innerText.toLowerCase();
+        cards[i].style.display = (title.includes(input) || excerpt.includes(input)) ? '' : 'none';
+      }
+    }
+  </script>
+
+</body>
+</html>

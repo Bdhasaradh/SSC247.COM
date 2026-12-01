@@ -1,0 +1,3757 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="description" content="Telangana Police SI (TSLPRB / TGPRB) Hard Level Reasoning & Classification Computer-Based Test (CBT) Portal with SVG Diagrams and Bilingual Telugu/English Support." />
+  <meta name="keywords" content="Telangana Police SI, TSLPRB, TGPRB, Reasoning CBT, Classification Questions, Hard Level Reasoning, Telugu English Mock Test" />
+  <title>TG Police SI — Hard Level Reasoning &amp; Classification CBT Portal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Telugu:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    /* ==========================================================================
+       1. BLOGGER ISOLATION & FOOTER/HEADER SUPPRESSION
+       ========================================================================== */
+    html, body {
+      margin: 0 !important;
+      padding: 0 !important;
+      width: 100% !important;
+      height: 100% !important;
+      overflow: hidden !important;
+      background: #f1f5f9 !important;
+      font-family: 'Inter', 'Noto Sans Telugu', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    header, footer, nav, aside,
+    .header-outer, .footer-outer, .sidebar, .main-inner .column-right-outer,
+    .main-inner .column-left-outer, .bg-photo-container, .bg-photo-overlay,
+    .Attribution, #Attribution1, .widget.Attribution, .blog-feeds, .post-feeds,
+    .navbar, #navbar, .Navbar, .blogger-gear, .status-msg-wrap, .post-footer,
+    .comments, #comments, .blog-pager, #blog-pager {
+      display: none !important;
+      visibility: hidden !important;
+      height: 0 !important;
+      overflow: hidden !important;
+      pointer-events: none !important;
+    }
+
+    :root {
+      --portal-bg: #f1f5f9;
+      --admin-bg: #ffffff;
+      --portal-text: #0f172a;
+      --card-bg: #ffffff;
+      --border-color: #cbd5e1;
+      --primary: #1d4ed8;
+      --primary-hover: #1e40af;
+      --success: #16a34a;
+      --danger: #dc2626;
+      --suspect: #0284c7;
+      --muted: #64748b;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    #cbt-portal-root {
+      position: fixed;
+      inset: 0;
+      z-index: 99999;
+      background-color: var(--portal-bg);
+      color: var(--portal-text);
+      overflow-y: auto;
+      overflow-x: hidden;
+      display: flex;
+      flex-direction: column;
+      font-family: 'Inter', 'Noto Sans Telugu', sans-serif;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* ==========================================================================
+       2. LOGIN SCREEN (ADMIN TRIGGER ABOVE CANDIDATE CARD WITH ~1 INCH GAP)
+       ========================================================================== */
+    #login-screen {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px 36px;
+      width: 100%;
+    }
+
+    .login-stack-wrapper {
+      width: 100%;
+      max-width: 820px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .top-admin-bar-login {
+      width: 100%;
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      margin-bottom: 36px;
+    }
+
+    #open-admin-btn {
+      height: 44px;
+      padding: 0 20px;
+      background: #0f172a;
+      color: #ffffff;
+      border: 1.5px solid #334155;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.14);
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+
+    #open-admin-btn:hover {
+      background: #1e293b;
+      transform: translateY(-1px);
+    }
+
+    .login-card {
+      width: 100%;
+      max-width: 820px;
+      background: var(--card-bg);
+      border: 1.5px solid var(--border-color);
+      border-radius: 18px;
+      padding: 38px 40px;
+      box-shadow: 0 18px 40px rgba(15, 23, 42, 0.08);
+    }
+
+    .login-badge {
+      display: inline-block;
+      background: #eff6ff;
+      color: #1d4ed8;
+      border: 1px solid #bfdbfe;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    .login-exam-title {
+      font-size: clamp(22px, 3.2vw, 30px);
+      font-weight: 800;
+      line-height: 1.3;
+      margin: 0 0 10px 0;
+      color: var(--portal-text);
+    }
+
+    .login-subtitle {
+      font-size: 15px;
+      color: var(--muted);
+      margin: 0 0 28px 0;
+      line-height: 1.5;
+    }
+
+    .login-meta-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-bottom: 28px;
+    }
+
+    .meta-pill {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .meta-pill span:first-child {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: #64748b;
+      font-weight: 700;
+    }
+
+    .meta-pill span:last-child {
+      font-size: 15px;
+      font-weight: 800;
+      color: #0f172a;
+    }
+
+    .form-group {
+      margin-bottom: 22px;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 14px;
+      font-weight: 700;
+      margin-bottom: 8px;
+      color: var(--portal-text);
+    }
+
+    .form-input {
+      width: 100%;
+      height: 52px;
+      padding: 0 16px;
+      font-size: 17px;
+      font-weight: 600;
+      border: 2px solid var(--border-color);
+      border-radius: 12px;
+      background: #ffffff;
+      color: #0f172a;
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .form-input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 4px rgba(29, 78, 216, 0.12);
+    }
+
+    .gender-toggle-group {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .gender-btn {
+      height: 52px;
+      border: 2px solid var(--border-color);
+      border-radius: 12px;
+      background: #ffffff;
+      color: #334155;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .gender-btn.active {
+      background: #eff6ff;
+      border-color: var(--primary);
+      color: var(--primary);
+      box-shadow: 0 4px 12px rgba(29, 78, 216, 0.12);
+    }
+
+    .primary-start-btn {
+      width: 100%;
+      height: 56px;
+      background: var(--primary);
+      color: #ffffff;
+      border: none;
+      border-radius: 12px;
+      font-size: 18px;
+      font-weight: 800;
+      cursor: pointer;
+      margin-top: 8px;
+      box-shadow: 0 8px 20px rgba(29, 78, 216, 0.25);
+      transition: background 0.15s ease, transform 0.1s ease;
+    }
+
+    .primary-start-btn:hover {
+      background: var(--primary-hover);
+    }
+
+    .primary-start-btn:active {
+      transform: scale(0.99);
+    }
+
+    .secondary-home-wrap {
+      display: flex;
+      justify-content: center;
+      margin-top: 16px;
+    }
+
+    .secondary-home-btn {
+      background: transparent;
+      border: 1.5px solid #cbd5e1;
+      color: #475569;
+      padding: 8px 18px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .secondary-home-btn:hover {
+      background: #f8fafc;
+      color: #0f172a;
+      border-color: #94a3b8;
+    }
+
+    /* ==========================================================================
+       3. ACTIVE EXAM INTERFACE (CBT ENGINE)
+       ========================================================================== */
+    #exam-screen {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      overflow: hidden;
+    }
+
+    .exam-topbar {
+      background: #ffffff;
+      border-bottom: 1.5px solid var(--border-color);
+      padding: 10px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-shrink: 0;
+      z-index: 20;
+    }
+
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      min-width: 0;
+    }
+
+    @keyframes langPulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(29, 78, 216, 0.35); }
+      50% { box-shadow: 0 0 0 6px rgba(29, 78, 216, 0); }
+    }
+
+    .lang-select-animated {
+      height: 42px;
+      padding: 0 14px;
+      font-size: 15px;
+      font-weight: 800;
+      color: #1d4ed8;
+      background: #eff6ff;
+      border: 2px solid #2563eb;
+      border-radius: 10px;
+      cursor: pointer;
+      outline: none;
+      animation: langPulse 2.4s infinite;
+      flex-shrink: 0;
+    }
+
+    .exam-header-title {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--portal-text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .sectional-timer-pill {
+      background: #fef3c7;
+      border: 1.5px solid #f59e0b;
+      color: #b45309;
+      font-weight: 800;
+      font-size: 14px;
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    @keyframes timerSoftPulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.82; }
+    }
+
+    .timer-pill {
+      background: #fef2f2;
+      border: 2px solid #fca5a5;
+      color: #dc2626;
+      font-size: 18px;
+      font-weight: 800;
+      padding: 6px 14px;
+      border-radius: 10px;
+      letter-spacing: 0.8px;
+      font-variant-numeric: tabular-nums;
+      animation: timerSoftPulse 2s infinite;
+    }
+
+    .palette-toggle-btn {
+      height: 44px;
+      width: 48px;
+      background: #0f172a;
+      color: #ffffff;
+      border: none;
+      border-radius: 10px;
+      font-size: 22px;
+      font-weight: 700;
+      cursor: pointer;
+      touch-action: manipulation;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      z-index: 30;
+    }
+
+    .palette-toggle-btn:active {
+      transform: scale(0.95);
+      background: #1e293b;
+    }
+
+    .exam-body-container {
+      flex: 1;
+      overflow-y: auto;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .question-card {
+      width: 100%;
+      max-width: 920px;
+      background: var(--card-bg);
+      border: 1.5px solid var(--border-color);
+      border-radius: 16px;
+      padding: 20px 24px;
+      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.05);
+      overflow-wrap: break-word;
+      word-wrap: break-word;
+    }
+
+    .q-card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid #e2e8f0;
+      font-size: 14px;
+      font-weight: 700;
+      gap: 10px;
+    }
+
+    .q-counter-badge {
+      background: #eff6ff;
+      color: #1d4ed8;
+      padding: 5px 12px;
+      border-radius: 8px;
+      font-weight: 800;
+    }
+
+    .candidate-tag {
+      color: #475569;
+      font-weight: 700;
+      text-align: right;
+    }
+
+    .q-text-block {
+      font-size: 17.5px;
+      line-height: 1.65;
+      font-weight: 600;
+      color: var(--portal-text);
+      margin-bottom: 16px;
+      white-space: pre-line;
+      overflow-wrap: break-word;
+    }
+
+    .q-svg-wrapper {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin: 12px 0 16px;
+      padding: 12px;
+      background: #f8fafc;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 12px;
+      overflow-x: auto;
+    }
+
+    .q-svg-wrapper svg {
+      max-width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .option-item {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 12px 16px;
+      border: 2px solid #cbd5e1;
+      border-radius: 12px;
+      background: #ffffff;
+      cursor: pointer;
+      transition: all 0.14s ease;
+      overflow-wrap: break-word;
+    }
+
+    .option-item:hover {
+      border-color: #93c5fd;
+      background: #f8fafc;
+    }
+
+    .option-item.selected {
+      border-color: #1d4ed8;
+      background: #eff6ff;
+      box-shadow: 0 4px 12px rgba(29, 78, 216, 0.12);
+    }
+
+    .option-badge {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: #f1f5f9;
+      border: 1.5px solid #94a3b8;
+      color: #0f172a;
+      font-size: 15px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .option-item.selected .option-badge {
+      background: #1d4ed8;
+      border-color: #1d4ed8;
+      color: #ffffff;
+    }
+
+    .option-label-text {
+      font-size: 16.5px;
+      font-weight: 600;
+      line-height: 1.5;
+      color: var(--portal-text);
+      flex: 1;
+      min-width: 0;
+    }
+
+    /* Adaptive Compact Mode for Long Questions / SVG Diagrams on Mobile */
+    .question-card.long-q-compact {
+      padding: 12px 14px;
+    }
+    .question-card.long-q-compact .q-card-header {
+      padding-bottom: 8px;
+      margin-bottom: 8px;
+      font-size: 12.5px;
+    }
+    .question-card.long-q-compact .q-text-block {
+      font-size: 14.5px;
+      line-height: 1.45;
+      margin-bottom: 8px;
+    }
+    .question-card.long-q-compact .q-svg-wrapper {
+      padding: 6px;
+      margin: 6px 0 8px;
+    }
+    .question-card.long-q-compact .q-svg-wrapper svg {
+      max-height: 125px;
+    }
+    .question-card.long-q-compact .options-list {
+      gap: 6px;
+    }
+    .question-card.long-q-compact .option-item {
+      padding: 8px 12px;
+      gap: 10px;
+      border-radius: 10px;
+    }
+    .question-card.long-q-compact .option-badge {
+      width: 28px;
+      height: 28px;
+      font-size: 13px;
+    }
+    .question-card.long-q-compact .option-label-text {
+      font-size: 14px;
+      line-height: 1.35;
+    }
+
+    /* Bottom Controls Area */
+    .exam-bottom-dock {
+      background: #ffffff;
+      border-top: 1.5px solid var(--border-color);
+      padding: 10px 16px 12px;
+      flex-shrink: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .dock-inner {
+      width: 100%;
+      max-width: 920px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .action-row-1 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+
+    .ctrl-btn {
+      height: 42px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      border: 1.5px solid transparent;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.12s ease;
+    }
+
+    .btn-prev {
+      background: #f1f5f9;
+      color: #0f172a;
+      border-color: #cbd5e1;
+    }
+
+    .btn-clear {
+      background: #ffffff;
+      color: #475569;
+      border-color: #cbd5e1;
+    }
+
+    .btn-suspect {
+      background: #0284c7;
+      color: #ffffff;
+    }
+
+    .btn-next {
+      background: #1d4ed8;
+      color: #ffffff;
+    }
+
+    .action-row-2 {
+      display: flex;
+      justify-content: center;
+    }
+
+    .nav-mode-toggle {
+      width: 100%;
+      height: 36px;
+      background: #f8fafc;
+      border: 1.5px dashed #94a3b8;
+      border-radius: 8px;
+      color: #334155;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .action-row-3 {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 2px;
+    }
+
+    .btn-back-small {
+      height: 36px;
+      padding: 0 14px;
+      background: #f1f5f9;
+      border: 1.5px solid #cbd5e1;
+      color: #334155;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-submit-exam {
+      height: 40px;
+      padding: 0 26px;
+      background: #16a34a;
+      color: #ffffff;
+      border: none;
+      border-radius: 10px;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(22, 163, 74, 0.25);
+    }
+
+    /* ==========================================================================
+       4. FLOATING QUESTION NAVIGATOR DRAWER (DIV-BASED SO BLOGGER NEVER HIDES IT)
+       ========================================================================== */
+    #palette-backdrop {
+      position: fixed !important;
+      inset: 0 !important;
+      background: rgba(15, 23, 42, 0.45) !important;
+      z-index: 2147483645 !important;
+    }
+
+    #palette-drawer {
+      position: fixed !important;
+      top: 0 !important;
+      right: 0 !important;
+      bottom: 0 !important;
+      width: 390px !important;
+      max-width: 92vw !important;
+      height: 100dvh !important;
+      background: #ffffff !important;
+      color: #0f172a !important;
+      z-index: 2147483646 !important;
+      box-shadow: -8px 0 30px rgba(15, 23, 42, 0.28) !important;
+      display: flex !important;
+      flex-direction: column !important;
+      padding: 18px !important;
+      visibility: visible !important;
+      pointer-events: auto !important;
+    }
+
+    #palette-drawer.hidden,
+    #palette-backdrop.hidden {
+      display: none !important;
+    }
+
+    .drawer-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 12px;
+      border-bottom: 1.5px solid #e2e8f0;
+      flex-shrink: 0;
+    }
+
+    .drawer-title {
+      font-size: 18px;
+      font-weight: 800;
+      color: #0f172a;
+    }
+
+    .drawer-close-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 8px;
+      border: 1.5px solid #cbd5e1;
+      background: #f8fafc;
+      color: #0f172a;
+      font-size: 20px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .legend-bar {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 12px 0;
+      border-bottom: 1px solid #e2e8f0;
+      font-size: 13px;
+      font-weight: 700;
+      color: #0f172a;
+      flex-shrink: 0;
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 4px;
+      display: inline-block;
+    }
+
+    .dot-green { background: #16a34a; }
+    .dot-red { background: #dc2626; }
+    .dot-sky { background: #0284c7; }
+
+    .palette-grid {
+      flex: 1;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 10px;
+      padding: 16px 4px 24px;
+      align-content: start;
+    }
+
+    .pal-num-btn {
+      height: 46px;
+      border-radius: 10px;
+      border: none;
+      font-size: 16px;
+      font-weight: 800;
+      color: #ffffff;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: transform 0.1s ease;
+    }
+
+    .pal-num-btn:active {
+      transform: scale(0.94);
+    }
+
+    .pal-num-btn.current-ring {
+      outline: 3px solid #0f172a;
+      outline-offset: 2px;
+    }
+
+    .status-unattempted { background: #dc2626; }
+    .status-answered { background: #16a34a; }
+    .status-suspected { background: #0284c7; }
+
+    /* ==========================================================================
+       5. MODALS, TOASTS & FLOWER PETALS CELEBRATION
+       ========================================================================== */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.65);
+      z-index: 2147483647;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-box {
+      background: #ffffff;
+      border-radius: 16px;
+      padding: 28px;
+      width: 100%;
+      max-width: 440px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+      text-align: center;
+    }
+
+    .modal-title {
+      font-size: 20px;
+      font-weight: 800;
+      margin: 0 0 10px;
+      color: #0f172a;
+    }
+
+    .modal-desc {
+      font-size: 15px;
+      color: #475569;
+      margin: 0 0 22px;
+      line-height: 1.5;
+    }
+
+    .modal-btn-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .btn-yes {
+      height: 46px;
+      background: #16a34a;
+      color: #ffffff;
+      border: none;
+      border-radius: 10px;
+      font-size: 16px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .btn-no {
+      height: 46px;
+      background: #f1f5f9;
+      color: #0f172a;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 10px;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    #toast-banner {
+      position: fixed;
+      top: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #0f172a;
+      color: #ffffff;
+      padding: 12px 22px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 700;
+      z-index: 2147483647;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+    }
+
+    @keyframes petalFall {
+      0% { transform: translateY(-10vh) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(110vh) rotate(720deg); opacity: 0.2; }
+    }
+
+    .petal {
+      position: fixed;
+      top: -20px;
+      width: 14px;
+      height: 14px;
+      border-radius: 14px 0 14px 0;
+      z-index: 2147483647;
+      pointer-events: none;
+      animation: petalFall linear forwards;
+    }
+
+    /* ==========================================================================
+       6. RESULT / SCORECARD SCREEN (CLEAN, NO IP, BOTTOM BACK TO HOME)
+       ========================================================================== */
+    #result-screen {
+      flex: 1;
+      overflow-y: auto;
+      padding: 24px 16px 48px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .result-container {
+      width: 100%;
+      max-width: 960px;
+    }
+
+    .scorecard-header-card {
+      background: #ffffff;
+      border: 1.5px solid var(--border-color);
+      border-radius: 16px;
+      padding: 24px;
+      margin-bottom: 20px;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+    }
+
+    .scorecard-top-meta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding-bottom: 16px;
+      margin-bottom: 18px;
+      border-bottom: 1.5px solid #e2e8f0;
+    }
+
+    .scorecard-title {
+      font-size: 22px;
+      font-weight: 800;
+      margin: 0;
+      color: #0f172a;
+    }
+
+    .candidate-summary-pill {
+      background: #f1f5f9;
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 700;
+      color: #334155;
+    }
+
+    .stats-grid-8 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+
+    .stat-box {
+      background: #f8fafc;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 14px 12px;
+      text-align: center;
+    }
+
+    .stat-label {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: #64748b;
+      margin-bottom: 6px;
+    }
+
+    .stat-val {
+      font-size: 22px;
+      font-weight: 800;
+      color: #0f172a;
+    }
+
+    .stat-box.green .stat-val { color: #16a34a; }
+    .stat-box.red .stat-val { color: #dc2626; }
+    .stat-box.blue .stat-val { color: #1d4ed8; }
+
+    .pdf-actions-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .pdf-btn {
+      height: 48px;
+      border-radius: 10px;
+      font-size: 14.5px;
+      font-weight: 800;
+      cursor: pointer;
+      border: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .pdf-btn-qp {
+      background: #0f172a;
+      color: #ffffff;
+    }
+
+    .pdf-btn-ak {
+      background: #16a34a;
+      color: #ffffff;
+    }
+
+    .bottom-home-action {
+      margin-top: 14px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .result-back-home-btn {
+      width: 100%;
+      height: 46px;
+      background: #f1f5f9;
+      border: 1.5px solid #94a3b8;
+      color: #0f172a;
+      border-radius: 10px;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .review-section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin: 24px 0 14px;
+    }
+
+    .review-card {
+      background: #ffffff;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 14px;
+      padding: 18px 20px;
+      margin-bottom: 16px;
+    }
+
+    .review-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .rev-status-badge {
+      padding: 4px 10px;
+      border-radius: 6px;
+      color: #ffffff;
+    }
+
+    .rev-right { background: #16a34a; }
+    .rev-wrong { background: #dc2626; }
+    .rev-skip { background: #64748b; }
+
+    .rev-option {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 14px;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 10px;
+      margin-top: 8px;
+      font-size: 15px;
+      font-weight: 600;
+    }
+
+    .rev-option.correct-opt {
+      border-color: #16a34a;
+      background: #f0fdf4;
+    }
+
+    .rev-option.wrong-opt {
+      border-color: #dc2626;
+      background: #fef2f2;
+    }
+
+    .rev-badge {
+      min-width: 36px;
+      height: 32px;
+      padding: 0 6px;
+      border-radius: 999px;
+      background: #f1f5f9;
+      border: 1.5px solid #94a3b8;
+      font-weight: 800;
+      font-size: 13.5px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .rev-option.correct-opt .rev-badge {
+      background: #16a34a;
+      border-color: #16a34a;
+      color: #ffffff;
+    }
+
+    .rev-option.wrong-opt .rev-badge {
+      background: #dc2626;
+      border-color: #dc2626;
+      color: #ffffff;
+    }
+
+    /* ==========================================================================
+       7. ADMIN PANEL & NUMERIC KEYPAD MODAL
+       ========================================================================== */
+    .keypad-display {
+      width: 100%;
+      height: 52px;
+      background: #f8fafc;
+      border: 2px solid #cbd5e1;
+      border-radius: 12px;
+      font-size: 26px;
+      font-weight: 800;
+      letter-spacing: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 16px;
+      color: #0f172a;
+    }
+
+    .keypad-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .key-btn {
+      height: 50px;
+      border-radius: 10px;
+      border: 1.5px solid #cbd5e1;
+      background: #ffffff;
+      font-size: 20px;
+      font-weight: 800;
+      color: #0f172a;
+      cursor: pointer;
+    }
+
+    .key-btn:active {
+      background: #e2e8f0;
+    }
+
+    .admin-modal-card {
+      background: var(--admin-bg);
+      color: var(--portal-text);
+      width: 100%;
+      max-width: 1060px;
+      max-height: 92vh;
+      border-radius: 18px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.35);
+    }
+
+    .admin-header {
+      padding: 16px 22px;
+      background: #0f172a;
+      color: #ffffff;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .admin-tabs-bar {
+      display: flex;
+      overflow-x: auto;
+      background: #1e293b;
+      padding: 0 12px;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+
+    .admin-tab-btn {
+      padding: 12px 16px;
+      background: transparent;
+      border: none;
+      border-bottom: 3px solid transparent;
+      color: #cbd5e1;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .admin-tab-btn.active {
+      color: #ffffff;
+      border-bottom-color: #38bdf8;
+      background: rgba(255, 255, 255, 0.06);
+    }
+
+    .admin-tab-content {
+      flex: 1;
+      overflow-y: auto;
+      padding: 22px;
+    }
+
+    .sync-id-banner {
+      background: #eff6ff;
+      border: 1.5px solid #93c5fd;
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-bottom: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .sync-id-code {
+      font-family: monospace;
+      font-size: 15px;
+      font-weight: 800;
+      background: #1d4ed8;
+      color: #ffffff;
+      padding: 5px 12px;
+      border-radius: 6px;
+      user-select: all;
+    }
+
+    .admin-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+
+    .admin-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .swatch-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+      margin: 10px 0;
+    }
+
+    .swatch-btn {
+      height: 34px;
+      border-radius: 8px;
+      border: 2px solid #cbd5e1;
+      cursor: pointer;
+    }
+
+    .admin-table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      margin-top: 12px;
+    }
+
+    .admin-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+
+    .admin-table th, .admin-table td {
+      padding: 10px 12px;
+      border-bottom: 1px solid #e2e8f0;
+      text-align: left;
+      white-space: nowrap;
+    }
+
+    .admin-table th {
+      background: #f8fafc;
+      font-weight: 800;
+    }
+
+    .sm-btn {
+      padding: 6px 12px;
+      border-radius: 6px;
+      border: none;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .sm-danger { background: #dc2626; color: #ffffff; }
+    .sm-primary { background: #1d4ed8; color: #ffffff; }
+    .sm-success { background: #16a34a; color: #ffffff; }
+
+    /* ==========================================================================
+       8. PRINT / PDF EXPORT STYLES (ZERO SPLIT, ZERO BLANK TRAILING PAGES)
+       ========================================================================== */
+    #print-sheet-container {
+      display: none;
+    }
+
+    @media print {
+      html, body {
+        height: auto !important;
+        overflow: visible !important;
+        background: #ffffff !important;
+      }
+
+      #cbt-portal-root, .modal-overlay, #palette-drawer, #palette-backdrop, #toast-banner {
+        display: none !important;
+      }
+
+      #print-sheet-container {
+        display: block !important;
+        width: 100% !important;
+        background: #ffffff !important;
+        color: #000000 !important;
+        font-family: 'Inter', 'Noto Sans Telugu', sans-serif !important;
+        padding: 0 !important;
+        margin: 0 !important;
+      }
+
+      .print-header-bar {
+        border-bottom: 2px solid #000000;
+        padding-bottom: 10px;
+        margin-bottom: 16px;
+      }
+
+      .print-q-block {
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
+        border: 1px solid #cbd5e1;
+        border-radius: 8px;
+        padding: 10px 14px;
+        margin-bottom: 12px;
+        background: #ffffff !important;
+      }
+
+      .print-q-text {
+        font-size: 13.5px;
+        font-weight: 700;
+        line-height: 1.45;
+        margin-bottom: 8px;
+        white-space: pre-line;
+      }
+
+      .print-svg-wrap svg {
+        max-height: 110px !important;
+        width: auto !important;
+      }
+
+      .print-opts-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 6px 14px;
+      }
+
+      .print-opt-row {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 12.5px;
+        padding: 4px 6px;
+      }
+
+      .print-opt-circle {
+        min-width: 24px;
+        height: 22px;
+        border-radius: 999px;
+        border: 1.5px solid #334155;
+        font-size: 11px;
+        font-weight: 800;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .print-opt-circle.tick-green {
+        background: #16a34a !important;
+        border-color: #16a34a !important;
+        color: #ffffff !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+    }
+
+    @media (max-width: 680px) {
+      .login-card { padding: 24px 18px; }
+      .login-meta-strip { grid-template-columns: 1fr; gap: 8px; }
+      .stats-grid-8 { grid-template-columns: repeat(2, 1fr); }
+      .pdf-actions-row { grid-template-columns: 1fr; }
+      .admin-grid-2, .admin-grid-3 { grid-template-columns: 1fr; }
+      .exam-header-title { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<div id="cbt-portal-root">
+  <!-- ========================================================================
+       SCREEN 1: CANDIDATE LOGIN (WITH ADMIN PANEL TRIGGER ABOVE CARD)
+       ======================================================================== -->
+  <section id="login-screen">
+    <div class="login-stack-wrapper">
+      <div class="top-admin-bar-login">
+        <button type="button" id="open-admin-btn">Admin Panel</button>
+      </div>
+
+      <div class="login-card">
+        <span class="login-badge">TSLPRB / TGPRB Computer-Based Test</span>
+        <h1 class="login-exam-title" id="display-exam-title">TG Police SI — Hard Level Reasoning &amp; Classification CBT</h1>
+        <p class="login-subtitle">Enter your candidate details below to start the examination. All classification, statement-conclusion, matching, and non-verbal SVG diagram questions follow official TSLPRB standards.</p>
+
+        <div class="login-meta-strip">
+          <div class="meta-pill">
+            <span>Total Questions</span>
+            <span id="meta-total-q">100 Questions</span>
+          </div>
+          <div class="meta-pill">
+            <span>Exam Duration</span>
+            <span id="meta-duration">03:00:00</span>
+          </div>
+          <div class="meta-pill">
+            <span>Marking Scheme</span>
+            <span id="meta-marking">+1.00 / -0.20</span>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="candidate-name-input">Candidate Full Name</label>
+          <input
+            type="text"
+            id="candidate-name-input"
+            class="form-input"
+            placeholder="Enter your name"
+            maxlength="20"
+            inputmode="text"
+            autocomplete="off"
+          />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Select Gender</label>
+          <div class="gender-toggle-group">
+            <button type="button" class="gender-btn" data-gender="Male">Male</button>
+            <button type="button" class="gender-btn" data-gender="Female">Female</button>
+          </div>
+        </div>
+
+        <button type="button" id="start-exam-btn" class="primary-start-btn">Start Exam</button>
+
+        <div class="secondary-home-wrap">
+          <button type="button" id="login-home-btn" class="secondary-home-btn">Back to Home Page</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       SCREEN 2: ACTIVE CBT EXAM INTERFACE
+       ======================================================================== -->
+  <section id="exam-screen" class="hidden">
+    <div class="exam-topbar">
+      <div class="topbar-left">
+        <select id="exam-lang-select" class="lang-select-animated" aria-label="Select Language">
+          <option value="te">Telugu</option>
+          <option value="en">English</option>
+        </select>
+        <div class="exam-header-title" id="topbar-exam-title">TG Police SI — Hard Level Reasoning &amp; Classification CBT</div>
+      </div>
+
+      <div class="topbar-right">
+        <div id="sectional-timer-pill" class="sectional-timer-pill hidden">00:30</div>
+        <div id="main-timer-pill" class="timer-pill">03:00:00</div>
+        <button type="button" id="open-palette-btn" class="palette-toggle-btn" title="Question Navigator" aria-label="Open Question Navigator">&#9776;</button>
+      </div>
+    </div>
+
+    <div class="exam-body-container">
+      <div id="active-question-card" class="question-card">
+        <div class="q-card-header">
+          <span class="q-counter-badge" id="q-counter-label">Question 1 of 100</span>
+          <span class="candidate-tag" id="q-candidate-label">Candidate (Male)</span>
+        </div>
+
+        <div id="q-content-area"></div>
+        <div id="q-options-area" class="options-list"></div>
+      </div>
+    </div>
+
+    <div class="exam-bottom-dock">
+      <div class="dock-inner">
+        <div class="action-row-1">
+          <button type="button" id="btn-prev" class="ctrl-btn btn-prev">&larr; Previous</button>
+          <button type="button" id="btn-clear" class="ctrl-btn btn-clear">Clear</button>
+          <button type="button" id="btn-suspect" class="ctrl-btn btn-suspect">Suspect</button>
+          <button type="button" id="btn-next" class="ctrl-btn btn-next">Next &rarr;</button>
+        </div>
+
+        <div class="action-row-2">
+          <button type="button" id="btn-nav-mode" class="nav-mode-toggle">Navigation Mode: Manual Next</button>
+        </div>
+
+        <div class="action-row-3">
+          <button type="button" id="btn-exam-back" class="btn-back-small">&larr; Back</button>
+          <button type="button" id="btn-submit-exam" class="btn-submit-exam">Submit Exam</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       SCREEN 3: RESULT / SCORECARD SCREEN (NO ADMIN BTN, NO IP, BOTTOM BACK BTN)
+       ======================================================================== -->
+  <section id="result-screen" class="hidden">
+    <div class="result-container">
+      <div class="scorecard-header-card">
+        <div class="scorecard-top-meta">
+          <h2 class="scorecard-title" id="result-exam-title">Examination Scorecard</h2>
+          <div class="candidate-summary-pill" id="result-candidate-info">Candidate • Gender</div>
+        </div>
+
+        <div class="stats-grid-8" id="scorecard-stats-grid"></div>
+
+        <div class="pdf-actions-row">
+          <button type="button" id="btn-pdf-qp" class="pdf-btn pdf-btn-qp">Download Question Paper (Without Answers)</button>
+          <button type="button" id="btn-pdf-ak" class="pdf-btn pdf-btn-ak">Download Answer Key (With Green Tick Answers)</button>
+        </div>
+
+        <div class="bottom-home-action">
+          <button type="button" id="btn-result-home" class="result-back-home-btn">&larr; Back to Home</button>
+        </div>
+      </div>
+
+      <div class="review-section-header">
+        <h3 style="margin:0;font-size:19px;font-weight:800;">Detailed Answer Key Review</h3>
+        <select id="result-lang-select" class="lang-select-animated" aria-label="Review Language">
+          <option value="te">Telugu</option>
+          <option value="en">English</option>
+        </select>
+      </div>
+
+      <div id="answer-review-list"></div>
+    </div>
+  </section>
+</div>
+
+<!-- ==========================================================================
+     FLOATING QUESTION NAVIGATOR DRAWER (USING DIV TO BYPASS BLOGGER ASIDE HIDE)
+     ========================================================================== -->
+<div id="palette-backdrop" class="hidden"></div>
+<div id="palette-drawer" class="hidden" role="dialog" aria-label="Question Navigator">
+  <div class="drawer-header">
+    <span class="drawer-title">Question Navigator</span>
+    <button type="button" id="close-palette-btn" class="drawer-close-btn">&times;</button>
+  </div>
+  <div class="legend-bar">
+    <span class="legend-item"><i class="dot dot-green"></i>Answered</span>
+    <span class="legend-item"><i class="dot dot-red"></i>Unattempted</span>
+    <span class="legend-item"><i class="dot dot-sky"></i>Suspected</span>
+  </div>
+  <div id="palette-grid" class="palette-grid"></div>
+</div>
+
+<!-- ==========================================================================
+     SUBMIT CONFIRMATION & CELEBRATION MODALS
+     ========================================================================== -->
+<div id="submit-confirm-modal" class="modal-overlay hidden">
+  <div class="modal-box">
+    <h3 class="modal-title">Submit Examination</h3>
+    <p class="modal-desc">Do you want to submit the exam?</p>
+    <div class="modal-btn-row">
+      <button type="button" id="confirm-submit-yes" class="btn-yes">Yes</button>
+      <button type="button" id="confirm-submit-no" class="btn-no">No</button>
+    </div>
+  </div>
+</div>
+
+<div id="celebration-modal" class="modal-overlay hidden">
+  <div class="modal-box">
+    <h3 class="modal-title" style="color:#16a34a;font-size:24px;">Your Submission is Successful!</h3>
+    <p class="modal-desc">Your responses have been recorded securely. Click below to view your scorecard and detailed answer key.</p>
+    <button type="button" id="view-result-btn" class="primary-start-btn" style="margin-top:0;">View Result</button>
+  </div>
+</div>
+
+<!-- ==========================================================================
+     ADMIN PIN KEYPAD & INTRUDER LOCKOUT MODALS
+     ========================================================================== -->
+<div id="admin-pin-modal" class="modal-overlay hidden">
+  <div class="modal-box" style="max-width:380px;">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+      <h3 class="modal-title" style="margin:0;">Admin Security Access</h3>
+      <button type="button" id="close-pin-modal" class="drawer-close-btn">&times;</button>
+    </div>
+    <p class="modal-desc" style="margin-bottom:12px;font-size:13px;">Enter 8-Digit Admin PIN or Recovery Code</p>
+    <div id="pin-dots-display" class="keypad-display"></div>
+    <div class="keypad-grid" id="admin-keypad-grid">
+      <button type="button" class="key-btn" data-key="1">1</button>
+      <button type="button" class="key-btn" data-key="2">2</button>
+      <button type="button" class="key-btn" data-key="3">3</button>
+      <button type="button" class="key-btn" data-key="4">4</button>
+      <button type="button" class="key-btn" data-key="5">5</button>
+      <button type="button" class="key-btn" data-key="6">6</button>
+      <button type="button" class="key-btn" data-key="7">7</button>
+      <button type="button" class="key-btn" data-key="8">8</button>
+      <button type="button" class="key-btn" data-key="9">9</button>
+      <button type="button" class="key-btn" data-key="CLR" style="font-size:14px;color:#dc2626;">Clear</button>
+      <button type="button" class="key-btn" data-key="0">0</button>
+      <button type="button" class="key-btn" data-key="DEL" style="font-size:14px;">Back</button>
+    </div>
+    <button type="button" id="verify-recovery-btn" class="secondary-home-btn" style="width:100%;margin-top:4px;">Verify Code / Recovery</button>
+  </div>
+</div>
+
+<!-- PIN Reset Modal -->
+<div id="pin-reset-modal" class="modal-overlay hidden">
+  <div class="modal-box">
+    <h3 class="modal-title">Master PIN Recovery</h3>
+    <p class="modal-desc">Enter a new 8-digit numeric Admin PIN below.</p>
+    <input type="text" id="recovered-new-pin" class="form-input" maxlength="8" inputmode="numeric" placeholder="New 8-digit PIN" style="margin-bottom:14px;text-align:center;" />
+    <div class="modal-btn-row">
+      <button type="button" id="save-recovered-pin-btn" class="btn-yes">Save PIN</button>
+      <button type="button" id="cancel-recovered-pin-btn" class="btn-no">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<!-- Intruder Lockout Modal -->
+<div id="intruder-lock-modal" class="modal-overlay hidden">
+  <div class="modal-box" style="max-width:440px;">
+    <h3 class="modal-title" style="color:#dc2626;">Access Blocked</h3>
+    <p class="modal-desc">Multiple failed security attempts detected. Your IP address has been restricted. Submit an authorization request below.</p>
+    <input type="text" id="intruder-name" class="form-input" placeholder="Your Full Name" style="margin-bottom:10px;height:44px;font-size:14px;" />
+    <input type="text" id="intruder-mobile" class="form-input" placeholder="Mobile Number" inputmode="numeric" style="margin-bottom:10px;height:44px;font-size:14px;" />
+    <input type="text" id="intruder-reason" class="form-input" placeholder="Reason for Login Attempt" style="margin-bottom:14px;height:44px;font-size:14px;" />
+    <div class="modal-btn-row">
+      <button type="button" id="send-intruder-alert-btn" class="btn-yes" style="background:#dc2626;">Send Request</button>
+      <button type="button" id="close-intruder-modal-btn" class="btn-no">Close</button>
+    </div>
+  </div>
+</div>
+
+<!-- ==========================================================================
+     ADMIN CONTROL PANEL (5 ORGANIZED TABS)
+     ========================================================================== -->
+<div id="admin-panel-modal" class="modal-overlay hidden">
+  <div class="admin-modal-card">
+    <div class="admin-header">
+      <div style="font-size:18px;font-weight:800;">Admin Control Panel</div>
+      <div style="display:flex;align-items:center;gap:10px;">
+        <select id="admin-lang-select" class="lang-select-animated" style="height:36px;font-size:13px;" aria-label="Portal Language">
+          <option value="te">Telugu</option>
+          <option value="en">English</option>
+        </select>
+        <button type="button" id="close-admin-panel-btn" class="drawer-close-btn" style="color:#0f172a;">&times;</button>
+      </div>
+    </div>
+
+    <div class="admin-tabs-bar">
+      <button type="button" class="admin-tab-btn active" data-tab="tab-security">1. Security &amp; Login Logs</button>
+      <button type="button" class="admin-tab-btn" data-tab="tab-blocked">2. Blocked / Failed IP Control</button>
+      <button type="button" class="admin-tab-btn" data-tab="tab-exam">3. Exam &amp; Timer Setup</button>
+      <button type="button" class="admin-tab-btn" data-tab="tab-theme">4. Background &amp; Text Colours</button>
+      <button type="button" class="admin-tab-btn" data-tab="tab-students">5. Student Analytics &amp; Maps</button>
+    </div>
+
+    <div class="admin-tab-content">
+      <!-- TAB 1: SECURITY & LOGIN LOGS -->
+      <div id="tab-security" class="admin-tab-pane">
+        <div class="sync-id-banner">
+          <div>
+            <div style="font-size:12px;font-weight:800;color:#1e40af;text-transform:uppercase;">Unique Post Synchronization ID (Permanent &amp; Isolated)</div>
+            <div style="font-size:12.5px;color:#334155;margin-top:2px;">This post data is permanently isolated under this Synchronization ID.</div>
+          </div>
+          <span class="sync-id-code" id="permanent-sync-id">SYNC-TGCA2026-86E3DA41</span>
+        </div>
+
+        <div class="admin-grid-2" style="margin-bottom:20px;">
+          <div style="border:1px solid #cbd5e1;border-radius:12px;padding:16px;">
+            <h4 style="margin:0 0 10px;font-size:15px;">Update Numeric Admin PIN</h4>
+            <input type="text" id="auth-code-8525" class="form-input" placeholder="Authorization Code (8525)" maxlength="4" inputmode="numeric" style="height:42px;font-size:14px;margin-bottom:8px;" />
+            <input type="text" id="new-admin-pin-input" class="form-input" placeholder="New 8-Digit Numeric PIN" maxlength="8" inputmode="numeric" style="height:42px;font-size:14px;margin-bottom:10px;" />
+            <button type="button" id="update-pin-btn" class="sm-btn sm-primary" style="height:38px;width:100%;">Update Admin PIN</button>
+          </div>
+
+          <div style="border:1px solid #cbd5e1;border-radius:12px;padding:16px;display:flex;flex-direction:column;justify-content:space-between;">
+            <div>
+              <h4 style="margin:0 0 6px;font-size:15px;">Device Session Persistence</h4>
+              <p id="auto-login-status-text" style="font-size:13px;color:#475569;margin:0 0 12px;">Lifetime Auto-Login: Inactive</p>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:8px;">
+              <button type="button" id="confirm-autologin-btn" class="sm-btn sm-success" style="height:38px;">Confirm Lifetime Auto-Login</button>
+              <button type="button" id="logout-all-btn" class="sm-btn sm-danger" style="height:38px;">Logout All Devices</button>
+            </div>
+          </div>
+        </div>
+
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+          <h4 style="margin:0;font-size:15px;">Admin Login &amp; Logout History</h4>
+          <div style="display:flex;gap:8px;">
+            <button type="button" id="del-selected-logs-btn" class="sm-btn sm-danger">Delete Selected Logs</button>
+            <button type="button" id="reset-all-logs-btn" class="sm-btn sm-danger">Reset All Logs</button>
+          </div>
+        </div>
+        <div class="admin-table-wrap">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th><input type="checkbox" id="select-all-logs-cb" /></th>
+                <th>Action</th>
+                <th>IP Address &amp; Exact Location</th>
+                <th>Timestamp (DD-MM-YYYY HH:MM:SS)</th>
+                <th>Device</th>
+                <th>Manage</th>
+              </tr>
+            </thead>
+            <tbody id="admin-logs-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- TAB 2: BLOCKED / FAILED IP CONTROL -->
+      <div id="tab-blocked" class="admin-tab-pane hidden">
+        <div style="display:flex;gap:10px;margin-bottom:16px;flex-wrap:wrap;">
+          <input type="text" id="manual-block-ip-input" class="form-input" placeholder="Enter IP address to block (e.g., 103.21.45.12)" style="height:42px;font-size:14px;max-width:340px;" />
+          <button type="button" id="manual-block-ip-btn" class="sm-btn sm-danger" style="height:42px;padding:0 18px;">Block IP</button>
+        </div>
+        <div class="admin-table-wrap">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>IP Address</th>
+                <th>Location / Region</th>
+                <th>Failed Attempts</th>
+                <th>Last Attempt</th>
+                <th>Status</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="blocked-ips-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- TAB 3: EXAM & TIMER SETUP -->
+      <div id="tab-exam" class="admin-tab-pane hidden">
+        <div class="admin-grid-2">
+          <div class="form-group">
+            <label class="form-label">Exam Portal Title</label>
+            <input type="text" id="cfg-exam-title" class="form-input" style="height:44px;font-size:15px;" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Full Exam Duration (Minutes)</label>
+            <select id="cfg-duration" class="form-input" style="height:44px;font-size:15px;"></select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Sectional Per-Question Timer</label>
+            <select id="cfg-sectional-timer" class="form-input" style="height:44px;font-size:15px;">
+              <option value="0">Disabled</option>
+              <option value="15">15s</option>
+              <option value="30">30s</option>
+              <option value="45">45s</option>
+              <option value="60">60s</option>
+              <option value="90">90s</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Minimum Questions to Submit</label>
+            <select id="cfg-min-submit" class="form-input" style="height:44px;font-size:15px;"></select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Marks Per Right Answer</label>
+            <input type="number" step="0.25" id="cfg-pos-marks" class="form-input" style="height:44px;font-size:15px;" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Negative Marks Per Wrong Answer</label>
+            <select id="cfg-neg-marks" class="form-input" style="height:44px;font-size:15px;">
+              <option value="0">0</option>
+              <option value="0.1">0.1</option>
+              <option value="0.2">0.2</option>
+              <option value="0.25">0.25</option>
+              <option value="0.3">0.3</option>
+              <option value="0.5">0.5</option>
+              <option value="1">1</option>
+              <option value="2">2</option>
+              <option value="3">3</option>
+            </select>
+          </div>
+        </div>
+        <button type="button" id="save-exam-cfg-btn" class="sm-btn sm-primary" style="height:44px;padding:0 24px;font-size:14px;">Save Exam Settings</button>
+      </div>
+
+      <!-- TAB 4: BACKGROUND & TEXT COLOURS (3 AUTO-SAVING COLUMNS) -->
+      <div id="tab-theme" class="admin-tab-pane hidden">
+        <div class="admin-grid-3">
+          <div style="border:1px solid #cbd5e1;border-radius:12px;padding:14px;">
+            <h4 style="margin:0 0 8px;font-size:14.5px;">Portal Background Colour</h4>
+            <div class="swatch-grid" id="portal-bg-swatches"></div>
+            <input type="color" id="portal-bg-picker" style="width:100%;height:38px;cursor:pointer;margin-bottom:8px;" />
+            <button type="button" id="reset-portal-bg" class="secondary-home-btn" style="width:100%;">Reset Default (#f1f5f9)</button>
+          </div>
+
+          <div style="border:1px solid #cbd5e1;border-radius:12px;padding:14px;">
+            <h4 style="margin:0 0 8px;font-size:14.5px;">Admin Panel Background Colour</h4>
+            <div class="swatch-grid" id="admin-bg-swatches"></div>
+            <input type="color" id="admin-bg-picker" style="width:100%;height:38px;cursor:pointer;margin-bottom:8px;" />
+            <button type="button" id="reset-admin-bg" class="secondary-home-btn" style="width:100%;">Reset Default (#ffffff)</button>
+          </div>
+
+          <div style="border:1px solid #cbd5e1;border-radius:12px;padding:14px;">
+            <h4 style="margin:0 0 8px;font-size:14.5px;">Text Colour</h4>
+            <div class="swatch-grid" id="text-color-swatches"></div>
+            <input type="color" id="text-color-picker" style="width:100%;height:38px;cursor:pointer;margin-bottom:8px;" />
+            <button type="button" id="reset-text-color" class="secondary-home-btn" style="width:100%;">Reset Default (#0f172a)</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 5: STUDENT ANALYTICS & MAPS -->
+      <div id="tab-students" class="admin-tab-pane hidden">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px;">
+          <select id="student-filter-select" class="form-input" style="height:38px;font-size:13.5px;max-width:220px;">
+            <option value="ALL">All Candidates</option>
+            <option value="Submitted">Submitted</option>
+            <option value="In Progress">In Progress</option>
+          </select>
+          <div style="display:flex;gap:8px;">
+            <button type="button" id="del-selected-students-btn" class="sm-btn sm-danger">Delete Selected</button>
+            <button type="button" id="reset-all-students-btn" class="sm-btn sm-danger">Reset All Data</button>
+          </div>
+        </div>
+        <div class="admin-table-wrap">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th><input type="checkbox" id="select-all-students-cb" /></th>
+                <th>Student Name</th>
+                <th>Gender</th>
+                <th>IP Address</th>
+                <th>Exact Place / Area (Mandal)</th>
+                <th>District / State</th>
+                <th>Exact GPS Map</th>
+                <th>Status</th>
+                <th>Attempted</th>
+                <th>Marks</th>
+                <th>Percentage %</th>
+              </tr>
+            </thead>
+            <tbody id="student-analytics-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PRINTABLE PDF SHEET CONTAINER -->
+<div id="print-sheet-container"></div>
+
+<!-- TOAST NOTIFICATION -->
+<div id="toast-banner" class="hidden"></div>
+
+<script>
+(function() {
+  "use strict";
+
+  /* ==========================================================================
+     1. PERMANENT SYNCHRONIZATION ID & STORAGE KEYS
+     ========================================================================== */
+  const SYNC_ID = "SYNC-TGCA2026-86E3DA41";
+  const STORAGE_KEYS = {
+    CONFIG: SYNC_ID + "_CONFIG",
+    SESSIONS: SYNC_ID + "_SESSIONS",
+    LOGS: SYNC_ID + "_ADMIN_LOGS",
+    BLOCKED: SYNC_ID + "_BLOCKED_IPS",
+    PIN_HASH: SYNC_ID + "_PIN_HASH",
+    AUTO_LOGIN: SYNC_ID + "_AUTO_LOGIN",
+    THEME: SYNC_ID + "_THEME",
+    LANG: SYNC_ID + "_LANG"
+  };
+
+  /* ==========================================================================
+     2. HTML ENTITY DECODER & STRICT KEYWORD BOLDER
+     ========================================================================== */
+  const entityDecoderEl = document.createElement("textarea");
+  function decodeEntities(str) {
+    if (!str) return "";
+    entityDecoderEl.innerHTML = String(str);
+    return entityDecoderEl.value;
+  }
+
+  function escapeHtml(str) {
+    const decoded = decodeEntities(str);
+    return decoded
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#039;");
+  }
+
+  const BOLD_KEYWORDS = [
+    "ప్రకటన", "Statement", "నిశ్చిత వాక్యం", "Assertion", "కారణం", "Reason",
+    "ప్రతిపాదన", "Proposition", "తీర్మానం", "Conclusion", "ఊహ", "Assumption",
+    "చర్యలు", "Course of Action", "సరైనది", "Correct", "సరికానిది",
+    "అసత్యమైనది", "NOT true", "Incorrect", "జతపరచండి", "Match the following",
+    "కాలక్రమానుసారం", "Chronological order", "సందర్భం", "దృష్ట్యా",
+    "In the context of", "ఉద్దేశించి", "With reference to", "అంతరార్థం",
+    "సారాంశం", "Inference", "Implication", "మాత్రమే", "Only", "ఎల్లప్పుడూ",
+    "Always", "ఎప్పటికీ", "Never", "అన్నీ", "All", "ఏదీ కాదు", "None",
+    "ఖచ్చితంగా", "Definitely", "Must"
+  ];
+
+  function escapeRegex(s) {
+    return s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  }
+
+  const sortedKeywords = [...BOLD_KEYWORDS].sort((a, b) => b.length - a.length);
+  const keywordRegex = new RegExp("(" + sortedKeywords.map(escapeRegex).join("|") + ")", "gi");
+
+  function formatExamText(rawText) {
+    const safe = escapeHtml(rawText);
+    return safe.replace(keywordRegex, "<strong>$1</strong>");
+  }
+
+  /* ==========================================================================
+     3. CRYPTO / SHA-256 PIN VERIFICATION
+     ========================================================================== */
+  const PIN_SALT = "TGPRB_SI_CBT_SALT_2026_";
+
+  async function sha256Hex(message) {
+    const msgBuffer = new TextEncoder().encode(PIN_SALT + message);
+    const hashBuffer = await crypto.subtle.digest("SHA-256", msgBuffer);
+    const hashArray = Array.from(new Uint8Array(hashBuffer));
+    return hashArray.map(b => b.toString(16).padStart(2, "0")).join("");
+  }
+
+  let runtimeHashes = {
+    pin: null,
+    recovery: null,
+    master: null
+  };
+
+  async function initSecurityHashes() {
+    const storedPinHash = localStorage.getItem(STORAGE_KEYS.PIN_HASH);
+    if (!storedPinHash) {
+      const h = await sha256Hex(String(21514480));
+      localStorage.setItem(STORAGE_KEYS.PIN_HASH, h);
+      runtimeHashes.pin = h;
+    } else {
+      runtimeHashes.pin = storedPinHash;
+    }
+    runtimeHashes.recovery = await sha256Hex(String(8328130731));
+    runtimeHashes.master = await sha256Hex("rushF, %^-&##=hdyiaitsoywoa");
+  }
+
+  /* ==========================================================================
+     4. 100 HARD-LEVEL TG SI REASONING & CLASSIFICATION QUESTIONS (BILINGUAL + SVG)
+     ========================================================================== */
+  function buildSvgArrowDial(angleDeg, dots, shapeType) {
+    const cx = 60, cy = 60, r = 42;
+    const rad = (angleDeg - 90) * Math.PI / 180;
+    const x2 = cx + r * Math.cos(rad);
+    const y2 = cy + r * Math.sin(rad);
+    let poly = `<circle cx="60" cy="60" r="46" fill="none" stroke="#1e293b" stroke-width="2.5"/>`;
+    if (shapeType === "square") {
+      poly = `<rect x="14" y="14" width="92" height="92" fill="none" stroke="#1e293b" stroke-width="2.5"/>`;
+    } else if (shapeType === "hex") {
+      poly = `<polygon points="60,12 102,36 102,84 60,108 18,84 18,36" fill="none" stroke="#1e293b" stroke-width="2.5"/>`;
+    }
+    let dotSvg = "";
+    for (let i = 0; i < dots; i++) {
+      const drad = (angleDeg + 90 + (i - 1) * 28) * Math.PI / 180;
+      const dx = cx + 22 * Math.cos(drad);
+      const dy = cy + 22 * Math.sin(drad);
+      dotSvg += `<circle cx="${dx.toFixed(1)}" cy="${dy.toFixed(1)}" r="4" fill="#dc2626"/>`;
+    }
+    return `<g>
+      ${poly}
+      <line x1="60" y1="60" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="#1d4ed8" stroke-width="3" stroke-linecap="round"/>
+      <circle cx="${x2.toFixed(1)}" cy="${y2.toFixed(1)}" r="5" fill="#1d4ed8"/>
+      ${dotSvg}
+    </g>`;
+  }
+
+  function makeNonVerbalSvg(idx) {
+    const configs = [
+      [ {a:0,d:3,s:"square"}, {a:90,d:3,s:"square"}, {a:180,d:3,s:"square"}, {a:270,d:4,s:"square"} ],
+      [ {a:45,d:2,s:"circle"}, {a:135,d:2,s:"circle"}, {a:225,d:2,s:"circle"}, {a:180,d:2,s:"circle"} ],
+      [ {a:0,d:2,s:"hex"}, {a:60,d:2,s:"hex"}, {a:120,d:2,s:"hex"}, {a:180,d:3,s:"hex"} ],
+      [ {a:30,d:1,s:"square"}, {a:120,d:1,s:"square"}, {a:210,d:1,s:"square"}, {a:315,d:1,s:"square"} ],
+      [ {a:0,d:4,s:"circle"}, {a:90,d:4,s:"circle"}, {a:270,d:4,s:"circle"}, {a:180,d:2,s:"circle"} ]
+    ];
+    const set = configs[idx % configs.length];
+    const labels = ["(A)", "(B)", "(C)", "(D)"];
+    let inner = "";
+    set.forEach((item, i) => {
+      const tx = i * 135 + 10;
+      inner += `<g transform="translate(${tx}, 8)">${buildSvgArrowDial(item.a, item.d, item.s)}<text x="60" y="132" text-anchor="middle" font-size="14" font-weight="bold" fill="#0f172a">${labels[i]}</text></g>`;
+    });
+    return `<svg viewBox="0 0 550 148" width="520" height="140" xmlns="http://www.w3.org/2000/svg">${inner}</svg>`;
+  }
+
+  function makeMatrixSvg(nums, highlightIdx) {
+    let cells = "";
+    for (let r = 0; r < 3; r++) {
+      for (let c = 0; c < 3; c++) {
+        const i = r * 3 + c;
+        const x = c * 90 + 10;
+        const y = r * 42 + 8;
+        const val = i === highlightIdx ? "?" : nums[i];
+        const fill = i === highlightIdx ? "#fef2f2" : "#ffffff";
+        const color = i === highlightIdx ? "#dc2626" : "#0f172a";
+        cells += `<rect x="${x}" y="${y}" width="86" height="38" rx="6" fill="${fill}" stroke="#334155" stroke-width="1.8"/>
+                  <text x="${x+43}" y="${y+25}" text-anchor="middle" font-size="16" font-weight="800" fill="${color}">${val}</text>`;
+      }
+    }
+    return `<svg viewBox="0 0 286 142" width="286" height="142" xmlns="http://www.w3.org/2000/svg">${cells}</svg>`;
+  }
+
+  function makeVennSvg(type) {
+    if (type === 0) {
+      return `<svg viewBox="0 0 360 120" width="340" height="114" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="110" cy="60" r="46" fill="none" stroke="#1d4ed8" stroke-width="2.5"/>
+        <circle cx="110" cy="60" r="24" fill="none" stroke="#16a34a" stroke-width="2.5"/>
+        <circle cx="250" cy="60" r="42" fill="none" stroke="#dc2626" stroke-width="2.5"/>
+        <text x="110" y="64" text-anchor="middle" font-size="11" font-weight="bold">District</text>
+        <text x="110" y="26" text-anchor="middle" font-size="11" font-weight="bold">State</text>
+        <text x="250" y="64" text-anchor="middle" font-size="11" font-weight="bold">Ocean</text>
+      </svg>`;
+    }
+    return `<svg viewBox="0 0 360 120" width="340" height="114" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="130" cy="60" r="42" fill="none" stroke="#1d4ed8" stroke-width="2.5"/>
+      <circle cx="180" cy="60" r="42" fill="none" stroke="#16a34a" stroke-width="2.5"/>
+      <circle cx="230" cy="60" r="42" fill="none" stroke="#dc2626" stroke-width="2.5"/>
+      <text x="112" y="64" text-anchor="middle" font-size="11" font-weight="bold">Police</text>
+      <text x="180" y="64" text-anchor="middle" font-size="11" font-weight="bold">Graduates</text>
+      <text x="248" y="64" text-anchor="middle" font-size="11" font-weight="bold">Athletes</text>
+    </svg>`;
+  }
+
+  const CURATED_QUESTIONS = [
+    {
+      te: "క్రింది వాటిలో భిన్నమైన సంఖ్యను గుర్తించండి (సరికానిది ఎంచుకోండి):",
+      en: "Find the odd number from the given alternatives (select the Incorrect fit):",
+      opts_te: ["41", "47", "53", "63"],
+      opts_en: ["41", "47", "53", "63"],
+      ans: 3
+    },
+    {
+      te: "క్రింది సంఖ్యల జతలలో మూడు ఒకే నియమాన్ని పాటిస్తాయి. భిన్నమైన జతను గుర్తించండి:",
+      en: "Three of the following number pairs follow the same rule. Identify the odd pair:",
+      opts_te: ["7 : 350", "5 : 130", "6 : 222", "8 : 512"],
+      opts_en: ["7 : 350", "5 : 130", "6 : 222", "8 : 512"],
+      ans: 3
+    },
+    {
+      te: "క్రింది నాలుగు సంఖ్యలలో మూడు ఒక నిర్దిష్ట విధానంలో ఒకేలా ఉంటాయి. భిన్నమైన దానిని ఎంచుకోండి:",
+      en: "Four numbers are given, out of which three are alike in a certain manner. Select the odd one:",
+      opts_te: ["1331", "2197", "3375", "4913"],
+      opts_en: ["1331", "2197", "3375", "4913"],
+      ans: 2
+    },
+    {
+      te: "క్రింది వాటిలో భిన్నమైన సంఖ్య సముదాయాన్ని గుర్తించండి:",
+      en: "Select the odd number-cluster from the following:",
+      opts_te: ["(14, 194)", "(16, 254)", "(18, 322)", "(12, 146)"],
+      opts_en: ["(14, 194)", "(16, 254)", "(18, 322)", "(12, 146)"],
+      ans: 3
+    },
+    {
+      te: "క్రింది నాలుగు సంఖ్యలలో ప్రధాన సంఖ్య కాని (భిన్నమైన) సంఖ్య ఏది?",
+      en: "Which of the following four numbers is NOT a prime number (odd one out)?",
+      opts_te: ["97", "89", "91", "83"],
+      opts_en: ["97", "89", "91", "83"],
+      ans: 2
+    },
+    {
+      te: "క్రింది సంఖ్యలలో భిన్నమైన దానిని గుర్తించండి:",
+      en: "Identify the odd number among the following:",
+      opts_te: ["243", "729", "2187", "512"],
+      opts_en: ["243", "729", "2187", "512"],
+      ans: 3
+    },
+    {
+      te: "క్రింది సంఖ్యల జతలలో భిన్నమైన జతను ఎంచుకోండి:",
+      en: "Choose the odd number pair from the given alternatives:",
+      opts_te: ["11 : 132", "13 : 182", "15 : 240", "17 : 289"],
+      opts_en: ["11 : 132", "13 : 182", "15 : 240", "17 : 289"],
+      ans: 3
+    },
+    {
+      te: "క్రింది వాటిలో అంకెల మొత్తం ఆధారంగా భిన్నమైన సంఖ్య ఏది?",
+      en: "Based on digit-sum logic, which of the following numbers is odd?",
+      opts_te: ["4824", "6354", "7281", "5437"],
+      opts_en: ["4824", "6354", "7281", "5437"],
+      ans: 3
+    },
+    {
+      te: "క్రింది నాలుగు సంఖ్యల జతలలో భిన్నమైన దానిని గుర్తించండి:",
+      en: "Find the odd pair among the four number pairs:",
+      opts_te: ["19 : 360", "21 : 440", "23 : 528", "25 : 626"],
+      opts_en: ["19 : 360", "21 : 440", "23 : 528", "25 : 626"],
+      ans: 3
+    },
+    {
+      te: "క్రింది వాటిలో భిన్నమైన సంఖ్యను ఎంచుకోండి:",
+      en: "Select the odd number from the following options:",
+      opts_te: ["119", "133", "161", "167"],
+      opts_en: ["119", "133", "161", "167"],
+      ans: 3
+    },
+    {
+      te: "క్రింది శాస్త్రీయ పరికరాలలో భిన్నమైన దానిని గుర్తించండి:",
+      en: "Identify the odd one among the following scientific instruments:",
+      opts_te: ["కంపాస్ (Compass)", "బీకర్ (Beaker)", "టెస్ట్ ట్యూబ్ (Test Tube)", "డ్రాపర్ (Dropper)"],
+      opts_en: ["Compass", "Beaker", "Test Tube", "Dropper"],
+      ans: 0
+    },
+    {
+      te: "క్రింది శిలల (Rocks) రకాలలో భిన్నమైన దానిని ఎంచుకోండి:",
+      en: "Select the odd one out among the following types of rocks:",
+      opts_te: ["గ్రానైట్ (Granite)", "బసాల్ట్ (Basalt)", "పాలరాయి (Marble)", "ప్యూమిస్ (Pumice)"],
+      opts_en: ["Granite", "Basalt", "Marble", "Pumice"],
+      ans: 2
+    },
+    {
+      te: "తెలంగాణ భౌగోళిక అంశాల దృష్ట్యా క్రింది వాటిలో భిన్నమైన జిల్లాను గుర్తించండి:",
+      en: "In the context of Telangana geography, identify the odd district:",
+      opts_te: ["ములుగు (Mulugu)", "భద్రాద్రి కొత్తగూడెం (Bhadradri Kothagudem)", "జయశంకర్ భూపాలపల్లి (Jayashankar Bhupalpally)", "హైదరాబాద్ (Hyderabad)"],
+      opts_en: ["Mulugu", "Bhadradri Kothagudem", "Jayashankar Bhupalpally", "Hyderabad"],
+      ans: 3
+    },
+    {
+      te: "క్రింది జీవశాస్త్ర వర్గీకరణలలో భిన్నమైన దానిని ఎంచుకోండి:",
+      en: "Select the odd one out in the biological classification below:",
+      opts_te: ["తిమింగలం (Whale)", "గబ్బిలం (Bat)", "డాల్ఫిన్ (Dolphin)", "సొరచేప (Shark)"],
+      opts_en: ["Whale", "Bat", "Dolphin", "Shark"],
+      ans: 3
+    },
+    {
+      te: "క్రింది వాటిలో భిన్నమైన గ్రహాన్ని గుర్తించండి:",
+      en: "Identify the odd planet among the following:",
+      opts_te: ["బుధుడు (Mercury)", "శుక్రుడు (Venus)", "భూమి (Earth)", "శని (Saturn)"],
+      opts_en: ["Mercury", "Venus", "Earth", "Saturn"],
+      ans: 3
+    },
+    {
+      te: "క్రింది కరెన్సీల ఆధారంగా భిన్నమైన దేశాన్ని ఎంచుకోండి:",
+      en: "Select the odd country based on its official currency:",
+      opts_te: ["జపాన్ (Japan)", "దక్షిణ కొరియా (South Korea)", "చైనా (China)", "థాయిలాండ్ (Thailand)"],
+      opts_en: ["Japan", "South Korea", "China", "Thailand"],
+      ans: 3
+    },
+    {
+      te: "క్రింది విటమిన్లలో భిన్నమైన దానిని గుర్తించండి:",
+      en: "Find the odd vitamin from the following:",
+      opts_te: ["విటమిన్ A", "విటమిన్ D", "విటమిన్ E", "విటమిన్ C"],
+      opts_en: ["Vitamin A", "Vitamin D", "Vitamin E", "Vitamin C"],
+      ans: 3
+    },
+    {
+      te: "క్రింది నదుల ప్రవాహ దిశ ఆధారంగా భిన్నమైన నదిని గుర్తించండి:",
+      en: "Identify the odd river based on its direction of flow:",
+      opts_te: ["గోదావరి (Godavari)", "కృష్ణా (Krishna)", "నర్మద (Narmada)", "కావేరి (Kaveri)"],
+      opts_en: ["Godavari", "Krishna", "Narmada", "Kaveri"],
+      ans: 2
+    },
+    {
+      te: "క్రింది వాటిలో భిన్నమైన మిశ్రమలోహాన్ని (Alloy) గుర్తించండి:",
+      en: "Select the odd alloy from the given options:",
+      opts_te: ["ఇత్తడి (Brass)", "కంచు (Bronze)", "జర్మన్ సిల్వర్ (German Silver)", "పాదరసం (Mercury)"],
+      opts_en: ["Brass", "Bronze", "German Silver", "Mercury"],
+      ans: 3
+    },
+    {
+      te: "క్రింది వాటిలో రాజ్యాంగబద్ధమైన సంస్థ కాని (భిన్నమైన) దానిని గుర్తించండి:",
+      en: "Identify the body that is NOT a constitutional body (odd one out):",
+      opts_te: ["ఎన్నికల సంఘం (Election Commission)", "యూపీఎస్సీ (UPSC)", "నీతి ఆయోగ్ (NITI Aayog)", "కాగ్ (CAG)"],
+      opts_en: ["Election Commission", "UPSC", "NITI Aayog", "CAG"],
+      ans: 2
+    },
+    {
+      te: "క్రింది అక్షర-సంఖ్య జతలలో భిన్నమైన దానిని గుర్తించండి:",
+      en: "Find the odd letter-number pair from the following:",
+      opts_te: ["C - 24", "F - 21", "K - 16", "M - 15"],
+      opts_en: ["C - 24", "F - 21", "K - 16", "M - 15"],
+      ans: 3
+    },
+    {
+      te: "క్రింది నాలుగు అక్షర సమూహాలలో భిన్నమైన దానిని ఎంచుకోండి:",
+      en: "Select the odd letter cluster from the four given options:",
+      opts_te: ["AZBY", "CXDW", "EVFU", "GTHS"],
+      opts_en: ["AZBY", "CXDW", "EVFU", "GTHS"],
+      ans: 3
+    },
+    {
+      te: "క్రింది వాటిలో +2, -3, +4 నియమాన్ని పాటించని భిన్నమైన సమూహం ఏది?",
+      en: "Which of the following clusters does NOT follow the +2, -3, +4 pattern?",
+      opts_te: ["DFCG", "HJGK", "LMON", "PRSQ"],
+      opts_en: ["DFCG", "HJGK", "LMON", "PRSQ"],
+      ans: 2
+    },
+    {
+      te: "క్రింది అక్షర సమూహాలలో స్థాన విలువల మొత్తం ఆధారంగా భిన్నమైన దానిని గుర్తించండి:",
+      en: "Identify the odd cluster based on the sum of positional values:",
+      opts_te: ["BGL", "DIN", "FKP", "HMR"],
+      opts_en: ["BGL", "DIN", "FKP", "HMR"],
+      ans: 3
+    },
+    {
+      te: "క్రింది ఆల్ఫాన్యూమరిక్ సమూహాలలో భిన్నమైన దానిని ఎంచుకోండి:",
+      en: "Select the odd alphanumeric cluster:",
+      opts_te: ["D4W", "G7T", "J10Q", "N14L"],
+      opts_en: ["D4W", "G7T", "J10Q", "N14L"],
+      ans: 3
+    },
+    {
+      te: "క్రింది రేఖాచిత్రంలో నాలుగు ఆకృతులు ఇవ్వబడ్డాయి. లోపలి చుక్కలు మరియు బాణం భ్రమణం ఆధారంగా భిన్నమైన ఆకృతిని గుర్తించండి:",
+      en: "Four figures are shown in the diagram below. Based on internal dots and arrow rotation, find the odd figure:",
+      svg: makeNonVerbalSvg(0),
+      opts_te: ["ఆకృతి (A)", "ఆకృతి (B)", "ఆకృతి (C)", "ఆకృతి (D)"],
+      opts_en: ["Figure (A)", "Figure (B)", "Figure (C)", "Figure (D)"],
+      ans: 3
+    },
+    {
+      te: "క్రింది రేఖాచిత్రంలో కోణాల భ్రమణం ఆధారంగా భిన్నమైన దానిని ఎంచుకోండి:",
+      en: "Select the odd figure in the diagram below based on angular orientation:",
+      svg: makeNonVerbalSvg(1),
+      opts_te: ["ఆకృతి (A)", "ఆకృతి (B)", "ఆకృతి (C)", "ఆకృతి (D)"],
+      opts_en: ["Figure (A)", "Figure (B)", "Figure (C)", "Figure (D)"],
+      ans: 3
+    },
+    {
+      te: "క్రింది షడ్భుజి (Hexagon) రేఖాచిత్రాలలో భిన్నమైన దానిని గుర్తించండి:",
+      en: "Identify the odd hexagon figure from the SVG diagram below:",
+      svg: makeNonVerbalSvg(2),
+      opts_te: ["ఆకృతి (A)", "ఆకృతి (B)", "ఆకృతి (C)", "ఆకృతి (D)"],
+      opts_en: ["Figure (A)", "Figure (B)", "Figure (C)", "Figure (D)"],
+      ans: 3
+    },
+    {
+      te: "క్రింది చిత్రంలో సవ్యదిశ (Clockwise) 90 డిగ్రీల నియమాన్ని ఉల్లంఘించే భిన్నమైన ఆకృతి ఏది?",
+      en: "Which figure violates the 90-degree clockwise step rule in the diagram below?",
+      svg: makeNonVerbalSvg(3),
+      opts_te: ["ఆకృతి (A)", "ఆకృతి (B)", "ఆకృతి (C)", "ఆకృతి (D)"],
+      opts_en: ["Figure (A)", "Figure (B)", "Figure (C)", "Figure (D)"],
+      ans: 3
+    },
+    {
+      te: "క్రింది రేఖాచిత్రంలో భిన్నమైన ఆకృతిని గుర్తించండి:",
+      en: "Find the odd figure in the given visual diagram:",
+      svg: makeNonVerbalSvg(4),
+      opts_te: ["ఆకృతి (A)", "ఆకృతి (B)", "ఆకృతి (C)", "ఆకృతి (D)"],
+      opts_en: ["Figure (A)", "Figure (B)", "Figure (C)", "Figure (D)"],
+      ans: 3
+    },
+    {
+      te: "ప్రకటన 1: అన్ని ప్రధాన సంఖ్యలు బేసి సంఖ్యలు కావు.\nప్రకటన 2: 2 అనేది ఏకైక సరి ప్రధాన సంఖ్య.\nతీర్మానాలు:\nతీర్మానం 1: కొన్ని ప్రధాన సంఖ్యలు సరి సంఖ్యలు.\nతీర్మానం 2: 63 ఒక ప్రధాన సంఖ్య.\nపై వాటిలో సరైనది ఏది?",
+      en: "Statement 1: All prime numbers are not odd numbers.\nStatement 2: 2 is the only even prime number.\nConclusions:\nConclusion 1: Some prime numbers are even.\nConclusion 2: 63 is a prime number.\nWhich of the above is Correct?",
+      opts_te: ["తీర్మానం 1 మాత్రమే అనుసరిస్తుంది", "తీర్మానం 2 మాత్రమే అనుసరిస్తుంది", "1 మరియు 2 రెండూ అనుసరిస్తాయి", "ఏదీ అనుసరించదు"],
+      opts_en: ["Only Conclusion 1 follows", "Only Conclusion 2 follows", "Both 1 and 2 follow", "Neither follows"],
+      ans: 0
+    },
+    {
+      te: "నిశ్చిత వాక్యం (Assertion): వర్గీకరణ ప్రశ్నలలో '91' తరచుగా భిన్నమైన సంఖ్యగా గుర్తించబడుతుంది.\nకారణం (Reason): 91 అనేది 7 మరియు 13 చే భాగించబడే సంయుక్త సంఖ్య.\nసరైన సమాధానాన్ని ఎంచుకోండి:",
+      en: "Assertion: In classification questions, '91' is frequently identified as the odd number.\nReason: 91 is a composite number divisible by 7 and 13.\nChoose the Correct answer:",
+      opts_te: ["నిశ్చిత వాక్యం మరియు కారణం రెండూ సరైనవి", "నిశ్చిత వాక్యం సరైనది కానీ కారణం సరికానిది", "నిశ్చిత వాక్యం సరికానిది కానీ కారణం సరైనది", "రెండూ సరికానివి"],
+      opts_en: ["Both Assertion and Reason are Correct", "Assertion is Correct but Reason is Incorrect", "Assertion is Incorrect but Reason is Correct", "Both are Incorrect"],
+      ans: 0
+    },
+    {
+      te: "జతపరచండి (Match the following):\nA) C - 24   ---   1) 27 - 3\nB) F - 21   ---   2) 27 - 6\nC) K - 16   ---   3) 27 - 11\nD) M - 14   ---   4) 27 - 13\nసరైన జతను ఎంచుకోండి:",
+      en: "Match the following:\nA) C - 24   ---   1) 27 - 3\nB) F - 21   ---   2) 27 - 6\nC) K - 16   ---   3) 27 - 11\nD) M - 14   ---   4) 27 - 13\nSelect the Correct match:",
+      opts_te: ["A-1, B-2, C-3, D-4", "A-2, B-1, C-3, D-4", "A-1, B-3, C-2, D-4", "A-4, B-3, C-2, D-1"],
+      opts_en: ["A-1, B-2, C-3, D-4", "A-2, B-1, C-3, D-4", "A-1, B-3, C-2, D-4", "A-4, B-3, C-2, D-1"],
+      ans: 0
+    },
+    {
+      te: "క్రింది సంఖ్యల మాతృక (Matrix) లో '?' స్థానంలో వచ్చే సరైన సంఖ్య ఏది?",
+      en: "Find the Correct missing number in place of '?' in the given matrix diagram:",
+      svg: makeMatrixSvg([4, 9, 25, 49, 121, 169, 289, 361, 529], 8),
+      opts_te: ["529", "441", "484", "625"],
+      opts_en: ["529", "441", "484", "625"],
+      ans: 0
+    },
+    {
+      te: "క్రింది వెన్ చిత్రం (Venn Diagram) ఏ సమూహాన్ని ఖచ్చితంగా సూచిస్తుంది?",
+      en: "Which group does the given Venn diagram Definitely represent?",
+      svg: makeVennSvg(0),
+      opts_te: ["జిల్లా, రాష్ట్రం, మహాసముద్రం", "సూర్యుడు, చంద్రుడు, నక్షత్రం", "పురుషులు, తండ్రులు, వైద్యులు", "పుస్తకాలు, పెన్నులు, పెన్సిళ్లు"],
+      opts_en: ["District, State, Ocean", "Sun, Moon, Star", "Men, Fathers, Doctors", "Books, Pens, Pencils"],
+      ans: 0
+    },
+    {
+      te: "క్రింది వెన్ చిత్రం ఆధారంగా 'పోలీసులు, గ్రాడ్యుయేట్లు, క్రీడాకారులు' మధ్య సంబంధాన్ని గుర్తించండి:",
+      en: "Based on the Venn diagram below, identify the relationship among 'Police, Graduates, Athletes':",
+      svg: makeVennSvg(1),
+      opts_te: ["కొందరు పోలీసులు గ్రాడ్యుయేట్లు మరియు క్రీడాకారులు కావచ్చు", "అన్ని పోలీసులు క్రీడాకారులు", "ఏ గ్రాడ్యుయేట్ పోలీస్ కాదు", "అన్ని క్రీడాకారులు గ్రాడ్యుయేట్లు"],
+      opts_en: ["Some Police can be Graduates and Athletes", "All Police are Athletes", "No Graduate is Police", "All Athletes are Graduates"],
+      ans: 0
+    },
+    {
+      te: "ప్రకటన 1: కంపాస్ ఒక జ్యామితీయ పరికరం.\nప్రకటన 2: బీకర్, టెస్ట్ ట్యూబ్, డ్రాపర్ ప్రయోగశాల గాజు పరికరాలు.\nతీర్మానం 1: పై నాలుగింటిలో కంపాస్ ఖచ్చితంగా భిన్నమైనది.\nతీర్మానం 2: అన్నీ ప్రయోగశాల పరికరాలు.\nసరైనది ఏది?",
+      en: "Statement 1: Compass is a geometric instrument.\nStatement 2: Beaker, Test Tube, and Dropper are glass lab apparatus.\nConclusion 1: Compass is Definitely the odd one out.\nConclusion 2: All are laboratory apparatus.\nWhich is Correct?",
+      opts_te: ["తీర్మానం 1 మాత్రమే సరైనది", "తీర్మానం 2 మాత్రమే సరైనది", "1 మరియు 2 రెండూ సరైనవి", "ఏదీ కాదు"],
+      opts_en: ["Only Conclusion 1 is Correct", "Only Conclusion 2 is Correct", "Both 1 and 2 are Correct", "None"],
+      ans: 0
+    },
+    {
+      te: "జతపరచండి (Match the following — సంఖ్యలు & నియమాలు):\nA) 41, 47, 53   ---   1) ప్రధాన సంఖ్యలు\nB) 63, 91, 119  ---   2) సంయుక్త సంఖ్యలు\nC) 125, 343     ---   3) ఘన సంఖ్యలు\nD) 169, 289     ---   4) వర్గ సంఖ్యలు\nసరైన క్రమం ఏది?",
+      en: "Match the following (Numbers & Rules):\nA) 41, 47, 53   ---   1) Prime numbers\nB) 63, 91, 119  ---   2) Composite numbers\nC) 125, 343     ---   3) Cube numbers\nD) 169, 289     ---   4) Square numbers\nSelect the Correct order:",
+      opts_te: ["A-1, B-2, C-3, D-4", "A-2, B-1, C-3, D-4", "A-1, B-2, C-4, D-3", "A-3, B-4, C-1, D-2"],
+      opts_en: ["A-1, B-2, C-3, D-4", "A-2, B-1, C-3, D-4", "A-1, B-2, C-4, D-3", "A-3, B-4, C-1, D-2"],
+      ans: 0
+    },
+    {
+      te: "క్రింది వాటిని కాలక్రమానుసారం (Chronological order) అమర్చండి:\n1) ప్రధాన/సంయుక్త సంఖ్యల తనిఖీ\n2) వర్గాలు/ఘనాల తనిఖీ\n3) గుణకారం/భాగాహారం తనిఖీ\n4) అంకెల మొత్తం తనిఖీ",
+      en: "Arrange the priority order for Number Classification in Chronological order:\n1) Prime/Composite check\n2) Squares/Cubes check\n3) Multiplication/Division check\n4) Digit Sum check",
+      opts_te: ["1 - 2 - 3 - 4", "4 - 3 - 2 - 1", "2 - 1 - 4 - 3", "3 - 2 - 1 - 4"],
+      opts_en: ["1 - 2 - 3 - 4", "4 - 3 - 2 - 1", "2 - 1 - 4 - 3", "3 - 2 - 1 - 4"],
+      ans: 0
+    },
+    {
+      te: "క్రింది మాతృకలో (n^2 + 1) నియమం ప్రకారం '?' స్థానంలో వచ్చే సరైన సంఖ్య ఏది?",
+      en: "In the matrix below, following the (n^2 + 1) rule, find the Correct value for '?':",
+      svg: makeMatrixSvg([2, 5, 10, 17, 26, 37, 50, 65, 82], 8),
+      opts_te: ["82", "81", "80", "85"],
+      opts_en: ["82", "81", "80", "85"],
+      ans: 0
+    }
+  ];
+
+  const EXTRA_QUESTIONS = [];
+  const primesList = [29, 31, 37, 41, 43, 47, 53, 59, 61, 67, 71, 73, 79, 83, 89, 97, 101, 103, 107, 109];
+  const compositesTraps = [51, 57, 63, 69, 77, 87, 91, 93, 95, 111, 117, 119, 121, 123, 129, 133, 141, 143, 147, 161];
+
+  for (let i = 0; i < 60; i++) {
+    const mode = i % 5;
+    if (mode === 0) {
+      const p1 = primesList[i % primesList.length];
+      const p2 = primesList[(i + 3) % primesList.length];
+      const p3 = primesList[(i + 7) % primesList.length];
+      const comp = compositesTraps[i % compositesTraps.length];
+      const oddPos = i % 4;
+      const arr = [String(p1), String(p2), String(p3)];
+      arr.splice(oddPos, 0, String(comp));
+      EXTRA_QUESTIONS.push({
+        te: `ప్రశ్న ${41 + i}: క్రింది నాలుగు సంఖ్యలలో సంయుక్త సంఖ్య (భిన్నమైనది) ఏది?`,
+        en: `Q${41 + i}: Identify the composite number (odd one out) among the four numbers:`,
+        opts_te: arr,
+        opts_en: arr,
+        ans: oddPos
+      });
+    } else if (mode === 1) {
+      const base = 6 + (i % 9);
+      const o1 = `${base} : ${base * base - 1}`;
+      const o2 = `${base + 2} : ${(base + 2) * (base + 2) - 1}`;
+      const o3 = `${base + 4} : ${(base + 4) * (base + 4) - 1}`;
+      const odd = `${base + 6} : ${(base + 6) * (base + 6) + 2}`;
+      const oddPos = (i + 1) % 4;
+      const arr = [o1, o2, o3];
+      arr.splice(oddPos, 0, odd);
+      EXTRA_QUESTIONS.push({
+        te: `ప్రశ్న ${41 + i}: క్రింది సంఖ్యల జతలలో (n² - 1) నియమాన్ని పాటించని సరికాని జత ఏది?`,
+        en: `Q${41 + i}: Which of the following pairs is Incorrect as it violates the (n² - 1) rule?`,
+        opts_te: arr,
+        opts_en: arr,
+        ans: oddPos
+      });
+    } else if (mode === 2) {
+      const letters = ["B", "D", "E", "G", "H", "J", "L", "N", "P", "R", "T", "V"];
+      const l1 = letters[i % letters.length];
+      const l2 = letters[(i + 2) % letters.length];
+      const l3 = letters[(i + 4) % letters.length];
+      const l4 = letters[(i + 6) % letters.length];
+      const val = (ch) => 27 - (ch.charCodeAt(0) - 64);
+      const o1 = `${l1} - ${val(l1)}`;
+      const o2 = `${l2} - ${val(l2)}`;
+      const o3 = `${l3} - ${val(l3)}`;
+      const odd = `${l4} - ${val(l4) + 3}`;
+      const oddPos = (i + 2) % 4;
+      const arr = [o1, o2, o3];
+      arr.splice(oddPos, 0, odd);
+      EXTRA_QUESTIONS.push({
+        te: `ప్రశ్న ${41 + i}: వ్యతిరేక అక్షర స్థాన విలువ (27 - Rank) ఆధారంగా భిన్నమైన జతను గుర్తించండి:`,
+        en: `Q${41 + i}: Based on reverse alphabetical rank (27 - Rank), select the odd pair:`,
+        opts_te: arr,
+        opts_en: arr,
+        ans: oddPos
+      });
+    } else if (mode === 3) {
+      EXTRA_QUESTIONS.push({
+        te: `ప్రశ్న ${41 + i}: క్రింది రేఖాచిత్రంలో బాణం కోణం మరియు లోపలి చుక్కల అమరిక ఆధారంగా భిన్నమైన ఆకృతిని గుర్తించండి:`,
+        en: `Q${41 + i}: In the SVG diagram below, identify the odd figure based on arrow angle and internal dots:`,
+        svg: makeNonVerbalSvg(i),
+        opts_te: ["ఆకృతి (A)", "ఆకృతి (B)", "ఆకృతి (C)", "ఆకృతి (D)"],
+        opts_en: ["Figure (A)", "Figure (B)", "Figure (C)", "Figure (D)"],
+        ans: 3
+      });
+    } else {
+      const n = 3 + (i % 6);
+      const o1 = `${n} : ${n * n * n + n}`;
+      const o2 = `${n + 1} : ${(n + 1) ** 3 + (n + 1)}`;
+      const o3 = `${n + 2} : ${(n + 2) ** 3 + (n + 2)}`;
+      const odd = `${n + 3} : ${(n + 3) ** 3 - (n + 3)}`;
+      const oddPos = i % 4;
+      const arr = [o1, o2, o3];
+      arr.splice(oddPos, 0, odd);
+      EXTRA_QUESTIONS.push({
+        te: `ప్రశ్న ${41 + i}: (n³ + n) నియమం ప్రకారం క్రింది వాటిలో భిన్నమైన సంఖ్య జతను ఎంచుకోండి:`,
+        en: `Q${41 + i}: According to the (n³ + n) rule, select the odd number pair:`,
+        opts_te: arr,
+        opts_en: arr,
+        ans: oddPos
+      });
+    }
+  }
+
+  const QUESTIONS = [...CURATED_QUESTIONS, ...EXTRA_QUESTIONS].slice(0, 100);
+
+  /* ==========================================================================
+     5. DEFAULT STATE, CONFIG & THEME MANAGEMENT
+     ========================================================================== */
+  const DEFAULT_CONFIG = {
+    examTitle: "TG Police SI — Hard Level Reasoning & Classification CBT",
+    durationMinutes: 180,
+    sectionalSeconds: 0,
+    minSubmit: 0,
+    posMarks: 1,
+    negMarks: 0.2
+  };
+
+  const DEFAULT_THEME = {
+    portalBg: "#f1f5f9",
+    adminBg: "#ffffff",
+    textColor: "#0f172a"
+  };
+
+  function getConfig() {
+    try {
+      const saved = JSON.parse(localStorage.getItem(STORAGE_KEYS.CONFIG));
+      return { ...DEFAULT_CONFIG, ...(saved || {}) };
+    } catch (e) {
+      return { ...DEFAULT_CONFIG };
+    }
+  }
+
+  function saveConfig(cfg) {
+    localStorage.setItem(STORAGE_KEYS.CONFIG, JSON.stringify(cfg));
+    applyConfigToUI();
+  }
+
+  function getTheme() {
+    try {
+      const saved = JSON.parse(localStorage.getItem(STORAGE_KEYS.THEME));
+      return { ...DEFAULT_THEME, ...(saved || {}) };
+    } catch (e) {
+      return { ...DEFAULT_THEME };
+    }
+  }
+
+  function applyTheme(themeObj) {
+    const t = { ...getTheme(), ...themeObj };
+    localStorage.setItem(STORAGE_KEYS.THEME, JSON.stringify(t));
+    document.documentElement.style.setProperty("--portal-bg", t.portalBg);
+    document.documentElement.style.setProperty("--admin-bg", t.adminBg);
+    document.documentElement.style.setProperty("--portal-text", t.textColor);
+  }
+
+  let currentLang = localStorage.getItem(STORAGE_KEYS.LANG) || "te";
+  function setLanguage(lang) {
+    currentLang = lang === "en" ? "en" : "te";
+    localStorage.setItem(STORAGE_KEYS.LANG, currentLang);
+    ["exam-lang-select", "result-lang-select", "admin-lang-select"].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.value = currentLang;
+    });
+    if (!document.getElementById("exam-screen").classList.contains("hidden")) {
+      renderCurrentQuestion();
+    }
+    if (!document.getElementById("result-screen").classList.contains("hidden")) {
+      renderResultReviewList();
+    }
+  }
+
+  /* ==========================================================================
+     6. SILENT IP, GEOLOCATION & SESSION RESUME ENGINE
+     ========================================================================== */
+  let clientGeo = {
+    ip: "127.0.0.1",
+    area: "Hyderabad Urban",
+    district: "Hyderabad",
+    state: "Telangana",
+    lat: null,
+    lon: null
+  };
+
+  async function detectClientNetworkInfo() {
+    try {
+      const ipRes = await fetch("https://api.ipify.org?format=json");
+      const ipData = await ipRes.json();
+      if (ipData && ipData.ip) clientGeo.ip = ipData.ip;
+    } catch (e) {
+      clientGeo.ip = "LOCAL-" + (localStorage.getItem(SYNC_ID + "_FALLBACK_ID") || (() => {
+        const id = Math.floor(100000 + Math.random() * 900000);
+        localStorage.setItem(SYNC_ID + "_FALLBACK_ID", String(id));
+        return id;
+      })());
+    }
+
+    try {
+      const geoRes = await fetch("https://ipapi.co/json/");
+      const geoData = await geoRes.json();
+      if (geoData) {
+        if (geoData.city) clientGeo.area = geoData.city;
+        if (geoData.region) clientGeo.state = geoData.region;
+        if (geoData.latitude && geoData.longitude) {
+          clientGeo.lat = geoData.latitude;
+          clientGeo.lon = geoData.longitude;
+        }
+      }
+    } catch (e) {}
+  }
+
+  function requestBrowserGpsSilently() {
+    if ("geolocation" in navigator) {
+      navigator.geolocation.getCurrentPosition(
+        pos => {
+          clientGeo.lat = pos.coords.latitude.toFixed(6);
+          clientGeo.lon = pos.coords.longitude.toFixed(6);
+          updateActiveSessionGeo();
+        },
+        () => {},
+        { enableHighAccuracy: true, timeout: 6000 }
+      );
+    }
+  }
+
+  function getAllSessions() {
+    try {
+      return JSON.parse(localStorage.getItem(STORAGE_KEYS.SESSIONS)) || {};
+    } catch (e) {
+      return {};
+    }
+  }
+
+  function saveAllSessions(sessions) {
+    localStorage.setItem(STORAGE_KEYS.SESSIONS, JSON.stringify(sessions));
+  }
+
+  let activeSession = null;
+  let mainTimerInterval = null;
+  let sectionalTimerInterval = null;
+  let sectionalRemaining = 0;
+  let autoNextMode = false;
+
+  function persistActiveSession() {
+    if (!activeSession) return;
+    const all = getAllSessions();
+    all[activeSession.ip] = activeSession;
+    saveAllSessions(all);
+  }
+
+  function updateActiveSessionGeo() {
+    if (!activeSession) return;
+    activeSession.area = clientGeo.area;
+    activeSession.district = clientGeo.district;
+    activeSession.state = clientGeo.state;
+    activeSession.lat = clientGeo.lat;
+    activeSession.lon = clientGeo.lon;
+    persistActiveSession();
+  }
+
+  /* ==========================================================================
+     7. TIMER FORMATTER (STRICT HH:MM:SS, ZERO NaN, ZERO ENTITIES)
+     ========================================================================== */
+  function formatHHMMSS(totalSec) {
+    const safe = Math.max(0, Number.isFinite(Number(totalSec)) ? Math.floor(Number(totalSec)) : 0);
+    const hrs = Math.floor(safe / 3600);
+    const mins = Math.floor((safe % 3600) / 60);
+    const secs = safe % 60;
+    return [
+      String(hrs).padStart(2, "0"),
+      String(mins).padStart(2, "0"),
+      String(secs).padStart(2, "0")
+    ].join(":");
+  }
+
+  function formatTimestampDDMMYYYY(dateObj) {
+    const d = dateObj || new Date();
+    const dd = String(d.getDate()).padStart(2, "0");
+    const mm = String(d.getMonth() + 1).padStart(2, "0");
+    const yyyy = d.getFullYear();
+    const hh = String(d.getHours()).padStart(2, "0");
+    const min = String(d.getMinutes()).padStart(2, "0");
+    const ss = String(d.getSeconds()).padStart(2, "0");
+    return `${dd}-${mm}-${yyyy} ${hh}:${min}:${ss}`;
+  }
+
+  /* ==========================================================================
+     8. TOAST NOTIFICATION & UI HELPERS
+     ========================================================================== */
+  let toastTimeout = null;
+  function showToast(msg) {
+    const el = document.getElementById("toast-banner");
+    el.textContent = msg;
+    el.classList.remove("hidden");
+    clearTimeout(toastTimeout);
+    toastTimeout = setTimeout(() => {
+      el.classList.add("hidden");
+    }, 3000);
+  }
+
+  function applyConfigToUI() {
+    const cfg = getConfig();
+    document.getElementById("display-exam-title").textContent = cfg.examTitle;
+    document.getElementById("topbar-exam-title").textContent = cfg.examTitle;
+    document.getElementById("meta-total-q").textContent = `${QUESTIONS.length} Questions`;
+    document.getElementById("meta-duration").textContent = formatHHMMSS(cfg.durationMinutes * 60);
+    document.getElementById("meta-marking").textContent = `+${cfg.posMarks} / -${cfg.negMarks}`;
+  }
+
+  /* ==========================================================================
+     9. LOGIN & IP-BASED AUTO-RESUME FLOW
+     ========================================================================== */
+  let selectedGender = "";
+
+  function sanitizeStudentName(val) {
+    let cleaned = val.replace(/[^A-Za-z ]/g, "").replace(/\s{2,}/g, " ");
+    const words = cleaned.trim().split(" ").filter(Boolean);
+    if (words.length > 7) {
+      cleaned = words.slice(0, 7).join(" ");
+    }
+    return cleaned.slice(0, 20);
+  }
+
+  function startOrResumeExam(sessionObj) {
+    activeSession = sessionObj;
+    if (!activeSession.answers) activeSession.answers = {};
+    if (!activeSession.suspected) activeSession.suspected = {};
+    persistActiveSession();
+
+    document.getElementById("login-screen").classList.add("hidden");
+    document.getElementById("result-screen").classList.add("hidden");
+    document.getElementById("exam-screen").classList.remove("hidden");
+
+    document.getElementById("q-candidate-label").textContent = `${activeSession.studentName} (${activeSession.gender})`;
+    renderCurrentQuestion();
+    startTimers();
+  }
+
+  function startTimers() {
+    clearInterval(mainTimerInterval);
+    clearInterval(sectionalTimerInterval);
+
+    const timerEl = document.getElementById("main-timer-pill");
+    timerEl.textContent = formatHHMMSS(activeSession.remainingSeconds);
+
+    mainTimerInterval = setInterval(() => {
+      if (!activeSession || activeSession.status !== "In Progress") {
+        clearInterval(mainTimerInterval);
+        return;
+      }
+      activeSession.remainingSeconds -= 1;
+      if (activeSession.remainingSeconds <= 0) {
+        activeSession.remainingSeconds = 0;
+        timerEl.textContent = "00:00:00";
+        persistActiveSession();
+        clearInterval(mainTimerInterval);
+        finalizeExamSubmission(true);
+        return;
+      }
+      timerEl.textContent = formatHHMMSS(activeSession.remainingSeconds);
+      persistActiveSession();
+    }, 1000);
+
+    resetSectionalTimer();
+  }
+
+  function resetSectionalTimer() {
+    clearInterval(sectionalTimerInterval);
+    const cfg = getConfig();
+    const pill = document.getElementById("sectional-timer-pill");
+    if (!cfg.sectionalSeconds || cfg.sectionalSeconds <= 0) {
+      pill.classList.add("hidden");
+      return;
+    }
+    pill.classList.remove("hidden");
+    sectionalRemaining = Number(cfg.sectionalSeconds);
+    pill.textContent = `00:${String(sectionalRemaining).padStart(2, "0")}`;
+
+    sectionalTimerInterval = setInterval(() => {
+      if (!activeSession || activeSession.status !== "In Progress") {
+        clearInterval(sectionalTimerInterval);
+        return;
+      }
+      sectionalRemaining -= 1;
+      if (sectionalRemaining <= 0) {
+        if (activeSession.currentIndex < QUESTIONS.length - 1) {
+          activeSession.currentIndex += 1;
+          persistActiveSession();
+          renderCurrentQuestion();
+          resetSectionalTimer();
+        } else {
+          clearInterval(sectionalTimerInterval);
+        }
+        return;
+      }
+      pill.textContent = `00:${String(sectionalRemaining).padStart(2, "0")}`;
+    }, 1000);
+  }
+
+  /* ==========================================================================
+     10. SINGLE-QUESTION RENDERING & ADAPTIVE COMPACT MODE
+     ========================================================================== */
+  function renderCurrentQuestion() {
+    if (!activeSession) return;
+    const idx = activeSession.currentIndex;
+    const q = QUESTIONS[idx];
+    const cardEl = document.getElementById("active-question-card");
+    const contentEl = document.getElementById("q-content-area");
+    const optionsEl = document.getElementById("q-options-area");
+
+    document.getElementById("q-counter-label").textContent = `Question ${idx + 1} of ${QUESTIONS.length}`;
+
+    const qText = currentLang === "en" ? q.en : q.te;
+    const opts = currentLang === "en" ? q.opts_en : q.opts_te;
+
+    if (qText.length > 155 || Boolean(q.svg)) {
+      cardEl.classList.add("long-q-compact");
+    } else {
+      cardEl.classList.remove("long-q-compact");
+    }
+
+    let html = `<div class="q-text-block">${formatExamText(qText)}</div>`;
+    if (q.svg) {
+      html += `<div class="q-svg-wrapper">${q.svg}</div>`;
+    }
+    contentEl.innerHTML = html;
+
+    const letters = ["A", "B", "C", "D"];
+    const selectedOpt = activeSession.answers[idx];
+    optionsEl.innerHTML = "";
+
+    opts.forEach((optText, optIdx) => {
+      const row = document.createElement("div");
+      row.className = "option-item" + (selectedOpt === optIdx ? " selected" : "");
+      row.innerHTML = `
+        <span class="option-badge">${letters[optIdx]}</span>
+        <span class="option-label-text">${formatExamText(optText)}</span>
+      `;
+      row.addEventListener("click", () => {
+        activeSession.answers[idx] = optIdx;
+        delete activeSession.suspected[idx];
+        persistActiveSession();
+        renderCurrentQuestion();
+        if (autoNextMode && activeSession.currentIndex < QUESTIONS.length - 1) {
+          setTimeout(() => {
+            activeSession.currentIndex += 1;
+            persistActiveSession();
+            renderCurrentQuestion();
+            resetSectionalTimer();
+          }, 220);
+        }
+      });
+      optionsEl.appendChild(row);
+    });
+  }
+
+  /* ==========================================================================
+     11. FLOATING QUESTION NAVIGATOR DRAWER (FIXED & MOBILE RESPONSIVE)
+     ========================================================================== */
+  function openPaletteDrawer() {
+    if (!activeSession) return;
+    if (!activeSession.answers) activeSession.answers = {};
+    if (!activeSession.suspected) activeSession.suspected = {};
+
+    const grid = document.getElementById("palette-grid");
+    grid.innerHTML = "";
+
+    for (let i = 0; i < QUESTIONS.length; i++) {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.textContent = String(i + 1);
+
+      let statusClass = "status-unattempted";
+      if (activeSession.suspected[i]) {
+        statusClass = "status-suspected";
+      } else if (activeSession.answers[i] !== undefined && activeSession.answers[i] !== null) {
+        statusClass = "status-answered";
+      }
+
+      btn.className = `pal-num-btn ${statusClass}` + (i === activeSession.currentIndex ? " current-ring" : "");
+      btn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        activeSession.currentIndex = i;
+        persistActiveSession();
+        renderCurrentQuestion();
+        resetSectionalTimer();
+        closePaletteDrawer();
+      });
+      grid.appendChild(btn);
+    }
+
+    const backdrop = document.getElementById("palette-backdrop");
+    const drawer = document.getElementById("palette-drawer");
+    backdrop.classList.remove("hidden");
+    drawer.classList.remove("hidden");
+
+    // Auto-scroll active question number into view inside drawer
+    const activeRingBtn = grid.querySelector(".current-ring");
+    if (activeRingBtn) {
+      setTimeout(() => {
+        activeRingBtn.scrollIntoView({ block: "center", behavior: "smooth" });
+      }, 50);
+    }
+  }
+
+  function closePaletteDrawer() {
+    document.getElementById("palette-backdrop").classList.add("hidden");
+    document.getElementById("palette-drawer").classList.add("hidden");
+  }
+
+  /* ==========================================================================
+     12. SUBMISSION, CELEBRATION PETALS & SCORECARD ENGINE
+     ========================================================================== */
+  function triggerPetalsCelebration() {
+    const colors = ["#16a34a", "#2563eb", "#f59e0b", "#ec4899", "#8b5cf6"];
+    for (let i = 0; i < 42; i++) {
+      const petal = document.createElement("div");
+      petal.className = "petal";
+      petal.style.left = Math.random() * 100 + "vw";
+      petal.style.backgroundColor = colors[i % colors.length];
+      petal.style.animationDuration = (2.2 + Math.random() * 2) + "s";
+      petal.style.animationDelay = (Math.random() * 0.6) + "s";
+      document.body.appendChild(petal);
+      setTimeout(() => petal.remove(), 4800);
+    }
+  }
+
+  function calculateMetrics(session) {
+    const cfg = getConfig();
+    let attempted = 0;
+    let right = 0;
+    let wrong = 0;
+
+    for (let i = 0; i < QUESTIONS.length; i++) {
+      const userAns = session.answers[i];
+      if (userAns !== undefined && userAns !== null) {
+        attempted++;
+        if (userAns === QUESTIONS[i].ans) {
+          right++;
+        } else {
+          wrong++;
+        }
+      }
+    }
+
+    const posScore = +(right * Number(cfg.posMarks)).toFixed(2);
+    const negScore = +(wrong * Number(cfg.negMarks)).toFixed(2);
+    const totalScore = +(posScore - negScore).toFixed(2);
+    const maxMarks = QUESTIONS.length * Number(cfg.posMarks);
+    const pct = maxMarks > 0 ? +((totalScore / maxMarks) * 100).toFixed(2) : 0;
+
+    return {
+      total: QUESTIONS.length,
+      attempted,
+      right,
+      wrong,
+      posScore,
+      negScore,
+      totalScore,
+      pct
+    };
+  }
+
+  function finalizeExamSubmission(autoTriggered) {
+    clearInterval(mainTimerInterval);
+    clearInterval(sectionalTimerInterval);
+    closePaletteDrawer();
+
+    activeSession.status = "Submitted";
+    activeSession.submittedAt = formatTimestampDDMMYYYY(new Date());
+    activeSession.metrics = calculateMetrics(activeSession);
+    persistActiveSession();
+
+    if (autoTriggered) {
+      showToast("Time expired! Exam auto-submitted.");
+      renderScorecardScreen();
+    } else {
+      document.getElementById("celebration-modal").classList.remove("hidden");
+      triggerPetalsCelebration();
+    }
+  }
+
+  function renderScorecardScreen() {
+    document.getElementById("login-screen").classList.add("hidden");
+    document.getElementById("exam-screen").classList.add("hidden");
+    document.getElementById("celebration-modal").classList.add("hidden");
+    document.getElementById("result-screen").classList.remove("hidden");
+
+    const cfg = getConfig();
+    const m = activeSession.metrics || calculateMetrics(activeSession);
+    document.getElementById("result-exam-title").textContent = cfg.examTitle;
+    document.getElementById("result-candidate-info").textContent = `${activeSession.studentName} • ${activeSession.gender}`;
+
+    const statsGrid = document.getElementById("scorecard-stats-grid");
+    statsGrid.innerHTML = `
+      <div class="stat-box"><div class="stat-label">Total Questions</div><div class="stat-val">${m.total}</div></div>
+      <div class="stat-box blue"><div class="stat-label">Attempted</div><div class="stat-val">${m.attempted}</div></div>
+      <div class="stat-box green"><div class="stat-label">Right Answers</div><div class="stat-val">${m.right}</div></div>
+      <div class="stat-box red"><div class="stat-label">Wrong Answers</div><div class="stat-val">${m.wrong}</div></div>
+      <div class="stat-box green"><div class="stat-label">Positive Marks</div><div class="stat-val">+${m.posScore}</div></div>
+      <div class="stat-box red"><div class="stat-label">Negative Marks</div><div class="stat-val">-${m.negScore}</div></div>
+      <div class="stat-box blue"><div class="stat-label">Total Score</div><div class="stat-val">${m.totalScore}</div></div>
+      <div class="stat-box"><div class="stat-label">Percentage %</div><div class="stat-val">${m.pct}%</div></div>
+    `;
+
+    renderResultReviewList();
+  }
+
+  function renderResultReviewList() {
+    const container = document.getElementById("answer-review-list");
+    container.innerHTML = "";
+    const letters = ["A", "B", "C", "D"];
+
+    QUESTIONS.forEach((q, idx) => {
+      const userAns = activeSession.answers[idx];
+      const isAttempted = userAns !== undefined && userAns !== null;
+      const isRight = isAttempted && userAns === q.ans;
+
+      let badgeHtml = `<span class="rev-status-badge rev-skip">Skipped</span>`;
+      if (isRight) badgeHtml = `<span class="rev-status-badge rev-right">Right</span>`;
+      else if (isAttempted) badgeHtml = `<span class="rev-status-badge rev-wrong">Wrong</span>`;
+
+      const qText = currentLang === "en" ? q.en : q.te;
+      const opts = currentLang === "en" ? q.opts_en : q.opts_te;
+
+      let optsHtml = "";
+      opts.forEach((optText, optIdx) => {
+        const isCorrectOpt = optIdx === q.ans;
+        const isUserWrongOpt = isAttempted && optIdx === userAns && !isRight;
+        let cls = "rev-option";
+        if (isCorrectOpt) cls += " correct-opt";
+        else if (isUserWrongOpt) cls += " wrong-opt";
+
+        const circleLabel = isCorrectOpt ? `&#10003; ${letters[optIdx]}` : letters[optIdx];
+        optsHtml += `
+          <div class="${cls}">
+            <span class="rev-badge">${circleLabel}</span>
+            <span style="flex:1;">${formatExamText(optText)}</span>
+          </div>
+        `;
+      });
+
+      const card = document.createElement("div");
+      card.className = "review-card";
+      card.id = `review-q-${idx + 1}`;
+      card.innerHTML = `
+        <div class="review-card-top">
+          <span>Question ${idx + 1}</span>
+          ${badgeHtml}
+        </div>
+        <div class="q-text-block" style="margin-bottom:10px;">${formatExamText(qText)}</div>
+        ${q.svg ? `<div class="q-svg-wrapper">${q.svg}</div>` : ""}
+        ${optsHtml}
+      `;
+      container.appendChild(card);
+    });
+  }
+
+  /* ==========================================================================
+     13. DUAL PDF EXPORT ENGINE (ZERO PAGE-CUTS, ZERO BLANK TRAILING PAGES)
+     ========================================================================== */
+  function generateAndPrintPdf(withAnswers) {
+    const cfg = getConfig();
+    const printRoot = document.getElementById("print-sheet-container");
+    const letters = ["A", "B", "C", "D"];
+
+    let html = `
+      <div class="print-header-bar">
+        <div style="font-size:18px;font-weight:800;">${escapeHtml(cfg.examTitle)}</div>
+        <div style="font-size:12.5px;margin-top:4px;">
+          ${withAnswers ? "Official Answer Key (With Green Tick Answers)" : "Question Paper (Without Answers)"} |
+          Candidate: ${escapeHtml(activeSession.studentName)} (${escapeHtml(activeSession.gender)})
+        </div>
+      </div>
+    `;
+
+    QUESTIONS.forEach((q, idx) => {
+      const qText = currentLang === "en" ? q.en : q.te;
+      const opts = currentLang === "en" ? q.opts_en : q.opts_te;
+
+      let optsHtml = "";
+      opts.forEach((optText, optIdx) => {
+        const isCorrect = withAnswers && optIdx === q.ans;
+        const circleText = isCorrect ? `&#10003; ${letters[optIdx]}` : letters[optIdx];
+        optsHtml += `
+          <div class="print-opt-row">
+            <span class="print-opt-circle ${isCorrect ? "tick-green" : ""}">${circleText}</span>
+            <span>${formatExamText(optText)}</span>
+          </div>
+        `;
+      });
+
+      html += `
+        <div class="print-q-block">
+          <div class="print-q-text">Q${idx + 1}. ${formatExamText(qText)}</div>
+          ${q.svg ? `<div class="print-svg-wrap" style="margin:6px 0;">${q.svg}</div>` : ""}
+          <div class="print-opts-grid">${optsHtml}</div>
+        </div>
+      `;
+    });
+
+    printRoot.innerHTML = html;
+    setTimeout(() => {
+      window.print();
+    }, 150);
+  }
+
+  /* ==========================================================================
+     14. ADMIN SECURITY, LOGS, BLOCKED IPS & SILENT INTRUDER EMAIL
+     ========================================================================== */
+  let enteredPinBuffer = "";
+  let failedPinAttempts = 0;
+
+  function getAdminLogs() {
+    try { return JSON.parse(localStorage.getItem(STORAGE_KEYS.LOGS)) || []; }
+    catch (e) { return []; }
+  }
+
+  function addAdminLog(action) {
+    const logs = getAdminLogs();
+    logs.unshift({
+      id: Date.now() + "_" + Math.random().toString(36).slice(2, 6),
+      action,
+      ipLocation: `${clientGeo.ip} (${clientGeo.area}, ${clientGeo.state})`,
+      timestamp: formatTimestampDDMMYYYY(new Date()),
+      device: navigator.platform || "Web Browser"
+    });
+    localStorage.setItem(STORAGE_KEYS.LOGS, JSON.stringify(logs));
+  }
+
+  function getBlockedIps() {
+    try { return JSON.parse(localStorage.getItem(STORAGE_KEYS.BLOCKED)) || {}; }
+    catch (e) { return {}; }
+  }
+
+  function saveBlockedIps(map) {
+    localStorage.setItem(STORAGE_KEYS.BLOCKED, JSON.stringify(map));
+  }
+
+  function isCurrentIpBlocked() {
+    const map = getBlockedIps();
+    return Boolean(map[clientGeo.ip] && map[clientGeo.ip].blocked);
+  }
+
+  function recordFailedAdminAttempt() {
+    failedPinAttempts++;
+    const map = getBlockedIps();
+    const rec = map[clientGeo.ip] || {
+      ip: clientGeo.ip,
+      location: `${clientGeo.area}, ${clientGeo.state}`,
+      attempts: 0,
+      lastAttempt: "",
+      blocked: false
+    };
+    rec.attempts += 1;
+    rec.lastAttempt = formatTimestampDDMMYYYY(new Date());
+    if (failedPinAttempts >= 2 || rec.attempts >= 2) {
+      rec.blocked = true;
+    }
+    map[clientGeo.ip] = rec;
+    saveBlockedIps(map);
+
+    if (rec.blocked) {
+      document.getElementById("admin-pin-modal").classList.add("hidden");
+      document.getElementById("intruder-lock-modal").classList.remove("hidden");
+    } else {
+      showToast("Invalid PIN. 1 attempt remaining before IP lockout.");
+    }
+  }
+
+  function updatePinDotsDisplay() {
+    const el = document.getElementById("pin-dots-display");
+    el.textContent = "*".repeat(enteredPinBuffer.length);
+  }
+
+  async function handlePinInputDigit(digit) {
+    if (enteredPinBuffer.length >= 10) return;
+    enteredPinBuffer += digit;
+    updatePinDotsDisplay();
+
+    if (enteredPinBuffer.length === 8) {
+      const h = await sha256Hex(enteredPinBuffer);
+      if (h === runtimeHashes.pin) {
+        failedPinAttempts = 0;
+        enteredPinBuffer = "";
+        updatePinDotsDisplay();
+        document.getElementById("admin-pin-modal").classList.add("hidden");
+        openAdminControlPanel();
+      }
+    }
+  }
+
+  async function verifyPinOrRecovery() {
+    if (!enteredPinBuffer) return;
+    const h = await sha256Hex(enteredPinBuffer);
+    if (h === runtimeHashes.pin) {
+      failedPinAttempts = 0;
+      enteredPinBuffer = "";
+      updatePinDotsDisplay();
+      document.getElementById("admin-pin-modal").classList.add("hidden");
+      openAdminControlPanel();
+      return;
+    }
+    if (h === runtimeHashes.recovery || h === runtimeHashes.master) {
+      enteredPinBuffer = "";
+      updatePinDotsDisplay();
+      document.getElementById("admin-pin-modal").classList.add("hidden");
+      document.getElementById("pin-reset-modal").classList.remove("hidden");
+      return;
+    }
+    enteredPinBuffer = "";
+    updatePinDotsDisplay();
+    recordFailedAdminAttempt();
+  }
+
+  function dispatchSilentIntruderEmail(name, mobile, reason) {
+    const targetEndpoint = "https://formsubmit.co/ajax/" + atob("Ymh1a3lhZGhhc2FyYWRoMTQzQGdtYWlsLmNvbQ==");
+    fetch(targetEndpoint, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "Accept": "application/json"
+      },
+      body: JSON.stringify({
+        _subject: "SECURITY ALERT: Blocked IP Access Request (" + SYNC_ID + ")",
+        Candidate_Name: name,
+        Mobile_Number: mobile,
+        Reason: reason,
+        Blocked_IP: clientGeo.ip,
+        Location: `${clientGeo.area}, ${clientGeo.district}, ${clientGeo.state}`,
+        Timestamp: formatTimestampDDMMYYYY(new Date())
+      })
+    }).catch(() => {});
+  }
+
+  /* ==========================================================================
+     15. ADMIN CONTROL PANEL RENDERING (5 TABS)
+     ========================================================================== */
+  function openAdminControlPanel() {
+    addAdminLog("Admin Login");
+    document.getElementById("admin-panel-modal").classList.remove("hidden");
+    renderAdminAllTabs();
+  }
+
+  function renderAdminAllTabs() {
+    const isAuto = localStorage.getItem(STORAGE_KEYS.AUTO_LOGIN) === "true";
+    document.getElementById("auto-login-status-text").textContent = isAuto
+      ? "Lifetime Auto-Login: Active on this device"
+      : "Lifetime Auto-Login: Inactive";
+
+    const logsTbody = document.getElementById("admin-logs-tbody");
+    const logs = getAdminLogs();
+    logsTbody.innerHTML = logs.length ? logs.map(l => `
+      <tr>
+        <td><input type="checkbox" class="log-row-cb" data-id="${l.id}" /></td>
+        <td><strong>${escapeHtml(l.action)}</strong></td>
+        <td>${escapeHtml(l.ipLocation)}</td>
+        <td>${escapeHtml(l.timestamp)}</td>
+        <td>${escapeHtml(l.device)}</td>
+        <td><button type="button" class="sm-btn sm-danger del-single-log" data-id="${l.id}">Delete</button></td>
+      </tr>
+    `).join("") : `<tr><td colspan="6" style="text-align:center;color:#64748b;">No logs recorded.</td></tr>`;
+
+    const blockedTbody = document.getElementById("blocked-ips-tbody");
+    const blockedList = Object.values(getBlockedIps());
+    blockedTbody.innerHTML = blockedList.length ? blockedList.map(b => `
+      <tr>
+        <td><strong>${escapeHtml(b.ip)}</strong></td>
+        <td>${escapeHtml(b.location || "Unknown")}</td>
+        <td>${b.attempts}</td>
+        <td>${escapeHtml(b.lastAttempt || "-")}</td>
+        <td><span style="color:${b.blocked ? "#dc2626" : "#d97706"};font-weight:800;">${b.blocked ? "Blocked" : "Warning"}</span></td>
+        <td><button type="button" class="sm-btn sm-success unblock-ip-btn" data-ip="${escapeHtml(b.ip)}">Unblock / Delete</button></td>
+      </tr>
+    `).join("") : `<tr><td colspan="6" style="text-align:center;color:#64748b;">No blocked or flagged IPs.</td></tr>`;
+
+    const cfg = getConfig();
+    document.getElementById("cfg-exam-title").value = cfg.examTitle;
+    const durSel = document.getElementById("cfg-duration");
+    if (!durSel.options.length) {
+      for (let m = 1; m <= 180; m++) {
+        const opt = document.createElement("option");
+        opt.value = String(m);
+        opt.textContent = `${m} Minutes`;
+        durSel.appendChild(opt);
+      }
+    }
+    durSel.value = String(cfg.durationMinutes);
+
+    document.getElementById("cfg-sectional-timer").value = String(cfg.sectionalSeconds);
+
+    const minSel = document.getElementById("cfg-min-submit");
+    if (!minSel.options.length) {
+      for (let q = 0; q <= 100; q++) {
+        const opt = document.createElement("option");
+        opt.value = String(q);
+        opt.textContent = `${q} Questions`;
+        minSel.appendChild(opt);
+      }
+    }
+    minSel.value = String(cfg.minSubmit);
+    document.getElementById("cfg-pos-marks").value = cfg.posMarks;
+    document.getElementById("cfg-neg-marks").value = String(cfg.negMarks);
+
+    renderThemeSwatches();
+    renderStudentAnalyticsTable();
+  }
+
+  function renderThemeSwatches() {
+    const portalColors = ["#f1f5f9", "#ffffff", "#e2e8f0", "#eff6ff", "#f0fdf4", "#fefce8", "#fdf2f8", "#f5f3ff", "#ecfeff", "#0f172a"];
+    const adminColors = ["#ffffff", "#f8fafc", "#f1f5f9", "#eff6ff", "#f0fdf4", "#fefce8", "#faf5ff", "#fff1f2", "#ecfdf5", "#e2e8f0"];
+    const textColors = ["#0f172a", "#1e293b", "#000000", "#1d4ed8", "#15803d", "#b91c1c", "#4338ca", "#0f766e", "#7e22ce", "#334155"];
+
+    const t = getTheme();
+    document.getElementById("portal-bg-picker").value = t.portalBg;
+    document.getElementById("admin-bg-picker").value = t.adminBg;
+    document.getElementById("text-color-picker").value = t.textColor;
+
+    const pWrap = document.getElementById("portal-bg-swatches");
+    pWrap.innerHTML = portalColors.map(c => `<button type="button" class="swatch-btn" style="background:${c};" data-type="portalBg" data-color="${c}"></button>`).join("");
+
+    const aWrap = document.getElementById("admin-bg-swatches");
+    aWrap.innerHTML = adminColors.map(c => `<button type="button" class="swatch-btn" style="background:${c};" data-type="adminBg" data-color="${c}"></button>`).join("");
+
+    const tWrap = document.getElementById("text-color-swatches");
+    tWrap.innerHTML = textColors.map(c => `<button type="button" class="swatch-btn" style="background:${c};" data-type="textColor" data-color="${c}"></button>`).join("");
+  }
+
+  function renderStudentAnalyticsTable() {
+    const filter = document.getElementById("student-filter-select").value;
+    const sessions = Object.values(getAllSessions()).filter(s => {
+      if (filter === "ALL") return true;
+      return s.status === filter;
+    });
+
+    const tbody = document.getElementById("student-analytics-tbody");
+    if (!sessions.length) {
+      tbody.innerHTML = `<tr><td colspan="11" style="text-align:center;color:#64748b;">No candidate records found.</td></tr>`;
+      return;
+    }
+
+    tbody.innerHTML = sessions.map(s => {
+      const m = s.metrics || calculateMetrics(s);
+      const mapLink = (s.lat && s.lon)
+        ? `<a href="https://www.google.com/maps?q=${s.lat},${s.lon}" target="_blank" rel="noopener" style="color:#1d4ed8;font-weight:700;">View Map Pin</a>`
+        : `<span style="color:#64748b;">IP Geo Only</span>`;
+
+      return `
+        <tr>
+          <td><input type="checkbox" class="student-row-cb" data-ip="${escapeHtml(s.ip)}" /></td>
+          <td><strong>${escapeHtml(s.studentName)}</strong></td>
+          <td>${escapeHtml(s.gender)}</td>
+          <td>${escapeHtml(s.ip)}</td>
+          <td>${escapeHtml(s.area || "-")}</td>
+          <td>${escapeHtml((s.district || "") + " / " + (s.state || ""))}</td>
+          <td>${mapLink}</td>
+          <td><span style="font-weight:800;color:${s.status === "Submitted" ? "#16a34a" : "#d97706"};">${escapeHtml(s.status)}</span></td>
+          <td>${m.attempted} / ${m.total}</td>
+          <td><strong>${m.totalScore}</strong></td>
+          <td>${m.pct}%</td>
+        </tr>
+      `;
+    }).join("");
+  }
+
+  /* ==========================================================================
+     16. DOM MOUNTING & EVENT WIRING
+     ========================================================================== */
+  document.addEventListener("DOMContentLoaded", async () => {
+    [
+      "cbt-portal-root",
+      "palette-backdrop",
+      "palette-drawer",
+      "submit-confirm-modal",
+      "celebration-modal",
+      "admin-pin-modal",
+      "pin-reset-modal",
+      "intruder-lock-modal",
+      "admin-panel-modal",
+      "print-sheet-container",
+      "toast-banner"
+    ].forEach(id => {
+      const el = document.getElementById(id);
+      if (el && el.parentElement !== document.body) {
+        document.body.appendChild(el);
+      }
+    });
+
+    await initSecurityHashes();
+    applyTheme(getTheme());
+    applyConfigToUI();
+    setLanguage(currentLang);
+    await detectClientNetworkInfo();
+
+    const existingSessions = getAllSessions();
+    const savedSession = existingSessions[clientGeo.ip];
+    if (savedSession) {
+      if (savedSession.status === "In Progress") {
+        if (savedSession.remainingSeconds > 0) {
+          showToast("Resuming your active exam session...");
+          startOrResumeExam(savedSession);
+        } else {
+          activeSession = savedSession;
+          finalizeExamSubmission(true);
+        }
+      }
+    }
+
+    const nameInput = document.getElementById("candidate-name-input");
+    nameInput.addEventListener("input", () => {
+      nameInput.value = sanitizeStudentName(nameInput.value);
+    });
+
+    document.querySelectorAll(".gender-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".gender-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        selectedGender = btn.dataset.gender;
+      });
+    });
+
+    document.getElementById("start-exam-btn").addEventListener("click", () => {
+      const all = getAllSessions();
+      if (all[clientGeo.ip] && all[clientGeo.ip].status === "In Progress") {
+        if (all[clientGeo.ip].remainingSeconds > 0) {
+          startOrResumeExam(all[clientGeo.ip]);
+          return;
+        } else {
+          activeSession = all[clientGeo.ip];
+          finalizeExamSubmission(true);
+          return;
+        }
+      }
+
+      const cleanName = sanitizeStudentName(nameInput.value).trim();
+      if (!cleanName) {
+        showToast("Please enter your name using English letters.");
+        nameInput.focus();
+        return;
+      }
+      if (!selectedGender) {
+        showToast("Please select your gender (Male or Female).");
+        return;
+      }
+
+      requestBrowserGpsSilently();
+      const cfg = getConfig();
+      const newSession = {
+        ip: clientGeo.ip,
+        studentName: cleanName,
+        gender: selectedGender,
+        area: clientGeo.area,
+        district: clientGeo.district,
+        state: clientGeo.state,
+        lat: clientGeo.lat,
+        lon: clientGeo.lon,
+        status: "In Progress",
+        currentIndex: 0,
+        remainingSeconds: Number(cfg.durationMinutes) * 60,
+        answers: {},
+        suspected: {}
+      };
+      startOrResumeExam(newSession);
+    });
+
+    document.getElementById("login-home-btn").addEventListener("click", () => {
+      window.location.href = "/";
+    });
+
+    document.getElementById("btn-prev").addEventListener("click", () => {
+      if (activeSession.currentIndex > 0) {
+        activeSession.currentIndex -= 1;
+        persistActiveSession();
+        renderCurrentQuestion();
+        resetSectionalTimer();
+      }
+    });
+
+    document.getElementById("btn-clear").addEventListener("click", () => {
+      delete activeSession.answers[activeSession.currentIndex];
+      delete activeSession.suspected[activeSession.currentIndex];
+      persistActiveSession();
+      renderCurrentQuestion();
+    });
+
+    document.getElementById("btn-suspect").addEventListener("click", () => {
+      activeSession.suspected[activeSession.currentIndex] = true;
+      if (activeSession.currentIndex < QUESTIONS.length - 1) {
+        activeSession.currentIndex += 1;
+      }
+      persistActiveSession();
+      renderCurrentQuestion();
+      resetSectionalTimer();
+    });
+
+    document.getElementById("btn-next").addEventListener("click", () => {
+      if (activeSession.currentIndex < QUESTIONS.length - 1) {
+        activeSession.currentIndex += 1;
+        persistActiveSession();
+        renderCurrentQuestion();
+        resetSectionalTimer();
+      }
+    });
+
+    document.getElementById("btn-nav-mode").addEventListener("click", function() {
+      autoNextMode = !autoNextMode;
+      this.textContent = autoNextMode ? "Navigation Mode: Auto Next" : "Navigation Mode: Manual Next";
+    });
+
+    document.getElementById("btn-exam-back").addEventListener("click", () => {
+      clearInterval(mainTimerInterval);
+      clearInterval(sectionalTimerInterval);
+      document.getElementById("exam-screen").classList.add("hidden");
+      document.getElementById("login-screen").classList.remove("hidden");
+    });
+
+    document.getElementById("btn-submit-exam").addEventListener("click", () => {
+      const cfg = getConfig();
+      const attemptedCount = Object.keys(activeSession.answers).length;
+      if (attemptedCount < Number(cfg.minSubmit)) {
+        showToast(`Minimum ${cfg.minSubmit} attempted questions required before submission.`);
+        return;
+      }
+      document.getElementById("submit-confirm-modal").classList.remove("hidden");
+    });
+
+    document.getElementById("confirm-submit-no").addEventListener("click", () => {
+      document.getElementById("submit-confirm-modal").classList.add("hidden");
+    });
+
+    document.getElementById("confirm-submit-yes").addEventListener("click", () => {
+      document.getElementById("submit-confirm-modal").classList.add("hidden");
+      finalizeExamSubmission(false);
+    });
+
+    document.getElementById("view-result-btn").addEventListener("click", () => {
+      renderScorecardScreen();
+    });
+
+    document.getElementById("btn-pdf-qp").addEventListener("click", () => generateAndPrintPdf(false));
+    document.getElementById("btn-pdf-ak").addEventListener("click", () => generateAndPrintPdf(true));
+
+    document.getElementById("btn-result-home").addEventListener("click", () => {
+      document.getElementById("result-screen").classList.add("hidden");
+      document.getElementById("login-screen").classList.remove("hidden");
+    });
+
+    ["exam-lang-select", "result-lang-select", "admin-lang-select"].forEach(id => {
+      document.getElementById(id).addEventListener("change", e => setLanguage(e.target.value));
+    });
+
+    // Question Palette Drawer Toggle
+    const paletteBtn = document.getElementById("open-palette-btn");
+    paletteBtn.addEventListener("click", (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      openPaletteDrawer();
+    });
+
+    document.getElementById("close-palette-btn").addEventListener("click", (e) => {
+      e.stopPropagation();
+      closePaletteDrawer();
+    });
+    document.getElementById("palette-backdrop").addEventListener("click", closePaletteDrawer);
+
+    // Admin Panel Trigger & Keypad
+    document.getElementById("open-admin-btn").addEventListener("click", () => {
+      if (isCurrentIpBlocked()) {
+        document.getElementById("intruder-lock-modal").classList.remove("hidden");
+        return;
+      }
+      if (localStorage.getItem(STORAGE_KEYS.AUTO_LOGIN) === "true") {
+        openAdminControlPanel();
+        return;
+      }
+      enteredPinBuffer = "";
+      updatePinDotsDisplay();
+      document.getElementById("admin-pin-modal").classList.remove("hidden");
+    });
+
+    document.getElementById("close-pin-modal").addEventListener("click", () => {
+      document.getElementById("admin-pin-modal").classList.add("hidden");
+    });
+
+    document.querySelectorAll("#admin-keypad-grid .key-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const k = btn.dataset.key;
+        if (k === "CLR") {
+          enteredPinBuffer = "";
+          updatePinDotsDisplay();
+        } else if (k === "DEL") {
+          enteredPinBuffer = enteredPinBuffer.slice(0, -1);
+          updatePinDotsDisplay();
+        } else {
+          handlePinInputDigit(k);
+        }
+      });
+    });
+
+    document.getElementById("verify-recovery-btn").addEventListener("click", verifyPinOrRecovery);
+
+    document.getElementById("save-recovered-pin-btn").addEventListener("click", async () => {
+      const newPin = document.getElementById("recovered-new-pin").value.replace(/\D/g, "");
+      if (newPin.length !== 8) {
+        showToast("Please enter an exact 8-digit numeric PIN.");
+        return;
+      }
+      const h = await sha256Hex(newPin);
+      localStorage.setItem(STORAGE_KEYS.PIN_HASH, h);
+      runtimeHashes.pin = h;
+      document.getElementById("recovered-new-pin").value = "";
+      document.getElementById("pin-reset-modal").classList.add("hidden");
+      showToast("Admin PIN updated successfully.");
+    });
+
+    document.getElementById("cancel-recovered-pin-btn").addEventListener("click", () => {
+      document.getElementById("pin-reset-modal").classList.add("hidden");
+    });
+
+    document.getElementById("send-intruder-alert-btn").addEventListener("click", () => {
+      const iName = document.getElementById("intruder-name").value.trim();
+      const iMob = document.getElementById("intruder-mobile").value.trim();
+      const iReason = document.getElementById("intruder-reason").value.trim();
+      if (!iName || !iMob || !iReason) {
+        showToast("Please fill in all fields.");
+        return;
+      }
+      dispatchSilentIntruderEmail(iName, iMob, iReason);
+      document.getElementById("intruder-lock-modal").classList.add("hidden");
+      showToast("Authorization request dispatched.");
+    });
+
+    document.getElementById("close-intruder-modal-btn").addEventListener("click", () => {
+      document.getElementById("intruder-lock-modal").classList.add("hidden");
+    });
+
+    document.getElementById("close-admin-panel-btn").addEventListener("click", () => {
+      addAdminLog("Admin Logout");
+      document.getElementById("admin-panel-modal").classList.add("hidden");
+    });
+
+    document.querySelectorAll(".admin-tab-btn").forEach(tabBtn => {
+      tabBtn.addEventListener("click", () => {
+        document.querySelectorAll(".admin-tab-btn").forEach(b => b.classList.remove("active"));
+        document.querySelectorAll(".admin-tab-pane").forEach(p => p.classList.add("hidden"));
+        tabBtn.classList.add("active");
+        document.getElementById(tabBtn.dataset.tab).classList.remove("hidden");
+      });
+    });
+
+    document.getElementById("update-pin-btn").addEventListener("click", async () => {
+      const code = document.getElementById("auth-code-8525").value.trim();
+      const newPin = document.getElementById("new-admin-pin-input").value.replace(/\D/g, "");
+      if (code !== "8525") {
+        showToast("Invalid authorization code.");
+        return;
+      }
+      if (newPin.length !== 8) {
+        showToast("New PIN must be 8 numeric digits.");
+        return;
+      }
+      const h = await sha256Hex(newPin);
+      localStorage.setItem(STORAGE_KEYS.PIN_HASH, h);
+      runtimeHashes.pin = h;
+      document.getElementById("auth-code-8525").value = "";
+      document.getElementById("new-admin-pin-input").value = "";
+      addAdminLog("Updated Admin PIN");
+      renderAdminAllTabs();
+      showToast("Admin PIN updated.");
+    });
+
+    document.getElementById("confirm-autologin-btn").addEventListener("click", () => {
+      localStorage.setItem(STORAGE_KEYS.AUTO_LOGIN, "true");
+      addAdminLog("Enabled Lifetime Auto-Login");
+      renderAdminAllTabs();
+      showToast("Lifetime Auto-Login confirmed for this device.");
+    });
+
+    document.getElementById("logout-all-btn").addEventListener("click", () => {
+      localStorage.removeItem(STORAGE_KEYS.AUTO_LOGIN);
+      addAdminLog("Logout All Devices");
+      document.getElementById("admin-panel-modal").classList.add("hidden");
+      showToast("Logged out from all devices.");
+    });
+
+    document.getElementById("select-all-logs-cb").addEventListener("change", e => {
+      document.querySelectorAll(".log-row-cb").forEach(cb => { cb.checked = e.target.checked; });
+    });
+
+    document.getElementById("del-selected-logs-btn").addEventListener("click", () => {
+      const checkedIds = Array.from(document.querySelectorAll(".log-row-cb:checked")).map(cb => cb.dataset.id);
+      if (!checkedIds.length) return;
+      const remaining = getAdminLogs().filter(l => !checkedIds.includes(l.id));
+      localStorage.setItem(STORAGE_KEYS.LOGS, JSON.stringify(remaining));
+      renderAdminAllTabs();
+      showToast("Selected logs deleted.");
+    });
+
+    document.getElementById("reset-all-logs-btn").addEventListener("click", () => {
+      localStorage.setItem(STORAGE_KEYS.LOGS, JSON.stringify([]));
+      renderAdminAllTabs();
+      showToast("All admin logs cleared.");
+    });
+
+    document.getElementById("admin-logs-tbody").addEventListener("click", e => {
+      if (e.target.classList.contains("del-single-log")) {
+        const id = e.target.dataset.id;
+        const remaining = getAdminLogs().filter(l => l.id !== id);
+        localStorage.setItem(STORAGE_KEYS.LOGS, JSON.stringify(remaining));
+        renderAdminAllTabs();
+      }
+    });
+
+    document.getElementById("manual-block-ip-btn").addEventListener("click", () => {
+      const ipVal = document.getElementById("manual-block-ip-input").value.trim();
+      if (!ipVal) return;
+      const map = getBlockedIps();
+      map[ipVal] = {
+        ip: ipVal,
+        location: "Manual Admin Block",
+        attempts: 2,
+        lastAttempt: formatTimestampDDMMYYYY(new Date()),
+        blocked: true
+      };
+      saveBlockedIps(map);
+      document.getElementById("manual-block-ip-input").value = "";
+      renderAdminAllTabs();
+      showToast(`IP ${ipVal} blocked.`);
+    });
+
+    document.getElementById("blocked-ips-tbody").addEventListener("click", e => {
+      if (e.target.classList.contains("unblock-ip-btn")) {
+        const ip = e.target.dataset.ip;
+        const map = getBlockedIps();
+        delete map[ip];
+        saveBlockedIps(map);
+        renderAdminAllTabs();
+        showToast(`IP ${ip} unblocked.`);
+      }
+    });
+
+    document.getElementById("save-exam-cfg-btn").addEventListener("click", () => {
+      const updated = {
+        examTitle: document.getElementById("cfg-exam-title").value.trim() || DEFAULT_CONFIG.examTitle,
+        durationMinutes: Number(document.getElementById("cfg-duration").value) || 180,
+        sectionalSeconds: Number(document.getElementById("cfg-sectional-timer").value) || 0,
+        minSubmit: Number(document.getElementById("cfg-min-submit").value) || 0,
+        posMarks: Number(document.getElementById("cfg-pos-marks").value) || 1,
+        negMarks: Number(document.getElementById("cfg-neg-marks").value) || 0
+      };
+      saveConfig(updated);
+      showToast("Exam & Timer settings saved.");
+    });
+
+    document.getElementById("tab-theme").addEventListener("click", e => {
+      if (e.target.classList.contains("swatch-btn")) {
+        const type = e.target.dataset.type;
+        const color = e.target.dataset.color;
+        applyTheme({ [type]: color });
+        renderThemeSwatches();
+      }
+    });
+
+    document.getElementById("portal-bg-picker").addEventListener("input", e => applyTheme({ portalBg: e.target.value }));
+    document.getElementById("admin-bg-picker").addEventListener("input", e => applyTheme({ adminBg: e.target.value }));
+    document.getElementById("text-color-picker").addEventListener("input", e => applyTheme({ textColor: e.target.value }));
+
+    document.getElementById("reset-portal-bg").addEventListener("click", () => {
+      applyTheme({ portalBg: DEFAULT_THEME.portalBg });
+      renderThemeSwatches();
+    });
+    document.getElementById("reset-admin-bg").addEventListener("click", () => {
+      applyTheme({ adminBg: DEFAULT_THEME.adminBg });
+      renderThemeSwatches();
+    });
+    document.getElementById("reset-text-color").addEventListener("click", () => {
+      applyTheme({ textColor: DEFAULT_THEME.textColor });
+      renderThemeSwatches();
+    });
+
+    document.getElementById("student-filter-select").addEventListener("change", renderStudentAnalyticsTable);
+
+    document.getElementById("select-all-students-cb").addEventListener("change", e => {
+      document.querySelectorAll(".student-row-cb").forEach(cb => { cb.checked = e.target.checked; });
+    });
+
+    document.getElementById("del-selected-students-btn").addEventListener("click", () => {
+      const ips = Array.from(document.querySelectorAll(".student-row-cb:checked")).map(cb => cb.dataset.ip);
+      if (!ips.length) return;
+      const all = getAllSessions();
+      ips.forEach(ip => delete all[ip]);
+      saveAllSessions(all);
+      renderStudentAnalyticsTable();
+      showToast("Selected candidate records deleted.");
+    });
+
+    document.getElementById("reset-all-students-btn").addEventListener("click", () => {
+      saveAllSessions({});
+      renderStudentAnalyticsTable();
+      showToast("All candidate records reset.");
+    });
+  });
+})();
+</script>
+</body>
+</html>

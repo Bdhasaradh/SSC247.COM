@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="te">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>భారతదేశ సంస్థలు – ప్రస్తుత అధిపతులు (క్విజ్)</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+    body {
+      background: #f0f4f8;
+      color: #1e293b;
+      padding: 20px;
+      display: flex;
+      justify-content: center;
+    }
+    .quiz-container {
+      background: #ffffff;
+      max-width: 720px;
+      width: 100%;
+      border-radius: 12px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+      padding: 28px;
+    }
+    .header {
+      text-align: center;
+      border-bottom: 2px solid #e2e8f0;
+      padding-bottom: 16px;
+      margin-bottom: 24px;
+    }
+    .header h1 {
+      font-size: 1.5rem;
+      color: #0f172a;
+      margin-bottom: 6px;
+    }
+    .header p {
+      font-size: 0.95rem;
+      color: #64748b;
+    }
+    .progress-bar {
+      display: flex;
+      justify-content: space-between;
+      font-weight: 600;
+      margin-bottom: 16px;
+      color: #334155;
+      font-size: 0.95rem;
+    }
+    .question-text {
+      font-size: 1.15rem;
+      font-weight: 600;
+      margin-bottom: 18px;
+      line-height: 1.5;
+      color: #0f172a;
+    }
+    .options-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .option-btn {
+      width: 100%;
+      text-align: left;
+      padding: 14px 16px;
+      border: 2px solid #cbd5e1;
+      border-radius: 8px;
+      background: #f8fafc;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      color: #1e293b;
+    }
+    .option-btn:hover:not(:disabled) {
+      border-color: #3b82f6;
+      background: #eff6ff;
+    }
+    .option-btn.correct {
+      border-color: #16a34a;
+      background: #dcfce7;
+      color: #14532d;
+      font-weight: 600;
+    }
+    .option-btn.wrong {
+      border-color: #dc2626;
+      background: #fee2e2;
+      color: #7f1d1d;
+    }
+    .option-btn:disabled {
+      cursor: default;
+    }
+    .explanation-box {
+      display: none;
+      background: #fef9c3;
+      border-left: 4px solid #eab308;
+      padding: 12px 16px;
+      border-radius: 6px;
+      margin-bottom: 20px;
+      font-size: 0.95rem;
+      color: #713f12;
+      line-height: 1.5;
+    }
+    .controls {
+      display: flex;
+      justify-content: flex-end;
+    }
+    .btn-primary {
+      background: #2563eb;
+      color: #ffffff;
+      border: none;
+      padding: 12px 24px;
+      font-size: 1rem;
+      font-weight: 600;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+    .btn-primary:hover {
+      background: #1d4ed8;
+    }
+    .btn-primary:disabled {
+      background: #94a3b8;
+      cursor: not-allowed;
+    }
+    .result-screen {
+      display: none;
+      text-align: center;
+      padding: 20px 0;
+    }
+    .result-screen h2 {
+      font-size: 1.6rem;
+      margin-bottom: 12px;
+      color: #0f172a;
+    }
+    .score-circle {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      background: #2563eb;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.8rem;
+      font-weight: 700;
+      margin: 20px auto;
+    }
+    .result-screen p {
+      font-size: 1.05rem;
+      color: #475569;
+      margin-bottom: 24px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="quiz-container">
+    <div class="header">
+      <h1>భారతదేశ సంస్థలు – ప్రస్తుత అధిపతులు</h1>
+      <p>తెలంగాణ కానిస్టేబుల్ & పోటీ పరీక్షల ప్రాక్టీస్ క్విజ్ (10 ప్రశ్నలు)</p>
+    </div>
+
+    <div id="quiz-box">
+      <div class="progress-bar">
+        <span id="question-counter">ప్రశ్న 1 / 10</span>
+        <span id="score-tracker">స్కోరు: 0</span>
+      </div>
+
+      <div class="question-text" id="question-text"></div>
+      <ul class="options-list" id="options-list"></ul>
+      <div class="explanation-box" id="explanation-box"></div>
+
+      <div class="controls">
+        <button class="btn-primary" id="next-btn" disabled>తదుపరి ప్రశ్న</button>
+      </div>
+    </div>
+
+    <div class="result-screen" id="result-screen">
+      <h2>క్విజ్ పూర్తయింది!</h2>
+      <div class="score-circle" id="final-score">0/10</div>
+      <p id="result-message"></p>
+      <button class="btn-primary" id="restart-btn">మళ్లీ ప్రారంభించండి</button>
+    </div>
+  </div>
+
+  <script>
+    const quizData = [
+      {
+        question: "1. 26వ ప్రధాన ఎన్నికల కమిషనర్ (CEC) ఎవరు?",
+        options: [
+          "A) జ్ఞానేశ్ కుమార్",
+          "B) డా. అజయ్ కుమార్",
+          "C) కె. సంజయ్ మూర్తి",
+          "D) రాజ్ కుమార్ గోయల్"
+        ],
+        answer: 0,
+        explanation: "వివరణ: జ్ఞానేశ్ కుమార్ 19-02-2025న 26వ ప్రధాన ఎన్నికల కమిషనర్‌గా బాధ్యతలు చేపట్టారు (అధికరణ 324)."
+      },
+      {
+        question: "2. కేంద్ర ప్రజా సేవా సంఘం (UPSC) ప్రస్తుత అధ్యక్షుడు ఎవరు?",
+        options: [
+          "A) ఆర్. వెంకటరమణి",
+          "B) డా. అజయ్ కుమార్",
+          "C) కిశోర్ మక్వానా",
+          "D) ప్రవీణ్ సూద్"
+        ],
+        answer: 1,
+        explanation: "వివరణ: డా. అజయ్ కుమార్ 15-05-2025న UPSC అధ్యక్షుడిగా బాధ్యతలు స్వీకరించారు."
+      },
+      {
+        question: "3. కంస్ట్రోలర్ అండ్ ఆడిటర్ జనరల్ (CAG) ఆఫ్ ఇండియా ఎవరు?",
+        options: [
+          "A) సంజయ్ మల్హోత్రా",
+          "B) తుహిన్ కాంత్ పాండే",
+          "C) కె. సంజయ్ మూర్తి",
+          "D) అజయ్ సేఠ్"
+        ],
+        answer: 2,
+        explanation: "వివరణ: అధికరణ 148 ప్రకారం నియమితులైన ప్రస్తుత CAG కె. సంజయ్ మూర్తి (21-11-2024న బాధ్యతలు చేపట్టారు)."
+      },
+      {
+        question: "4. 16వ ఆర్థిక సంఘానికి అధ్యక్షుడు ఎవరు?",
+        options: [
+          "A) డా. అశోక్ కుమార్ లాహిరి",
+          "B) అనురాగ్ జైన్",
+          "C) నరేంద్ర మోదీ",
+          "D) డా. అరవింద్ పనగరియా"
+        ],
+        answer: 3,
+        explanation: "వివరణ: అధికరణ 280 ప్రకారం 31-12-2023న ఏర్పాటైన 16వ ఆర్థిక సంఘానికి డా. అరవింద్ పనగరియా అధ్యక్షుడు."
+      },
+      {
+        question: "5. జాతీయ వెనుకబడిన తరగతుల కమిషన్ (NCBC) అధికరణ మరియు అధ్యక్షురాలు ఎవరు?",
+        options: [
+          "A) అధికరణ 338B – సాధ్వి నిరంజన్ జ్యోతి",
+          "B) అధికరణ 338 – కిశోర్ మక్వానా",
+          "C) అధికరణ 338A – అంతర్ సింగ్ ఆర్య",
+          "D) అధికరణ 279A – నిర్మలా సీతారామన్"
+        ],
+        answer: 0,
+        explanation: "వివరణ: అధికరణ 338B ప్రకారం NCBC అధ్యక్షురాలిగా సాధ్వి నిరంజన్ జ్యోతి (18-03-2026) వ్యవహరిస్తున్నారు."
+      },
+      {
+        question: "6. జాతీయ మానవ హక్కుల కమిషన్ (NHRC) ప్రస్తుత అధ్యక్షుడు ఎవరు?",
+        options: [
+          "A) జస్టిస్ ఎ.ఎం. ఖాన్విల్కర్",
+          "B) జస్టిస్ వి. రామసుబ్రమణియన్",
+          "C) జస్టిస్ రంజనా ప్రకాశ్ దేశాయ్",
+          "D) ఎ.ఎస్. రాజీవ్"
+        ],
+        answer: 1,
+        explanation: "వివరణ: మానవ హక్కుల పరిరక్షణ చట్టం, 1993 కింద ఏర్పడిన NHRC అధ్యక్షుడిగా జస్టిస్ వి. రామసుబ్రమణియన్ (30-12-2024) ఉన్నారు."
+      },
+      {
+        question: "7. భారతీయ రిజర్వు బ్యాంకు (RBI) ప్రస్తుత గవర్నర్ ఎవరు?",
+        options: [
+          "A) తుహిన్ కాంత్ పాండే",
+          "B) షాజి కె.వి.",
+          "C) సంజయ్ మల్హోత్రా",
+          "D) మనోజ్ మిత్తల్"
+        ],
+        answer: 2,
+        explanation: "వివరణ: సంజయ్ మల్హోత్రా 11-12-2024న RBI గవర్నర్‌గా బాధ్యతలు చేపట్టారు."
+      },
+      {
+        question: "8. భారత సెక్యూరిటీస్, ఎక్స్ఛేంజ్ బోర్డు (SEBI) అధ్యక్షుడు ఎవరు?",
+        options: [
+          "A) అనిల్ కుమార్ లహోటి",
+          "B) రవనీత్ కౌర్",
+          "C) అజయ్ సేఠ్",
+          "D) తుహిన్ కాంత్ పాండే"
+        ],
+        answer: 3,
+        explanation: "వివరణ: తుహిన్ కాంత్ పాండే 01-03-2025న SEBI అధ్యక్షుడిగా బాధ్యతలు స్వీకరించారు."
+      },
+      {
+        question: "9. నీతి ఆయోగ్ ప్రస్తుత CEO ఎవరు?",
+        options: [
+          "A) అనురాగ్ జైన్",
+          "B) డా. అశోక్ కుమార్ లాహిరి",
+          "C) డా. వి. నారాయణన్",
+          "D) రాహుల్ నవీన్"
+        ],
+        answer: 0,
+        explanation: "వివరణ: అనురాగ్ జైన్ 17-08-2026న నీతి ఆయోగ్ CEOగా బాధ్యతలు చేపట్టారు (ఉపాధ్యక్షుడు: డా. అశోక్ కుమార్ లాహిరి)."
+      },
+      {
+        question: "10. భారత అంతరిక్ష పరిశోధన సంస్థ (ISRO) ప్రస్తుత అధ్యక్షుడు ఎవరు?",
+        options: [
+          "A) డా. జగన్నాథ్ నాయక్",
+          "B) డా. వి. నారాయణన్",
+          "C) డా. అజిత్ కుమార్ మొహంతి",
+          "D) ఎ.కె. బాలసుబ్రహ్మణియన్"
+        ],
+        answer: 1,
+        explanation: "వివరణ: డా. వి. నారాయణన్ 13-01-2025న ISRO మరియు అంతరిక్ష కమిషన్ అధ్యక్షుడిగా బాధ్యతలు చేపట్టారు."
+      }
+    ];
+
+    let currentQuestion = 0;
+    let score = 0;
+
+    const questionCounterEl = document.getElementById("question-counter");
+    const scoreTrackerEl = document.getElementById("score-tracker");
+    const questionTextEl = document.getElementById("question-text");
+    const optionsListEl = document.getElementById("options-list");
+    const explanationBoxEl = document.getElementById("explanation-box");
+    const nextBtn = document.getElementById("next-btn");
+    const quizBox = document.getElementById("quiz-box");
+    const resultScreen = document.getElementById("result-screen");
+    const finalScoreEl = document.getElementById("final-score");
+    const resultMessageEl = document.getElementById("result-message");
+    const restartBtn = document.getElementById("restart-btn");
+
+    function loadQuestion() {
+      const currentData = quizData[currentQuestion];
+      questionCounterEl.textContent = `ప్రశ్న ${currentQuestion + 1} / ${quizData.length}`;
+      questionTextEl.textContent = currentData.question;
+      optionsListEl.innerHTML = "";
+      explanationBoxEl.style.display = "none";
+      explanationBoxEl.textContent = "";
+      nextBtn.disabled = true;
+
+      nextBtn.textContent = currentQuestion === quizData.length - 1 ? "ఫలితాలు చూడండి" : "తదుపరి ప్రశ్న";
+
+      currentData.options.forEach((optionText, index) => {
+        const li = document.createElement("li");
+        const button = document.createElement("button");
+        button.className = "option-btn";
+        button.textContent = optionText;
+        button.addEventListener("click", () => selectOption(index, button));
+        li.appendChild(button);
+        optionsListEl.appendChild(li);
+      });
+    }
+
+    function selectOption(selectedIndex, selectedBtn) {
+      const currentData = quizData[currentQuestion];
+      const allButtons = optionsListEl.querySelectorAll(".option-btn");
+
+      allButtons.forEach((btn, idx) => {
+        btn.disabled = true;
+        if (idx === currentData.answer) {
+          btn.classList.add("correct");
+        }
+      });
+
+      if (selectedIndex === currentData.answer) {
+        score++;
+        scoreTrackerEl.textContent = `స్కోరు: ${score}`;
+      } else {
+        selectedBtn.classList.add("wrong");
+      }
+
+      explanationBoxEl.textContent = currentData.explanation;
+      explanationBoxEl.style.display = "block";
+      nextBtn.disabled = false;
+    }
+
+    nextBtn.addEventListener("click", () => {
+      currentQuestion++;
+      if (currentQuestion < quizData.length) {
+        loadQuestion();
+      } else {
+        showResults();
+      }
+    });
+
+    function showResults() {
+      quizBox.style.display = "none";
+      resultScreen.style.display = "block";
+      finalScoreEl.textContent = `${score}/${quizData.length}`;
+
+      if (score >= 8) {
+        resultMessageEl.textContent = "అద్భుతం! కరెంట్ అఫైర్స్‌పై మీకు మంచి పట్టు ఉంది.";
+      } else if (score >= 5) {
+        resultMessageEl.textContent = "బాగుంది! మరికొంత ప్రాక్టీస్ చేస్తే పూర్తి మార్కులు సాధించగలరు.";
+      } else {
+        resultMessageEl.textContent = "మరోసారి PDFలోని అధిపతుల జాబితాను చదివి ప్రయత్నించండి.";
+      }
+    }
+
+    restartBtn.addEventListener("click", () => {
+      currentQuestion = 0;
+      score = 0;
+      scoreTrackerEl.textContent = "స్కోరు: 0";
+      resultScreen.style.display = "none";
+      quizBox.style.display = "block";
+      loadQuestion();
+    });
+
+    loadQuestion();
+  </script>
+
+</body>
+</html>

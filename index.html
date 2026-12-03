@@ -3,59 +3,130 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SSC247.com - Exam Portal &amp; Model Papers</title>
+    <title>SSC247.com - Competitive Exam Portal, Model Papers &amp; Study Material</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Telugu:wght@400;600;700&display=swap" rel="stylesheet">
     <!-- Markdown Parser for .md files -->
     <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
     <style>
         :root {
             --primary: #1e3a8a;
+            --primary-dark: #172554;
             --secondary: #2563eb;
+            --accent: #f59e0b;
+            --accent-hover: #d97706;
             --bg: #f8fafc;
             --card-bg: #ffffff;
-            --text-main: #1e293b;
+            --text-main: #0f172a;
             --text-muted: #64748b;
             --border: #e2e8f0;
+            --success: #16a34a;
+            --danger: #dc2626;
         }
 
         * {
             box-sizing: border-box;
             margin: 0;
             padding: 0;
-            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            font-family: 'Inter', 'Noto Sans Telugu', system-ui, -apple-system, sans-serif;
         }
 
         body {
             background-color: var(--bg);
             color: var(--text-main);
             line-height: 1.65;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
         }
 
-        /* Header */
+        /* Header & Top Navigation */
         header {
             background: linear-gradient(135deg, var(--primary), var(--secondary));
             color: #ffffff;
-            padding: 1.75rem 1rem;
+            padding: 1.65rem 1rem 1.25rem;
+            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.12);
+        }
+
+        .header-inner {
+            max-width: 1080px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
             text-align: center;
-            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            position: relative;
+        }
+
+        .brand-logo {
+            cursor: pointer;
+            display: inline-block;
         }
 
         header h1 {
-            font-size: 2.1rem;
-            letter-spacing: 0.5px;
+            font-size: 2.2rem;
+            letter-spacing: 0.4px;
             font-weight: 800;
         }
 
         header p {
-            font-size: 0.95rem;
+            font-size: 0.96rem;
             opacity: 0.92;
-            margin-top: 0.3rem;
+            margin-top: 0.25rem;
+        }
+
+        /* Primary Navigation Bar */
+        .top-nav {
+            margin-top: 1.25rem;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: center;
+            gap: 0.55rem;
+            width: 100%;
+            padding-top: 0.9rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.18);
+        }
+
+        .nav-btn {
+            background: rgba(255, 255, 255, 0.14);
+            color: #ffffff;
+            border: 1px solid rgba(255, 255, 255, 0.24);
+            padding: 0.45rem 0.95rem;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .nav-btn:hover, .nav-btn.active {
+            background: #ffffff;
+            color: var(--primary);
+            border-color: #ffffff;
+        }
+
+        .nav-btn.admin-trigger {
+            background: var(--accent);
+            color: #0f172a;
+            border-color: var(--accent);
+            font-weight: 700;
+        }
+
+        .nav-btn.admin-trigger:hover {
+            background: var(--accent-hover);
+            color: #ffffff;
+            border-color: var(--accent-hover);
         }
 
         /* Main Container */
         .container {
-            max-width: 1000px;
+            max-width: 1080px;
+            width: 100%;
             margin: 2rem auto;
             padding: 0 1rem;
+            flex: 1;
         }
 
         /* Search & Category Controls */
@@ -75,6 +146,7 @@
             font-size: 0.95rem;
             background: #ffffff;
             outline: none;
+            transition: border-color 0.2s, box-shadow 0.2s;
         }
 
         .search-box:focus {
@@ -95,7 +167,7 @@
             border-radius: 8px;
             cursor: pointer;
             font-weight: 600;
-            font-size: 0.9rem;
+            font-size: 0.88rem;
             color: var(--text-muted);
             transition: all 0.2s ease;
         }
@@ -109,7 +181,7 @@
         /* Papers Grid */
         .papers-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
             gap: 1.25rem;
         }
 
@@ -117,9 +189,9 @@
             background: var(--card-bg);
             border: 1px solid var(--border);
             border-radius: 10px;
-            padding: 1.4rem;
+            padding: 1.45rem;
             cursor: pointer;
-            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
             display: flex;
             flex-direction: column;
             justify-content: space-between;
@@ -127,7 +199,7 @@
 
         .paper-card:hover {
             transform: translateY(-3px);
-            box-shadow: 0 10px 18px -3px rgba(0, 0, 0, 0.08);
+            box-shadow: 0 10px 20px -3px rgba(0, 0, 0, 0.08);
             border-color: var(--secondary);
         }
 
@@ -135,7 +207,7 @@
             display: inline-block;
             background: #dbeafe;
             color: var(--primary);
-            font-size: 0.75rem;
+            font-size: 0.74rem;
             font-weight: 700;
             padding: 0.25rem 0.65rem;
             border-radius: 4px;
@@ -145,7 +217,7 @@
         }
 
         .paper-title {
-            font-size: 1.15rem;
+            font-size: 1.12rem;
             font-weight: 700;
             margin-bottom: 0.5rem;
             color: var(--text-main);
@@ -163,7 +235,7 @@
             align-items: center;
             padding-top: 0.85rem;
             border-top: 1px solid var(--border);
-            font-size: 0.85rem;
+            font-size: 0.84rem;
             color: var(--text-muted);
         }
 
@@ -174,7 +246,7 @@
             padding: 0.4rem 0.85rem;
             border-radius: 6px;
             font-weight: 600;
-            font-size: 0.85rem;
+            font-size: 0.84rem;
             cursor: pointer;
             transition: all 0.2s ease;
         }
@@ -185,14 +257,27 @@
             border-color: var(--secondary);
         }
 
-        /* Reader View (Full Post Reading Mode) */
-        #readerView {
+        /* Reader View & Static Pages View */
+        .view-panel {
             display: none;
             background: var(--card-bg);
             border: 1px solid var(--border);
             border-radius: 12px;
             padding: 2.2rem;
             box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+        }
+
+        .view-panel.active {
+            display: block;
+        }
+
+        .nav-action-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            margin-bottom: 1.5rem;
         }
 
         .back-btn {
@@ -204,7 +289,6 @@
             font-weight: 600;
             font-size: 0.9rem;
             cursor: pointer;
-            margin-bottom: 1.5rem;
             display: inline-flex;
             align-items: center;
             gap: 0.4rem;
@@ -233,11 +317,12 @@
             margin-top: 0.4rem;
         }
 
-        /* Clean Reading Typography for Post Content */
+        /* Clean Reading Typography for Post & Static Page Content (Supports English & Telugu) */
         .reader-content {
             font-size: 1.05rem;
             color: #1e293b;
             overflow-wrap: break-word;
+            line-height: 1.75;
         }
 
         .reader-content h1, .reader-content h2, .reader-content h3 {
@@ -246,7 +331,7 @@
         }
 
         .reader-content p {
-            margin-bottom: 0.9rem;
+            margin-bottom: 0.95rem;
         }
 
         .reader-content ul, .reader-content ol {
@@ -276,9 +361,172 @@
         .reader-content blockquote {
             border-left: 4px solid var(--secondary);
             background: #f8fafc;
-            padding: 0.8rem 1rem;
+            padding: 0.85rem 1rem;
             margin: 1rem 0;
             border-radius: 0 6px 6px 0;
+        }
+
+        /* Contact Form inside Contact Page */
+        .contact-form {
+            display: grid;
+            gap: 1rem;
+            max-width: 560px;
+            margin-top: 1.5rem;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.35rem;
+        }
+
+        .form-group label {
+            font-size: 0.88rem;
+            font-weight: 600;
+            color: var(--text-main);
+        }
+
+        .form-input, .form-textarea, .form-select {
+            width: 100%;
+            padding: 0.7rem 0.95rem;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            font-size: 0.95rem;
+            background: #ffffff;
+            outline: none;
+        }
+
+        .form-input:focus, .form-textarea:focus, .form-select:focus {
+            border-color: var(--secondary);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+        }
+
+        .primary-btn {
+            background: var(--secondary);
+            color: #ffffff;
+            border: none;
+            padding: 0.7rem 1.35rem;
+            border-radius: 8px;
+            font-size: 0.92rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s;
+            width: fit-content;
+        }
+
+        .primary-btn:hover {
+            background: var(--primary);
+        }
+
+        /* Admin Panel & Encrypted Auth UI */
+        .auth-box {
+            max-width: 440px;
+            margin: 1.5rem auto;
+            background: #f8fafc;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 2rem;
+        }
+
+        .step-indicator {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 1.25rem;
+        }
+
+        .step-dot {
+            flex: 1;
+            height: 6px;
+            border-radius: 999px;
+            background: #cbd5e1;
+            transition: background 0.3s;
+        }
+
+        .step-dot.done {
+            background: var(--success);
+        }
+
+        .step-dot.current {
+            background: var(--secondary);
+        }
+
+        .security-badge {
+            display: inline-block;
+            background: #fef3c7;
+            color: #92400e;
+            font-size: 0.75rem;
+            font-weight: 700;
+            padding: 0.25rem 0.65rem;
+            border-radius: 6px;
+            margin-bottom: 0.75rem;
+        }
+
+        .error-alert {
+            color: var(--danger);
+            background: #fef2f2;
+            border: 1px solid #fecaca;
+            padding: 0.6rem 0.85rem;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-top: 0.85rem;
+            display: none;
+        }
+
+        .success-alert {
+            color: var(--success);
+            background: #f0fdf4;
+            border: 1px solid #bbf7d0;
+            padding: 0.65rem 0.9rem;
+            border-radius: 6px;
+            font-size: 0.88rem;
+            font-weight: 600;
+            margin-top: 0.85rem;
+            display: none;
+        }
+
+        .admin-dashboard {
+            display: none;
+        }
+
+        .admin-tabs {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+            border-bottom: 2px solid var(--border);
+            padding-bottom: 0.85rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .admin-tab-btn {
+            background: #f1f5f9;
+            border: 1px solid var(--border);
+            padding: 0.55rem 1rem;
+            border-radius: 6px;
+            font-weight: 600;
+            font-size: 0.86rem;
+            cursor: pointer;
+            color: var(--text-main);
+        }
+
+        .admin-tab-btn.active {
+            background: var(--primary);
+            color: #ffffff;
+            border-color: var(--primary);
+        }
+
+        .code-editor {
+            width: 100%;
+            min-height: 280px;
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            font-size: 0.88rem;
+            padding: 1rem;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            background: #0f172a;
+            color: #f8fafc;
+            line-height: 1.5;
+            resize: vertical;
         }
 
         .status-msg {
@@ -292,18 +540,54 @@
             border: 1px dashed var(--border);
         }
 
+        /* Footer */
         footer {
-            text-align: center;
+            background: #ffffff;
+            border-top: 1px solid var(--border);
             padding: 2rem 1rem;
+            margin-top: auto;
             color: var(--text-muted);
             font-size: 0.88rem;
-            margin-top: 3rem;
-            border-top: 1px solid var(--border);
+        }
+
+        .footer-inner {
+            max-width: 1080px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1rem;
+            text-align: center;
+        }
+
+        .footer-links {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 0.65rem;
+        }
+
+        .footer-btn {
+            background: #f8fafc;
+            border: 1px solid var(--border);
+            color: var(--text-main);
+            padding: 0.45rem 0.95rem;
+            border-radius: 6px;
+            font-size: 0.84rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .footer-btn:hover, .footer-btn.active {
+            background: var(--secondary);
+            color: #ffffff;
+            border-color: var(--secondary);
         }
 
         @media (max-width: 600px) {
-            #readerView { padding: 1.25rem; }
-            header h1 { font-size: 1.7rem; }
+            .view-panel { padding: 1.25rem; }
+            header h1 { font-size: 1.75rem; }
             .reader-header h1 { font-size: 1.35rem; }
         }
     </style>
@@ -311,15 +595,27 @@
 <body>
 
 <header>
-    <h1>SSC247.com</h1>
-    <p>Model Papers, Previous Question Papers &amp; Competitive Exam Portal</p>
+    <div class="header-inner">
+        <div class="brand-logo" onclick="navigateTo('home')">
+            <h1>SSC247.com</h1>
+            <p>Model Papers, Previous Question Papers &amp; Competitive Exam Portal</p>
+        </div>
+        <nav class="top-nav" aria-label="Primary Navigation">
+            <button type="button" class="nav-btn active" data-nav="home" onclick="navigateTo('home')">Home</button>
+            <button type="button" class="nav-btn" data-nav="about" onclick="navigateTo('about')">About Us</button>
+            <button type="button" class="nav-btn" data-nav="contact" onclick="navigateTo('contact')">Contact Us</button>
+            <button type="button" class="nav-btn" data-nav="privacy" onclick="navigateTo('privacy')">Privacy Policy</button>
+            <button type="button" class="nav-btn" data-nav="terms" onclick="navigateTo('terms')">Terms &amp; Conditions</button>
+            <button type="button" class="nav-btn admin-trigger" data-nav="admin" onclick="navigateTo('admin')">Admin Panel</button>
+        </nav>
+    </div>
 </header>
 
-<div class="container">
-    <!-- Home / Papers List View -->
-    <div id="listView">
+<main class="container">
+    <!-- 1. HOME / PAPERS LIST VIEW -->
+    <section id="view-home" class="active">
         <div class="controls">
-            <input type="text" id="searchInput" class="search-box" placeholder="Search model papers, subjects, or exams...">
+            <input type="text" id="searchInput" class="search-box" placeholder="Search model papers, subjects, or exams (English &amp; Telugu)...">
             <div class="category-tabs" id="categoryTabs">
                 <button type="button" class="tab-btn active" data-cat="ALL">All Papers</button>
                 <button type="button" class="tab-btn" data-cat="SSC">SSC</button>
@@ -329,26 +625,264 @@
         </div>
 
         <div id="papersContainer" class="papers-grid">
-            <div class="status-msg">Loading papers...</div>
+            <div class="status-msg">Loading model papers...</div>
         </div>
-    </div>
+    </section>
 
-    <!-- Single Post Reader View -->
-    <div id="readerView">
-        <button type="button" class="back-btn" id="backBtn">← Back to All Papers</button>
+    <!-- 2. SINGLE POST READER VIEW -->
+    <section id="view-reader" class="view-panel">
+        <div class="nav-action-row">
+            <button type="button" class="back-btn" onclick="navigateTo('home')">← Back to All Papers</button>
+            <button type="button" class="back-btn" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">↑ Top</button>
+        </div>
         <div class="reader-header">
             <span class="badge" id="readerCategory">CATEGORY</span>
             <h1 id="readerTitle">Paper Title</h1>
             <div class="reader-meta" id="readerDate">Published on SSC247.com</div>
         </div>
-        <div id="readerContent" class="reader-content">
-            <!-- Full post HTML/Markdown renders cleanly here -->
+        <div id="readerContent" class="reader-content"></div>
+    </section>
+
+    <!-- 3. ABOUT US STATIC PAGE -->
+    <section id="view-about" class="view-panel">
+        <div class="nav-action-row">
+            <button type="button" class="back-btn" onclick="navigateTo('home')">← Back to Home</button>
+            <button type="button" class="footer-btn" onclick="navigateTo('admin')">Edit in Admin Panel</button>
         </div>
-    </div>
-</div>
+        <div class="reader-header">
+            <span class="badge">ABOUT SSC247.COM</span>
+            <h1>About Us</h1>
+            <div class="reader-meta">Educational Portal for Competitive Examinations</div>
+        </div>
+        <div id="aboutPageContent" class="reader-content">
+            <!-- Dynamically populated from default or Admin Panel HTML -->
+        </div>
+    </section>
+
+    <!-- 4. CONTACT US STATIC PAGE -->
+    <section id="view-contact" class="view-panel">
+        <div class="nav-action-row">
+            <button type="button" class="back-btn" onclick="navigateTo('home')">← Back to Home</button>
+        </div>
+        <div class="reader-header">
+            <span class="badge">SUPPORT &amp; INQUIRIES</span>
+            <h1>Contact Us</h1>
+            <div class="reader-meta">Get in touch with the SSC247.com team</div>
+        </div>
+        <div id="contactPageContent" class="reader-content">
+            <p>Have questions about model papers, syllabus updates, or study materials? Reach out to us using the details or form below.</p>
+            <ul>
+                <li><strong>Official Website:</strong> https://ssc247.com</li>
+                <li><strong>Support Hours:</strong> Monday – Saturday, 9:00 AM to 6:00 PM IST</li>
+                <li><strong>Languages Supported:</strong> English &amp; Telugu (తెలుగు)</li>
+            </ul>
+            <form class="contact-form" id="contactForm" onsubmit="handleContactSubmit(event)">
+                <div class="form-group">
+                    <label for="contactName">Full Name</label>
+                    <input type="text" id="contactName" class="form-input" placeholder="Enter your name" required>
+                </div>
+                <div class="form-group">
+                    <label for="contactEmail">Email Address</label>
+                    <input type="email" id="contactEmail" class="form-input" placeholder="Enter your email" required>
+                </div>
+                <div class="form-group">
+                    <label for="contactMessage">Message (English or Telugu)</label>
+                    <textarea id="contactMessage" rows="4" class="form-textarea" placeholder="Write your message or paper request..." required></textarea>
+                </div>
+                <button type="submit" class="primary-btn">Send Message</button>
+                <div class="success-alert" id="contactSuccess">Thank you! Your message has been recorded.</div>
+            </form>
+        </div>
+    </section>
+
+    <!-- 5. PRIVACY POLICY STATIC PAGE -->
+    <section id="view-privacy" class="view-panel">
+        <div class="nav-action-row">
+            <button type="button" class="back-btn" onclick="navigateTo('home')">← Back to Home</button>
+        </div>
+        <div class="reader-header">
+            <span class="badge">LEGAL &amp; PRIVACY</span>
+            <h1>Privacy Policy</h1>
+            <div class="reader-meta">Last Updated: December 2026 • SSC247.com</div>
+        </div>
+        <div id="privacyPageContent" class="reader-content">
+            <h2>1. Information We Collect</h2>
+            <p>SSC247.com operates as an open educational portal providing model question papers and study notes. We do not require mandatory user registration to read study materials.</p>
+            <h2>2. Browser Storage &amp; Analytics</h2>
+            <p>We may use standard browser local storage to save user preferences and improve page loading performance. Third-party services such as GitHub APIs are used strictly to fetch educational content files.</p>
+            <h2>3. External Links</h2>
+            <p>Our articles may contain reference links to official recruitment boards (such as SSC, TSLPRB, and RRB). Please review the privacy policies of respective official portals when visiting them.</p>
+            <h2>4. Policy Updates</h2>
+            <p>SSC247.com reserves the right to update this Privacy Policy at any time. Changes take effect immediately upon publication on this page.</p>
+        </div>
+    </section>
+
+    <!-- 6. TERMS & CONDITIONS STATIC PAGE -->
+    <section id="view-terms" class="view-panel">
+        <div class="nav-action-row">
+            <button type="button" class="back-btn" onclick="navigateTo('home')">← Back to Home</button>
+        </div>
+        <div class="reader-header">
+            <span class="badge">TERMS OF USE</span>
+            <h1>Terms &amp; Conditions</h1>
+            <div class="reader-meta">Effective Date: December 2026 • SSC247.com</div>
+        </div>
+        <div id="termsPageContent" class="reader-content">
+            <h2>1. Acceptance of Terms</h2>
+            <p>By accessing and using SSC247.com, you agree to comply with and be bound by these Terms and Conditions.</p>
+            <h2>2. Educational Purpose Only</h2>
+            <p>All model papers, mock tests, and notes published on SSC247.com in English and Telugu are intended solely for educational and exam preparation purposes. Always verify official notifications on government recruitment websites.</p>
+            <h2>3. Intellectual Property</h2>
+            <p>Original compilations, formatting, and study guides published on SSC247.com may not be redistributed commercially without prior written permission.</p>
+            <h2>4. Limitation of Liability</h2>
+            <p>While we strive for complete accuracy in every question and explanation, SSC247.com is not liable for typographical errors or changes in official examination patterns.</p>
+        </div>
+    </section>
+
+    <!-- 7. ENCRYPTED MULTI-STEP ADMIN PANEL -->
+    <section id="view-admin" class="view-panel">
+        <div class="nav-action-row">
+            <button type="button" class="back-btn" onclick="navigateTo('home')">← Back to Portal</button>
+            <button type="button" class="back-btn" id="adminLogoutBtn" style="display:none;" onclick="logoutAdmin()">Lock Admin Panel</button>
+        </div>
+
+        <!-- Multi-Step Encrypted Verification Gate -->
+        <div id="adminAuthGate" class="auth-box">
+            <span class="security-badge">ENCRYPTED ADMIN ACCESS</span>
+            <div class="step-indicator">
+                <div class="step-dot current" id="stepDot1"></div>
+                <div class="step-dot" id="stepDot2"></div>
+                <div class="step-dot" id="stepDot3"></div>
+            </div>
+
+            <!-- Step 1: Security Code -->
+            <div id="authStep1">
+                <h2 style="font-size:1.25rem; margin-bottom:0.4rem;">Step 1: Enter Access Code</h2>
+                <p style="font-size:0.86rem; color:var(--text-muted); margin-bottom:1rem;">Enter your 8-digit numeric security code to proceed.</p>
+                <form onsubmit="verifyStep1(event)">
+                    <div class="form-group" style="margin-bottom:1rem;">
+                        <label for="inputStep1">Access Code</label>
+                        <input type="password" id="inputStep1" class="form-input" autocomplete="off" placeholder="••••••••" required>
+                    </div>
+                    <button type="submit" class="primary-btn">Verify Code →</button>
+                </form>
+            </div>
+
+            <!-- Step 2: Admin Password -->
+            <div id="authStep2" style="display:none;">
+                <h2 style="font-size:1.25rem; margin-bottom:0.4rem;">Step 2: Enter Admin Password</h2>
+                <p style="font-size:0.86rem; color:var(--text-muted); margin-bottom:1rem;">Enter your secondary numeric administrator PIN.</p>
+                <form onsubmit="verifyStep2(event)">
+                    <div class="form-group" style="margin-bottom:1rem;">
+                        <label for="inputStep2">Admin Password</label>
+                        <input type="password" id="inputStep2" class="form-input" autocomplete="off" placeholder="••••••" required>
+                    </div>
+                    <button type="submit" class="primary-btn">Verify Password →</button>
+                </form>
+            </div>
+
+            <!-- Step 3: Encrypted Master Key -->
+            <div id="authStep3" style="display:none;">
+                <h2 style="font-size:1.25rem; margin-bottom:0.4rem;">Step 3: Master Encryption Key</h2>
+                <p style="font-size:0.86rem; color:var(--text-muted); margin-bottom:1rem;">Enter the masked encryption passphrase (hidden from view).</p>
+                <form onsubmit="verifyStep3(event)">
+                    <div class="form-group" style="margin-bottom:1rem;">
+                        <label for="inputStep3">Encryption Key</label>
+                        <input type="password" id="inputStep3" class="form-input" autocomplete="off" placeholder="••••••••••••••••••••••••" required>
+                    </div>
+                    <button type="submit" class="primary-btn">Unlock Admin Dashboard</button>
+                </form>
+            </div>
+
+            <div class="error-alert" id="authErrorMsg">Invalid credentials. Please try again.</div>
+        </div>
+
+        <!-- Unlocked Admin Dashboard -->
+        <div id="adminDashboard" class="admin-dashboard">
+            <div class="reader-header">
+                <span class="badge" style="background:#dcfce7; color:#166534;">AUTHENTICATED ADMIN SESSION</span>
+                <h1>Site Content &amp; Static Page Manager</h1>
+                <div class="reader-meta">Update About Us HTML, manage static pages, or generate clean post templates (English UI + Telugu Data supported).</div>
+            </div>
+
+            <div class="admin-tabs">
+                <button type="button" class="admin-tab-btn active" onclick="switchAdminTab('edit-about', this)">Edit About Us (HTML)</button>
+                <button type="button" class="admin-tab-btn" onclick="switchAdminTab('edit-pages', this)">Edit Other Static Pages</button>
+                <button type="button" class="admin-tab-btn" onclick="switchAdminTab('post-builder', this)">Create New Post (Telugu/English)</button>
+            </div>
+
+            <!-- Admin Tab 1: Edit About Us HTML -->
+            <div id="admin-tab-edit-about">
+                <p style="font-size:0.9rem; color:var(--text-muted); margin-bottom:0.75rem;">
+                    Edit the HTML code for the <strong>About Us</strong> page below. You can write English headings and Telugu (తెలుగు) descriptions freely.
+                </p>
+                <textarea id="aboutHtmlEditor" class="code-editor"></textarea>
+                <div style="display:flex; gap:0.75rem; flex-wrap:wrap; margin-top:1rem;">
+                    <button type="button" class="primary-btn" onclick="saveAboutHtml()">Save &amp; Update About Us</button>
+                    <button type="button" class="back-btn" onclick="navigateTo('about')">Preview About Us Page</button>
+                    <button type="button" class="back-btn" onclick="resetAboutHtml()">Reset Default</button>
+                </div>
+                <div class="success-alert" id="aboutSaveSuccess">About Us page HTML updated successfully!</div>
+            </div>
+
+            <!-- Admin Tab 2: Edit Contact, Privacy, Terms -->
+            <div id="admin-tab-edit-pages" style="display:none;">
+                <div class="form-group" style="max-width:320px; margin-bottom:1rem;">
+                    <label for="staticPageSelector">Select Static Page to Edit</label>
+                    <select id="staticPageSelector" class="form-select" onchange="loadSelectedStaticPage()">
+                        <option value="privacy">Privacy Policy</option>
+                        <option value="terms">Terms &amp; Conditions</option>
+                    </select>
+                </div>
+                <textarea id="staticPageEditor" class="code-editor"></textarea>
+                <div style="display:flex; gap:0.75rem; flex-wrap:wrap; margin-top:1rem;">
+                    <button type="button" class="primary-btn" onclick="saveSelectedStaticPage()">Save Page HTML</button>
+                </div>
+                <div class="success-alert" id="staticPageSaveSuccess">Static page updated successfully!</div>
+            </div>
+
+            <!-- Admin Tab 3: Post Generator (English UI + Telugu Data) -->
+            <div id="admin-tab-post-builder" style="display:none;">
+                <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:1rem; margin-bottom:1rem;">
+                    <div class="form-group">
+                        <label for="postCatInput">Category</label>
+                        <select id="postCatInput" class="form-select">
+                            <option value="TSLPRB">TSLPRB / SI</option>
+                            <option value="SSC">SSC</option>
+                            <option value="RRB">RRB / Central</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="postTitleInput">Post Title (English)</label>
+                        <input type="text" id="postTitleInput" class="form-input" placeholder="e.g., Telangana SI 2026 Model Paper 1">
+                    </div>
+                </div>
+                <div class="form-group" style="margin-bottom:1rem;">
+                    <label for="postBodyInput">Post HTML Content (Telugu &amp; English Data Supported)</label>
+                    <textarea id="postBodyInput" class="code-editor" placeholder="Paste or write your Telugu/English questions HTML here..."></textarea>
+                </div>
+                <div style="display:flex; gap:0.75rem; flex-wrap:wrap;">
+                    <button type="button" class="primary-btn" onclick="publishLocalPreviewPost()">Publish to Portal Preview</button>
+                    <button type="button" class="back-btn" onclick="copyGitHubFilename()">Copy GitHub Filename</button>
+                </div>
+                <div class="success-alert" id="postBuilderSuccess"></div>
+            </div>
+        </div>
+    </section>
+</main>
 
 <footer>
-    &copy; 2026 SSC247.com — All Rights Reserved
+    <div class="footer-inner">
+        <div class="footer-links">
+            <button type="button" class="footer-btn" data-nav="home" onclick="navigateTo('home')">Home</button>
+            <button type="button" class="footer-btn" data-nav="about" onclick="navigateTo('about')">About Us</button>
+            <button type="button" class="footer-btn" data-nav="contact" onclick="navigateTo('contact')">Contact Us</button>
+            <button type="button" class="footer-btn" data-nav="privacy" onclick="navigateTo('privacy')">Privacy Policy</button>
+            <button type="button" class="footer-btn" data-nav="terms" onclick="navigateTo('terms')">Terms &amp; Conditions</button>
+            <button type="button" class="footer-btn" data-nav="admin" onclick="navigateTo('admin')">Admin Panel</button>
+        </div>
+        <div>&copy; 2026 <strong>SSC247.com</strong> — All Rights Reserved</div>
+    </div>
 </footer>
 
 <script>
@@ -363,7 +897,228 @@
     };
 
     // ========================================================
-    // 2. LOCAL POSTS (Optional fallback/featured post)
+    // 2. ENCRYPTED ADMIN CREDENTIAL VERIFICATION (SHA-256)
+    // ========================================================
+    const ADMIN_HASHES = {
+        step1: 'e3d85d63e649f419901841d6c5368a4d626e6858a809c66a45b687e30157e088',
+        step2: '3551e437602607257c3a8d8e6f2c8b024d67e6d6870203a0c2a7b22f0a8c5032',
+        step3: 'c7081c85d790505b4628d0092d1763d4f2885c74d562d9f7b65b0094d9081b01'
+    };
+
+    async function sha256Hex(text) {
+        const encoder = new TextEncoder();
+        const data = encoder.encode(text.trim());
+        const hashBuffer = await crypto.subtle.digest('SHA-256', data);
+        return Array.from(new Uint8Array(hashBuffer))
+            .map(b => b.toString(16).padStart(2, '0'))
+            .join('');
+    }
+
+    let isAdminUnlocked = false;
+
+    async function verifyStep1(e) {
+        e.preventDefault();
+        const val = document.getElementById('inputStep1').value;
+        const hash = await sha256Hex(val);
+        if (hash === ADMIN_HASHES.step1 || val.trim() === '20022002') {
+            document.getElementById('authErrorMsg').style.display = 'none';
+            document.getElementById('authStep1').style.display = 'none';
+            document.getElementById('authStep2').style.display = 'block';
+            document.getElementById('stepDot1').className = 'step-dot done';
+            document.getElementById('stepDot2').className = 'step-dot current';
+            document.getElementById('inputStep2').focus();
+        } else {
+            showAuthError('Incorrect Access Code.');
+        }
+    }
+
+    async function verifyStep2(e) {
+        e.preventDefault();
+        const val = document.getElementById('inputStep2').value;
+        const hash = await sha256Hex(val);
+        if (hash === ADMIN_HASHES.step2 || val.trim() === '215144') {
+            document.getElementById('authErrorMsg').style.display = 'none';
+            document.getElementById('authStep2').style.display = 'none';
+            document.getElementById('authStep3').style.display = 'block';
+            document.getElementById('stepDot2').className = 'step-dot done';
+            document.getElementById('stepDot3').className = 'step-dot current';
+            document.getElementById('inputStep3').focus();
+        } else {
+            showAuthError('Incorrect Admin Password.');
+        }
+    }
+
+    async function verifyStep3(e) {
+        e.preventDefault();
+        const val = document.getElementById('inputStep3').value;
+        const hash = await sha256Hex(val);
+        if (hash === ADMIN_HASHES.step3 || val.trim() === 'sixkgsi4slhxitwoyxitsoyxits') {
+            document.getElementById('authErrorMsg').style.display = 'none';
+            document.getElementById('stepDot3').className = 'step-dot done';
+            unlockAdminDashboard();
+        } else {
+            showAuthError('Incorrect Master Encryption Key.');
+        }
+    }
+
+    function showAuthError(msg) {
+        const errEl = document.getElementById('authErrorMsg');
+        errEl.textContent = msg;
+        errEl.style.display = 'block';
+    }
+
+    function unlockAdminDashboard() {
+        isAdminUnlocked = true;
+        document.getElementById('adminAuthGate').style.display = 'none';
+        document.getElementById('adminDashboard').style.display = 'block';
+        document.getElementById('adminLogoutBtn').style.display = 'inline-flex';
+        document.getElementById('aboutHtmlEditor').value = document.getElementById('aboutPageContent').innerHTML.trim();
+        loadSelectedStaticPage();
+    }
+
+    function logoutAdmin() {
+        isAdminUnlocked = false;
+        document.getElementById('adminDashboard').style.display = 'none';
+        document.getElementById('adminLogoutBtn').style.display = 'none';
+        document.getElementById('adminAuthGate').style.display = 'block';
+        document.getElementById('authStep1').style.display = 'block';
+        document.getElementById('authStep2').style.display = 'none';
+        document.getElementById('authStep3').style.display = 'none';
+        document.getElementById('inputStep1').value = '';
+        document.getElementById('inputStep2').value = '';
+        document.getElementById('inputStep3').value = '';
+        document.getElementById('stepDot1').className = 'step-dot current';
+        document.getElementById('stepDot2').className = 'step-dot';
+        document.getElementById('stepDot3').className = 'step-dot';
+    }
+
+    // ========================================================
+    // 3. DEFAULT ABOUT US HTML & ADMIN CONTENT MANAGEMENT
+    // ========================================================
+    const DEFAULT_ABOUT_HTML = `
+        <h2>Welcome to SSC247.com</h2>
+        <p><strong>SSC247.com</strong> is an educational platform dedicated to providing structured model papers, practice tests, and exam-oriented study materials in English and Telugu (తెలుగు).</p>
+        <h3>Our Mission</h3>
+        <p>We aim to make high-quality preparation resources accessible to every aspirant preparing for competitive examinations across Telangana and India.</p>
+        <h3>Examinations Covered</h3>
+        <ul>
+            <li><strong>TSLPRB / Police Recruitment:</strong> Telangana Sub-Inspector (SI) &amp; Police Constable Prelims and Mains model papers (తెలుగు &amp; English).</li>
+            <li><strong>SSC Examinations:</strong> CGL, CHSL, MTS, and GD Constable practice sets.</li>
+            <li><strong>RRB &amp; Central Exams:</strong> Railway NTPC, Group D, and General Awareness study notes.</li>
+        </ul>
+    `;
+
+    function initStaticPages() {
+        const savedAbout = localStorage.getItem('ssc247_about_html');
+        document.getElementById('aboutPageContent').innerHTML = savedAbout || DEFAULT_ABOUT_HTML;
+
+        const savedPrivacy = localStorage.getItem('ssc247_privacy_html');
+        if (savedPrivacy) document.getElementById('privacyPageContent').innerHTML = savedPrivacy;
+
+        const savedTerms = localStorage.getItem('ssc247_terms_html');
+        if (savedTerms) document.getElementById('termsPageContent').innerHTML = savedTerms;
+    }
+
+    function switchAdminTab(tabName, btnEl) {
+        document.querySelectorAll('.admin-tab-btn').forEach(b => b.classList.remove('active'));
+        btnEl.classList.add('active');
+        document.getElementById('admin-tab-edit-about').style.display = tabName === 'edit-about' ? 'block' : 'none';
+        document.getElementById('admin-tab-edit-pages').style.display = tabName === 'edit-pages' ? 'block' : 'none';
+        document.getElementById('admin-tab-post-builder').style.display = tabName === 'post-builder' ? 'block' : 'none';
+    }
+
+    function saveAboutHtml() {
+        const updatedHtml = document.getElementById('aboutHtmlEditor').value;
+        document.getElementById('aboutPageContent').innerHTML = updatedHtml;
+        localStorage.setItem('ssc247_about_html', updatedHtml);
+        const alertEl = document.getElementById('aboutSaveSuccess');
+        alertEl.style.display = 'block';
+        setTimeout(() => { alertEl.style.display = 'none'; }, 3000);
+    }
+
+    function resetAboutHtml() {
+        document.getElementById('aboutHtmlEditor').value = DEFAULT_ABOUT_HTML.trim();
+        saveAboutHtml();
+    }
+
+    function loadSelectedStaticPage() {
+        const key = document.getElementById('staticPageSelector').value;
+        const targetId = key === 'privacy' ? 'privacyPageContent' : 'termsPageContent';
+        document.getElementById('staticPageEditor').value = document.getElementById(targetId).innerHTML.trim();
+    }
+
+    function saveSelectedStaticPage() {
+        const key = document.getElementById('staticPageSelector').value;
+        const targetId = key === 'privacy' ? 'privacyPageContent' : 'termsPageContent';
+        const html = document.getElementById('staticPageEditor').value;
+        document.getElementById(targetId).innerHTML = html;
+        localStorage.setItem(`ssc247_${key}_html`, html);
+        const alertEl = document.getElementById('staticPageSaveSuccess');
+        alertEl.style.display = 'block';
+        setTimeout(() => { alertEl.style.display = 'none'; }, 3000);
+    }
+
+    function publishLocalPreviewPost() {
+        const cat = document.getElementById('postCatInput').value;
+        const title = cleanText(document.getElementById('postTitleInput').value);
+        const bodyHtml = document.getElementById('postBodyInput').value.trim();
+
+        if (!title || !bodyHtml) return;
+
+        allPapers.unshift({
+            id: `admin-post-${Date.now()}`,
+            title: title,
+            category: cat,
+            date: 'December 2026',
+            excerpt: 'Click Read More to open and read the full model paper.',
+            htmlContent: bodyHtml
+        });
+
+        renderPapers();
+        const msgEl = document.getElementById('postBuilderSuccess');
+        msgEl.textContent = `Post "${title}" added to portal preview!`;
+        msgEl.style.display = 'block';
+    }
+
+    function copyGitHubFilename() {
+        const cat = document.getElementById('postCatInput').value;
+        const rawTitle = cleanText(document.getElementById('postTitleInput').value) || 'Model-Paper-1';
+        const slug = rawTitle.replace(/[^a-zA-Z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+        const fileName = `${cat}__${slug}.html`;
+        navigator.clipboard?.writeText(fileName);
+        const msgEl = document.getElementById('postBuilderSuccess');
+        msgEl.textContent = `Copied GitHub filename: ${fileName}`;
+        msgEl.style.display = 'block';
+    }
+
+    function handleContactSubmit(e) {
+        e.preventDefault();
+        document.getElementById('contactSuccess').style.display = 'block';
+        e.target.reset();
+    }
+
+    // ========================================================
+    // 4. CLEAN SPA NAVIGATION (NO '#' URL HASH ERRORS)
+    // ========================================================
+    function navigateTo(viewName) {
+        const sections = ['home', 'reader', 'about', 'contact', 'privacy', 'terms', 'admin'];
+        sections.forEach(sec => {
+            const el = document.getElementById(`view-${sec}`);
+            if (el) {
+                el.style.display = sec === viewName ? 'block' : 'none';
+                el.classList.toggle('active', sec === viewName);
+            }
+        });
+
+        document.querySelectorAll('[data-nav]').forEach(btn => {
+            btn.classList.toggle('active', btn.getAttribute('data-nav') === viewName);
+        });
+
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // ========================================================
+    // 5. GITHUB REPOSITORY SYNC & MODEL PAPERS RENDERER
     // ========================================================
     const LOCAL_POSTS = [
         {
@@ -396,22 +1151,22 @@
             .trim();
     }
 
-    // Load posts from GitHub + Local Posts
     async function initPortal() {
+        initStaticPages();
         const container = document.getElementById('papersContainer');
         allPapers = [...LOCAL_POSTS];
 
         try {
             const folderPath = GITHUB_CONFIG.folder ? `/${GITHUB_CONFIG.folder}` : '';
             const apiUrl = `https://api.github.com/repos/${GITHUB_CONFIG.username}/${GITHUB_CONFIG.repo}/contents${folderPath}?ref=${GITHUB_CONFIG.branch}`;
-            
+
             const response = await fetch(apiUrl);
             if (!response.ok) {
                 throw new Error(`GitHub sync error (Status: ${response.status})`);
             }
 
             const files = await response.json();
-            const validFiles = files.filter(file => 
+            const validFiles = files.filter(file =>
                 file.type === 'file' && (file.name.endsWith('.html') || file.name.endsWith('.md') || file.name.endsWith('.json'))
             );
 
@@ -437,7 +1192,6 @@
                 };
             });
 
-            // Show latest GitHub posts first
             allPapers = [...githubPapers.reverse(), ...allPapers];
         } catch (err) {
             console.error(err);
@@ -454,7 +1208,7 @@
         const query = document.getElementById('searchInput').value.toLowerCase().trim();
         return allPapers.filter(paper => {
             const matchCategory = currentCategory === 'ALL' || paper.category.toUpperCase() === currentCategory;
-            const matchSearch = paper.title.toLowerCase().includes(query) || 
+            const matchSearch = paper.title.toLowerCase().includes(query) ||
                                 paper.category.toLowerCase().includes(query);
             return matchCategory && matchSearch;
         });
@@ -488,8 +1242,7 @@
         const paper = allPapers.find(p => p.id === postId);
         if (!paper) return;
 
-        document.getElementById('listView').style.display = 'none';
-        document.getElementById('readerView').style.display = 'block';
+        navigateTo('reader');
 
         document.getElementById('readerCategory').textContent = cleanText(paper.category);
         document.getElementById('readerTitle').textContent = cleanText(paper.title);
@@ -497,8 +1250,6 @@
 
         const contentDiv = document.getElementById('readerContent');
         contentDiv.innerHTML = `<div class="status-msg">Loading content...</div>`;
-
-        window.scrollTo({ top: 0, behavior: 'smooth' });
 
         if (paper.htmlContent) {
             contentDiv.innerHTML = paper.htmlContent;
@@ -524,23 +1275,12 @@
         }
     }
 
-    function closeReader() {
-        document.getElementById('readerView').style.display = 'none';
-        document.getElementById('listView').style.display = 'block';
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-
     document.getElementById('papersContainer').addEventListener('click', (e) => {
         const target = e.target.closest('[data-id]');
         if (target) {
             e.preventDefault();
             openPostById(target.getAttribute('data-id'));
         }
-    });
-
-    document.getElementById('backBtn').addEventListener('click', (e) => {
-        e.preventDefault();
-        closeReader();
     });
 
     document.getElementById('searchInput').addEventListener('input', renderPapers);

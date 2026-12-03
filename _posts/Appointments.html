@@ -1,400 +1,3134 @@
 <!DOCTYPE html>
-<html lang="te">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>భారతదేశ సంస్థలు – ప్రస్తుత అధిపతులు (క్విజ్)</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="description" content="Telangana Constable & Competitive Exams CBT Portal - Heads of Indian Institutions" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Heads of Indian Institutions - CBT Exam Portal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Telugu:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
+    /* Blogger Isolation & Clean Override */
+    html, body {
+      margin: 0 !important;
+      padding: 0 !important;
+      width: 100% !important;
+      height: 100% !important;
+      overflow-x: hidden !important;
+      background: #f1f5f9 !important;
+    }
+    .bg-photo-container, .bg-photo-overlay, header, footer, .footer, #footer, .sidebar, .sidebar-container, .blog-pager, .post-footer, .comments, .attribution, .widget.Attribution {
+      display: none !important;
+      visibility: hidden !important;
+      height: 0 !important;
+      overflow: hidden !important;
+    }
+
+    :root {
+      --portal-bg: #f1f5f9;
+      --admin-bg: #ffffff;
+      --portal-text: #0f172a;
+      --card-bg: #ffffff;
+      --border-color: #cbd5e1;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --danger: #dc2626;
+      --success: #16a34a;
+      --sky: #0284c7;
+      --sky-bg: #e0f2fe;
+    }
+
     * {
       box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      font-family: 'Inter', 'Noto Sans Telugu', sans-serif;
     }
-    body {
-      background: #f0f4f8;
-      color: #1e293b;
-      padding: 20px;
-      display: flex;
-      justify-content: center;
-    }
-    .quiz-container {
-      background: #ffffff;
-      max-width: 720px;
-      width: 100%;
-      border-radius: 12px;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
-      padding: 28px;
-    }
-    .header {
-      text-align: center;
-      border-bottom: 2px solid #e2e8f0;
-      padding-bottom: 16px;
-      margin-bottom: 24px;
-    }
-    .header h1 {
-      font-size: 1.5rem;
-      color: #0f172a;
-      margin-bottom: 6px;
-    }
-    .header p {
-      font-size: 0.95rem;
-      color: #64748b;
-    }
-    .progress-bar {
-      display: flex;
-      justify-content: space-between;
-      font-weight: 600;
-      margin-bottom: 16px;
-      color: #334155;
-      font-size: 0.95rem;
-    }
-    .question-text {
-      font-size: 1.15rem;
-      font-weight: 600;
-      margin-bottom: 18px;
-      line-height: 1.5;
-      color: #0f172a;
-    }
-    .options-list {
-      list-style: none;
+
+    #cbt-root-wrapper {
+      position: fixed;
+      inset: 0;
+      z-index: 99999;
+      background-color: var(--portal-bg);
+      color: var(--portal-text);
+      overflow-y: auto;
+      overflow-x: hidden;
       display: flex;
       flex-direction: column;
-      gap: 12px;
-      margin-bottom: 20px;
     }
-    .option-btn {
+
+    /* Utility */
+    .hidden { display: none !important; }
+
+    /* Landing / Candidate Login Screen */
+    #login-screen {
       width: 100%;
-      text-align: left;
-      padding: 14px 16px;
-      border: 2px solid #cbd5e1;
-      border-radius: 8px;
-      background: #f8fafc;
-      font-size: 1rem;
-      cursor: pointer;
-      transition: all 0.2s ease;
-      color: #1e293b;
-    }
-    .option-btn:hover:not(:disabled) {
-      border-color: #3b82f6;
-      background: #eff6ff;
-    }
-    .option-btn.correct {
-      border-color: #16a34a;
-      background: #dcfce7;
-      color: #14532d;
-      font-weight: 600;
-    }
-    .option-btn.wrong {
-      border-color: #dc2626;
-      background: #fee2e2;
-      color: #7f1d1d;
-    }
-    .option-btn:disabled {
-      cursor: default;
-    }
-    .explanation-box {
-      display: none;
-      background: #fef9c3;
-      border-left: 4px solid #eab308;
-      padding: 12px 16px;
-      border-radius: 6px;
-      margin-bottom: 20px;
-      font-size: 0.95rem;
-      color: #713f12;
-      line-height: 1.5;
-    }
-    .controls {
+      min-height: 100vh;
       display: flex;
-      justify-content: flex-end;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px;
     }
-    .btn-primary {
-      background: #2563eb;
+
+    .login-top-stack {
+      width: 100%;
+      max-width: 820px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      margin-bottom: 24px; /* ~1 inch visual gap above login card */
+    }
+
+    .admin-trigger-btn {
+      height: 44px;
+      padding: 0 20px;
+      background: #0f172a;
       color: #ffffff;
       border: none;
-      padding: 12px 24px;
-      font-size: 1rem;
-      font-weight: 600;
-      border-radius: 8px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.3px;
       cursor: pointer;
-      transition: background 0.2s ease;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.18);
+      transition: transform 0.15s ease, background 0.2s ease;
     }
-    .btn-primary:hover {
-      background: #1d4ed8;
+    .admin-trigger-btn:hover {
+      background: #1e293b;
+      transform: translateY(-1px);
     }
-    .btn-primary:disabled {
-      background: #94a3b8;
-      cursor: not-allowed;
+
+    .login-card {
+      width: 100%;
+      max-width: 820px;
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 18px;
+      padding: 40px 44px;
+      box-shadow: 0 12px 36px rgba(15, 23, 42, 0.08);
     }
-    .result-screen {
-      display: none;
-      text-align: center;
-      padding: 20px 0;
+
+    .login-badge {
+      display: inline-block;
+      background: #eff6ff;
+      color: #1d4ed8;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
     }
-    .result-screen h2 {
-      font-size: 1.6rem;
-      margin-bottom: 12px;
+
+    .login-title {
+      font-size: 28px;
+      font-weight: 800;
+      line-height: 1.3;
+      margin: 0 0 8px 0;
+      color: var(--portal-text);
+    }
+
+    .login-subtitle {
+      font-size: 15px;
+      color: #475569;
+      margin: 0 0 28px 0;
+    }
+
+    .form-group {
+      margin-bottom: 22px;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 14px;
+      font-weight: 700;
+      margin-bottom: 8px;
+      color: var(--portal-text);
+    }
+
+    .form-input {
+      width: 100%;
+      height: 52px;
+      padding: 0 16px;
+      font-size: 16px;
+      font-weight: 600;
+      border: 2px solid #cbd5e1;
+      border-radius: 10px;
+      background: #f8fafc;
+      color: #0f172a;
+      outline: none;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+    .form-input:focus {
+      border-color: var(--primary);
+      background: #ffffff;
+    }
+
+    .gender-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .gender-btn {
+      height: 52px;
+      border: 2px solid #cbd5e1;
+      border-radius: 10px;
+      background: #f8fafc;
+      color: #334155;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+    .gender-btn.active {
+      border-color: var(--primary);
+      background: #eff6ff;
+      color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14);
+    }
+
+    .btn-start-exam {
+      width: 100%;
+      height: 54px;
+      background: var(--primary);
+      color: #ffffff;
+      border: none;
+      border-radius: 12px;
+      font-size: 17px;
+      font-weight: 800;
+      cursor: pointer;
+      margin-top: 8px;
+      box-shadow: 0 6px 18px rgba(37, 99, 235, 0.28);
+      transition: background 0.2s ease, transform 0.15s ease;
+    }
+    .btn-start-exam:hover {
+      background: var(--primary-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-home-small {
+      display: block;
+      margin: 16px auto 0 auto;
+      padding: 8px 18px;
+      background: transparent;
+      color: #475569;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .btn-home-small:hover {
+      background: #e2e8f0;
       color: #0f172a;
     }
-    .score-circle {
-      width: 120px;
-      height: 120px;
-      border-radius: 50%;
-      background: #2563eb;
+
+    /* Active Exam Interface */
+    #exam-screen {
+      width: 100%;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .exam-topbar {
+      background: #ffffff;
+      border-bottom: 1px solid var(--border-color);
+      padding: 10px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    @keyframes langPulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(37, 99, 235, 0.35); }
+      50% { box-shadow: 0 0 0 6px rgba(37, 99, 235, 0); }
+    }
+
+    .lang-select {
+      height: 42px;
+      padding: 0 14px;
+      font-size: 15px;
+      font-weight: 700;
+      color: #1d4ed8;
+      background: #eff6ff;
+      border: 2px solid #3b82f6;
+      border-radius: 10px;
+      cursor: pointer;
+      outline: none;
+      animation: langPulse 2.4s infinite;
+    }
+
+    .exam-topbar-title {
+      font-size: 16px;
+      font-weight: 800;
+      color: #0f172a;
+    }
+
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .sectional-pill {
+      background: #fef3c7;
+      color: #92400e;
+      border: 1px solid #f59e0b;
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    @keyframes timerPulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.78; }
+    }
+
+    .timer-pill {
+      background: #fef2f2;
+      border: 2px solid #fca5a5;
+      color: #dc2626;
+      padding: 6px 14px;
+      border-radius: 10px;
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: 0.8px;
+      font-variant-numeric: tabular-nums;
+      animation: timerPulse 1.5s infinite;
+    }
+
+    .palette-toggle-btn {
+      width: 46px;
+      height: 44px;
+      background: #0f172a;
       color: #ffffff;
+      border: none;
+      border-radius: 10px;
+      font-size: 22px;
+      font-weight: 700;
+      cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 1.8rem;
-      font-weight: 700;
-      margin: 20px auto;
     }
-    .result-screen p {
-      font-size: 1.05rem;
+
+    /* Main Question Area */
+    .exam-main {
+      flex: 1;
+      max-width: 920px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 18px 16px 24px 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .question-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      padding: 22px 24px;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
+      overflow-wrap: break-word;
+      word-wrap: break-word;
+    }
+
+    .q-meta-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid #e2e8f0;
+      font-size: 14px;
+      font-weight: 700;
       color: #475569;
+    }
+
+    .q-body {
+      font-size: 17px;
+      line-height: 1.65;
+      font-weight: 500;
+      margin-bottom: 18px;
+      color: var(--portal-text);
+    }
+
+    .q-svg-box {
+      margin: 12px 0 16px 0;
+      padding: 12px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      display: flex;
+      justify-content: center;
+      max-width: 100%;
+      overflow-x: auto;
+    }
+
+    .match-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 12px 0;
+      font-size: 15px;
+    }
+    .match-table th, .match-table td {
+      border: 1px solid #cbd5e1;
+      padding: 8px 12px;
+      text-align: left;
+    }
+    .match-table th {
+      background: #f1f5f9;
+      font-weight: 700;
+    }
+
+    .options-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .option-card {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 13px 16px;
+      border: 2px solid #cbd5e1;
+      border-radius: 10px;
+      background: #f8fafc;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      text-align: left;
+      width: 100%;
+      color: var(--portal-text);
+    }
+    .option-card:hover {
+      border-color: #60a5fa;
+      background: #eff6ff;
+    }
+    .option-card.selected {
+      border-color: var(--primary);
+      background: #dbeafe;
+    }
+
+    .opt-badge {
+      min-width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      background: #ffffff;
+      border: 2px solid #94a3b8;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 14px;
+      color: #1e293b;
+      flex-shrink: 0;
+    }
+    .option-card.selected .opt-badge {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    .opt-text {
+      font-size: 16px;
+      line-height: 1.45;
+      font-weight: 500;
+    }
+
+    /* Adaptive Compact Mode for Long Questions */
+    .long-q-compact .q-meta-bar { padding-bottom: 8px; margin-bottom: 10px; font-size: 13px; }
+    .long-q-compact .q-body { font-size: 15px; line-height: 1.48; margin-bottom: 12px; }
+    .long-q-compact .options-grid { gap: 8px; }
+    .long-q-compact .option-card { padding: 9px 12px; gap: 10px; }
+    .long-q-compact .opt-badge { min-width: 28px; height: 28px; font-size: 13px; }
+    .long-q-compact .opt-text { font-size: 14.5px; line-height: 1.35; }
+
+    /* Bottom Controls */
+    .bottom-controls {
+      margin-top: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .control-row-1 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+
+    .act-btn {
+      height: 46px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: #0f172a;
+      transition: all 0.15s ease;
+    }
+    .act-btn:hover { background: #f1f5f9; }
+    .act-btn-suspect {
+      background: var(--sky-bg);
+      border-color: var(--sky);
+      color: #0369a1;
+    }
+    .act-btn-suspect:hover { background: #bae6fd; }
+    .act-btn-next {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+    .act-btn-next:hover { background: var(--primary-hover); }
+
+    .control-row-2 {
+      display: flex;
+      justify-content: center;
+    }
+
+    .nav-mode-btn {
+      padding: 7px 16px;
+      border-radius: 999px;
+      border: 1px solid #94a3b8;
+      background: #e2e8f0;
+      color: #1e293b;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .control-row-3 {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 6px;
+      border-top: 1px solid #cbd5e1;
+    }
+
+    .btn-back-small {
+      padding: 8px 14px;
+      font-size: 13px;
+      font-weight: 700;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      color: #475569;
+      cursor: pointer;
+    }
+
+    .btn-submit-exam {
+      padding: 11px 26px;
+      font-size: 15px;
+      font-weight: 800;
+      background: var(--success);
+      color: #ffffff;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(22, 163, 74, 0.25);
+    }
+    .btn-submit-exam:hover { background: #15803d; }
+
+    /* Floating Question Navigator Drawer */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.35);
+      z-index: 100000;
+    }
+
+    .navigator-drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: 390px;
+      max-width: 92vw;
+      background: #ffffff;
+      z-index: 100001;
+      box-shadow: -8px 0 28px rgba(15, 23, 42, 0.18);
+      display: flex;
+      flex-direction: column;
+      padding: 20px;
+    }
+
+    .drawer-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #e2e8f0;
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+    }
+    .drawer-header h3 {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 800;
+      color: #0f172a;
+    }
+
+    .legend-bar {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 16px;
+      font-size: 12px;
+      font-weight: 700;
+      background: #f8fafc;
+      padding: 10px;
+      border-radius: 8px;
+      border: 1px solid #e2e8f0;
+    }
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 4px;
+      display: inline-block;
+    }
+    .dot-green { background: #16a34a; }
+    .dot-red { background: #dc2626; }
+    .dot-sky { background: #0284c7; }
+    .dot-grey { background: #64748b; }
+
+    .palette-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 10px;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+
+    .pal-num-btn {
+      height: 46px;
+      border-radius: 8px;
+      border: none;
+      font-size: 16px;
+      font-weight: 800;
+      color: #ffffff;
+      cursor: pointer;
+      background: #dc2626; /* Default Unattempted = Red */
+    }
+    .pal-num-btn.answered { background: #16a34a; }
+    .pal-num-btn.suspected { background: #0284c7; }
+    .pal-num-btn.current { outline: 3px solid #0f172a; outline-offset: 2px; }
+
+    /* Modals & Celebration */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.65);
+      z-index: 100010;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-box {
+      background: #ffffff;
+      border-radius: 16px;
+      padding: 28px;
+      max-width: 440px;
+      width: 100%;
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.25);
+      text-align: center;
+    }
+
+    .modal-title {
+      font-size: 20px;
+      font-weight: 800;
+      margin: 0 0 10px 0;
+      color: #0f172a;
+    }
+
+    .modal-desc {
+      font-size: 15px;
+      color: #475569;
+      margin: 0 0 22px 0;
+    }
+
+    .modal-actions {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+    }
+
+    .btn-modal {
+      flex: 1;
+      height: 44px;
+      border-radius: 10px;
+      font-size: 15px;
+      font-weight: 700;
+      border: none;
+      cursor: pointer;
+    }
+    .btn-yes { background: var(--primary); color: #ffffff; }
+    .btn-no { background: #e2e8f0; color: #0f172a; }
+
+    /* Flower Petal Celebration */
+    #celebration-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.85);
+      z-index: 100020;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .petal {
+      position: absolute;
+      top: -40px;
+      width: 18px;
+      height: 18px;
+      border-radius: 150% 0 150% 0;
+      animation: fallPetal linear forwards;
+      pointer-events: none;
+    }
+
+    @keyframes fallPetal {
+      0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(110vh) rotate(720deg); opacity: 0.7; }
+    }
+
+    .celebration-card {
+      position: relative;
+      z-index: 2;
+      background: #ffffff;
+      padding: 36px 32px;
+      border-radius: 20px;
+      text-align: center;
+      max-width: 420px;
+      width: 90%;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+    }
+
+    /* Result / Scorecard Page */
+    #result-screen {
+      width: 100%;
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 24px 16px 48px 16px;
+    }
+
+    .scorecard-header {
+      background: #ffffff;
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 24px;
+      margin-bottom: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .candidate-meta {
+      font-size: 14px;
+      color: #475569;
+      font-weight: 600;
+      margin-top: 6px;
+    }
+
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
       margin-bottom: 24px;
+    }
+
+    .stat-card {
+      background: #ffffff;
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 16px;
+      text-align: center;
+    }
+    .stat-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: #64748b;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+    .stat-val {
+      font-size: 22px;
+      font-weight: 800;
+      color: #0f172a;
+    }
+
+    .pdf-action-bar {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+
+    .btn-pdf {
+      height: 48px;
+      border-radius: 10px;
+      border: none;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      color: #ffffff;
+    }
+    .btn-pdf-q { background: #0f172a; }
+    .btn-pdf-a { background: #16a34a; }
+
+    .btn-result-home {
+      width: 100%;
+      height: 46px;
+      background: #ffffff;
+      border: 2px solid #cbd5e1;
+      border-radius: 10px;
+      font-size: 15px;
+      font-weight: 700;
+      color: #0f172a;
+      cursor: pointer;
+      margin-bottom: 28px;
+    }
+    .btn-result-home:hover { background: #e2e8f0; }
+
+    .review-card {
+      background: #ffffff;
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      padding: 20px;
+      margin-bottom: 16px;
+      overflow-wrap: break-word;
+    }
+
+    .review-status-pill {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+    .status-right { background: #dcfce7; color: #166534; }
+    .status-wrong { background: #fee2e2; color: #991b1b; }
+    .status-skipped { background: #f1f5f9; color: #475569; }
+
+    .rev-opt {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 14px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      margin-top: 8px;
+      background: #f8fafc;
+    }
+    .rev-opt.correct-opt {
+      border-color: #16a34a;
+      background: #dcfce7;
+    }
+    .rev-opt.wrong-opt {
+      border-color: #dc2626;
+      background: #fee2e2;
+    }
+    .rev-badge {
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-weight: 800;
+      font-size: 13px;
+      background: #ffffff;
+      border: 1px solid #94a3b8;
+      color: #0f172a;
+      flex-shrink: 0;
+    }
+    .rev-opt.correct-opt .rev-badge {
+      background: #16a34a;
+      border-color: #16a34a;
+      color: #ffffff;
+    }
+    .rev-opt.wrong-opt .rev-badge {
+      background: #dc2626;
+      border-color: #dc2626;
+      color: #ffffff;
+    }
+
+    .explanation-box {
+      margin-top: 12px;
+      padding: 12px 14px;
+      background: #eff6ff;
+      border-left: 4px solid #2563eb;
+      border-radius: 6px;
+      font-size: 14px;
+      color: #1e3a8a;
+    }
+
+    /* Toast Alert */
+    #toast-alert {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #0f172a;
+      color: #ffffff;
+      padding: 12px 22px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 700;
+      z-index: 100050;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+    }
+
+    /* Admin Keypad & Admin Dashboard */
+    .pin-dots {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin: 18px 0;
+    }
+    .pin-dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      border: 2px solid #64748b;
+    }
+    .pin-dot.filled {
+      background: #2563eb;
+      border-color: #2563eb;
+    }
+
+    .keypad-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .key-btn {
+      height: 50px;
+      border-radius: 10px;
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      font-size: 18px;
+      font-weight: 800;
+      cursor: pointer;
+      color: #0f172a;
+    }
+    .key-btn:hover { background: #e2e8f0; }
+
+    #admin-dashboard-modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.72);
+      z-index: 100030;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .admin-panel-box {
+      background: var(--admin-bg);
+      color: var(--portal-text);
+      width: 100%;
+      max-width: 1060px;
+      max-height: 92vh;
+      border-radius: 16px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+    }
+
+    .admin-header {
+      padding: 16px 22px;
+      border-bottom: 1px solid #e2e8f0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .admin-tabs {
+      display: flex;
+      overflow-x: auto;
+      border-bottom: 1px solid #e2e8f0;
+      background: rgba(241, 245, 249, 0.6);
+    }
+
+    .admin-tab-btn {
+      padding: 13px 18px;
+      border: none;
+      background: transparent;
+      font-size: 13px;
+      font-weight: 700;
+      color: #475569;
+      cursor: pointer;
+      white-space: nowrap;
+      border-bottom: 3px solid transparent;
+    }
+    .admin-tab-btn.active {
+      color: #2563eb;
+      border-bottom-color: #2563eb;
+      background: rgba(37, 99, 235, 0.06);
+    }
+
+    .admin-body {
+      padding: 22px;
+      overflow-y: auto;
+      flex: 1;
+    }
+
+    .sync-id-banner {
+      background: #eff6ff;
+      border: 1px solid #93c5fd;
+      color: #1e40af;
+      padding: 12px 16px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .admin-table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      margin-top: 12px;
+    }
+
+    .admin-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+    .admin-table th, .admin-table td {
+      padding: 10px 12px;
+      border-bottom: 1px solid #e2e8f0;
+      text-align: left;
+    }
+    .admin-table th {
+      background: #f8fafc;
+      font-weight: 800;
+      color: #334155;
+    }
+
+    .theme-cols {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .swatch-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+      margin: 10px 0;
+    }
+    .swatch-btn {
+      width: 100%;
+      height: 32px;
+      border-radius: 6px;
+      border: 2px solid #cbd5e1;
+      cursor: pointer;
+    }
+
+    /* Print / PDF Styles */
+    #print-container {
+      display: none;
+    }
+
+    @media print {
+      body, html {
+        background: #ffffff !important;
+        color: #000000 !important;
+        height: auto !important;
+        overflow: visible !important;
+      }
+      #cbt-root-wrapper, .modal-overlay, #admin-dashboard-modal, #celebration-overlay, .drawer-backdrop, .navigator-drawer, #toast-alert {
+        display: none !important;
+      }
+      #print-container {
+        display: block !important;
+        background: #ffffff !important;
+        color: #000000 !important;
+        padding: 12px !important;
+        width: 100% !important;
+      }
+      .print-q-block {
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
+        border-bottom: 1px solid #cbd5e1;
+        padding: 12px 0;
+        margin-bottom: 8px;
+      }
+      .print-q-title {
+        font-size: 14px;
+        font-weight: 700;
+        margin-bottom: 8px;
+        color: #000000;
+      }
+      .print-opt-row {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin: 4px 0;
+        font-size: 13px;
+      }
+      .print-circle {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 24px;
+        height: 24px;
+        border-radius: 50%;
+        border: 1.5px solid #334155;
+        font-weight: 700;
+        font-size: 11px;
+      }
+      .print-circle.is-ans {
+        background: #16a34a !important;
+        border-color: #16a34a !important;
+        color: #ffffff !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+    }
+
+    @media (max-width: 680px) {
+      .login-card { padding: 26px 20px; }
+      .login-title { font-size: 22px; }
+      .summary-grid { grid-template-columns: repeat(2, 1fr); }
+      .pdf-action-bar { grid-template-columns: 1fr; }
+      .theme-cols { grid-template-columns: 1fr; }
+      .control-row-1 { grid-template-columns: repeat(2, 1fr); }
+      .exam-topbar-title { display: none; }
     }
   </style>
 </head>
 <body>
 
-  <div class="quiz-container">
-    <div class="header">
-      <h1>భారతదేశ సంస్థలు – ప్రస్తుత అధిపతులు</h1>
-      <p>తెలంగాణ కానిస్టేబుల్ & పోటీ పరీక్షల ప్రాక్టీస్ క్విజ్ (10 ప్రశ్నలు)</p>
+<div id="cbt-root-wrapper">
+  <!-- 1. CANDIDATE LOGIN SCREEN -->
+  <section id="login-screen">
+    <div class="login-top-stack">
+      <button type="button" id="open-admin-btn" class="admin-trigger-btn">Admin Panel</button>
     </div>
 
-    <div id="quiz-box">
-      <div class="progress-bar">
-        <span id="question-counter">ప్రశ్న 1 / 10</span>
-        <span id="score-tracker">స్కోరు: 0</span>
+    <div class="login-card">
+      <div class="login-badge">Computer-Based Test Portal</div>
+      <h1 id="landing-exam-title" class="login-title">Heads of Indian Institutions - Current Affairs CBT</h1>
+      <p class="login-subtitle">Telangana Constable &amp; Competitive Examinations Mock Test</p>
+
+      <div class="form-group">
+        <label for="candidate-name-input" class="form-label">Candidate Full Name</label>
+        <input
+          type="text"
+          id="candidate-name-input"
+          class="form-input"
+          inputmode="text"
+          maxlength="20"
+          autocomplete="off"
+          placeholder="Enter your name"
+        />
       </div>
 
-      <div class="question-text" id="question-text"></div>
-      <ul class="options-list" id="options-list"></ul>
-      <div class="explanation-box" id="explanation-box"></div>
-
-      <div class="controls">
-        <button class="btn-primary" id="next-btn" disabled>తదుపరి ప్రశ్న</button>
+      <div class="form-group">
+        <label class="form-label">Select Gender</label>
+        <div class="gender-grid">
+          <button type="button" class="gender-btn" data-gender="Male">Male</button>
+          <button type="button" class="gender-btn" data-gender="Female">Female</button>
+        </div>
       </div>
+
+      <button type="button" id="start-exam-btn" class="btn-start-exam">Start Exam</button>
+      <button type="button" id="landing-home-btn" class="btn-home-small">Back to Home Page</button>
+    </div>
+  </section>
+
+  <!-- 2. ACTIVE EXAM SCREEN -->
+  <section id="exam-screen" class="hidden">
+    <header class="exam-topbar">
+      <div class="topbar-left">
+        <select id="exam-lang-select" class="lang-select" aria-label="Language">
+          <option value="te" selected>Telugu</option>
+          <option value="en">English</option>
+        </select>
+        <div id="exam-header-title" class="exam-topbar-title">Heads of Indian Institutions - Current Affairs CBT</div>
+      </div>
+
+      <div class="topbar-right">
+        <div id="sectional-timer-pill" class="sectional-pill hidden">00:30</div>
+        <div id="main-timer-pill" class="timer-pill">00:15:00</div>
+        <button type="button" id="open-palette-btn" class="palette-toggle-btn" title="Question Navigator">&#9776;</button>
+      </div>
+    </header>
+
+    <main class="exam-main">
+      <div id="question-card" class="question-card">
+        <div class="q-meta-bar">
+          <span id="q-counter-label">Question 1 of 10</span>
+          <span id="q-candidate-label">Candidate (Male)</span>
+        </div>
+        <div id="q-content-area" class="q-body"></div>
+        <div id="q-svg-area" class="q-svg-box hidden"></div>
+        <div id="options-container" class="options-grid"></div>
+      </div>
+
+      <div class="bottom-controls">
+        <div class="control-row-1">
+          <button type="button" id="btn-prev" class="act-btn">&larr; Previous</button>
+          <button type="button" id="btn-clear" class="act-btn">Clear</button>
+          <button type="button" id="btn-suspect" class="act-btn act-btn-suspect">Suspect</button>
+          <button type="button" id="btn-next" class="act-btn act-btn-next">Next &rarr;</button>
+        </div>
+
+        <div class="control-row-2">
+          <button type="button" id="btn-nav-mode" class="nav-mode-btn">Navigation Mode: Manual Next</button>
+        </div>
+
+        <div class="control-row-3">
+          <button type="button" id="btn-exam-back" class="btn-back-small">&larr; Back</button>
+          <button type="button" id="btn-submit-exam" class="btn-submit-exam">Submit Exam</button>
+        </div>
+      </div>
+    </main>
+  </section>
+
+  <!-- 3. RESULT / SCORECARD SCREEN -->
+  <section id="result-screen" class="hidden">
+    <div class="scorecard-header">
+      <div>
+        <h2 style="margin:0; font-size:22px; font-weight:800;">Examination Scorecard</h2>
+        <div id="result-candidate-meta" class="candidate-meta"></div>
+      </div>
+      <button type="button" id="open-result-palette-btn" class="palette-toggle-btn" style="width:auto; padding:0 16px; font-size:15px;">&#9776; Answer Navigator</button>
     </div>
 
-    <div class="result-screen" id="result-screen">
-      <h2>క్విజ్ పూర్తయింది!</h2>
-      <div class="score-circle" id="final-score">0/10</div>
-      <p id="result-message"></p>
-      <button class="btn-primary" id="restart-btn">మళ్లీ ప్రారంభించండి</button>
+    <div class="summary-grid" id="summary-grid"></div>
+
+    <div class="pdf-action-bar">
+      <button type="button" id="btn-pdf-questions" class="btn-pdf btn-pdf-q">Download Question Paper (Without Answers)</button>
+      <button type="button" id="btn-pdf-answers" class="btn-pdf btn-pdf-a">Download Answer Key (With Green Tick Answers)</button>
+    </div>
+
+    <button type="button" id="btn-result-home" class="btn-result-home">&larr; Back to Home</button>
+
+    <div id="review-list-container"></div>
+  </section>
+</div>
+
+<!-- FLOATING QUESTION / ANSWER NAVIGATOR DRAWER -->
+<div id="drawer-backdrop" class="drawer-backdrop hidden"></div>
+<aside id="navigator-drawer" class="navigator-drawer hidden">
+  <div class="drawer-header">
+    <h3 id="drawer-title">Question Navigator</h3>
+    <button type="button" id="close-drawer-btn" class="btn-back-small">Close</button>
+  </div>
+  <div id="drawer-legend" class="legend-bar">
+    <div class="legend-item"><span class="dot dot-green"></span> Answered</div>
+    <div class="legend-item"><span class="dot dot-red"></span> Unattempted</div>
+    <div class="legend-item"><span class="dot dot-sky"></span> Suspected</div>
+  </div>
+  <div id="palette-grid" class="palette-grid"></div>
+</aside>
+
+<!-- SUBMIT CONFIRMATION MODAL -->
+<div id="confirm-submit-modal" class="modal-overlay hidden">
+  <div class="modal-box">
+    <h3 class="modal-title">Submit Examination</h3>
+    <p class="modal-desc">Do you want to submit the exam?</p>
+    <div class="modal-actions">
+      <button type="button" id="confirm-yes-btn" class="btn-modal btn-yes">Yes</button>
+      <button type="button" id="confirm-no-btn" class="btn-modal btn-no">No</button>
     </div>
   </div>
+</div>
 
-  <script>
-    const quizData = [
-      {
-        question: "1. 26వ ప్రధాన ఎన్నికల కమిషనర్ (CEC) ఎవరు?",
-        options: [
-          "A) జ్ఞానేశ్ కుమార్",
-          "B) డా. అజయ్ కుమార్",
-          "C) కె. సంజయ్ మూర్తి",
-          "D) రాజ్ కుమార్ గోయల్"
-        ],
-        answer: 0,
-        explanation: "వివరణ: జ్ఞానేశ్ కుమార్ 19-02-2025న 26వ ప్రధాన ఎన్నికల కమిషనర్‌గా బాధ్యతలు చేపట్టారు (అధికరణ 324)."
-      },
-      {
-        question: "2. కేంద్ర ప్రజా సేవా సంఘం (UPSC) ప్రస్తుత అధ్యక్షుడు ఎవరు?",
-        options: [
-          "A) ఆర్. వెంకటరమణి",
-          "B) డా. అజయ్ కుమార్",
-          "C) కిశోర్ మక్వానా",
-          "D) ప్రవీణ్ సూద్"
-        ],
-        answer: 1,
-        explanation: "వివరణ: డా. అజయ్ కుమార్ 15-05-2025న UPSC అధ్యక్షుడిగా బాధ్యతలు స్వీకరించారు."
-      },
-      {
-        question: "3. కంస్ట్రోలర్ అండ్ ఆడిటర్ జనరల్ (CAG) ఆఫ్ ఇండియా ఎవరు?",
-        options: [
-          "A) సంజయ్ మల్హోత్రా",
-          "B) తుహిన్ కాంత్ పాండే",
-          "C) కె. సంజయ్ మూర్తి",
-          "D) అజయ్ సేఠ్"
-        ],
-        answer: 2,
-        explanation: "వివరణ: అధికరణ 148 ప్రకారం నియమితులైన ప్రస్తుత CAG కె. సంజయ్ మూర్తి (21-11-2024న బాధ్యతలు చేపట్టారు)."
-      },
-      {
-        question: "4. 16వ ఆర్థిక సంఘానికి అధ్యక్షుడు ఎవరు?",
-        options: [
-          "A) డా. అశోక్ కుమార్ లాహిరి",
-          "B) అనురాగ్ జైన్",
-          "C) నరేంద్ర మోదీ",
-          "D) డా. అరవింద్ పనగరియా"
-        ],
-        answer: 3,
-        explanation: "వివరణ: అధికరణ 280 ప్రకారం 31-12-2023న ఏర్పాటైన 16వ ఆర్థిక సంఘానికి డా. అరవింద్ పనగరియా అధ్యక్షుడు."
-      },
-      {
-        question: "5. జాతీయ వెనుకబడిన తరగతుల కమిషన్ (NCBC) అధికరణ మరియు అధ్యక్షురాలు ఎవరు?",
-        options: [
-          "A) అధికరణ 338B – సాధ్వి నిరంజన్ జ్యోతి",
-          "B) అధికరణ 338 – కిశోర్ మక్వానా",
-          "C) అధికరణ 338A – అంతర్ సింగ్ ఆర్య",
-          "D) అధికరణ 279A – నిర్మలా సీతారామన్"
-        ],
-        answer: 0,
-        explanation: "వివరణ: అధికరణ 338B ప్రకారం NCBC అధ్యక్షురాలిగా సాధ్వి నిరంజన్ జ్యోతి (18-03-2026) వ్యవహరిస్తున్నారు."
-      },
-      {
-        question: "6. జాతీయ మానవ హక్కుల కమిషన్ (NHRC) ప్రస్తుత అధ్యక్షుడు ఎవరు?",
-        options: [
-          "A) జస్టిస్ ఎ.ఎం. ఖాన్విల్కర్",
-          "B) జస్టిస్ వి. రామసుబ్రమణియన్",
-          "C) జస్టిస్ రంజనా ప్రకాశ్ దేశాయ్",
-          "D) ఎ.ఎస్. రాజీవ్"
-        ],
-        answer: 1,
-        explanation: "వివరణ: మానవ హక్కుల పరిరక్షణ చట్టం, 1993 కింద ఏర్పడిన NHRC అధ్యక్షుడిగా జస్టిస్ వి. రామసుబ్రమణియన్ (30-12-2024) ఉన్నారు."
-      },
-      {
-        question: "7. భారతీయ రిజర్వు బ్యాంకు (RBI) ప్రస్తుత గవర్నర్ ఎవరు?",
-        options: [
-          "A) తుహిన్ కాంత్ పాండే",
-          "B) షాజి కె.వి.",
-          "C) సంజయ్ మల్హోత్రా",
-          "D) మనోజ్ మిత్తల్"
-        ],
-        answer: 2,
-        explanation: "వివరణ: సంజయ్ మల్హోత్రా 11-12-2024న RBI గవర్నర్‌గా బాధ్యతలు చేపట్టారు."
-      },
-      {
-        question: "8. భారత సెక్యూరిటీస్, ఎక్స్ఛేంజ్ బోర్డు (SEBI) అధ్యక్షుడు ఎవరు?",
-        options: [
-          "A) అనిల్ కుమార్ లహోటి",
-          "B) రవనీత్ కౌర్",
-          "C) అజయ్ సేఠ్",
-          "D) తుహిన్ కాంత్ పాండే"
-        ],
-        answer: 3,
-        explanation: "వివరణ: తుహిన్ కాంత్ పాండే 01-03-2025న SEBI అధ్యక్షుడిగా బాధ్యతలు స్వీకరించారు."
-      },
-      {
-        question: "9. నీతి ఆయోగ్ ప్రస్తుత CEO ఎవరు?",
-        options: [
-          "A) అనురాగ్ జైన్",
-          "B) డా. అశోక్ కుమార్ లాహిరి",
-          "C) డా. వి. నారాయణన్",
-          "D) రాహుల్ నవీన్"
-        ],
-        answer: 0,
-        explanation: "వివరణ: అనురాగ్ జైన్ 17-08-2026న నీతి ఆయోగ్ CEOగా బాధ్యతలు చేపట్టారు (ఉపాధ్యక్షుడు: డా. అశోక్ కుమార్ లాహిరి)."
-      },
-      {
-        question: "10. భారత అంతరిక్ష పరిశోధన సంస్థ (ISRO) ప్రస్తుత అధ్యక్షుడు ఎవరు?",
-        options: [
-          "A) డా. జగన్నాథ్ నాయక్",
-          "B) డా. వి. నారాయణన్",
-          "C) డా. అజిత్ కుమార్ మొహంతి",
-          "D) ఎ.కె. బాలసుబ్రహ్మణియన్"
-        ],
-        answer: 1,
-        explanation: "వివరణ: డా. వి. నారాయణన్ 13-01-2025న ISRO మరియు అంతరిక్ష కమిషన్ అధ్యక్షుడిగా బాధ్యతలు చేపట్టారు."
-      }
-    ];
+<!-- CELEBRATION OVERLAY -->
+<div id="celebration-overlay" class="hidden">
+  <div class="celebration-card">
+    <div style="font-size:48px; margin-bottom:10px;">&#127881;</div>
+    <h2 style="margin:0 0 8px 0; font-size:24px; font-weight:800; color:#16a34a;">Your Submission is Successful!</h2>
+    <p style="margin:0 0 22px 0; color:#475569; font-size:15px;">Your responses have been evaluated and recorded.</p>
+    <button type="button" id="btn-view-result" class="btn-start-exam" style="margin-top:0;">View Result</button>
+  </div>
+</div>
 
-    let currentQuestion = 0;
-    let score = 0;
+<!-- ADMIN LOGIN & RECOVERY MODAL -->
+<div id="admin-login-modal" class="modal-overlay hidden">
+  <div class="modal-box" style="max-width:380px;">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+      <h3 class="modal-title" style="margin:0;">Admin Security Access</h3>
+      <button type="button" id="close-admin-login-btn" class="btn-back-small">Close</button>
+    </div>
 
-    const questionCounterEl = document.getElementById("question-counter");
-    const scoreTrackerEl = document.getElementById("score-tracker");
-    const questionTextEl = document.getElementById("question-text");
-    const optionsListEl = document.getElementById("options-list");
-    const explanationBoxEl = document.getElementById("explanation-box");
-    const nextBtn = document.getElementById("next-btn");
-    const quizBox = document.getElementById("quiz-box");
-    const resultScreen = document.getElementById("result-screen");
-    const finalScoreEl = document.getElementById("final-score");
-    const resultMessageEl = document.getElementById("result-message");
-    const restartBtn = document.getElementById("restart-btn");
+    <div id="admin-pin-view">
+      <p class="modal-desc" style="margin-bottom:8px;">Enter 8-Digit Admin PIN</p>
+      <div class="pin-dots" id="pin-dots">
+        <span class="pin-dot"></span><span class="pin-dot"></span><span class="pin-dot"></span><span class="pin-dot"></span>
+        <span class="pin-dot"></span><span class="pin-dot"></span><span class="pin-dot"></span><span class="pin-dot"></span>
+      </div>
+      <div class="keypad-grid" id="admin-keypad">
+        <button type="button" class="key-btn" data-key="1">1</button>
+        <button type="button" class="key-btn" data-key="2">2</button>
+        <button type="button" class="key-btn" data-key="3">3</button>
+        <button type="button" class="key-btn" data-key="4">4</button>
+        <button type="button" class="key-btn" data-key="5">5</button>
+        <button type="button" class="key-btn" data-key="6">6</button>
+        <button type="button" class="key-btn" data-key="7">7</button>
+        <button type="button" class="key-btn" data-key="8">8</button>
+        <button type="button" class="key-btn" data-key="9">9</button>
+        <button type="button" class="key-btn" data-key="clear">C</button>
+        <button type="button" class="key-btn" data-key="0">0</button>
+        <button type="button" class="key-btn" data-key="back">&larr;</button>
+      </div>
+      <button type="button" id="show-recovery-btn" class="btn-home-small" style="margin-top:14px;">Recovery / Master Key</button>
+    </div>
 
-    function loadQuestion() {
-      const currentData = quizData[currentQuestion];
-      questionCounterEl.textContent = `ప్రశ్న ${currentQuestion + 1} / ${quizData.length}`;
-      questionTextEl.textContent = currentData.question;
-      optionsListEl.innerHTML = "";
-      explanationBoxEl.style.display = "none";
-      explanationBoxEl.textContent = "";
-      nextBtn.disabled = true;
+    <div id="admin-recovery-view" class="hidden">
+      <p class="modal-desc">Enter Recovery Code or Master Passphrase</p>
+      <input type="password" id="recovery-code-input" class="form-input" placeholder="Enter recovery code" style="margin-bottom:12px;" />
+      <button type="button" id="verify-recovery-btn" class="btn-start-exam" style="height:44px; font-size:15px;">Verify Access</button>
+      <div id="new-pin-reset-box" class="hidden" style="margin-top:14px; border-top:1px solid #e2e8f0; padding-top:14px;">
+        <input type="text" id="reset-new-pin-input" class="form-input" inputmode="numeric" maxlength="8" placeholder="New 8-digit PIN" style="margin-bottom:10px;" />
+        <button type="button" id="save-reset-pin-btn" class="btn-start-exam" style="height:44px; font-size:15px; background:#16a34a;">Save New PIN</button>
+      </div>
+      <button type="button" id="back-to-pin-btn" class="btn-home-small">Back to PIN Pad</button>
+    </div>
 
-      nextBtn.textContent = currentQuestion === quizData.length - 1 ? "ఫలితాలు చూడండి" : "తదుపరి ప్రశ్న";
+    <div id="ip-blocked-view" class="hidden">
+      <h4 style="color:#dc2626; margin:0 0 8px 0;">Access Blocked</h4>
+      <p style="font-size:13px; color:#475569; margin-bottom:14px;">Your IP address has been blocked due to multiple failed login attempts. Submit an unblock request below.</p>
+      <input type="text" id="blocked-name" class="form-input" placeholder="Your Full Name" style="height:42px; font-size:14px; margin-bottom:8px;" />
+      <input type="text" id="blocked-mobile" class="form-input" placeholder="Mobile Number" style="height:42px; font-size:14px; margin-bottom:8px;" />
+      <input type="text" id="blocked-reason" class="form-input" placeholder="Reason for Login" style="height:42px; font-size:14px; margin-bottom:12px;" />
+      <button type="button" id="send-unblock-req-btn" class="btn-start-exam" style="height:44px; font-size:15px;">Send Request</button>
+    </div>
+  </div>
+</div>
 
-      currentData.options.forEach((optionText, index) => {
-        const li = document.createElement("li");
-        const button = document.createElement("button");
-        button.className = "option-btn";
-        button.textContent = optionText;
-        button.addEventListener("click", () => selectOption(index, button));
-        li.appendChild(button);
-        optionsListEl.appendChild(li);
+<!-- ADMIN CONTROL PANEL MODAL (5 TABS) -->
+<div id="admin-dashboard-modal" class="hidden">
+  <div class="admin-panel-box">
+    <div class="admin-header">
+      <h3 style="margin:0; font-size:18px; font-weight:800;">Admin Control Panel</h3>
+      <button type="button" id="close-admin-dashboard-btn" class="btn-back-small">Close Panel</button>
+    </div>
+
+    <div class="admin-tabs">
+      <button type="button" class="admin-tab-btn active" data-tab="tab-security">1. Security &amp; Login Logs</button>
+      <button type="button" class="admin-tab-btn" data-tab="tab-blocked">2. Blocked / Failed IP Control</button>
+      <button type="button" class="admin-tab-btn" data-tab="tab-exam">3. Exam &amp; Timer Setup</button>
+      <button type="button" class="admin-tab-btn" data-tab="tab-theme">4. Background &amp; Text Colours</button>
+      <button type="button" class="admin-tab-btn" data-tab="tab-analytics">5. Student Analytics &amp; Maps</button>
+    </div>
+
+    <div class="admin-body">
+      <!-- TAB 1: SECURITY & LOGIN LOGS -->
+      <div id="tab-security" class="admin-tab-pane">
+        <div class="sync-id-banner">
+          <span>Unique Post Synchronization ID: <strong>SYNC-TGCA2026-86E3DA41</strong> (Permanent Post Isolation Active)</span>
+          <span style="background:#dbeafe; padding:3px 10px; border-radius:999px;">Isolated Storage</span>
+        </div>
+
+        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(280px, 1fr)); gap:16px; margin-bottom:20px;">
+          <div style="border:1px solid #cbd5e1; border-radius:12px; padding:16px;">
+            <h4 style="margin:0 0 10px 0;">Update Numeric Admin PIN</h4>
+            <input type="text" id="admin-auth-8525" class="form-input" inputmode="numeric" maxlength="4" placeholder="Enter Auth Code (8525)" style="height:42px; font-size:14px; margin-bottom:8px;" />
+            <input type="text" id="admin-new-pin" class="form-input" inputmode="numeric" maxlength="8" placeholder="New 8-Digit Numeric PIN" style="height:42px; font-size:14px; margin-bottom:10px;" />
+            <button type="button" id="btn-update-pin" class="btn-start-exam" style="height:40px; font-size:14px; margin:0;">Update PIN</button>
+          </div>
+
+          <div style="border:1px solid #cbd5e1; border-radius:12px; padding:16px;">
+            <h4 style="margin:0 0 10px 0;">Device Auto-Login Persistence</h4>
+            <p id="autologin-status-text" style="font-size:13px; color:#475569; margin:0 0 12px 0;">Status: Not Active</p>
+            <div style="display:flex; gap:8px;">
+              <button type="button" id="btn-confirm-autologin" class="btn-start-exam" style="height:40px; font-size:13px; margin:0; background:#16a34a;">Confirm Lifetime Auto-Login</button>
+              <button type="button" id="btn-logout-all" class="btn-start-exam" style="height:40px; font-size:13px; margin:0; background:#dc2626;">Logout All Devices</button>
+            </div>
+          </div>
+        </div>
+
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+          <h4 style="margin:0;">Admin Login &amp; Logout History</h4>
+          <div style="display:flex; gap:8px;">
+            <button type="button" id="btn-del-selected-logs" class="btn-back-small">Delete Selected Logs</button>
+            <button type="button" id="btn-reset-all-logs" class="btn-back-small" style="color:#dc2626; border-color:#fca5a5;">Reset All Logs</button>
+          </div>
+        </div>
+        <div class="admin-table-wrap">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th><input type="checkbox" id="select-all-logs" /></th>
+                <th>Action</th>
+                <th>IP Address &amp; Exact Location</th>
+                <th>Timestamp (DD-MM-YYYY HH:MM:SS)</th>
+                <th>Device</th>
+                <th>Delete</th>
+              </tr>
+            </thead>
+            <tbody id="admin-logs-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- TAB 2: BLOCKED / FAILED IP CONTROL -->
+      <div id="tab-blocked" class="admin-tab-pane hidden">
+        <div style="display:flex; gap:10px; margin-bottom:16px; max-width:480px;">
+          <input type="text" id="manual-block-ip-input" class="form-input" placeholder="Enter IP to block (e.g. 192.168.1.1)" style="height:42px; font-size:14px;" />
+          <button type="button" id="btn-manual-block-ip" class="btn-start-exam" style="height:42px; width:140px; margin:0; font-size:14px; background:#dc2626;">Block IP</button>
+        </div>
+        <div class="admin-table-wrap">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>IP Address</th>
+                <th>Location / Region</th>
+                <th>Failed Attempts</th>
+                <th>Last Attempt</th>
+                <th>Status</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="blocked-ips-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- TAB 3: EXAM & TIMER SETUP -->
+      <div id="tab-exam" class="admin-tab-pane hidden">
+        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:16px;">
+          <div>
+            <label class="form-label">Exam Portal Title</label>
+            <input type="text" id="cfg-exam-title" class="form-input" style="height:42px; font-size:14px;" />
+          </div>
+          <div>
+            <label class="form-label">Default Display Language</label>
+            <select id="cfg-default-lang" class="form-input" style="height:42px; font-size:14px;">
+              <option value="te">Telugu</option>
+              <option value="en">English</option>
+            </select>
+          </div>
+          <div>
+            <label class="form-label">Full Exam Duration (Minutes)</label>
+            <select id="cfg-duration" class="form-input" style="height:42px; font-size:14px;"></select>
+          </div>
+          <div>
+            <label class="form-label">Sectional Per-Question Timer</label>
+            <select id="cfg-sectional" class="form-input" style="height:42px; font-size:14px;">
+              <option value="0">Disabled</option>
+              <option value="15">15s</option>
+              <option value="30">30s</option>
+              <option value="45">45s</option>
+              <option value="60">60s</option>
+              <option value="90">90s</option>
+            </select>
+          </div>
+          <div>
+            <label class="form-label">Minimum Questions to Submit</label>
+            <select id="cfg-min-submit" class="form-input" style="height:42px; font-size:14px;"></select>
+          </div>
+          <div>
+            <label class="form-label">Marks Per Right Answer</label>
+            <input type="number" step="0.25" id="cfg-pos-marks" class="form-input" style="height:42px; font-size:14px;" />
+          </div>
+          <div>
+            <label class="form-label">Negative Marks Per Wrong Answer</label>
+            <select id="cfg-neg-marks" class="form-input" style="height:42px; font-size:14px;">
+              <option value="0">0</option>
+              <option value="0.1">0.1</option>
+              <option value="0.2">0.2</option>
+              <option value="0.25">0.25</option>
+              <option value="0.3">0.3</option>
+              <option value="0.5">0.5</option>
+              <option value="1">1</option>
+              <option value="2">2</option>
+              <option value="3">3</option>
+            </select>
+          </div>
+        </div>
+        <button type="button" id="btn-save-exam-cfg" class="btn-start-exam" style="max-width:240px; height:46px; font-size:15px; margin-top:20px;">Save Exam Settings</button>
+      </div>
+
+      <!-- TAB 4: BACKGROUND & TEXT COLOURS -->
+      <div id="tab-theme" class="admin-tab-pane hidden">
+        <div class="theme-cols">
+          <div style="border:1px solid #cbd5e1; border-radius:12px; padding:14px;">
+            <h4 style="margin:0 0 8px 0;">Portal Background Colour</h4>
+            <div id="portal-bg-swatches" class="swatch-grid"></div>
+            <input type="color" id="portal-bg-picker" style="width:100%; height:36px; margin-top:8px; cursor:pointer;" />
+            <button type="button" id="reset-portal-bg" class="btn-home-small" style="width:100%; margin-top:8px;">Reset Default (#f1f5f9)</button>
+          </div>
+
+          <div style="border:1px solid #cbd5e1; border-radius:12px; padding:14px;">
+            <h4 style="margin:0 0 8px 0;">Admin Panel Background Colour</h4>
+            <div id="admin-bg-swatches" class="swatch-grid"></div>
+            <input type="color" id="admin-bg-picker" style="width:100%; height:36px; margin-top:8px; cursor:pointer;" />
+            <button type="button" id="reset-admin-bg" class="btn-home-small" style="width:100%; margin-top:8px;">Reset Default (#ffffff)</button>
+          </div>
+
+          <div style="border:1px solid #cbd5e1; border-radius:12px; padding:14px;">
+            <h4 style="margin:0 0 8px 0;">Text Colour</h4>
+            <div id="text-color-swatches" class="swatch-grid"></div>
+            <input type="color" id="text-color-picker" style="width:100%; height:36px; margin-top:8px; cursor:pointer;" />
+            <button type="button" id="reset-text-color" class="btn-home-small" style="width:100%; margin-top:8px;">Reset Default (#0f172a)</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 5: STUDENT ANALYTICS & MAPS -->
+      <div id="tab-analytics" class="admin-tab-pane hidden">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:12px;">
+          <select id="analytics-filter-select" class="form-input" style="height:40px; width:200px; font-size:14px;">
+            <option value="all">All Candidates</option>
+            <option value="Submitted">Submitted</option>
+            <option value="In Progress">In Progress</option>
+          </select>
+          <div style="display:flex; gap:8px;">
+            <button type="button" id="btn-del-selected-students" class="btn-back-small">Delete Selected</button>
+            <button type="button" id="btn-reset-all-students" class="btn-back-small" style="color:#dc2626; border-color:#fca5a5;">Reset All Data</button>
+          </div>
+        </div>
+
+        <div class="admin-table-wrap">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th><input type="checkbox" id="select-all-students" /></th>
+                <th>Student Name</th>
+                <th>Gender</th>
+                <th>IP Address</th>
+                <th>Exact Place / Area (Mandal)</th>
+                <th>District / State</th>
+                <th>Exact GPS Map</th>
+                <th>Status</th>
+                <th>Attempted</th>
+                <th>Marks</th>
+                <th>Percentage %</th>
+              </tr>
+            </thead>
+            <tbody id="analytics-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PRINTABLE PDF CONTAINER -->
+<div id="print-container"></div>
+
+<!-- TOAST NOTIFICATION -->
+<div id="toast-alert" class="hidden"></div>
+
+<script>
+(function() {
+  "use strict";
+
+  /* =========================================================================
+     1. PERMANENT POST SYNCHRONIZATION & STORAGE ISOLATION
+     ========================================================================= */
+  const SYNC_ID = "SYNC-TGCA2026-86E3DA41";
+  const STORAGE_KEYS = {
+    CFG: SYNC_ID + "_CFG",
+    THEME: SYNC_ID + "_THEME",
+    PIN_HASH: SYNC_ID + "_PIN_HASH",
+    AUTOLOGIN: SYNC_ID + "_AUTOLOGIN",
+    ADMIN_LOGS: SYNC_ID + "_ADMIN_LOGS",
+    BLOCKED_IPS: SYNC_ID + "_BLOCKED_IPS",
+    STUDENTS: SYNC_ID + "_STUDENTS",
+    SESSIONS: SYNC_ID + "_SESSIONS"
+  };
+
+  /* =========================================================================
+     2. ENTITY DECODER & STRICT KEYWORD BOLDING ENGINE
+     ========================================================================= */
+  const decoderArea = document.createElement("textarea");
+  function decodeEntities(str) {
+    if (!str) return "";
+    decoderArea.innerHTML = String(str);
+    return decoderArea.value;
+  }
+
+  function escapeHtml(str) {
+    return String(str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#039;");
+  }
+
+  const BOLD_KEYWORDS = [
+    "ప్రకటన", "Statement", "నిశ్చిత వాక్యం", "Assertion", "కారణం", "Reason",
+    "ప్రతిపాదన", "Proposition", "తీర్మానం", "Conclusion", "ఊహ", "Assumption",
+    "చర్యలు", "Course of Action", "సరైనది", "Correct", "సరికానిది", "అసత్యమైనది",
+    "NOT true", "Incorrect", "జతపరచండి", "Match the following", "కాలక్రమానుసారం",
+    "Chronological order", "సందర్భం", "దృష్ట్యా", "In the context of", "ఉద్దేశించి",
+    "With reference to", "అంతరార్థం", "సారాంశం", "Inference", "Implication",
+    "మాత్రమే", "Only", "ఎల్లప్పుడూ", "Always", "ఎప్పటికీ", "Never", "అన్నీ", "All",
+    "ఏదీ కాదు", "None", "ఖచ్చితంగా", "Definitely", "Must"
+  ];
+
+  function formatExamText(rawText, matchData) {
+    const decoded = decodeEntities(rawText);
+    let safe = escapeHtml(decoded).replace(/\n/g, "<br>");
+
+    // Sort longest first so multi-word phrases bold cleanly
+    const sortedKeywords = [...BOLD_KEYWORDS].sort((a, b) => b.length - a.length);
+    sortedKeywords.forEach(kw => {
+      const escapedKw = kw.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+      const regex = new RegExp(`(${escapedKw})`, "gi");
+      safe = safe.replace(regex, "<strong>$1</strong>");
+    });
+
+    if (matchData && Array.isArray(matchData) && matchData.length > 0) {
+      let tableHtml = `<table class="match-table"><thead><tr><th>List - I</th><th>List - II</th></tr></thead><tbody>`;
+      matchData.forEach(row => {
+        tableHtml += `<tr><td>${escapeHtml(decodeEntities(row.left))}</td><td>${escapeHtml(decodeEntities(row.right))}</td></tr>`;
       });
+      tableHtml += `</tbody></table>`;
+      safe += tableHtml;
     }
 
-    function selectOption(selectedIndex, selectedBtn) {
-      const currentData = quizData[currentQuestion];
-      const allButtons = optionsListEl.querySelectorAll(".option-btn");
+    return safe;
+  }
 
-      allButtons.forEach((btn, idx) => {
-        btn.disabled = true;
-        if (idx === currentData.answer) {
-          btn.classList.add("correct");
+  /* =========================================================================
+     3. 10-QUESTION BILINGUAL DATASET (TELUGU + ENGLISH) FROM PDF
+     ========================================================================= */
+  const QUESTIONS_DATA = [
+    {
+      id: 1,
+      te: {
+        q: "26వ ప్రధాన ఎన్నికల కమిషనర్ (CEC) ఎవరు?",
+        options: ["జ్ఞానేశ్ కుమార్", "డా. అజయ్ కుమార్", "కె. సంజయ్ మూర్తి", "రాజ్ కుమార్ గోయల్"],
+        exp: "జ్ఞానేశ్ కుమార్ 19-02-2025న 26వ ప్రధాన ఎన్నికల కమిషనర్‌గా బాధ్యతలు చేపట్టారు (అధికరణ 324)."
+      },
+      en: {
+        q: "Who is the 26th Chief Election Commissioner (CEC) of India?",
+        options: ["Gyanesh Kumar", "Dr. Ajay Kumar", "K. Sanjay Murthy", "Raj Kumar Goyal"],
+        exp: "Gyanesh Kumar assumed charge as the 26th Chief Election Commissioner on 19-02-2025 (Article 324)."
+      },
+      answer: 0
+    },
+    {
+      id: 2,
+      te: {
+        q: "కేంద్ర ప్రజా సేవా సంఘం (UPSC) ప్రస్తుత అధ్యక్షుడు ఎవరు?",
+        options: ["ఆర్. వెంకటరమణి", "డా. అజయ్ కుమార్", "కిశోర్ మక్వానా", "ప్రవీణ్ సూద్"],
+        exp: "డా. అజయ్ కుమార్ 15-05-2025న UPSC అధ్యక్షుడిగా బాధ్యతలు స్వీకరించారు (అధికరణలు 315-323)."
+      },
+      en: {
+        q: "Who is the current Chairman of the Union Public Service Commission (UPSC)?",
+        options: ["R. Venkataramani", "Dr. Ajay Kumar", "Kishore Makwana", "Praveen Sood"],
+        exp: "Dr. Ajay Kumar assumed office as UPSC Chairman on 15-05-2025 (Articles 315-323)."
+      },
+      answer: 1
+    },
+    {
+      id: 3,
+      te: {
+        q: "కింది ప్రకటనలను పరిశీలించండి:\nప్రకటన 1: భారత ఎన్నికల సంఘం (ECI) అధికరణ 324 కింద ఏర్పడిన రాజ్యాంగ సంస్థ.\nప్రకటన 2: భారతీయ రిజర్వు బ్యాంకు (RBI) ఒక రాజ్యాంగ సంస్థ.\nతీర్మానం: పై వాటిలో ఏది సరైనది?",
+        options: ["ప్రకటన 1 మాత్రమే సరైనది", "ప్రకటన 2 మాత్రమే సరైనది", "1 మరియు 2 రెండూ సరైనవి", "ఏదీ కాదు"],
+        exp: "ECI అధికరణ 324 కింద రాజ్యాంగ సంస్థ. RBI 1934 చట్టం ద్వారా ఏర్పడిన చట్టబద్ధ సంస్థ."
+      },
+      en: {
+        q: "Consider the following statements:\nStatement 1: Election Commission of India (ECI) is a constitutional body under Article 324.\nStatement 2: Reserve Bank of India (RBI) is a constitutional body.\nConclusion: Which of the above is Correct?",
+        options: ["Statement 1 Only is Correct", "Statement 2 Only is Correct", "Both 1 and 2 are Correct", "None"],
+        exp: "ECI is a constitutional body under Article 324, whereas RBI is a statutory body established under the RBI Act, 1934."
+      },
+      answer: 0
+    },
+    {
+      id: 4,
+      te: {
+        q: "16వ ఆర్థిక సంఘానికి అధ్యక్షుడు ఎవరు?",
+        options: ["డా. అశోక్ కుమార్ లాహిరి", "అనురాగ్ జైన్", "నరేంద్ర మోదీ", "డా. అరవింద్ పనగరియా"],
+        exp: "అధికరణ 280 ప్రకారం 31-12-2023న ఏర్పాటైన 16వ ఆర్థిక సంఘానికి డా. అరవింద్ పనగరియా అధ్యక్షుడు."
+      },
+      en: {
+        q: "Who is the Chairman of the 16th Finance Commission of India?",
+        options: ["Dr. Ashok Kumar Lahiri", "Anurag Jain", "Narendra Modi", "Dr. Arvind Panagariya"],
+        exp: "Dr. Arvind Panagariya is the Chairman of the 16th Finance Commission constituted under Article 280 on 31-12-2023."
+      },
+      answer: 3
+    },
+    {
+      id: 5,
+      te: {
+        q: "జతపరచండి: రాజ్యాంగ సంస్థలు మరియు వాటి అధికరణలు",
+        match: [
+          { left: "A. ECI (ఎన్నికల సంఘం)", right: "1. 76" },
+          { left: "B. CAG (కంస్ట్రోలర్ అండ్ ఆడిటర్ జనరల్)", right: "2. 324" },
+          { left: "C. AGI (అటార్నీ జనరల్)", right: "3. 280" },
+          { left: "D. ఆర్థిక సంఘం (Finance Commission)", right: "4. 148" }
+        ],
+        options: ["A-2, B-4, C-1, D-3", "A-1, B-2, C-3, D-4", "A-2, B-1, C-4, D-3", "A-4, B-3, C-2, D-1"],
+        exp: "ECI – 324; CAG – 148; అటార్నీ జనరల్ (AGI) – 76; ఆర్థిక సంఘం – 280."
+      },
+      en: {
+        q: "Match the following: Constitutional Bodies and their Articles",
+        match: [
+          { left: "A. Election Commission of India (ECI)", right: "1. Article 76" },
+          { left: "B. Comptroller & Auditor General (CAG)", right: "2. Article 324" },
+          { left: "C. Attorney General of India (AGI)", right: "3. Article 280" },
+          { left: "D. Finance Commission", right: "4. Article 148" }
+        ],
+        options: ["A-2, B-4, C-1, D-3", "A-1, B-2, C-3, D-4", "A-2, B-1, C-4, D-3", "A-4, B-3, C-2, D-1"],
+        exp: "ECI corresponds to Article 324, CAG to 148, AGI to 76, and Finance Commission to 280."
+      },
+      answer: 0
+    },
+    {
+      id: 6,
+      te: {
+        q: "జాతీయ మానవ హక్కుల కమిషన్ (NHRC) ప్రస్తుత అధ్యక్షుడు ఎవరు?",
+        options: ["జస్టిస్ ఎ.ఎం. ఖాన్విల్కర్", "జస్టిస్ వి. రామసుబ్రమణియన్", "జస్టిస్ రంజనా ప్రకాశ్ దేశాయ్", "ఎ.ఎస్. రాజీవ్"],
+        exp: "మానవ హక్కుల పరిరక్షణ చట్టం, 1993 కింద ఏర్పడిన NHRC అధ్యక్షుడిగా జస్టిస్ వి. రామసుబ్రమణియన్ (30-12-2024) ఉన్నారు."
+      },
+      en: {
+        q: "Who is the current Chairperson of the National Human Rights Commission (NHRC)?",
+        options: ["Justice A.M. Khanwilkar", "Justice V. Ramasubramanian", "Justice Ranjana Prakash Desai", "A.S. Rajeev"],
+        exp: "Justice V. Ramasubramanian assumed office as NHRC Chairperson on 30-12-2024 under the Protection of Human Rights Act, 1993."
+      },
+      answer: 1
+    },
+    {
+      id: 7,
+      te: {
+        q: "భారతీయ రిజర్వు బ్యాంకు (RBI) ప్రస్తుత గవర్నర్ ఎవరు?",
+        options: ["తుహిన్ కాంత్ పాండే", "షాజి కె.వి.", "సంజయ్ మల్హోత్రా", "మనోజ్ మిత్తల్"],
+        exp: "సంజయ్ మల్హోత్రా 11-12-2024న RBI గవర్నర్‌గా బాధ్యతలు చేపట్టారు."
+      },
+      en: {
+        q: "Who is the current Governor of the Reserve Bank of India (RBI)?",
+        options: ["Tuhin Kanta Pandey", "Shaji K.V.", "Sanjay Malhotra", "Manoj Mittal"],
+        exp: "Sanjay Malhotra took charge as Governor of the Reserve Bank of India on 11-12-2024."
+      },
+      answer: 2
+    },
+    {
+      id: 8,
+      te: {
+        q: "కింది వాటిలో సరికానిది ఏది?",
+        options: [
+          "SEBI అధ్యక్షుడు – తుహిన్ కాంత్ పాండే",
+          "నీతి ఆయోగ్ CEO – అనురాగ్ జైన్",
+          "ISRO అధ్యక్షుడు – డా. వి. నారాయణన్",
+          "NCBC అధికరణ – 338A"
+        ],
+        exp: "NCBC అధికరణ 338B (అధ్యక్షురాలు సాధ్వి నిరంజన్ జ్యోతి). అధికరణ 338A NCSTకి సంబంధించినది."
+      },
+      en: {
+        q: "Which of the following pairs is Incorrect?",
+        options: [
+          "SEBI Chairman – Tuhin Kanta Pandey",
+          "NITI Aayog CEO – Anurag Jain",
+          "ISRO Chairman – Dr. V. Narayanan",
+          "NCBC Constitutional Article – 338A"
+        ],
+        exp: "Article 338B pertains to NCBC (Sadhvi Niranjan Jyoti), whereas Article 338A belongs to NCST."
+      },
+      answer: 3
+    },
+    {
+      id: 9,
+      te: {
+        q: "కింది చిత్రంలో చూపిన భారత ప్రభుత్వ సంస్థల వర్గీకరణ ప్రకారం 'నీతి ఆయోగ్ (NITI Aayog)' ఏ వర్గానికి చెందుతుంది?",
+        options: ["కార్యనిర్వాహక సంస్థ (Executive Body)", "రాజ్యాంగ సంస్థ (Constitutional Body)", "చట్టబద్ధ సంస్థ (Statutory Body)", "ఏదీ కాదు"],
+        exp: "నీతి ఆయోగ్ 2015 ప్రభుత్వ తీర్మానం ద్వారా ఏర్పడిన కార్యనిర్వాహక సంస్థ (Executive Body)."
+      },
+      en: {
+        q: "According to the classification diagram of Indian institutions shown below, which category does NITI Aayog belong to?",
+        options: ["Executive Body", "Constitutional Body", "Statutory Body", "None"],
+        exp: "NITI Aayog is an Executive Body created by a Government Resolution in 2015."
+      },
+      svg: `<svg width="360" height="115" viewBox="0 0 360 115" xmlns="http://www.w3.org/2000/svg">
+        <rect x="95" y="6" width="170" height="30" rx="6" fill="#1e293b"/>
+        <text x="180" y="25" fill="#ffffff" font-size="12" font-weight="bold" text-anchor="middle">Indian Institutions</text>
+        <line x1="180" y1="36" x2="55" y2="62" stroke="#64748b" stroke-width="2"/>
+        <line x1="180" y1="36" x2="180" y2="62" stroke="#64748b" stroke-width="2"/>
+        <line x1="180" y1="36" x2="305" y2="62" stroke="#64748b" stroke-width="2"/>
+        <rect x="8" y="62" width="96" height="44" rx="6" fill="#dbeafe" stroke="#2563eb"/>
+        <text x="56" y="81" fill="#1e3a8a" font-size="11" font-weight="bold" text-anchor="middle">Constitutional</text>
+        <text x="56" y="96" fill="#1e40af" font-size="10" text-anchor="middle">(ECI, UPSC, CAG)</text>
+        <rect x="132" y="62" width="96" height="44" rx="6" fill="#dcfce7" stroke="#16a34a"/>
+        <text x="180" y="81" fill="#14532d" font-size="11" font-weight="bold" text-anchor="middle">Statutory</text>
+        <text x="180" y="96" fill="#166534" font-size="10" text-anchor="middle">(NHRC, RBI, SEBI)</text>
+        <rect x="256" y="62" width="96" height="44" rx="6" fill="#fef3c7" stroke="#d97706"/>
+        <text x="304" y="81" fill="#78350f" font-size="11" font-weight="bold" text-anchor="middle">Executive (?)</text>
+        <text x="304" y="96" fill="#92400e" font-size="10" text-anchor="middle">(NITI Aayog, CBI)</text>
+      </svg>`,
+      answer: 0
+    },
+    {
+      id: 10,
+      te: {
+        q: "జతపరచండి: కమిషన్లు మరియు ప్రస్తుత అధిపతులు",
+        match: [
+          { left: "A. NCSC", right: "1. సాధ్వి నిరంజన్ జ్యోతి" },
+          { left: "B. NCST", right: "2. కిశోర్ మక్వానా" },
+          { left: "C. NCBC", right: "3. విజయ కిశోర్ రహత్కర్" },
+          { left: "D. NCW", right: "4. అంతర్ సింగ్ ఆర్య" }
+        ],
+        options: ["A-1, B-2, C-3, D-4", "A-2, B-4, C-1, D-3", "A-2, B-1, C-4, D-3", "A-4, B-2, C-1, D-3"],
+        exp: "NCSC – కిశోర్ మక్వానా; NCST – అంతర్ సింగ్ ఆర్య; NCBC – సాధ్వి నిరంజన్ జ్యోతి; NCW – విజయ కిశోర్ రహత్కర్."
+      },
+      en: {
+        q: "Match the following: Commissions and their Current Chairpersons",
+        match: [
+          { left: "A. NCSC", right: "1. Sadhvi Niranjan Jyoti" },
+          { left: "B. NCST", right: "2. Kishore Makwana" },
+          { left: "C. NCBC", right: "3. Vijaya Kishore Rahatkar" },
+          { left: "D. NCW", right: "4. Antar Singh Arya" }
+        ],
+        options: ["A-1, B-2, C-3, D-4", "A-2, B-4, C-1, D-3", "A-2, B-1, C-4, D-3", "A-4, B-2, C-1, D-3"],
+        exp: "NCSC: Kishore Makwana; NCST: Antar Singh Arya; NCBC: Sadhvi Niranjan Jyoti; NCW: Vijaya Kishore Rahatkar."
+      },
+      answer: 1
+    }
+  ];
+
+  /* =========================================================================
+     4. CRYPTO / SHA-256 & SECURITY CONSTANTS
+     ========================================================================= */
+  const SALT = "TGCA2026_SECURE_SALT_99";
+  // Precomputed SHA-256 of ("TGCA2026_SECURE_SALT_99" + "21514480")
+  const DEFAULT_PIN_HASH = "6a881891f798e629873d7c3f05c5c759a2d5a066784781f9526c5711d2027848";
+  const RECOVERY_HASH = "32d6f89f1f404b5e997f896133a69128d4029246c2017254e7c6d39c5793310a"; // 8328130731
+  const MASTER_HASH = "c82b5c341763d51b1f79194688894d23d73e9e4c36888c4f41f5779522414833";   // rushF, %^-&##=hdyiaitsoywoa
+
+  async function sha256Hex(plain) {
+    const data = new TextEncoder().encode(SALT + plain);
+    if (window.crypto && window.crypto.subtle) {
+      const hashBuffer = await crypto.subtle.digest("SHA-256", data);
+      return Array.from(new Uint8Array(hashBuffer)).map(b => b.toString(16).padStart(2, "0")).join("");
+    }
+    // Fallback deterministic hash if non-HTTPS local file
+    let h1 = 0xdeadbeef, h2 = 0x41c6ce57;
+    for (let i = 0; i < plain.length; i++) {
+      const ch = plain.charCodeAt(i);
+      h1 = Math.imul(h1 ^ ch, 2654435761);
+      h2 = Math.imul(h2 ^ ch, 1597334677);
+    }
+    return (h1 >>> 0).toString(16).padStart(8, "0") + (h2 >>> 0).toString(16).padStart(8, "0");
+  }
+
+  /* =========================================================================
+     5. APPLICATION STATE & DEFAULT SETTINGS
+     ========================================================================= */
+  const DEFAULT_CFG = {
+    title: "Heads of Indian Institutions - Current Affairs CBT",
+    defaultLang: "te",
+    durationMinutes: 15,
+    sectionalSeconds: 0,
+    minSubmit: 0,
+    posMarks: 1,
+    negMarks: 0.25
+  };
+
+  const DEFAULT_THEME = {
+    portalBg: "#f1f5f9",
+    adminBg: "#ffffff",
+    textColor: "#0f172a"
+  };
+
+  function getJson(key, fallback) {
+    try {
+      const raw = localStorage.getItem(key);
+      return raw ? JSON.parse(raw) : fallback;
+    } catch (e) {
+      return fallback;
+    }
+  }
+  function setJson(key, val) {
+    try {
+      localStorage.setItem(key, JSON.stringify(val));
+    } catch (e) {}
+  }
+
+  let appCfg = Object.assign({}, DEFAULT_CFG, getJson(STORAGE_KEYS.CFG, {}));
+  let appTheme = Object.assign({}, DEFAULT_THEME, getJson(STORAGE_KEYS.THEME, {}));
+
+  let userGeo = {
+    ip: "127.0.0.1",
+    area: "Unknown Area",
+    district: "Hyderabad",
+    state: "Telangana",
+    lat: null,
+    lon: null,
+    mapUrl: ""
+  };
+
+  let examState = {
+    active: false,
+    submitted: false,
+    studentName: "",
+    gender: "",
+    lang: appCfg.defaultLang || "te",
+    currentIndex: 0,
+    answers: {},    // { qIndex: optionIndex }
+    suspected: {},  // { qIndex: true }
+    remainingSeconds: appCfg.durationMinutes * 60,
+    sectionalRemaining: appCfg.sectionalSeconds,
+    autoNext: false
+  };
+
+  let mainTimerInterval = null;
+  let toastTimeout = null;
+  let adminFailedAttempts = 0;
+  let enteredPinBuffer = "";
+
+  /* =========================================================================
+     6. HELPERS: TOAST, TIMESTAMP, TIME FORMATTER, NETWORK GEO
+     ========================================================================= */
+  function showToast(msg) {
+    const el = document.getElementById("toast-alert");
+    el.textContent = msg;
+    el.classList.remove("hidden");
+    clearTimeout(toastTimeout);
+    toastTimeout = setTimeout(() => el.classList.add("hidden"), 3200);
+  }
+
+  function formatDDMMYYYY_HHMMSS(dateObj) {
+    const d = dateObj || new Date();
+    const pad = n => String(n).padStart(2, "0");
+    return `${pad(d.getDate())}-${pad(d.getMonth() + 1)}-${d.getFullYear()} ${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`;
+  }
+
+  function formatHHMMSS(totalSec) {
+    const safeSec = Math.max(0, Math.floor(Number(totalSec) || 0));
+    const hrs = Math.floor(safeSec / 3600);
+    const mins = Math.floor((safeSec % 3600) / 60);
+    const secs = safeSec % 60;
+    const pad = n => String(n).padStart(2, "0");
+    return `${pad(hrs)}:${pad(mins)}:${pad(secs)}`;
+  }
+
+  function formatMMSS(totalSec) {
+    const safeSec = Math.max(0, Math.floor(Number(totalSec) || 0));
+    const mins = Math.floor(safeSec / 60);
+    const secs = safeSec % 60;
+    return `${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
+  }
+
+  async function detectClientNetworkAndGeo(triggerGps) {
+    try {
+      const ipRes = await fetch("https://api.ipify.org?format=json");
+      if (ipRes.ok) {
+        const ipData = await ipRes.json();
+        if (ipData.ip) userGeo.ip = ipData.ip;
+      }
+    } catch (e) {}
+
+    try {
+      const geoRes = await fetch("https://ipapi.co/json/");
+      if (geoRes.ok) {
+        const g = await geoRes.json();
+        if (g.ip) userGeo.ip = g.ip;
+        userGeo.area = g.city || g.region || "Local Area";
+        userGeo.district = g.city || g.region || "District";
+        userGeo.state = g.region || "Telangana";
+        if (g.latitude && g.longitude) {
+          userGeo.lat = g.latitude;
+          userGeo.lon = g.longitude;
+          userGeo.mapUrl = `https://www.google.com/maps?q=${g.latitude},${g.longitude}`;
+        }
+      }
+    } catch (e) {}
+
+    if (triggerGps && navigator.geolocation) {
+      navigator.geolocation.getCurrentPosition(
+        pos => {
+          userGeo.lat = pos.coords.latitude.toFixed(6);
+          userGeo.lon = pos.coords.longitude.toFixed(6);
+          userGeo.mapUrl = `https://www.google.com/maps?q=${userGeo.lat},${userGeo.lon}`;
+          syncStudentAnalyticsRow();
+        },
+        () => {},
+        { timeout: 6000 }
+      );
+    }
+  }
+
+  /* =========================================================================
+     7. THEME & TITLE APPLICATION
+     ========================================================================= */
+  function applyThemeAndConfig() {
+    document.documentElement.style.setProperty("--portal-bg", appTheme.portalBg);
+    document.documentElement.style.setProperty("--admin-bg", appTheme.adminBg);
+    document.documentElement.style.setProperty("--portal-text", appTheme.textColor);
+
+    document.getElementById("landing-exam-title").textContent = appCfg.title;
+    document.getElementById("exam-header-title").textContent = appCfg.title;
+  }
+
+  /* =========================================================================
+     8. CANDIDATE LOGIN & IP SESSION RESUME
+     ========================================================================= */
+  const nameInput = document.getElementById("candidate-name-input");
+  nameInput.addEventListener("input", function() {
+    // Strictly English letters (A-Z, a-z, spaces) up to 20 chars
+    const cleaned = this.value.replace(/[^A-Za-z ]/g, "").slice(0, 20);
+    if (this.value !== cleaned) {
+      this.value = cleaned;
+    }
+  });
+
+  let selectedGender = "";
+  document.querySelectorAll(".gender-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll(".gender-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      selectedGender = btn.dataset.gender;
+    });
+  });
+
+  document.getElementById("landing-home-btn").addEventListener("click", () => {
+    window.location.href = "/";
+  });
+
+  function saveIpSession() {
+    const sessions = getJson(STORAGE_KEYS.SESSIONS, {});
+    sessions[userGeo.ip] = {
+      studentName: examState.studentName,
+      gender: examState.gender,
+      lang: examState.lang,
+      currentIndex: examState.currentIndex,
+      answers: examState.answers,
+      suspected: examState.suspected,
+      remainingSeconds: examState.remainingSeconds,
+      status: examState.submitted ? "Submitted" : "In Progress",
+      updatedAt: Date.now()
+    };
+    setJson(STORAGE_KEYS.SESSIONS, sessions);
+    syncStudentAnalyticsRow();
+  }
+
+  function syncStudentAnalyticsRow() {
+    if (!examState.studentName) return;
+    const students = getJson(STORAGE_KEYS.STUDENTS, {});
+    const totalQ = QUESTIONS_DATA.length;
+    const attempted = Object.keys(examState.answers).length;
+    const evalRes = evaluateExam();
+
+    students[userGeo.ip] = {
+      ip: userGeo.ip,
+      name: examState.studentName,
+      gender: examState.gender,
+      area: userGeo.area,
+      districtState: `${userGeo.district}, ${userGeo.state}`,
+      mapUrl: userGeo.mapUrl || `https://www.google.com/maps?q=17.3850,78.4867`,
+      status: examState.submitted ? "Submitted" : "In Progress",
+      attempted: `${attempted}/${totalQ}`,
+      marks: examState.submitted ? evalRes.totalScore : "-",
+      percentage: examState.submitted ? `${evalRes.percentage}%` : "-"
+    };
+    setJson(STORAGE_KEYS.STUDENTS, students);
+  }
+
+  document.getElementById("start-exam-btn").addEventListener("click", async () => {
+    const rawName = nameInput.value.trim().replace(/\s+/g, " ");
+    if (!rawName) {
+      showToast("Please enter Candidate Full Name.");
+      nameInput.focus();
+      return;
+    }
+    if (!selectedGender) {
+      showToast("Please select Gender (Male or Female).");
+      return;
+    }
+
+    await detectClientNetworkAndGeo(true);
+
+    // Check IP-based session resume
+    const sessions = getJson(STORAGE_KEYS.SESSIONS, {});
+    const existing = sessions[userGeo.ip];
+
+    if (existing && existing.status === "In Progress") {
+      if (existing.remainingSeconds <= 0) {
+        examState.studentName = existing.studentName || rawName;
+        examState.gender = existing.gender || selectedGender;
+        examState.answers = existing.answers || {};
+        examState.suspected = existing.suspected || {};
+        examState.remainingSeconds = 0;
+        submitExamFinal();
+        return;
+      }
+      examState.studentName = existing.studentName || rawName;
+      examState.gender = existing.gender || selectedGender;
+      examState.lang = existing.lang || appCfg.defaultLang;
+      examState.currentIndex = existing.currentIndex || 0;
+      examState.answers = existing.answers || {};
+      examState.suspected = existing.suspected || {};
+      examState.remainingSeconds = existing.remainingSeconds;
+      examState.sectionalRemaining = appCfg.sectionalSeconds;
+      examState.submitted = false;
+      showToast("Previous active session resumed automatically.");
+    } else {
+      examState = {
+        active: true,
+        submitted: false,
+        studentName: rawName,
+        gender: selectedGender,
+        lang: appCfg.defaultLang || "te",
+        currentIndex: 0,
+        answers: {},
+        suspected: {},
+        remainingSeconds: appCfg.durationMinutes * 60,
+        sectionalRemaining: appCfg.sectionalSeconds,
+        autoNext: false
+      };
+    }
+
+    enterExamScreen();
+  });
+
+  /* =========================================================================
+     9. CBT EXAM ENGINE & NAVIGATION
+     ========================================================================= */
+  const langSelect = document.getElementById("exam-lang-select");
+  langSelect.addEventListener("change", function() {
+    examState.lang = this.value;
+    saveIpSession();
+    renderCurrentQuestion();
+  });
+
+  function enterExamScreen() {
+    examState.active = true;
+    document.getElementById("login-screen").classList.add("hidden");
+    document.getElementById("result-screen").classList.add("hidden");
+    document.getElementById("exam-screen").classList.remove("hidden");
+
+    langSelect.value = examState.lang;
+    document.getElementById("q-candidate-label").textContent = `${examState.studentName} (${examState.gender})`;
+
+    saveIpSession();
+    renderCurrentQuestion();
+    startTimers();
+  }
+
+  function startTimers() {
+    clearInterval(mainTimerInterval);
+    const mainPill = document.getElementById("main-timer-pill");
+    const secPill = document.getElementById("sectional-timer-pill");
+
+    mainPill.textContent = formatHHMMSS(examState.remainingSeconds);
+
+    if (appCfg.sectionalSeconds > 0) {
+      secPill.classList.remove("hidden");
+      secPill.textContent = formatMMSS(examState.sectionalRemaining);
+    } else {
+      secPill.classList.add("hidden");
+    }
+
+    mainTimerInterval = setInterval(() => {
+      if (!examState.active || examState.submitted) {
+        clearInterval(mainTimerInterval);
+        return;
+      }
+
+      examState.remainingSeconds--;
+      mainPill.textContent = formatHHMMSS(examState.remainingSeconds);
+
+      if (appCfg.sectionalSeconds > 0) {
+        examState.sectionalRemaining--;
+        secPill.textContent = formatMMSS(examState.sectionalRemaining);
+        if (examState.sectionalRemaining <= 0) {
+          examState.sectionalRemaining = appCfg.sectionalSeconds;
+          if (examState.currentIndex < QUESTIONS_DATA.length - 1) {
+            examState.currentIndex++;
+            renderCurrentQuestion();
+          }
+        }
+      }
+
+      if (examState.remainingSeconds % 5 === 0) {
+        saveIpSession();
+      }
+
+      if (examState.remainingSeconds <= 0) {
+        clearInterval(mainTimerInterval);
+        showToast("Time expired! Auto-submitting exam...");
+        submitExamFinal();
+      }
+    }, 1000);
+  }
+
+  function renderCurrentQuestion() {
+    const idx = examState.currentIndex;
+    const item = QUESTIONS_DATA[idx];
+    const langObj = item[examState.lang] || item.te;
+    const letters = ["A", "B", "C", "D"];
+
+    document.getElementById("q-counter-label").textContent = `Question ${idx + 1} of ${QUESTIONS_DATA.length}`;
+
+    const qCard = document.getElementById("question-card");
+    const rawQ = decodeEntities(langObj.q);
+    if (rawQ.length > 155 || item.svg || item.match) {
+      qCard.classList.add("long-q-compact");
+    } else {
+      qCard.classList.remove("long-q-compact");
+    }
+
+    document.getElementById("q-content-area").innerHTML = formatExamText(langObj.q, item.match);
+
+    const svgBox = document.getElementById("q-svg-area");
+    if (item.svg) {
+      svgBox.innerHTML = item.svg;
+      svgBox.classList.remove("hidden");
+    } else {
+      svgBox.innerHTML = "";
+      svgBox.classList.add("hidden");
+    }
+
+    const optsContainer = document.getElementById("options-container");
+    optsContainer.innerHTML = "";
+
+    langObj.options.forEach((optText, oIdx) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "option-card";
+      if (examState.answers[idx] === oIdx) {
+        btn.classList.add("selected");
+      }
+
+      btn.innerHTML = `
+        <span class="opt-badge">${letters[oIdx]}</span>
+        <span class="opt-text">${formatExamText(optText)}</span>
+      `;
+
+      btn.addEventListener("click", () => {
+        examState.answers[idx] = oIdx;
+        delete examState.suspected[idx];
+        saveIpSession();
+        renderCurrentQuestion();
+
+        if (examState.autoNext && idx < QUESTIONS_DATA.length - 1) {
+          setTimeout(() => {
+            examState.currentIndex++;
+            examState.sectionalRemaining = appCfg.sectionalSeconds;
+            renderCurrentQuestion();
+          }, 220);
         }
       });
 
-      if (selectedIndex === currentData.answer) {
-        score++;
-        scoreTrackerEl.textContent = `స్కోరు: ${score}`;
-      } else {
-        selectedBtn.classList.add("wrong");
-      }
+      optsContainer.appendChild(btn);
+    });
+  }
 
-      explanationBoxEl.textContent = currentData.explanation;
-      explanationBoxEl.style.display = "block";
-      nextBtn.disabled = false;
+  document.getElementById("btn-prev").addEventListener("click", () => {
+    if (examState.currentIndex > 0) {
+      examState.currentIndex--;
+      examState.sectionalRemaining = appCfg.sectionalSeconds;
+      saveIpSession();
+      renderCurrentQuestion();
+    }
+  });
+
+  document.getElementById("btn-next").addEventListener("click", () => {
+    if (examState.currentIndex < QUESTIONS_DATA.length - 1) {
+      examState.currentIndex++;
+      examState.sectionalRemaining = appCfg.sectionalSeconds;
+      saveIpSession();
+      renderCurrentQuestion();
+    } else {
+      showToast("You are on the last question.");
+    }
+  });
+
+  document.getElementById("btn-clear").addEventListener("click", () => {
+    delete examState.answers[examState.currentIndex];
+    delete examState.suspected[examState.currentIndex];
+    saveIpSession();
+    renderCurrentQuestion();
+  });
+
+  document.getElementById("btn-suspect").addEventListener("click", () => {
+    examState.suspected[examState.currentIndex] = true;
+    if (examState.currentIndex < QUESTIONS_DATA.length - 1) {
+      examState.currentIndex++;
+      examState.sectionalRemaining = appCfg.sectionalSeconds;
+    }
+    saveIpSession();
+    renderCurrentQuestion();
+  });
+
+  const navModeBtn = document.getElementById("btn-nav-mode");
+  navModeBtn.addEventListener("click", () => {
+    examState.autoNext = !examState.autoNext;
+    navModeBtn.textContent = examState.autoNext
+      ? "Navigation Mode: Auto Next"
+      : "Navigation Mode: Manual Next";
+  });
+
+  document.getElementById("btn-exam-back").addEventListener("click", () => {
+    saveIpSession();
+    clearInterval(mainTimerInterval);
+    examState.active = false;
+    document.getElementById("exam-screen").classList.add("hidden");
+    document.getElementById("login-screen").classList.remove("hidden");
+  });
+
+  /* =========================================================================
+     10. FLOATING QUESTION & ANSWER NAVIGATOR DRAWER
+     ========================================================================= */
+  const drawerBackdrop = document.getElementById("drawer-backdrop");
+  const navDrawer = document.getElementById("navigator-drawer");
+
+  function openNavigatorDrawer(isResultMode) {
+    const grid = document.getElementById("palette-grid");
+    const legend = document.getElementById("drawer-legend");
+    const title = document.getElementById("drawer-title");
+    grid.innerHTML = "";
+
+    if (isResultMode) {
+      title.textContent = "Answer Navigator";
+      legend.innerHTML = `
+        <div class="legend-item"><span class="dot dot-green"></span> Right</div>
+        <div class="legend-item"><span class="dot dot-red"></span> Wrong</div>
+        <div class="legend-item"><span class="dot dot-grey"></span> Skipped</div>
+      `;
+
+      QUESTIONS_DATA.forEach((q, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "pal-num-btn";
+        btn.textContent = idx + 1;
+
+        const userAns = examState.answers[idx];
+        if (userAns === undefined) {
+          btn.style.background = "#64748b";
+        } else if (userAns === q.answer) {
+          btn.style.background = "#16a34a";
+        } else {
+          btn.style.background = "#dc2626";
+        }
+
+        btn.addEventListener("click", () => {
+          closeNavigatorDrawer();
+          const target = document.getElementById(`review-q-${idx}`);
+          if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+        });
+        grid.appendChild(btn);
+      });
+    } else {
+      title.textContent = "Question Navigator";
+      legend.innerHTML = `
+        <div class="legend-item"><span class="dot dot-green"></span> Answered</div>
+        <div class="legend-item"><span class="dot dot-red"></span> Unattempted</div>
+        <div class="legend-item"><span class="dot dot-sky"></span> Suspected</div>
+      `;
+
+      QUESTIONS_DATA.forEach((q, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "pal-num-btn";
+        btn.textContent = idx + 1;
+
+        if (examState.suspected[idx]) {
+          btn.classList.add("suspected");
+        } else if (examState.answers[idx] !== undefined) {
+          btn.classList.add("answered");
+        }
+        if (idx === examState.currentIndex) {
+          btn.classList.add("current");
+        }
+
+        btn.addEventListener("click", () => {
+          examState.currentIndex = idx;
+          examState.sectionalRemaining = appCfg.sectionalSeconds;
+          closeNavigatorDrawer();
+          renderCurrentQuestion();
+        });
+        grid.appendChild(btn);
+      });
     }
 
-    nextBtn.addEventListener("click", () => {
-      currentQuestion++;
-      if (currentQuestion < quizData.length) {
-        loadQuestion();
-      } else {
-        showResults();
+    drawerBackdrop.classList.remove("hidden");
+    navDrawer.classList.remove("hidden");
+  }
+
+  function closeNavigatorDrawer() {
+    drawerBackdrop.classList.add("hidden");
+    navDrawer.classList.add("hidden");
+  }
+
+  document.getElementById("open-palette-btn").addEventListener("click", () => openNavigatorDrawer(false));
+  document.getElementById("open-result-palette-btn").addEventListener("click", () => openNavigatorDrawer(true));
+  document.getElementById("close-drawer-btn").addEventListener("click", closeNavigatorDrawer);
+  drawerBackdrop.addEventListener("click", closeNavigatorDrawer);
+
+  /* =========================================================================
+     11. SUBMISSION, CELEBRATION & SCORECARD RENDERING
+     ========================================================================= */
+  document.getElementById("btn-submit-exam").addEventListener("click", () => {
+    const attemptedCount = Object.keys(examState.answers).length;
+    if (attemptedCount < appCfg.minSubmit) {
+      showToast(`Minimum ${appCfg.minSubmit} attempted questions required to submit.`);
+      return;
+    }
+    document.getElementById("confirm-submit-modal").classList.remove("hidden");
+  });
+
+  document.getElementById("confirm-no-btn").addEventListener("click", () => {
+    document.getElementById("confirm-submit-modal").classList.add("hidden");
+  });
+
+  document.getElementById("confirm-yes-btn").addEventListener("click", () => {
+    document.getElementById("confirm-submit-modal").classList.add("hidden");
+    submitExamFinal();
+  });
+
+  function launchFlowerPetals() {
+    const overlay = document.getElementById("celebration-overlay");
+    overlay.classList.remove("hidden");
+    const colors = ["#f43f5e", "#ec4899", "#f59e0b", "#10b981", "#3b82f6", "#a855f7"];
+
+    for (let i = 0; i < 48; i++) {
+      const petal = document.createElement("div");
+      petal.className = "petal";
+      petal.style.left = Math.random() * 100 + "vw";
+      petal.style.background = colors[i % colors.length];
+      petal.style.animationDuration = (2.4 + Math.random() * 2.2) + "s";
+      petal.style.animationDelay = (Math.random() * 0.8) + "s";
+      overlay.appendChild(petal);
+      setTimeout(() => petal.remove(), 5000);
+    }
+  }
+
+  function submitExamFinal() {
+    clearInterval(mainTimerInterval);
+    examState.active = false;
+    examState.submitted = true;
+    saveIpSession();
+    launchFlowerPetals();
+  }
+
+  document.getElementById("btn-view-result").addEventListener("click", () => {
+    document.getElementById("celebration-overlay").classList.add("hidden");
+    renderScorecardScreen();
+  });
+
+  function evaluateExam() {
+    const total = QUESTIONS_DATA.length;
+    let attempted = 0;
+    let right = 0;
+    let wrong = 0;
+
+    QUESTIONS_DATA.forEach((q, idx) => {
+      const ans = examState.answers[idx];
+      if (ans !== undefined) {
+        attempted++;
+        if (ans === q.answer) right++;
+        else wrong++;
       }
     });
 
-    function showResults() {
-      quizBox.style.display = "none";
-      resultScreen.style.display = "block";
-      finalScoreEl.textContent = `${score}/${quizData.length}`;
+    const posMarks = +(right * appCfg.posMarks).toFixed(2);
+    const negMarks = +(wrong * appCfg.negMarks).toFixed(2);
+    const totalScore = +(posMarks - negMarks).toFixed(2);
+    const maxScore = total * appCfg.posMarks;
+    const percentage = maxScore > 0 ? Math.max(0, +((totalScore / maxScore) * 100).toFixed(2)) : 0;
 
-      if (score >= 8) {
-        resultMessageEl.textContent = "అద్భుతం! కరెంట్ అఫైర్స్‌పై మీకు మంచి పట్టు ఉంది.";
-      } else if (score >= 5) {
-        resultMessageEl.textContent = "బాగుంది! మరికొంత ప్రాక్టీస్ చేస్తే పూర్తి మార్కులు సాధించగలరు.";
-      } else {
-        resultMessageEl.textContent = "మరోసారి PDFలోని అధిపతుల జాబితాను చదివి ప్రయత్నించండి.";
+    return { total, attempted, right, wrong, posMarks, negMarks, totalScore, percentage };
+  }
+
+  function renderScorecardScreen() {
+    document.getElementById("exam-screen").classList.add("hidden");
+    document.getElementById("login-screen").classList.add("hidden");
+    document.getElementById("result-screen").classList.remove("hidden");
+
+    const ev = evaluateExam();
+    // IP address strictly hidden on Examination Scorecard
+    document.getElementById("result-candidate-meta").textContent =
+      `Candidate: ${examState.studentName} (${examState.gender}) • Exam: ${appCfg.title}`;
+
+    const summaryGrid = document.getElementById("summary-grid");
+    summaryGrid.innerHTML = `
+      <div class="stat-card"><div class="stat-label">Total Questions</div><div class="stat-val">${ev.total}</div></div>
+      <div class="stat-card"><div class="stat-label">Attempted</div><div class="stat-val">${ev.attempted}</div></div>
+      <div class="stat-card"><div class="stat-label">Right Answers</div><div class="stat-val" style="color:#16a34a;">${ev.right}</div></div>
+      <div class="stat-card"><div class="stat-label">Wrong Answers</div><div class="stat-val" style="color:#dc2626;">${ev.wrong}</div></div>
+      <div class="stat-card"><div class="stat-label">Positive Marks</div><div class="stat-val" style="color:#16a34a;">+${ev.posMarks}</div></div>
+      <div class="stat-card"><div class="stat-label">Negative Marks</div><div class="stat-val" style="color:#dc2626;">-${ev.negMarks}</div></div>
+      <div class="stat-card"><div class="stat-label">Total Score</div><div class="stat-val" style="color:#2563eb;">${ev.totalScore}</div></div>
+      <div class="stat-card"><div class="stat-label">Percentage %</div><div class="stat-val">${ev.percentage}%</div></div>
+    `;
+
+    const reviewContainer = document.getElementById("review-list-container");
+    reviewContainer.innerHTML = "";
+    const letters = ["A", "B", "C", "D"];
+
+    QUESTIONS_DATA.forEach((q, idx) => {
+      const userAns = examState.answers[idx];
+      let statusHtml = `<span class="review-status-pill status-skipped">Skipped</span>`;
+      if (userAns !== undefined) {
+        statusHtml = userAns === q.answer
+          ? `<span class="review-status-pill status-right">Right Answer</span>`
+          : `<span class="review-status-pill status-wrong">Wrong Answer</span>`;
       }
-    }
 
-    restartBtn.addEventListener("click", () => {
-      currentQuestion = 0;
-      score = 0;
-      scoreTrackerEl.textContent = "స్కోరు: 0";
-      resultScreen.style.display = "none";
-      quizBox.style.display = "block";
-      loadQuestion();
+      let optsHtml = "";
+      q.te.options.forEach((teOpt, oIdx) => {
+        const enOpt = q.en.options[oIdx];
+        const isCorrect = oIdx === q.answer;
+        const isWrongPick = userAns === oIdx && !isCorrect;
+        let cls = "rev-opt";
+        let badgeTxt = letters[oIdx];
+
+        if (isCorrect) {
+          cls += " correct-opt";
+          badgeTxt = `✓ ${letters[oIdx]}`;
+        } else if (isWrongPick) {
+          cls += " wrong-opt";
+        }
+
+        optsHtml += `
+          <div class="${cls}">
+            <span class="rev-badge">${badgeTxt}</span>
+            <div>
+              <div>${formatExamText(teOpt)}</div>
+              <div style="font-size:13px; color:#475569; margin-top:2px;">${formatExamText(enOpt)}</div>
+            </div>
+          </div>
+        `;
+      });
+
+      const card = document.createElement("div");
+      card.className = "review-card";
+      card.id = `review-q-${idx}`;
+      card.innerHTML = `
+        ${statusHtml}
+        <div style="font-weight:700; font-size:16px; margin-bottom:6px;">Q${idx + 1}. ${formatExamText(q.te.q, q.match)}</div>
+        <div style="font-size:14.5px; color:#334155; margin-bottom:10px;">${formatExamText(q.en.q)}</div>
+        ${q.svg ? `<div class="q-svg-box">${q.svg}</div>` : ""}
+        ${optsHtml}
+        <div class="explanation-box">
+          <strong>Explanation:</strong> ${formatExamText(q.te.exp)}<br/>
+          <span style="font-size:13px;">${formatExamText(q.en.exp)}</span>
+        </div>
+      `;
+      reviewContainer.appendChild(card);
+    });
+  }
+
+  document.getElementById("btn-result-home").addEventListener("click", () => {
+    document.getElementById("result-screen").classList.add("hidden");
+    document.getElementById("login-screen").classList.remove("hidden");
+  });
+
+  /* =========================================================================
+     12. DUAL PDF PRINT ENGINE (ZERO PAGE-CUTS, CLEAN WHITE)
+     ========================================================================= */
+  function generatePdfPrint(withAnswers) {
+    const printBox = document.getElementById("print-container");
+    const letters = ["A", "B", "C", "D"];
+
+    let html = `<h2 style="margin:0 0 12px 0; font-size:18px; border-bottom:2px solid #000; padding-bottom:6px;">
+      ${escapeHtml(appCfg.title)} ${withAnswers ? "(Answer Key)" : "(Question Paper)"}
+    </h2>`;
+
+    QUESTIONS_DATA.forEach((q, idx) => {
+      let optsHtml = "";
+      q.te.options.forEach((teOpt, oIdx) => {
+        const enOpt = q.en.options[oIdx];
+        const isAns = withAnswers && oIdx === q.answer;
+        optsHtml += `
+          <div class="print-opt-row">
+            <span class="print-circle ${isAns ? "is-ans" : ""}">${isAns ? "✓ " + letters[oIdx] : letters[oIdx]}</span>
+            <span>${formatExamText(teOpt)} / ${formatExamText(enOpt)}</span>
+          </div>
+        `;
+      });
+
+      html += `
+        <div class="print-q-block">
+          <div class="print-q-title">Q${idx + 1}. ${formatExamText(q.te.q, q.match)}<br/><span style="font-weight:500; font-size:13px;">${formatExamText(q.en.q)}</span></div>
+          ${q.svg ? `<div style="margin:6px 0;">${q.svg}</div>` : ""}
+          ${optsHtml}
+        </div>
+      `;
     });
 
-    loadQuestion();
-  </script>
+    printBox.innerHTML = html;
+    window.print();
+  }
 
+  document.getElementById("btn-pdf-questions").addEventListener("click", () => generatePdfPrint(false));
+  document.getElementById("btn-pdf-answers").addEventListener("click", () => generatePdfPrint(true));
+
+  /* =========================================================================
+     13. ENCRYPTED ADMIN PANEL, KEYPAD, INTRUDER LOCKOUT & 5 TABS
+     ========================================================================= */
+  function logAdminEvent(actionLabel) {
+    const logs = getJson(STORAGE_KEYS.ADMIN_LOGS, []);
+    logs.unshift({
+      id: Date.now() + "_" + Math.random().toString(36).slice(2, 6),
+      action: actionLabel,
+      ipLocation: `${userGeo.ip} (${userGeo.area}, ${userGeo.district})`,
+      timestamp: formatDDMMYYYY_HHMMSS(new Date()),
+      device: navigator.platform || "Web Browser"
+    });
+    setJson(STORAGE_KEYS.ADMIN_LOGS, logs);
+  }
+
+  function isIpBlocked(ip) {
+    const blocked = getJson(STORAGE_KEYS.BLOCKED_IPS, {});
+    return blocked[ip] && blocked[ip].status === "Blocked";
+  }
+
+  function recordFailedAttempt(ip) {
+    const blocked = getJson(STORAGE_KEYS.BLOCKED_IPS, {});
+    const prev = blocked[ip] || {
+      ip,
+      location: `${userGeo.area}, ${userGeo.district}, ${userGeo.state}`,
+      attempts: 0,
+      lastAttempt: "",
+      status: "Warning"
+    };
+    prev.attempts += 1;
+    prev.lastAttempt = formatDDMMYYYY_HHMMSS(new Date());
+    if (prev.attempts >= 2) {
+      prev.status = "Blocked";
+    }
+    blocked[ip] = prev;
+    setJson(STORAGE_KEYS.BLOCKED_IPS, blocked);
+  }
+
+  function updatePinDots() {
+    const dots = document.querySelectorAll("#pin-dots .pin-dot");
+    dots.forEach((d, i) => {
+      if (i < enteredPinBuffer.length) d.classList.add("filled");
+      else d.classList.remove("filled");
+    });
+  }
+
+  document.getElementById("open-admin-btn").addEventListener("click", async () => {
+    await detectClientNetworkAndGeo(false);
+
+    if (localStorage.getItem(STORAGE_KEYS.AUTOLOGIN) === "true" && !isIpBlocked(userGeo.ip)) {
+      logAdminEvent("Auto-Login");
+      openAdminDashboard();
+      return;
+    }
+
+    enteredPinBuffer = "";
+    updatePinDots();
+    document.getElementById("admin-login-modal").classList.remove("hidden");
+
+    if (isIpBlocked(userGeo.ip)) {
+      document.getElementById("admin-pin-view").classList.add("hidden");
+      document.getElementById("admin-recovery-view").classList.add("hidden");
+      document.getElementById("ip-blocked-view").classList.remove("hidden");
+    } else {
+      document.getElementById("admin-pin-view").classList.remove("hidden");
+      document.getElementById("admin-recovery-view").classList.add("hidden");
+      document.getElementById("ip-blocked-view").classList.add("hidden");
+    }
+  });
+
+  document.getElementById("close-admin-login-btn").addEventListener("click", () => {
+    document.getElementById("admin-login-modal").classList.add("hidden");
+  });
+
+  document.querySelectorAll("#admin-keypad .key-btn").forEach(btn => {
+    btn.addEventListener("click", async () => {
+      const k = btn.dataset.key;
+      if (k === "clear") {
+        enteredPinBuffer = "";
+        updatePinDots();
+        return;
+      }
+      if (k === "back") {
+        enteredPinBuffer = enteredPinBuffer.slice(0, -1);
+        updatePinDots();
+        return;
+      }
+      if (enteredPinBuffer.length < 8) {
+        enteredPinBuffer += k;
+        updatePinDots();
+      }
+
+      if (enteredPinBuffer.length === 8) {
+        const storedHash = localStorage.getItem(STORAGE_KEYS.PIN_HASH) || DEFAULT_PIN_HASH;
+        const enteredHash = await sha256Hex(enteredPinBuffer);
+
+        if (enteredHash === storedHash) {
+          adminFailedAttempts = 0;
+          enteredPinBuffer = "";
+          document.getElementById("admin-login-modal").classList.add("hidden");
+          logAdminEvent("Admin Login");
+          openAdminDashboard();
+        } else {
+          adminFailedAttempts++;
+          enteredPinBuffer = "";
+          updatePinDots();
+          recordFailedAttempt(userGeo.ip);
+
+          if (adminFailedAttempts >= 2 || isIpBlocked(userGeo.ip)) {
+            document.getElementById("admin-pin-view").classList.add("hidden");
+            document.getElementById("ip-blocked-view").classList.remove("hidden");
+          } else {
+            showToast("Invalid PIN! 1 attempt remaining before IP block.");
+          }
+        }
+      }
+    });
+  });
+
+  // Recovery & Master Phrase
+  document.getElementById("show-recovery-btn").addEventListener("click", () => {
+    document.getElementById("admin-pin-view").classList.add("hidden");
+    document.getElementById("admin-recovery-view").classList.remove("hidden");
+  });
+
+  document.getElementById("back-to-pin-btn").addEventListener("click", () => {
+    document.getElementById("admin-recovery-view").classList.add("hidden");
+    document.getElementById("admin-pin-view").classList.remove("hidden");
+  });
+
+  document.getElementById("verify-recovery-btn").addEventListener("click", async () => {
+    const val = document.getElementById("recovery-code-input").value.trim();
+    const h = await sha256Hex(val);
+    if (h === RECOVERY_HASH || h === MASTER_HASH) {
+      document.getElementById("new-pin-reset-box").classList.remove("hidden");
+      showToast("Recovery verified. Enter a new 8-digit PIN.");
+    } else {
+      showToast("Invalid recovery code.");
+    }
+  });
+
+  document.getElementById("save-reset-pin-btn").addEventListener("click", async () => {
+    const newPin = document.getElementById("reset-new-pin-input").value.replace(/\D/g, "");
+    if (newPin.length !== 8) {
+      showToast("PIN must be exactly 8 digits.");
+      return;
+    }
+    const newHash = await sha256Hex(newPin);
+    localStorage.setItem(STORAGE_KEYS.PIN_HASH, newHash);
+    showToast("Admin PIN reset successfully!");
+    document.getElementById("admin-recovery-view").classList.add("hidden");
+    document.getElementById("admin-pin-view").classList.remove("hidden");
+  });
+
+  // Silent Intruder Alert Dispatch
+  document.getElementById("send-unblock-req-btn").addEventListener("click", async () => {
+    const bName = document.getElementById("blocked-name").value.trim();
+    const bMob = document.getElementById("blocked-mobile").value.trim();
+    const bReason = document.getElementById("blocked-reason").value.trim();
+    if (!bName || !bMob || !bReason) {
+      showToast("Please complete all fields.");
+      return;
+    }
+
+    try {
+      await fetch("https://formsubmit.co/ajax/bhukyadhasaradh143@gmail.com", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({
+          _subject: "CBT Portal Blocked IP Access Request",
+          Name: bName,
+          Mobile: bMob,
+          Reason: bReason,
+          IP_Address: userGeo.ip,
+          Location: `${userGeo.area}, ${userGeo.district}, ${userGeo.state}`,
+          Timestamp: formatDDMMYYYY_HHMMSS(new Date())
+        })
+      });
+    } catch (e) {}
+
+    showToast("Your unblock request has been submitted.");
+    document.getElementById("admin-login-modal").classList.add("hidden");
+  });
+
+  /* =========================================================================
+     14. ADMIN DASHBOARD TABS & ACTIONS
+     ========================================================================= */
+  function openAdminDashboard() {
+    document.getElementById("admin-dashboard-modal").classList.remove("hidden");
+    populateAdminControls();
+  }
+
+  document.getElementById("close-admin-dashboard-btn").addEventListener("click", () => {
+    logAdminEvent("Admin Logout");
+    document.getElementById("admin-dashboard-modal").classList.add("hidden");
+  });
+
+  document.querySelectorAll(".admin-tab-btn").forEach(tabBtn => {
+    tabBtn.addEventListener("click", () => {
+      document.querySelectorAll(".admin-tab-btn").forEach(b => b.classList.remove("active"));
+      document.querySelectorAll(".admin-tab-pane").forEach(p => p.classList.add("hidden"));
+      tabBtn.classList.add("active");
+      document.getElementById(tabBtn.dataset.tab).classList.remove("hidden");
+    });
+  });
+
+  function populateAdminControls() {
+    // Tab 1: Auto-login status & logs
+    const isAuto = localStorage.getItem(STORAGE_KEYS.AUTOLOGIN) === "true";
+    document.getElementById("autologin-status-text").textContent =
+      isAuto ? "Status: Lifetime Auto-Login Active on this Device" : "Status: Standard PIN Login";
+
+    const logs = getJson(STORAGE_KEYS.ADMIN_LOGS, []);
+    const logsTbody = document.getElementById("admin-logs-tbody");
+    logsTbody.innerHTML = logs.map(l => `
+      <tr>
+        <td><input type="checkbox" class="log-row-chk" data-id="${escapeHtml(l.id)}" /></td>
+        <td><strong>${escapeHtml(l.action)}</strong></td>
+        <td>${escapeHtml(l.ipLocation)}</td>
+        <td>${escapeHtml(l.timestamp)}</td>
+        <td>${escapeHtml(l.device)}</td>
+        <td><button type="button" class="btn-back-small del-single-log" data-id="${escapeHtml(l.id)}">Delete</button></td>
+      </tr>
+    `).join("") || `<tr><td colspan="6" style="text-align:center;">No logs recorded yet.</td></tr>`;
+
+    document.querySelectorAll(".del-single-log").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const updated = getJson(STORAGE_KEYS.ADMIN_LOGS, []).filter(x => x.id !== btn.dataset.id);
+        setJson(STORAGE_KEYS.ADMIN_LOGS, updated);
+        populateAdminControls();
+      });
+    });
+
+    // Tab 2: Blocked IPs
+    const blockedMap = getJson(STORAGE_KEYS.BLOCKED_IPS, {});
+    const blockedTbody = document.getElementById("blocked-ips-tbody");
+    const blockedArr = Object.values(blockedMap);
+    blockedTbody.innerHTML = blockedArr.map(b => `
+      <tr>
+        <td><strong>${escapeHtml(b.ip)}</strong></td>
+        <td>${escapeHtml(b.location)}</td>
+        <td>${b.attempts}</td>
+        <td>${escapeHtml(b.lastAttempt)}</td>
+        <td><span style="color:${b.status === "Blocked" ? "#dc2626" : "#d97706"}; font-weight:700;">${escapeHtml(b.status)}</span></td>
+        <td><button type="button" class="btn-back-small unblock-ip-btn" data-ip="${escapeHtml(b.ip)}">Unblock / Delete</button></td>
+      </tr>
+    `).join("") || `<tr><td colspan="6" style="text-align:center;">No blocked or failed IPs.</td></tr>`;
+
+    document.querySelectorAll(".unblock-ip-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const map = getJson(STORAGE_KEYS.BLOCKED_IPS, {});
+        delete map[btn.dataset.ip];
+        setJson(STORAGE_KEYS.BLOCKED_IPS, map);
+        populateAdminControls();
+        showToast("IP unblocked and removed.");
+      });
+    });
+
+    // Tab 3: Exam & Timer Setup
+    document.getElementById("cfg-exam-title").value = appCfg.title;
+    document.getElementById("cfg-default-lang").value = appCfg.defaultLang;
+
+    const durSel = document.getElementById("cfg-duration");
+    if (durSel.options.length === 0) {
+      for (let m = 1; m <= 180; m++) {
+        const opt = document.createElement("option");
+        opt.value = m;
+        opt.textContent = `${m} Minutes`;
+        durSel.appendChild(opt);
+      }
+    }
+    durSel.value = appCfg.durationMinutes;
+
+    document.getElementById("cfg-sectional").value = appCfg.sectionalSeconds;
+
+    const minSel = document.getElementById("cfg-min-submit");
+    if (minSel.options.length === 0) {
+      for (let q = 0; q <= 100; q++) {
+        const opt = document.createElement("option");
+        opt.value = q;
+        opt.textContent = `${q} Questions`;
+        minSel.appendChild(opt);
+      }
+    }
+    minSel.value = appCfg.minSubmit;
+    document.getElementById("cfg-pos-marks").value = appCfg.posMarks;
+    document.getElementById("cfg-neg-marks").value = appCfg.negMarks;
+
+    // Tab 5: Student Analytics
+    renderStudentAnalyticsTable();
+  }
+
+  // Tab 1 Buttons
+  document.getElementById("btn-update-pin").addEventListener("click", async () => {
+    const authCode = document.getElementById("admin-auth-8525").value.trim();
+    const newPin = document.getElementById("admin-new-pin").value.replace(/\D/g, "");
+    if (authCode !== "8525") {
+      showToast("Authorization code 8525 is required.");
+      return;
+    }
+    if (newPin.length !== 8) {
+      showToast("New PIN must be 8 numeric digits.");
+      return;
+    }
+    localStorage.setItem(STORAGE_KEYS.PIN_HASH, await sha256Hex(newPin));
+    document.getElementById("admin-auth-8525").value = "";
+    document.getElementById("admin-new-pin").value = "";
+    showToast("Numeric Admin PIN updated.");
+  });
+
+  document.getElementById("btn-confirm-autologin").addEventListener("click", () => {
+    localStorage.setItem(STORAGE_KEYS.AUTOLOGIN, "true");
+    populateAdminControls();
+    showToast("Lifetime Auto-Login confirmed for this device.");
+  });
+
+  document.getElementById("btn-logout-all").addEventListener("click", () => {
+    localStorage.removeItem(STORAGE_KEYS.AUTOLOGIN);
+    logAdminEvent("Logout All Devices");
+    document.getElementById("admin-dashboard-modal").classList.add("hidden");
+    showToast("Logged out from all devices.");
+  });
+
+  document.getElementById("select-all-logs").addEventListener("change", function() {
+    document.querySelectorAll(".log-row-chk").forEach(c => c.checked = this.checked);
+  });
+
+  document.getElementById("btn-del-selected-logs").addEventListener("click", () => {
+    const ids = new Set(Array.from(document.querySelectorAll(".log-row-chk:checked")).map(c => c.dataset.id));
+    const updated = getJson(STORAGE_KEYS.ADMIN_LOGS, []).filter(x => !ids.has(x.id));
+    setJson(STORAGE_KEYS.ADMIN_LOGS, updated);
+    populateAdminControls();
+  });
+
+  document.getElementById("btn-reset-all-logs").addEventListener("click", () => {
+    setJson(STORAGE_KEYS.ADMIN_LOGS, []);
+    populateAdminControls();
+    showToast("All admin logs cleared.");
+  });
+
+  // Tab 2 Manual Block
+  document.getElementById("btn-manual-block-ip").addEventListener("click", () => {
+    const ipVal = document.getElementById("manual-block-ip-input").value.trim();
+    if (!ipVal) return;
+    const map = getJson(STORAGE_KEYS.BLOCKED_IPS, {});
+    map[ipVal] = {
+      ip: ipVal,
+      location: "Manual Admin Block",
+      attempts: 2,
+      lastAttempt: formatDDMMYYYY_HHMMSS(new Date()),
+      status: "Blocked"
+    };
+    setJson(STORAGE_KEYS.BLOCKED_IPS, map);
+    document.getElementById("manual-block-ip-input").value = "";
+    populateAdminControls();
+    showToast(`IP ${ipVal} blocked.`);
+  });
+
+  // Tab 3 Save Settings
+  document.getElementById("btn-save-exam-cfg").addEventListener("click", () => {
+    appCfg.title = document.getElementById("cfg-exam-title").value.trim() || DEFAULT_CFG.title;
+    appCfg.defaultLang = document.getElementById("cfg-default-lang").value;
+    appCfg.durationMinutes = parseInt(document.getElementById("cfg-duration").value, 10) || 15;
+    appCfg.sectionalSeconds = parseInt(document.getElementById("cfg-sectional").value, 10) || 0;
+    appCfg.minSubmit = parseInt(document.getElementById("cfg-min-submit").value, 10) || 0;
+    appCfg.posMarks = parseFloat(document.getElementById("cfg-pos-marks").value) || 1;
+    appCfg.negMarks = parseFloat(document.getElementById("cfg-neg-marks").value) || 0;
+
+    setJson(STORAGE_KEYS.CFG, appCfg);
+    applyThemeAndConfig();
+    showToast("Exam settings saved successfully.");
+  });
+
+  // Tab 4 Swatches & Auto-Save Theme
+  const PORTAL_BG_SWATCHES = [
+    "#f1f5f9", "#ffffff", "#f8fafc", "#eff6ff", "#ecfdf5",
+    "#fefce8", "#fdf2f8", "#f3e8ff", "#fff7ed", "#f0fdf4",
+    "#e2e8f0", "#dbeafe", "#d1fae5", "#fef3c7", "#fce7f3",
+    "#ede9fe", "#ffedd5", "#e0f2fe", "#f5f5f4", "#0f172a"
+  ];
+  const TEXT_SWATCHES = [
+    "#0f172a", "#1e293b", "#334155", "#000000", "#1e3a8a", "#14532d",
+    "#7f1d1d", "#581c87", "#7c2d12", "#ffffff", "#f8fafc", "#e2e8f0"
+  ];
+
+  function initThemeSwatches() {
+    const pGrid = document.getElementById("portal-bg-swatches");
+    const aGrid = document.getElementById("admin-bg-swatches");
+    const tGrid = document.getElementById("text-color-swatches");
+
+    PORTAL_BG_SWATCHES.forEach(hex => {
+      const b1 = document.createElement("button");
+      b1.type = "button";
+      b1.className = "swatch-btn";
+      b1.style.background = hex;
+      b1.addEventListener("click", () => {
+        appTheme.portalBg = hex;
+        setJson(STORAGE_KEYS.THEME, appTheme);
+        applyThemeAndConfig();
+      });
+      pGrid.appendChild(b1);
+
+      const b2 = document.createElement("button");
+      b2.type = "button";
+      b2.className = "swatch-btn";
+      b2.style.background = hex;
+      b2.addEventListener("click", () => {
+        appTheme.adminBg = hex;
+        setJson(STORAGE_KEYS.THEME, appTheme);
+        applyThemeAndConfig();
+      });
+      aGrid.appendChild(b2);
+    });
+
+    TEXT_SWATCHES.forEach(hex => {
+      const b3 = document.createElement("button");
+      b3.type = "button";
+      b3.className = "swatch-btn";
+      b3.style.background = hex;
+      b3.addEventListener("click", () => {
+        appTheme.textColor = hex;
+        setJson(STORAGE_KEYS.THEME, appTheme);
+        applyThemeAndConfig();
+      });
+      tGrid.appendChild(b3);
+    });
+
+    document.getElementById("portal-bg-picker").addEventListener("input", e => {
+      appTheme.portalBg = e.target.value;
+      setJson(STORAGE_KEYS.THEME, appTheme);
+      applyThemeAndConfig();
+    });
+    document.getElementById("admin-bg-picker").addEventListener("input", e => {
+      appTheme.adminBg = e.target.value;
+      setJson(STORAGE_KEYS.THEME, appTheme);
+      applyThemeAndConfig();
+    });
+    document.getElementById("text-color-picker").addEventListener("input", e => {
+      appTheme.textColor = e.target.value;
+      setJson(STORAGE_KEYS.THEME, appTheme);
+      applyThemeAndConfig();
+    });
+
+    document.getElementById("reset-portal-bg").addEventListener("click", () => {
+      appTheme.portalBg = DEFAULT_THEME.portalBg;
+      setJson(STORAGE_KEYS.THEME, appTheme);
+      applyThemeAndConfig();
+    });
+    document.getElementById("reset-admin-bg").addEventListener("click", () => {
+      appTheme.adminBg = DEFAULT_THEME.adminBg;
+      setJson(STORAGE_KEYS.THEME, appTheme);
+      applyThemeAndConfig();
+    });
+    document.getElementById("reset-text-color").addEventListener("click", () => {
+      appTheme.textColor = DEFAULT_THEME.textColor;
+      setJson(STORAGE_KEYS.THEME, appTheme);
+      applyThemeAndConfig();
+    });
+  }
+
+  // Tab 5 Analytics Table
+  function renderStudentAnalyticsTable() {
+    const filter = document.getElementById("analytics-filter-select").value;
+    const studentsMap = getJson(STORAGE_KEYS.STUDENTS, {});
+    const list = Object.values(studentsMap).filter(s => filter === "all" || s.status === filter);
+    const tbody = document.getElementById("analytics-tbody");
+
+    tbody.innerHTML = list.map(s => `
+      <tr>
+        <td><input type="checkbox" class="student-row-chk" data-ip="${escapeHtml(s.ip)}" /></td>
+        <td><strong>${escapeHtml(s.name)}</strong></td>
+        <td>${escapeHtml(s.gender)}</td>
+        <td>${escapeHtml(s.ip)}</td>
+        <td>${escapeHtml(s.area)}</td>
+        <td>${escapeHtml(s.districtState)}</td>
+        <td><a href="${escapeHtml(s.mapUrl)}" target="_blank" rel="noopener noreferrer" style="color:#2563eb; font-weight:700;">Open Pin</a></td>
+        <td><span style="color:${s.status === "Submitted" ? "#16a34a" : "#d97706"}; font-weight:700;">${escapeHtml(s.status)}</span></td>
+        <td>${escapeHtml(s.attempted)}</td>
+        <td><strong>${escapeHtml(String(s.marks))}</strong></td>
+        <td>${escapeHtml(String(s.percentage))}</td>
+      </tr>
+    `).join("") || `<tr><td colspan="11" style="text-align:center;">No candidate records found.</td></tr>`;
+  }
+
+  document.getElementById("analytics-filter-select").addEventListener("change", renderStudentAnalyticsTable);
+  document.getElementById("select-all-students").addEventListener("change", function() {
+    document.querySelectorAll(".student-row-chk").forEach(c => c.checked = this.checked);
+  });
+
+  document.getElementById("btn-del-selected-students").addEventListener("click", () => {
+    const ips = Array.from(document.querySelectorAll(".student-row-chk:checked")).map(c => c.dataset.ip);
+    const map = getJson(STORAGE_KEYS.STUDENTS, {});
+    const sessions = getJson(STORAGE_KEYS.SESSIONS, {});
+    ips.forEach(ip => {
+      delete map[ip];
+      delete sessions[ip];
+    });
+    setJson(STORAGE_KEYS.STUDENTS, map);
+    setJson(STORAGE_KEYS.SESSIONS, sessions);
+    renderStudentAnalyticsTable();
+  });
+
+  document.getElementById("btn-reset-all-students").addEventListener("click", () => {
+    setJson(STORAGE_KEYS.STUDENTS, {});
+    setJson(STORAGE_KEYS.SESSIONS, {});
+    renderStudentAnalyticsTable();
+    showToast("All student analytics data reset.");
+  });
+
+  /* =========================================================================
+     15. BLOGGER BODY REPARENTING & INITIALIZATION
+     ========================================================================= */
+  function mountPortalToBody() {
+    const nodesToMount = [
+      "cbt-root-wrapper",
+      "drawer-backdrop",
+      "navigator-drawer",
+      "confirm-submit-modal",
+      "celebration-overlay",
+      "admin-login-modal",
+      "admin-dashboard-modal",
+      "print-container",
+      "toast-alert"
+    ];
+    nodesToMount.forEach(id => {
+      const el = document.getElementById(id);
+      if (el && el.parentElement !== document.body) {
+        document.body.appendChild(el);
+      }
+    });
+  }
+
+  document.addEventListener("DOMContentLoaded", () => {
+    mountPortalToBody();
+    applyThemeAndConfig();
+    initThemeSwatches();
+    detectClientNetworkAndGeo(false);
+  });
+})();
+</script>
 </body>
 </html>

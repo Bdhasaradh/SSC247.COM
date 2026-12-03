@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SSC247.com - Exam Portal & Model Papers</title>
+    <title>SSC247.com - Exam Portal &amp; Model Papers</title>
     <!-- Markdown Parser for .md files -->
     <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
     <style>
@@ -312,7 +312,7 @@
 
 <header>
     <h1>SSC247.com</h1>
-    <p>Model Papers, Previous Question Papers & Competitive Exam Portal</p>
+    <p>Model Papers, Previous Question Papers &amp; Competitive Exam Portal</p>
 </header>
 
 <div class="container">
@@ -353,19 +353,17 @@
 
 <script>
     // ========================================================
-    // 1. GITHUB INTEGRATION SETTINGS
-    // Update these 4 fields to sync automatically with your GitHub repo
+    // 1. INTEGRATED GITHUB SETTINGS (Bdhasaradh / SSC247.COM)
     // ========================================================
     const GITHUB_CONFIG = {
-        username: 'YOUR_GITHUB_USERNAME',   // Example: 'dhasaradh'
-        repo: 'YOUR_REPO_NAME',             // Example: 'ssc247-posts'
-        branch: 'main',                     // 'main' or 'master'
-        folder: 'posts'                     // Folder name in repo (leave '' if in root)
+        username: 'Bdhasaradh',
+        repo: 'SSC247.COM',
+        branch: 'main',
+        folder: '_posts'
     };
 
     // ========================================================
-    // 2. MANUAL / LOCAL POSTS (Post 1 Ready)
-    // Paste your entire Post 1 HTML inside the `htmlContent` backticks (` `)
+    // 2. LOCAL POSTS (Optional fallback/featured post)
     // ========================================================
     const LOCAL_POSTS = [
         {
@@ -376,7 +374,6 @@
             excerpt: 'Click Read More to view the complete model paper and study notes.',
             htmlContent: `
                 <h2>Sample Model Paper Content</h2>
-                <p>Paste your entire HTML code for Post 1 right here. It will render cleanly without any hash errors or formatting issues.</p>
                 <p><strong>Q1. Who proposed the Big Bang Theory?</strong></p>
                 <ul>
                     <li>A) Albert Einstein</li>
@@ -392,7 +389,6 @@
     let allPapers = [];
     let currentCategory = 'ALL';
 
-    // Strip any accidental markdown/hash artifacts from plain titles
     function cleanText(str) {
         return String(str || '')
             .replace(/^#+\s*/g, '')
@@ -403,62 +399,57 @@
     // Load posts from GitHub + Local Posts
     async function initPortal() {
         const container = document.getElementById('papersContainer');
-
-        // Start with Local Posts
         allPapers = [...LOCAL_POSTS];
 
-        // If GitHub is configured, fetch files from GitHub repository
-        if (GITHUB_CONFIG.username && GITHUB_CONFIG.username !== 'YOUR_GITHUB_USERNAME') {
-            try {
-                const folderPath = GITHUB_CONFIG.folder ? `/${GITHUB_CONFIG.folder}` : '';
-                const apiUrl = `https://api.github.com/repos/${GITHUB_CONFIG.username}/${GITHUB_CONFIG.repo}/contents${folderPath}?ref=${GITHUB_CONFIG.branch}`;
-                
-                const response = await fetch(apiUrl);
-                if (!response.ok) {
-                    throw new Error(`GitHub connection failed (Status: ${response.status})`);
+        try {
+            const folderPath = GITHUB_CONFIG.folder ? `/${GITHUB_CONFIG.folder}` : '';
+            const apiUrl = `https://api.github.com/repos/${GITHUB_CONFIG.username}/${GITHUB_CONFIG.repo}/contents${folderPath}?ref=${GITHUB_CONFIG.branch}`;
+            
+            const response = await fetch(apiUrl);
+            if (!response.ok) {
+                throw new Error(`GitHub sync error (Status: ${response.status})`);
+            }
+
+            const files = await response.json();
+            const validFiles = files.filter(file => 
+                file.type === 'file' && (file.name.endsWith('.html') || file.name.endsWith('.md') || file.name.endsWith('.json'))
+            );
+
+            const githubPapers = validFiles.map((file, idx) => {
+                const baseName = file.name.replace(/\.(html|md|json)$/i, '');
+                let category = 'SSC';
+                let rawTitle = baseName.replace(/[-_]+/g, ' ');
+
+                if (baseName.includes('__')) {
+                    const parts = baseName.split('__');
+                    category = cleanText(parts[0]).toUpperCase();
+                    rawTitle = parts.slice(1).join(' ').replace(/[-_]+/g, ' ');
                 }
 
-                const files = await response.json();
-                const validFiles = files.filter(file => 
-                    file.type === 'file' && (file.name.endsWith('.html') || file.name.endsWith('.md') || file.name.endsWith('.json'))
-                );
+                return {
+                    id: `gh-post-${idx}`,
+                    title: cleanText(rawTitle),
+                    category: category,
+                    date: 'December 2026',
+                    excerpt: 'Click Read More to open and read the full model paper and study material.',
+                    fileName: file.name,
+                    downloadUrl: file.download_url
+                };
+            });
 
-                const githubPapers = validFiles.map((file, idx) => {
-                    const baseName = file.name.replace(/\.(html|md|json)$/i, '');
-                    let category = 'GENERAL';
-                    let rawTitle = baseName.replace(/[-_]+/g, ' ');
-
-                    if (baseName.includes('__')) {
-                        const parts = baseName.split('__');
-                        category = cleanText(parts[0]).toUpperCase();
-                        rawTitle = parts.slice(1).join(' ').replace(/[-_]+/g, ' ');
-                    }
-
-                    return {
-                        id: `gh-post-${idx}`,
-                        title: cleanText(rawTitle),
-                        category: category,
-                        date: 'GitHub Synced Post',
-                        excerpt: 'Click Read More to open and read the full paper.',
-                        fileName: file.name,
-                        downloadUrl: file.download_url
-                    };
-                });
-
-                allPapers = [...githubPapers, ...allPapers];
-            } catch (err) {
-                console.error(err);
-                if (allPapers.length === 0) {
-                    container.innerHTML = `<div class="status-msg">Unable to load posts from GitHub. Please check your repository settings.</div>`;
-                    return;
-                }
+            // Show latest GitHub posts first
+            allPapers = [...githubPapers.reverse(), ...allPapers];
+        } catch (err) {
+            console.error(err);
+            if (allPapers.length === 0) {
+                container.innerHTML = `<div class="status-msg">Unable to load posts from GitHub. Please check your repository settings.</div>`;
+                return;
             }
         }
 
         renderPapers();
     }
 
-    // Filter papers by search text and category
     function getFilteredPapers() {
         const query = document.getElementById('searchInput').value.toLowerCase().trim();
         return allPapers.filter(paper => {
@@ -469,7 +460,6 @@
         });
     }
 
-    // Render cards on the home screen
     function renderPapers() {
         const container = document.getElementById('papersContainer');
         const papers = getFilteredPapers();
@@ -494,7 +484,6 @@
         `).join('');
     }
 
-    // Open a single post cleanly without URL hash changes
     async function openPostById(postId) {
         const paper = allPapers.find(p => p.id === postId);
         if (!paper) return;
@@ -511,13 +500,11 @@
 
         window.scrollTo({ top: 0, behavior: 'smooth' });
 
-        // If local HTML post
         if (paper.htmlContent) {
             contentDiv.innerHTML = paper.htmlContent;
             return;
         }
 
-        // If fetched from GitHub
         try {
             const res = await fetch(paper.downloadUrl);
             if (!res.ok) throw new Error('Failed to fetch file content.');
@@ -537,14 +524,12 @@
         }
     }
 
-    // Return to main list
     function closeReader() {
         document.getElementById('readerView').style.display = 'none';
         document.getElementById('listView').style.display = 'block';
         window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    // Event Delegation for Card & "Read More" Clicks (Prevents any # or event errors)
     document.getElementById('papersContainer').addEventListener('click', (e) => {
         const target = e.target.closest('[data-id]');
         if (target) {
@@ -553,16 +538,13 @@
         }
     });
 
-    // Back button click
     document.getElementById('backBtn').addEventListener('click', (e) => {
         e.preventDefault();
         closeReader();
     });
 
-    // Search input listener
     document.getElementById('searchInput').addEventListener('input', renderPapers);
 
-    // Category tabs listener
     document.getElementById('categoryTabs').addEventListener('click', (e) => {
         if (e.target.classList.contains('tab-btn')) {
             document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
@@ -572,7 +554,6 @@
         }
     });
 
-    // Initialize portal on page load
     initPortal();
 </script>
 

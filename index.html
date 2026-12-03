@@ -3,101 +3,627 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SSC247.com - Exam Portal &amp; Model Papers</title>
-    <!-- Markdown Parser for .md files -->
+    <title>SSC247.com - Telugu &amp; Bilingual Free Mock Tests &amp; Exam Portal</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Telugu:wght@400;600;700&display=swap" rel="stylesheet">
     <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
     <style>
         :root {
-            --primary: #1e3a8a;
-            --secondary: #2563eb;
-            --bg: #f8fafc;
-            --card-bg: #ffffff;
-            --text-main: #1e293b;
-            --text-muted: #64748b;
+            --primary: #0f3d82;
+            --primary-dark: #092756;
+            --secondary: #1d4ed8;
+            --accent: #f59e0b;
+            --accent-hover: #d97706;
+            --bg: #f1f5f9;
+            --card: #ffffff;
+            --text: #0f172a;
+            --muted: #64748b;
             --border: #e2e8f0;
+            --success: #16a34a;
+            --danger: #dc2626;
         }
 
         * {
             box-sizing: border-box;
             margin: 0;
             padding: 0;
-            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            font-family: 'Inter', 'Noto Sans Telugu', system-ui, -apple-system, sans-serif;
         }
 
         body {
             background-color: var(--bg);
-            color: var(--text-main);
-            line-height: 1.65;
+            color: var(--text);
+            line-height: 1.6;
         }
 
-        /* Header */
-        header {
-            background: linear-gradient(135deg, var(--primary), var(--secondary));
+        /* Top Navbar */
+        .navbar {
+            background: #ffffff;
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+        }
+
+        .nav-top {
+            max-width: 1120px;
+            margin: 0 auto;
+            padding: 0.75rem 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+        }
+
+        .brand-wrap {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            cursor: pointer;
+        }
+
+        .menu-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: 8px;
+            background: var(--secondary);
             color: #ffffff;
-            padding: 1.75rem 1rem;
-            text-align: center;
-            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1.1rem;
         }
 
-        header h1 {
-            font-size: 2.1rem;
-            letter-spacing: 0.5px;
+        .brand-title {
+            display: flex;
+            align-items: center;
+            gap: 0.45rem;
+            font-size: 1.25rem;
             font-weight: 800;
+            color: var(--primary);
         }
 
-        header p {
-            font-size: 0.95rem;
-            opacity: 0.92;
-            margin-top: 0.3rem;
+        .free-pill {
+            background: #dbeafe;
+            color: var(--secondary);
+            font-size: 0.65rem;
+            font-weight: 800;
+            padding: 0.15rem 0.45rem;
+            border-radius: 999px;
+            text-transform: uppercase;
+        }
+
+        .brand-sub {
+            font-size: 0.75rem;
+            color: var(--muted);
+            display: block;
+        }
+
+        .admin-btn {
+            background: var(--secondary);
+            color: #ffffff;
+            border: none;
+            padding: 0.45rem 0.9rem;
+            border-radius: 999px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+        }
+
+        .admin-btn:hover {
+            background: var(--primary);
+        }
+
+        /* Sub-navigation Bar */
+        .nav-sub {
+            background: #f8fafc;
+            border-top: 1px solid var(--border);
+            padding: 0.5rem 1rem;
+        }
+
+        .nav-sub-inner {
+            max-width: 1120px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .lang-pills {
+            display: flex;
+            gap: 0.4rem;
+            background: #e2e8f0;
+            padding: 0.2rem;
+            border-radius: 999px;
+        }
+
+        .lang-btn {
+            border: none;
+            background: transparent;
+            padding: 0.25rem 0.75rem;
+            border-radius: 999px;
+            font-size: 0.78rem;
+            font-weight: 600;
+            color: var(--text);
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .lang-btn.active {
+            background: var(--accent);
+            color: #ffffff;
+        }
+
+        .request-btn {
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            color: var(--primary);
+            padding: 0.3rem 0.85rem;
+            border-radius: 999px;
+            font-size: 0.78rem;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+        }
+
+        .request-btn:hover {
+            border-color: var(--secondary);
+            color: var(--secondary);
         }
 
         /* Main Container */
         .container {
-            max-width: 1000px;
-            margin: 2rem auto;
+            max-width: 1120px;
+            margin: 1.25rem auto 3rem;
             padding: 0 1rem;
         }
 
-        /* Search & Category Controls */
-        .controls {
+        /* Live Ticker */
+        .ticker-bar {
+            background: #ffffff;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 0.65rem 1rem;
             display: flex;
-            gap: 1rem;
-            margin-bottom: 1.75rem;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.75rem;
+            margin-bottom: 1.25rem;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.03);
             flex-wrap: wrap;
         }
 
-        .search-box {
-            flex: 1;
-            min-width: 260px;
+        .ticker-left {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--text);
+        }
+
+        .latest-tag {
+            background: #fef3c7;
+            color: #b45309;
+            border: 1px solid #fde68a;
+            font-size: 0.7rem;
+            font-weight: 800;
+            padding: 0.15rem 0.5rem;
+            border-radius: 6px;
+        }
+
+        .attempt-link {
+            color: var(--secondary);
+            font-size: 0.82rem;
+            font-weight: 700;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        /* Hero Banner */
+        .hero-card {
+            background: linear-gradient(135deg, #0b3b8c 0%, #1d5bbf 100%);
+            border-radius: 16px;
+            padding: 2rem;
+            color: #ffffff;
+            position: relative;
+            overflow: hidden;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 10px 25px -5px rgba(13, 59, 140, 0.28);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1.5rem;
+        }
+
+        .hero-content {
+            max-width: 620px;
+            z-index: 2;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.16);
+            padding: 0.25rem 0.75rem;
+            border-radius: 999px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            margin-bottom: 0.75rem;
+        }
+
+        .hero-title {
+            font-size: 1.85rem;
+            font-weight: 800;
+            line-height: 1.25;
+            margin-bottom: 0.4rem;
+        }
+
+        .hero-sub-te {
+            font-size: 1rem;
+            font-weight: 600;
+            color: #fde68a;
+            margin-bottom: 0.5rem;
+        }
+
+        .hero-desc {
+            font-size: 0.9rem;
+            opacity: 0.92;
+            margin-bottom: 1.35rem;
+        }
+
+        .hero-cta {
+            background: var(--accent);
+            color: #0f172a;
+            border: none;
+            padding: 0.7rem 1.4rem;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        .hero-cta:hover {
+            background: var(--accent-hover);
+            color: #ffffff;
+        }
+
+        .hero-graphic {
+            width: 110px;
+            height: 110px;
+            border-radius: 20px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--accent);
+            flex-shrink: 0;
+        }
+
+        /* Dual Action Cards (Tests & PDFs) */
+        .dual-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+            gap: 1.25rem;
+            margin-bottom: 1.75rem;
+        }
+
+        .feature-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-top: 4px solid var(--secondary);
+            border-radius: 14px;
+            padding: 1.5rem;
+            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .feature-card.pdf-card {
+            border-top-color: var(--accent);
+        }
+
+        .feature-top {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .feature-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            background: #eff6ff;
+            color: var(--secondary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.4rem;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+
+        .pdf-card .feature-icon {
+            background: #fef3c7;
+            color: #b45309;
+        }
+
+        .feature-title {
+            font-size: 1.3rem;
+            font-weight: 800;
+            color: var(--text);
+        }
+
+        .feature-desc {
+            font-size: 0.85rem;
+            color: var(--muted);
+        }
+
+        .tag-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.4rem;
+            margin-bottom: 1.25rem;
+        }
+
+        .mini-tag {
+            background: #f1f5f9;
+            color: #475569;
+            font-size: 0.75rem;
+            font-weight: 600;
+            padding: 0.25rem 0.6rem;
+            border-radius: 6px;
+        }
+
+        .card-action-btn {
+            width: 100%;
+            background: var(--accent);
+            color: #0f172a;
+            border: none;
+            padding: 0.65rem;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .card-action-btn:hover {
+            background: var(--accent-hover);
+            color: #ffffff;
+        }
+
+        /* Section Box (Popular Exam Hubs & Live Repository) */
+        .section-box {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 1.5rem;
+            margin-bottom: 1.75rem;
+            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.03);
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 1.15rem;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .section-title {
+            font-size: 1.1rem;
+            font-weight: 800;
+            color: var(--text);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .section-hint {
+            font-size: 0.8rem;
+            color: var(--muted);
+        }
+
+        .hubs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            gap: 0.9rem;
+        }
+
+        .hub-item {
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 1rem;
+            cursor: pointer;
+            transition: 0.2s;
+            background: #f8fafc;
+        }
+
+        .hub-item:hover, .hub-item.active {
+            border-color: var(--secondary);
+            background: #eff6ff;
+            transform: translateY(-2px);
+        }
+
+        .hub-badge {
+            display: inline-block;
+            font-size: 0.72rem;
+            font-weight: 700;
+            padding: 0.2rem 0.5rem;
+            border-radius: 6px;
+            background: #dbeafe;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .hub-name {
+            font-size: 0.98rem;
+            font-weight: 700;
+            color: var(--text);
+        }
+
+        .hub-sub {
+            font-size: 0.78rem;
+            color: var(--muted);
+        }
+
+        /* Question of the Day Widget */
+        .qotd-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 1.5rem;
+            margin-bottom: 1.75rem;
+            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.03);
+        }
+
+        .qotd-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.9rem;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .qotd-pill {
+            background: #fef3c7;
+            color: #92400e;
+            font-size: 0.75rem;
+            font-weight: 700;
+            padding: 0.25rem 0.65rem;
+            border-radius: 999px;
+        }
+
+        .qotd-question {
+            font-size: 1rem;
+            font-weight: 700;
+            margin-bottom: 0.35rem;
+        }
+
+        .qotd-question-te {
+            font-size: 0.95rem;
+            color: #334155;
+            margin-bottom: 1.1rem;
+        }
+
+        .qotd-options {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 0.75rem;
+        }
+
+        .opt-btn {
+            text-align: left;
+            background: #f8fafc;
+            border: 1px solid var(--border);
             padding: 0.75rem 1rem;
+            border-radius: 10px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+        }
+
+        .opt-btn:hover {
+            border-color: var(--secondary);
+            background: #eff6ff;
+        }
+
+        .opt-btn.correct {
+            background: #dcfce7;
+            border-color: var(--success);
+            color: #14532d;
+        }
+
+        .opt-btn.wrong {
+            background: #fee2e2;
+            border-color: var(--danger);
+            color: #7f1d1d;
+        }
+
+        .opt-letter {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: #e2e8f0;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.75rem;
+            font-weight: 700;
+        }
+
+        .qotd-feedback {
+            margin-top: 0.9rem;
+            font-size: 0.88rem;
+            font-weight: 600;
+            display: none;
+            padding: 0.75rem;
+            border-radius: 8px;
+            background: #f0fdf4;
+            color: #166534;
+            border: 1px solid #bbf7d0;
+        }
+
+        /* Search & Live GitHub Papers Feed */
+        .filter-controls {
+            display: flex;
+            gap: 0.75rem;
+            margin-bottom: 1.25rem;
+            flex-wrap: wrap;
+        }
+
+        .search-input {
+            flex: 1;
+            min-width: 240px;
+            padding: 0.7rem 1rem;
             border: 1px solid var(--border);
             border-radius: 8px;
-            font-size: 0.95rem;
-            background: #ffffff;
+            font-size: 0.9rem;
             outline: none;
         }
 
-        .search-box:focus {
+        .search-input:focus {
             border-color: var(--secondary);
-            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
         }
 
-        .category-tabs {
+        .cat-tabs {
             display: flex;
-            gap: 0.5rem;
+            gap: 0.45rem;
             flex-wrap: wrap;
         }
 
         .tab-btn {
-            padding: 0.6rem 1.1rem;
+            padding: 0.55rem 0.95rem;
             border: 1px solid var(--border);
-            background: var(--card-bg);
+            background: #f8fafc;
             border-radius: 8px;
-            cursor: pointer;
+            font-size: 0.82rem;
             font-weight: 600;
-            font-size: 0.9rem;
-            color: var(--text-muted);
-            transition: all 0.2s ease;
+            color: var(--muted);
+            cursor: pointer;
         }
 
         .tab-btn.active, .tab-btn:hover {
@@ -106,54 +632,52 @@
             border-color: var(--secondary);
         }
 
-        /* Papers Grid */
         .papers-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-            gap: 1.25rem;
+            grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+            gap: 1rem;
         }
 
         .paper-card {
-            background: var(--card-bg);
             border: 1px solid var(--border);
             border-radius: 10px;
-            padding: 1.4rem;
-            cursor: pointer;
-            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            padding: 1.25rem;
+            background: #ffffff;
             display: flex;
             flex-direction: column;
             justify-content: space-between;
+            cursor: pointer;
+            transition: 0.2s;
         }
 
         .paper-card:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 10px 18px -3px rgba(0, 0, 0, 0.08);
             border-color: var(--secondary);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 16px rgba(15, 23, 42, 0.06);
         }
 
-        .badge {
+        .paper-cat {
             display: inline-block;
             background: #dbeafe;
             color: var(--primary);
-            font-size: 0.75rem;
+            font-size: 0.72rem;
             font-weight: 700;
-            padding: 0.25rem 0.65rem;
+            padding: 0.2rem 0.55rem;
             border-radius: 4px;
-            margin-bottom: 0.75rem;
-            text-transform: uppercase;
+            margin-bottom: 0.6rem;
             width: fit-content;
         }
 
         .paper-title {
-            font-size: 1.15rem;
+            font-size: 1.05rem;
             font-weight: 700;
-            margin-bottom: 0.5rem;
-            color: var(--text-main);
+            margin-bottom: 0.45rem;
+            color: var(--text);
         }
 
         .paper-excerpt {
-            font-size: 0.9rem;
-            color: var(--text-muted);
+            font-size: 0.85rem;
+            color: var(--muted);
             margin-bottom: 1rem;
         }
 
@@ -161,111 +685,82 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            padding-top: 0.85rem;
+            padding-top: 0.75rem;
             border-top: 1px solid var(--border);
-            font-size: 0.85rem;
-            color: var(--text-muted);
+            font-size: 0.8rem;
+            color: var(--muted);
         }
 
-        .read-more-btn {
+        .read-btn {
             background: #eff6ff;
             color: var(--secondary);
             border: 1px solid #bfdbfe;
-            padding: 0.4rem 0.85rem;
+            padding: 0.35rem 0.75rem;
             border-radius: 6px;
             font-weight: 600;
-            font-size: 0.85rem;
+            font-size: 0.8rem;
             cursor: pointer;
-            transition: all 0.2s ease;
         }
 
-        .paper-card:hover .read-more-btn {
-            background: var(--secondary);
-            color: #ffffff;
-            border-color: var(--secondary);
-        }
-
-        /* Reader View (Full Post Reading Mode) */
+        /* Reader View */
         #readerView {
             display: none;
-            background: var(--card-bg);
+            background: #ffffff;
             border: 1px solid var(--border);
-            border-radius: 12px;
-            padding: 2.2rem;
+            border-radius: 14px;
+            padding: 2rem;
             box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
         }
 
         .back-btn {
             background: #f1f5f9;
-            color: var(--text-main);
             border: 1px solid var(--border);
-            padding: 0.6rem 1.2rem;
-            border-radius: 6px;
+            padding: 0.55rem 1.1rem;
+            border-radius: 8px;
             font-weight: 600;
-            font-size: 0.9rem;
+            font-size: 0.88rem;
             cursor: pointer;
-            margin-bottom: 1.5rem;
-            display: inline-flex;
-            align-items: center;
-            gap: 0.4rem;
-            transition: background 0.2s;
-        }
-
-        .back-btn:hover {
-            background: #e2e8f0;
+            margin-bottom: 1.25rem;
         }
 
         .reader-header {
             border-bottom: 2px solid var(--border);
-            padding-bottom: 1.1rem;
-            margin-bottom: 1.6rem;
+            padding-bottom: 1rem;
+            margin-bottom: 1.5rem;
         }
 
-        .reader-header h1 {
-            font-size: 1.65rem;
-            color: var(--text-main);
-            margin-top: 0.3rem;
-        }
-
-        .reader-meta {
-            color: var(--text-muted);
-            font-size: 0.88rem;
-            margin-top: 0.4rem;
-        }
-
-        /* Clean Reading Typography for Post Content */
         .reader-content {
-            font-size: 1.05rem;
-            color: #1e293b;
+            font-size: 1.02rem;
+            color: var(--text);
             overflow-wrap: break-word;
         }
 
-        .reader-content h1, .reader-content h2, .reader-content h3 {
-            margin: 1.4rem 0 0.7rem;
+        .reader-content h2, .reader-content h3 {
             color: var(--primary);
-        }
-
-        .reader-content p {
-            margin-bottom: 0.9rem;
+            margin: 1.25rem 0 0.6rem;
         }
 
         .reader-content ul, .reader-content ol {
             margin: 0.5rem 0 1rem 1.5rem;
         }
 
-        .reader-content li {
-            margin-bottom: 0.45rem;
+        .reader-content blockquote {
+            border-left: 4px solid var(--secondary);
+            background: #f8fafc;
+            padding: 0.85rem 1rem;
+            margin: 1rem 0;
+            border-radius: 0 8px 8px 0;
         }
 
         .reader-content table {
             width: 100%;
             border-collapse: collapse;
-            margin: 1.2rem 0;
+            margin: 1rem 0;
         }
 
         .reader-content th, .reader-content td {
             border: 1px solid var(--border);
-            padding: 0.7rem;
+            padding: 0.65rem;
             text-align: left;
         }
 
@@ -273,289 +768,432 @@
             background: #f1f5f9;
         }
 
-        .reader-content blockquote {
-            border-left: 4px solid var(--secondary);
-            background: #f8fafc;
-            padding: 0.8rem 1rem;
-            margin: 1rem 0;
-            border-radius: 0 6px 6px 0;
-        }
-
         .status-msg {
             grid-column: 1 / -1;
             text-align: center;
-            padding: 3rem 1rem;
-            font-size: 1rem;
-            color: var(--text-muted);
-            background: #ffffff;
-            border-radius: 10px;
+            padding: 2.5rem 1rem;
+            color: var(--muted);
             border: 1px dashed var(--border);
+            border-radius: 10px;
         }
 
         footer {
-            text-align: center;
-            padding: 2rem 1rem;
-            color: var(--text-muted);
-            font-size: 0.88rem;
-            margin-top: 3rem;
+            background: #ffffff;
             border-top: 1px solid var(--border);
+            text-align: center;
+            padding: 1.75rem 1rem;
+            color: var(--muted);
+            font-size: 0.85rem;
         }
 
-        @media (max-width: 600px) {
+        @media (max-width: 640px) {
+            .hero-card { flex-direction: column; text-align: left; padding: 1.5rem; }
+            .hero-graphic { display: none; }
+            .hero-title { font-size: 1.5rem; }
             #readerView { padding: 1.25rem; }
-            header h1 { font-size: 1.7rem; }
-            .reader-header h1 { font-size: 1.35rem; }
         }
     </style>
 </head>
 <body>
 
-<header>
-    <h1>SSC247.com</h1>
-    <p>Model Papers, Previous Question Papers &amp; Competitive Exam Portal</p>
-</header>
-
-<div class="container">
-    <!-- Home / Papers List View -->
-    <div id="listView">
-        <div class="controls">
-            <input type="text" id="searchInput" class="search-box" placeholder="Search model papers, subjects, or exams...">
-            <div class="category-tabs" id="categoryTabs">
-                <button type="button" class="tab-btn active" data-cat="ALL">All Papers</button>
-                <button type="button" class="tab-btn" data-cat="SSC">SSC</button>
-                <button type="button" class="tab-btn" data-cat="TSLPRB">TSLPRB / SI</button>
-                <button type="button" class="tab-btn" data-cat="RRB">RRB / Central</button>
+    <!-- Top Navigation -->
+    <header class="navbar">
+        <div class="nav-top">
+            <div class="brand-wrap" onclick="closeReader()">
+                <div class="menu-icon">☰</div>
+                <div>
+                    <div class="brand-title">ssc247.com <span class="free-pill">FREE</span></div>
+                    <span class="brand-sub">Telugu Free Mock Tests &amp; Exam Preparation Portal</span>
+                </div>
+            </div>
+            <a href="https://github.com/Bdhasaradh/SSC247.COM" target="_blank" rel="noopener" class="admin-btn">⚙ Admin</a>
+        </div>
+        <div class="nav-sub">
+            <div class="nav-sub-inner">
+                <div class="lang-pills" id="langSwitcher">
+                    <button type="button" class="lang-btn" data-lang="te">తెలుగు</button>
+                    <button type="button" class="lang-btn" data-lang="en">English</button>
+                    <button type="button" class="lang-btn active" data-lang="bi">Bilingual</button>
+                </div>
+                <a href="#papersSection" class="request-btn">📝 Explore All Model Papers</a>
             </div>
         </div>
+    </header>
 
-        <div id="papersContainer" class="papers-grid">
-            <div class="status-msg">Loading papers...</div>
-        </div>
-    </div>
-
-    <!-- Single Post Reader View -->
-    <div id="readerView">
-        <button type="button" class="back-btn" id="backBtn">← Back to All Papers</button>
-        <div class="reader-header">
-            <span class="badge" id="readerCategory">CATEGORY</span>
-            <h1 id="readerTitle">Paper Title</h1>
-            <div class="reader-meta" id="readerDate">Published on SSC247.com</div>
-        </div>
-        <div id="readerContent" class="reader-content">
-            <!-- Full post HTML/Markdown renders cleanly here -->
-        </div>
-    </div>
-</div>
-
-<footer>
-    &copy; 2026 SSC247.com — All Rights Reserved
-</footer>
-
-<script>
-    // ========================================================
-    // 1. INTEGRATED GITHUB SETTINGS (Bdhasaradh / SSC247.COM)
-    // ========================================================
-    const GITHUB_CONFIG = {
-        username: 'Bdhasaradh',
-        repo: 'SSC247.COM',
-        branch: 'main',
-        folder: '_posts'
-    };
-
-    // ========================================================
-    // 2. LOCAL POSTS (Optional fallback/featured post)
-    // ========================================================
-    const LOCAL_POSTS = [
-        {
-            id: 'post-1',
-            title: 'Post 1: Model Paper & Study Material',
-            category: 'SSC',
-            date: 'December 2026',
-            excerpt: 'Click Read More to view the complete model paper and study notes.',
-            htmlContent: `
-                <h2>Sample Model Paper Content</h2>
-                <p><strong>Q1. Who proposed the Big Bang Theory?</strong></p>
-                <ul>
-                    <li>A) Albert Einstein</li>
-                    <li>B) Georges Lemaître</li>
-                    <li>C) Isaac Newton</li>
-                    <li>D) Stephen Hawking</li>
-                </ul>
-                <blockquote><strong>Answer:</strong> B) Georges Lemaître</blockquote>
-            `
-        }
-    ];
-
-    let allPapers = [];
-    let currentCategory = 'ALL';
-
-    function cleanText(str) {
-        return String(str || '')
-            .replace(/^#+\s*/g, '')
-            .replace(/#/g, '')
-            .trim();
-    }
-
-    // Load posts from GitHub + Local Posts
-    async function initPortal() {
-        const container = document.getElementById('papersContainer');
-        allPapers = [...LOCAL_POSTS];
-
-        try {
-            const folderPath = GITHUB_CONFIG.folder ? `/${GITHUB_CONFIG.folder}` : '';
-            const apiUrl = `https://api.github.com/repos/${GITHUB_CONFIG.username}/${GITHUB_CONFIG.repo}/contents${folderPath}?ref=${GITHUB_CONFIG.branch}`;
-            
-            const response = await fetch(apiUrl);
-            if (!response.ok) {
-                throw new Error(`GitHub sync error (Status: ${response.status})`);
-            }
-
-            const files = await response.json();
-            const validFiles = files.filter(file => 
-                file.type === 'file' && (file.name.endsWith('.html') || file.name.endsWith('.md') || file.name.endsWith('.json'))
-            );
-
-            const githubPapers = validFiles.map((file, idx) => {
-                const baseName = file.name.replace(/\.(html|md|json)$/i, '');
-                let category = 'SSC';
-                let rawTitle = baseName.replace(/[-_]+/g, ' ');
-
-                if (baseName.includes('__')) {
-                    const parts = baseName.split('__');
-                    category = cleanText(parts[0]).toUpperCase();
-                    rawTitle = parts.slice(1).join(' ').replace(/[-_]+/g, ' ');
-                }
-
-                return {
-                    id: `gh-post-${idx}`,
-                    title: cleanText(rawTitle),
-                    category: category,
-                    date: 'December 2026',
-                    excerpt: 'Click Read More to open and read the full model paper and study material.',
-                    fileName: file.name,
-                    downloadUrl: file.download_url
-                };
-            });
-
-            // Show latest GitHub posts first
-            allPapers = [...githubPapers.reverse(), ...allPapers];
-        } catch (err) {
-            console.error(err);
-            if (allPapers.length === 0) {
-                container.innerHTML = `<div class="status-msg">Unable to load posts from GitHub. Please check your repository settings.</div>`;
-                return;
-            }
-        }
-
-        renderPapers();
-    }
-
-    function getFilteredPapers() {
-        const query = document.getElementById('searchInput').value.toLowerCase().trim();
-        return allPapers.filter(paper => {
-            const matchCategory = currentCategory === 'ALL' || paper.category.toUpperCase() === currentCategory;
-            const matchSearch = paper.title.toLowerCase().includes(query) || 
-                                paper.category.toLowerCase().includes(query);
-            return matchCategory && matchSearch;
-        });
-    }
-
-    function renderPapers() {
-        const container = document.getElementById('papersContainer');
-        const papers = getFilteredPapers();
-
-        if (papers.length === 0) {
-            container.innerHTML = `<div class="status-msg">No model papers found matching your selection.</div>`;
-            return;
-        }
-
-        container.innerHTML = papers.map(paper => `
-            <article class="paper-card" data-id="${paper.id}">
-                <div>
-                    <span class="badge">${cleanText(paper.category)}</span>
-                    <h2 class="paper-title">${cleanText(paper.title)}</h2>
-                    <p class="paper-excerpt">${cleanText(paper.excerpt)}</p>
+    <main class="container">
+        <!-- Home Portal View -->
+        <div id="portalHome">
+            <!-- Live Ticker -->
+            <div class="ticker-bar">
+                <div class="ticker-left">
+                    <span class="latest-tag">★ LATEST</span>
+                    <span>TSLPRB SI &amp; Constable Prelims Grand Mock Test (Bilingual తెలుగు + English) is now LIVE!</span>
                 </div>
-                <div class="paper-footer">
-                    <span>${cleanText(paper.date)}</span>
-                    <button type="button" class="read-more-btn" data-id="${paper.id}">Read More →</button>
+                <a href="#papersSection" class="attempt-link">Attempt Now →</a>
+            </div>
+
+            <!-- Hero Banner -->
+            <section class="hero-card">
+                <div class="hero-content">
+                    <span class="hero-badge">Home • Welcome Portal</span>
+                    <h1 class="hero-title" id="heroTitle">Free Telugu &amp; Bilingual Mock Tests</h1>
+                    <p class="hero-sub-te" id="heroSubTe">తెలుగు &amp; ఇంగ్లీష్ ఉచిత మాక్ టెస్టుల పోర్టల్</p>
+                    <p class="hero-desc">Practice exam-pattern tests &amp; download study notes for TSLPRB, TGPSC, SSC &amp; RRB — 100% Free.</p>
+                    <button type="button" class="hero-cta" onclick="document.getElementById('papersSection').scrollIntoView({behavior:'smooth'})">
+                        Start Free Mock Test →
+                    </button>
                 </div>
-            </article>
-        `).join('');
-    }
+                <div class="hero-graphic">&lt;/&gt;</div>
+            </section>
 
-    async function openPostById(postId) {
-        const paper = allPapers.find(p => p.id === postId);
-        if (!paper) return;
+            <!-- Dual Action Cards (Tests & PDFs) -->
+            <section class="dual-grid">
+                <div class="feature-card">
+                    <div>
+                        <div class="feature-top">
+                            <div class="feature-icon">📋</div>
+                            <div>
+                                <h2 class="feature-title">Tests</h2>
+                                <p class="feature-desc">Full-Length Mocks, Subject Quizzes &amp; PYQs</p>
+                            </div>
+                        </div>
+                        <div class="tag-row">
+                            <span class="mini-tag">Full Mocks</span>
+                            <span class="mini-tag">Arithmetic &amp; Reasoning</span>
+                            <span class="mini-tag">Telangana GK</span>
+                        </div>
+                    </div>
+                    <button type="button" class="card-action-btn" onclick="filterByHub('ALL')">Click →</button>
+                </div>
 
-        document.getElementById('listView').style.display = 'none';
-        document.getElementById('readerView').style.display = 'block';
+                <div class="feature-card pdf-card">
+                    <div>
+                        <div class="feature-top">
+                            <div class="feature-icon">📄</div>
+                            <div>
+                                <h2 class="feature-title">PDFs &amp; Notes</h2>
+                                <p class="feature-desc">Study Notes, PYQ Papers &amp; Current Affairs</p>
+                            </div>
+                        </div>
+                        <div class="tag-row">
+                            <span class="mini-tag">Telugu Notes</span>
+                            <span class="mini-tag">PYQ Papers</span>
+                            <span class="mini-tag">Monthly CA</span>
+                        </div>
+                    </div>
+                    <button type="button" class="card-action-btn" onclick="filterByHub('ALL')">Click →</button>
+                </div>
+            </section>
 
-        document.getElementById('readerCategory').textContent = cleanText(paper.category);
-        document.getElementById('readerTitle').textContent = cleanText(paper.title);
-        document.getElementById('readerDate').textContent = paper.date;
+            <!-- Popular Exam Hubs -->
+            <section class="section-box">
+                <div class="section-header">
+                    <h2 class="section-title">📚 Popular Exam Hubs</h2>
+                    <span class="section-hint">Filter Tests &amp; Notes by Exam</span>
+                </div>
+                <div class="hubs-grid">
+                    <div class="hub-item" onclick="filterByHub('TSLPRB')">
+                        <span class="hub-badge">TSLPRB</span>
+                        <div class="hub-name">TSLPRB SI / PC</div>
+                        <div class="hub-sub">Prelims &amp; Mains</div>
+                    </div>
+                    <div class="hub-item" onclick="filterByHub('TGPSC')">
+                        <span class="hub-badge">TGPSC</span>
+                        <div class="hub-name">TGPSC Groups</div>
+                        <div class="hub-sub">Group 1, 2, 3 &amp; 4</div>
+                    </div>
+                    <div class="hub-item" onclick="filterByHub('SSC')">
+                        <span class="hub-badge">SSC</span>
+                        <div class="hub-name">SSC Exams</div>
+                        <div class="hub-sub">CGL, CHSL, GD, MTS</div>
+                    </div>
+                    <div class="hub-item" onclick="filterByHub('RRB')">
+                        <span class="hub-badge">RRB</span>
+                        <div class="hub-name">RRB Railways</div>
+                        <div class="hub-sub">NTPC, Group D, ALP</div>
+                    </div>
+                </div>
+            </section>
 
-        const contentDiv = document.getElementById('readerContent');
-        contentDiv.innerHTML = `<div class="status-msg">Loading content...</div>`;
+            <!-- Interactive Question of the Day -->
+            <section class="qotd-card">
+                <div class="qotd-top">
+                    <div>
+                        <span class="qotd-pill">💡 Question of the Day</span>
+                        <span style="font-size:0.8rem; color:var(--muted); margin-left:0.5rem;">Telangana History &amp; Movement</span>
+                    </div>
+                    <span style="font-size:0.78rem; font-weight:700; color:var(--secondary);">+1 Mark | Free Practice</span>
+                </div>
+                <div class="qotd-question">In which year was the "Gentlemen's Agreement" signed between the leaders of Telangana and Andhra regions?</div>
+                <div class="qotd-question-te">తెలంగాణ మరియు ఆంధ్ర ప్రాంత నాయకుల మధ్య "పెద్దమనుషుల ఒప్పందం" (Gentlemen's Agreement) ఏ సంవత్సరంలో జరిగింది?</div>
+                <div class="qotd-options" id="qotdOptions">
+                    <button type="button" class="opt-btn" onclick="checkQotd(this, false)"><span class="opt-letter">A</span> 1952 (1952)</button>
+                    <button type="button" class="opt-btn" onclick="checkQotd(this, true)"><span class="opt-letter">B</span> 1956 (1956)</button>
+                    <button type="button" class="opt-btn" onclick="checkQotd(this, false)"><span class="opt-letter">C</span> 1969 (1969)</button>
+                    <button type="button" class="opt-btn" onclick="checkQotd(this, false)"><span class="opt-letter">D</span> 1973 (1973)</button>
+                </div>
+                <div class="qotd-feedback" id="qotdFeedback">
+                    ✅ Correct! The Gentlemen's Agreement was signed on February 20, 1956, prior to the formation of Andhra Pradesh.
+                </div>
+            </section>
 
-        window.scrollTo({ top: 0, behavior: 'smooth' });
+            <!-- Live GitHub Posts & Model Papers Section -->
+            <section class="section-box" id="papersSection">
+                <div class="section-header">
+                    <h2 class="section-title">📝 Latest Model Papers &amp; Practice Sets</h2>
+                    <span class="section-hint">Auto-synced from SSC247 Repository</span>
+                </div>
 
-        if (paper.htmlContent) {
-            contentDiv.innerHTML = paper.htmlContent;
-            return;
+                <div class="filter-controls">
+                    <input type="text" id="searchInput" class="search-input" placeholder="Search exams, subjects, or mock tests...">
+                    <div class="cat-tabs" id="catTabs">
+                        <button type="button" class="tab-btn active" data-cat="ALL">All Papers</button>
+                        <button type="button" class="tab-btn" data-cat="TSLPRB">TSLPRB / SI</button>
+                        <button type="button" class="tab-btn" data-cat="TGPSC">TGPSC</button>
+                        <button type="button" class="tab-btn" data-cat="SSC">SSC</button>
+                        <button type="button" class="tab-btn" data-cat="RRB">RRB</button>
+                    </div>
+                </div>
+
+                <div id="papersGrid" class="papers-grid">
+                    <div class="status-msg">Loading model papers...</div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Full Post Reader View -->
+        <div id="readerView">
+            <button type="button" class="back-btn" onclick="closeReader()">← Back to Portal</button>
+            <div class="reader-header">
+                <span class="paper-cat" id="readerCat">CATEGORY</span>
+                <h1 id="readerTitle" style="font-size:1.6rem; margin-top:0.35rem;">Paper Title</h1>
+                <div style="font-size:0.85rem; color:var(--muted); margin-top:0.3rem;" id="readerMeta">SSC247.com Free Study Portal</div>
+            </div>
+            <div id="readerContent" class="reader-content"></div>
+        </div>
+    </main>
+
+    <footer>
+        &copy; 2026 <strong>SSC247.com</strong> — Telugu &amp; Bilingual Free Mock Tests &amp; Exam Preparation Portal. All Rights Reserved.
+    </footer>
+
+    <script>
+        // ========================================================
+        // 1. GITHUB REPOSITORY INTEGRATION (Bdhasaradh / SSC247.COM)
+        // ========================================================
+        const GITHUB_CONFIG = {
+            username: 'Bdhasaradh',
+            repo: 'SSC247.COM',
+            branch: 'main',
+            folder: '_posts'
+        };
+
+        // Featured fallback post
+        const FEATURED_POSTS = [
+            {
+                id: 'featured-1',
+                title: 'TSLPRB SI & Constable General Studies Practice Set',
+                category: 'TSLPRB',
+                date: 'December 2026',
+                excerpt: 'Bilingual practice questions covering Indian Polity, Telangana History, and General Science.',
+                htmlContent: `
+                    <h2>TSLPRB SI &amp; Constable Practice Questions</h2>
+                    <p><strong>Q1. Which Article of the Indian Constitution abolishes Untouchability?</strong></p>
+                    <ul>
+                        <li>A) Article 14</li>
+                        <li>B) Article 15</li>
+                        <li>C) Article 17</li>
+                        <li>D) Article 18</li>
+                    </ul>
+                    <blockquote><strong>Answer:</strong> C) Article 17 — Abolition of Untouchability under Fundamental Rights.</blockquote>
+                `
+            }
+        ];
+
+        let allPapers = [];
+        let activeCategory = 'ALL';
+
+        function cleanText(str) {
+            return String(str || '').replace(/^#+\s*/g, '').replace(/#/g, '').trim();
         }
 
-        try {
-            const res = await fetch(paper.downloadUrl);
-            if (!res.ok) throw new Error('Failed to fetch file content.');
-            const rawText = await res.text();
-
-            if (paper.fileName.endsWith('.html')) {
-                contentDiv.innerHTML = rawText;
-            } else if (paper.fileName.endsWith('.json')) {
-                const parsed = JSON.parse(rawText);
-                if (parsed.title) document.getElementById('readerTitle').textContent = cleanText(parsed.title);
-                contentDiv.innerHTML = parsed.html || (parsed.content ? marked.parse(parsed.content) : '');
+        // Question of the Day Handler
+        function checkQotd(btn, isCorrect) {
+            const buttons = document.querySelectorAll('#qotdOptions .opt-btn');
+            buttons.forEach(b => b.disabled = true);
+            if (isCorrect) {
+                btn.classList.add('correct');
             } else {
-                contentDiv.innerHTML = marked.parse(rawText);
+                btn.classList.add('wrong');
+                buttons[1].classList.add('correct');
             }
-        } catch (error) {
-            contentDiv.innerHTML = `<div class="status-msg">Error loading post content. Please try again.</div>`;
+            document.getElementById('qotdFeedback').style.display = 'block';
         }
-    }
 
-    function closeReader() {
-        document.getElementById('readerView').style.display = 'none';
-        document.getElementById('listView').style.display = 'block';
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-
-    document.getElementById('papersContainer').addEventListener('click', (e) => {
-        const target = e.target.closest('[data-id]');
-        if (target) {
-            e.preventDefault();
-            openPostById(target.getAttribute('data-id'));
-        }
-    });
-
-    document.getElementById('backBtn').addEventListener('click', (e) => {
-        e.preventDefault();
-        closeReader();
-    });
-
-    document.getElementById('searchInput').addEventListener('input', renderPapers);
-
-    document.getElementById('categoryTabs').addEventListener('click', (e) => {
-        if (e.target.classList.contains('tab-btn')) {
-            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+        // Language Pill Toggle
+        document.getElementById('langSwitcher').addEventListener('click', (e) => {
+            if (!e.target.classList.contains('lang-btn')) return;
+            document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
             e.target.classList.add('active');
-            currentCategory = e.target.getAttribute('data-cat');
+            const lang = e.target.getAttribute('data-lang');
+            const heroTitle = document.getElementById('heroTitle');
+            const heroSub = document.getElementById('heroSubTe');
+            if (lang === 'te') {
+                heroTitle.textContent = 'తెలుగు ఉచిత మాక్ టెస్టుల పోర్టల్';
+                heroSub.textContent = 'TSLPRB, TGPSC, SSC & RRB పరీక్షల కోసం ఉచిత ప్రాక్టీస్ పేపర్లు';
+            } else if (lang === 'en') {
+                heroTitle.textContent = 'Free English Mock Tests & Study Portal';
+                heroSub.textContent = 'Exam-pattern practice sets for TSLPRB, TGPSC, SSC & RRB';
+            } else {
+                heroTitle.textContent = 'Free Telugu & Bilingual Mock Tests';
+                heroSub.textContent = 'తెలుగు & ఇంగ్లీష్ ఉచిత మాక్ టెస్టుల పోర్టల్';
+            }
+        });
+
+        // Filter from Exam Hubs or Feature Cards
+        function filterByHub(category) {
+            activeCategory = category;
+            document.querySelectorAll('#catTabs .tab-btn').forEach(btn => {
+                btn.classList.toggle('active', btn.getAttribute('data-cat') === category);
+            });
+            renderPapers();
+            document.getElementById('papersSection').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Fetch files from GitHub _posts folder
+        async function loadGitHubPosts() {
+            allPapers = [...FEATURED_POSTS];
+            try {
+                const apiUrl = `https://api.github.com/repos/${GITHUB_CONFIG.username}/${GITHUB_CONFIG.repo}/contents/${GITHUB_CONFIG.folder}?ref=${GITHUB_CONFIG.branch}`;
+                const res = await fetch(apiUrl);
+                if (res.ok) {
+                    const files = await res.json();
+                    const validFiles = files.filter(f =>
+                        f.type === 'file' && (f.name.endsWith('.html') || f.name.endsWith('.md') || f.name.endsWith('.json'))
+                    );
+
+                    const syncedPosts = validFiles.map((file, idx) => {
+                        const baseName = file.name.replace(/\.(html|md|json)$/i, '');
+                        let category = 'SSC';
+                        let rawTitle = baseName.replace(/[-_]+/g, ' ');
+
+                        if (baseName.includes('__')) {
+                            const parts = baseName.split('__');
+                            category = cleanText(parts[0]).toUpperCase();
+                            rawTitle = parts.slice(1).join(' ').replace(/[-_]+/g, ' ');
+                        }
+
+                        return {
+                            id: `gh-${idx}`,
+                            title: cleanText(rawTitle),
+                            category: category,
+                            date: 'December 2026',
+                            excerpt: 'Click Read More to attempt the full model paper and view detailed explanations.',
+                            fileName: file.name,
+                            downloadUrl: file.download_url
+                        };
+                    });
+
+                    allPapers = [...syncedPosts.reverse(), ...allPapers];
+                }
+            } catch (err) {
+                console.error('GitHub fetch error:', err);
+            }
             renderPapers();
         }
-    });
 
-    initPortal();
-</script>
+        function renderPapers() {
+            const grid = document.getElementById('papersGrid');
+            const query = document.getElementById('searchInput').value.toLowerCase().trim();
 
+            const filtered = allPapers.filter(p => {
+                const catMatch = activeCategory === 'ALL' || p.category.toUpperCase() === activeCategory;
+                const textMatch = p.title.toLowerCase().includes(query) || p.category.toLowerCase().includes(query);
+                return catMatch && textMatch;
+            });
+
+            if (filtered.length === 0) {
+                grid.innerHTML = `<div class="status-msg">No model papers found for this category yet. Upload a file like <strong>${activeCategory}__Sample-Paper.html</strong> in your <code>_posts</code> folder.</div>`;
+                return;
+            }
+
+            grid.innerHTML = filtered.map(paper => `
+                <article class="paper-card" data-id="${paper.id}">
+                    <div>
+                        <span class="paper-cat">${cleanText(paper.category)}</span>
+                        <h3 class="paper-title">${cleanText(paper.title)}</h3>
+                        <p class="paper-excerpt">${cleanText(paper.excerpt)}</p>
+                    </div>
+                    <div class="paper-footer">
+                        <span>${paper.date}</span>
+                        <button type="button" class="read-btn" data-id="${paper.id}">Read More →</button>
+                    </div>
+                </article>
+            `).join('');
+        }
+
+        async function openPaper(id) {
+            const paper = allPapers.find(p => p.id === id);
+            if (!paper) return;
+
+            document.getElementById('portalHome').style.display = 'none';
+            document.getElementById('readerView').style.display = 'block';
+            document.getElementById('readerCat').textContent = paper.category;
+            document.getElementById('readerTitle').textContent = paper.title;
+            document.getElementById('readerMeta').textContent = `Published on SSC247.com • ${paper.date}`;
+
+            const contentEl = document.getElementById('readerContent');
+            contentEl.innerHTML = `<div class="status-msg">Loading paper...</div>`;
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+
+            if (paper.htmlContent) {
+                contentEl.innerHTML = paper.htmlContent;
+                return;
+            }
+
+            try {
+                const res = await fetch(paper.downloadUrl);
+                const text = await res.text();
+                if (paper.fileName.endsWith('.html')) {
+                    contentEl.innerHTML = text;
+                } else if (paper.fileName.endsWith('.json')) {
+                    const data = JSON.parse(text);
+                    if (data.title) document.getElementById('readerTitle').textContent = cleanText(data.title);
+                    contentEl.innerHTML = data.html || marked.parse(data.content || '');
+                } else {
+                    contentEl.innerHTML = marked.parse(text);
+                }
+            } catch (e) {
+                contentEl.innerHTML = `<div class="status-msg">Unable to load post content. Please try again.</div>`;
+            }
+        }
+
+        function closeReader() {
+            document.getElementById('readerView').style.display = 'none';
+            document.getElementById('portalHome').style.display = 'block';
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        document.getElementById('papersGrid').addEventListener('click', (e) => {
+            const target = e.target.closest('[data-id]');
+            if (target) {
+                e.preventDefault();
+                openPaper(target.getAttribute('data-id'));
+            }
+        });
+
+        document.getElementById('catTabs').addEventListener('click', (e) => {
+            if (e.target.classList.contains('tab-btn')) {
+                document.querySelectorAll('#catTabs .tab-btn').forEach(b => b.classList.remove('active'));
+                e.target.classList.add('active');
+                activeCategory = e.target.getAttribute('data-cat');
+                renderPapers();
+            }
+        });
+
+        document.getElementById('searchInput').addEventListener('input', renderPapers);
+
+        loadGitHubPosts();
+    </script>
 </body>
 </html>

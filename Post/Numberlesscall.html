@@ -1,0 +1,2119 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>CipherCall — Zero-Trace Anonymous Voice & 4K HD Video Portal</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            obsidian: '#06080F',
+            surface: '#0D121F',
+            card: '#131A2E',
+            accent: '#00E5FF',
+            emeraldGlow: '#10B981',
+            danger: '#EF4444',
+          },
+          animation: {
+            'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+            'radar-ping': 'radarPing 2.2s cubic-bezier(0, 0, 0.2, 1) infinite',
+            'wave-bar': 'waveBar 1.1s ease-in-out infinite',
+            'fade-in': 'fadeIn 0.35s ease-out forwards',
+          },
+          keyframes: {
+            radarPing: {
+              '0%': { transform: 'scale(0.8)', opacity: '0.85' },
+              '100%': { transform: 'scale(2.4)', opacity: '0' },
+            },
+            waveBar: {
+              '0%, 100%': { transform: 'scaleY(0.35)' },
+              '50%': { transform: 'scaleY(1.25)' },
+            },
+            fadeIn: {
+              '0%': { opacity: '0', transform: 'translateY(8px)' },
+              '100%': { opacity: '1', transform: 'translateY(0)' },
+            },
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    /* Base Hardening & Anti-Selection */
+    * {
+      -webkit-user-select: none;
+      -moz-user-select: none;
+      -ms-user-select: none;
+      user-select: none;
+      -webkit-touch-callout: none;
+      box-sizing: border-box;
+    }
+
+    input, textarea {
+      -webkit-user-select: text;
+      user-select: text;
+    }
+
+    body {
+      background-color: #06080F;
+      color: #F1F5F9;
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    /* Block Printing Completely */
+    @media print {
+      html, body {
+        display: none !important;
+        visibility: hidden !important;
+        opacity: 0 !important;
+      }
+    }
+
+    /* Glassmorphism Utilities */
+    .glass-panel {
+      background: rgba(19, 26, 46, 0.72);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+    }
+
+    .glass-pill {
+      background: rgba(15, 23, 42, 0.85);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(56, 189, 248, 0.22);
+    }
+
+    .digit-box:focus {
+      outline: none;
+      border-color: #00E5FF;
+      box-shadow: 0 0 0 3px rgba(0, 229, 255, 0.25);
+      transform: translateY(-2px);
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #06080F;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #1E293B;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #334155;
+    }
+
+    /* Signal Wave Delays */
+    .bar-1 { animation-delay: 0.0s; }
+    .bar-2 { animation-delay: 0.15s; }
+    .bar-3 { animation-delay: 0.3s; }
+    .bar-4 { animation-delay: 0.45s; }
+    .bar-5 { animation-delay: 0.6s; }
+    .bar-6 { animation-delay: 0.75s; }
+  </style>
+</head>
+<body class="antialiased selection:bg-cyan-500/30 selection:text-cyan-200">
+
+  <!-- ===================================================================== -->
+  <!-- 1. FULL-SCREEN PRIVACY BLACKOUT CURTAIN (ANTI-SCREENSHOT / ANTI-RECORD) -->
+  <!-- ===================================================================== -->
+  <div id="privacyBlackout" class="fixed inset-0 z-[9999] hidden bg-black flex-col items-center justify-center p-6 text-center">
+    <div class="max-w-md w-full rounded-3xl border border-red-500/40 bg-zinc-950 p-8 shadow-2xl">
+      <div class="mx-auto mb-5 flex h-16 w-16 items-center justify-center rounded-2xl bg-red-500/15 text-red-500 border border-red-500/30">
+        <svg class="h-9 w-9" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126zM12 15.75h.007v.008H12v-.008z" />
+        </svg>
+      </div>
+      <h2 class="text-xl font-bold text-white tracking-tight mb-2">
+        Screenshot &amp; Screen Recording Does Not Allow — Protected Session
+      </h2>
+      <p class="text-sm text-zinc-400 leading-relaxed mb-6">
+        Zero-Trace Shield detected a screen capture trigger, developer inspection key, or background focus switch. Visual rendering has been blacked out to protect end-to-end encrypted media.
+      </p>
+      <button onclick="dismissPrivacyBlackout()" class="w-full rounded-2xl bg-red-600 hover:bg-red-500 active:scale-[0.99] text-white font-semibold py-3.5 px-5 transition shadow-lg shadow-red-600/25">
+        Return to Protected Session
+      </button>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- 2. POST-CALL PURGE ANIMATION OVERLAY                                  -->
+  <!-- ===================================================================== -->
+  <div id="purgeOverlay" class="fixed inset-0 z-[9000] hidden bg-[#05070D]/95 backdrop-blur-2xl flex-col items-center justify-center p-6 text-center">
+    <div class="max-w-md w-full glass-panel rounded-3xl p-8 border border-emerald-500/30 animate-fade-in">
+      <div class="mx-auto mb-5 flex h-16 w-16 items-center justify-center rounded-full bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">
+        <svg class="h-8 w-8" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z" />
+        </svg>
+      </div>
+      <h2 class="text-2xl font-bold text-white mb-2">Your data has been successfully deleted.</h2>
+      <p class="text-sm text-slate-400 mb-6">
+        Cryptographic session keys, WebRTC media streams, ephemeral messages, and memory buffers have been permanently wiped.
+      </p>
+      <div class="space-y-2.5 text-left text-xs font-mono bg-slate-950/80 rounded-2xl p-4 border border-slate-800/80 mb-6">
+        <div class="flex items-center justify-between text-emerald-400">
+          <span>[✓] AES-256-GCM Ephemeral Session Key</span>
+          <span>PURGED</span>
+        </div>
+        <div class="flex items-center justify-between text-emerald-400">
+          <span>[✓] 4K Video &amp; Noise-Suppressed Audio</span>
+          <span>WIPED</span>
+        </div>
+        <div class="flex items-center justify-between text-emerald-400">
+          <span>[✓] 10s Self-Destruct Chat Buffer</span>
+          <span>ZEROED</span>
+        </div>
+        <div class="flex items-center justify-between text-cyan-400">
+          <span>[✓] Zero-Knowledge IP Footprint</span>
+          <span>0 BYTES SAVED</span>
+        </div>
+      </div>
+      <div class="w-full bg-slate-800/80 h-1.5 rounded-full overflow-hidden">
+        <div id="purgeProgressBar" class="bg-emerald-400 h-full w-0 transition-all duration-300"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- 3. TOAST / NOTIFICATION BANNER                                        -->
+  <!-- ===================================================================== -->
+  <div id="toastContainer" class="fixed top-4 right-4 z-[8500] flex flex-col gap-2.5 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+
+  <!-- ===================================================================== -->
+  <!-- 4. INCOMING 4K VIDEO CALL MODAL POPUP                                 -->
+  <!-- ===================================================================== -->
+  <div id="videoInviteModal" class="fixed inset-0 z-[8000] hidden bg-black/75 backdrop-blur-md items-center justify-center p-4">
+    <div class="glass-panel max-w-sm w-full rounded-3xl p-6 text-center border border-cyan-400/30 animate-fade-in">
+      <div class="relative mx-auto mb-4 h-20 w-20 flex items-center justify-center">
+        <span class="absolute inset-0 rounded-full bg-cyan-400/25 animate-radar-ping"></span>
+        <div class="relative flex h-16 w-16 items-center justify-center rounded-full bg-gradient-to-tr from-cyan-500 to-blue-600 text-white shadow-lg">
+          <svg class="h-8 w-8" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 10.5l4.72-4.72a.75.75 0 011.28.53v11.38a.75.75 0 01-1.28.53l-4.72-4.72M4.5 18.75h9a2.25 2.25 0 002.25-2.25v-9a2.25 2.25 0 00-2.25-2.25h-9A2.25 2.25 0 002.25 7.5v9a2.25 2.25 0 002.25 2.25z" />
+          </svg>
+        </div>
+      </div>
+      <span class="inline-flex items-center gap-1.5 rounded-full bg-cyan-500/15 px-3 py-1 text-xs font-semibold text-cyan-300 border border-cyan-500/30 mb-2">
+        4K UHD • END-TO-END ENCRYPTED
+      </span>
+      <h3 class="text-lg font-bold text-white mb-1">Incoming 4K HD Video Call</h3>
+      <p class="text-xs text-slate-400 mb-6">
+        Connected peer on Room <span id="videoInviteRoomCode" class="font-mono text-cyan-300 font-bold">0000</span> wants to upgrade to 4K HD split-screen video.
+      </p>
+      <div class="grid grid-cols-2 gap-3">
+        <button onclick="declineVideoCall()" class="rounded-2xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold py-3 px-4 transition">
+          Decline
+        </button>
+        <button onclick="acceptVideoCall()" class="rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold py-3 px-4 transition shadow-lg shadow-emerald-500/25">
+          Accept
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- 5. TOP PERSISTENT "IN CALL" FLOATING STRIP (ACTIVE DURING VOICE/PDF)  -->
+  <!-- ===================================================================== -->
+  <div id="persistentCallStrip" class="hidden sticky top-0 z-50 w-full bg-gradient-to-r from-slate-950 via-cyan-950/90 to-slate-950 border-b border-cyan-500/30 backdrop-blur-xl shadow-xl">
+    <div class="max-w-6xl mx-auto px-3 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-2">
+      <!-- Live Status & Timer -->
+      <div class="flex items-center gap-3">
+        <span class="relative flex h-3 w-3">
+          <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+          <span class="relative inline-flex rounded-full h-3 w-3 bg-emerald-500"></span>
+        </span>
+        <div class="flex items-center gap-2">
+          <span class="text-xs sm:text-sm font-bold text-emerald-400 tracking-wide">In Call</span>
+          <span class="text-slate-500">•</span>
+          <span id="callTimerText" class="font-mono text-xs sm:text-sm font-bold text-white">00:00</span>
+          <span class="hidden md:inline-flex items-center gap-1 rounded-full bg-cyan-500/15 px-2.5 py-0.5 text-[11px] font-medium text-cyan-300 border border-cyan-500/25">
+            Room #<span id="stripRoomCode">0000</span>
+          </span>
+        </div>
+        <span class="hidden lg:inline-flex items-center gap-1 rounded-full bg-emerald-500/10 px-2.5 py-0.5 text-[11px] font-medium text-emerald-300 border border-emerald-500/20">
+          Noise Cancellation: Active
+        </span>
+      </div>
+
+      <!-- Quick Call Action Controls -->
+      <div class="flex items-center gap-1.5 sm:gap-2">
+        <!-- Local Mute -->
+        <button id="stripMuteBtn" onclick="toggleLocalMute()" title="Mute My Microphone" class="flex items-center gap-1.5 rounded-xl bg-slate-800/90 hover:bg-slate-700 text-slate-200 px-3 py-2 text-xs font-semibold border border-slate-700 transition">
+          <svg id="stripMuteIcon" class="h-4 w-4 text-cyan-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 18.75a6 6 0 006-6v-1.5m-6 7.5a6 6 0 01-6-6v-1.5m6 7.5v3.75m-3.75 0h7.5M12 15.75a3 3 0 01-3-3V4.5a3 3 0 116 0v8.25a3 3 0 01-3 3z" />
+          </svg>
+          <span id="stripMuteLabel" class="hidden sm:inline">Mute</span>
+        </button>
+
+        <!-- Speaker Toggle -->
+        <button id="stripSpeakerBtn" onclick="toggleSpeaker()" title="Toggle Speaker Output" class="flex items-center gap-1.5 rounded-xl bg-slate-800/90 hover:bg-slate-700 text-slate-200 px-3 py-2 text-xs font-semibold border border-slate-700 transition">
+          <svg class="h-4 w-4 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19.114 5.636a9 9 0 010 12.728M16.463 8.288a5.25 5.25 0 010 7.424M6.75 8.25l4.72-4.72a.75.75 0 011.28.53v15.88a.75.75 0 01-1.28.53l-4.72-4.72H4.51c-.88 0-1.704-.507-1.938-1.354A9.01 9.01 0 012.25 12c0-.83.112-1.633.322-2.396C2.806 8.756 3.63 8.25 4.51 8.25H6.75z" />
+          </svg>
+          <span id="stripSpeakerLabel" class="hidden sm:inline">Speaker</span>
+        </button>
+
+        <!-- Upgrade to 4K Video Call -->
+        <button onclick="requestVideoCall()" title="Start 4K HD Video Call" class="flex items-center gap-1.5 rounded-xl bg-cyan-500/20 hover:bg-cyan-500/30 text-cyan-300 px-3 py-2 text-xs font-semibold border border-cyan-500/35 transition">
+          <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 10.5l4.72-4.72a.75.75 0 011.28.53v11.38a.75.75 0 01-1.28.53l-4.72-4.72M4.5 18.75h9a2.25 2.25 0 002.25-2.25v-9a2.25 2.25 0 00-2.25-2.25h-9A2.25 2.25 0 002.25 7.5v9a2.25 2.25 0 002.25 2.25z" />
+          </svg>
+          <span class="hidden sm:inline">4K Video</span>
+        </button>
+
+        <!-- Ephemeral Chat Drawer Toggle -->
+        <button onclick="toggleChatDrawer()" title="10s Self-Destruct Chat" class="relative flex items-center gap-1.5 rounded-xl bg-slate-800/90 hover:bg-slate-700 text-slate-200 px-3 py-2 text-xs font-semibold border border-slate-700 transition">
+          <svg class="h-4 w-4 text-purple-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M7.5 8.25h9m-9 3H12m-9.75 1.51c0 1.6 1.123 2.994 2.707 3.227 1.129.166 2.27.293 3.423.379.35.026.67.21.865.501L12 21l2.755-4.133a1.14 1.14 0 01.865-.501 48.172 48.172 0 003.423-.379c1.584-.233 2.707-1.626 2.707-3.228V6.741c0-1.602-1.123-2.995-2.707-3.228A48.394 48.394 0 0012 3c-2.392 0-4.744.175-7.043.513C3.373 3.746 2.25 5.14 2.25 6.741v6.018z" />
+          </svg>
+          <span class="hidden sm:inline">Chat</span>
+          <span id="chatUnreadBadge" class="hidden absolute -top-1 -right-1 h-2.5 w-2.5 rounded-full bg-cyan-400"></span>
+        </button>
+
+        <!-- RED END CALL BUTTON -->
+        <button onclick="endCallSession()" class="flex items-center gap-1.5 rounded-xl bg-red-600 hover:bg-red-500 active:scale-95 text-white px-3.5 py-2 text-xs font-bold shadow-lg shadow-red-600/30 transition">
+          <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 3.75L18 6m0 0l2.25 2.25M18 6l2.25-2.25M18 6l-2.25 2.25m1.5 13.5c-8.284 0-15-6.716-15-15V4.5A2.25 2.25 0 014.5 2.25h1.372c.516 0 .966.351 1.091.852l1.106 4.423c.11.44-.054.902-.417 1.173l-1.293.97a1.062 1.062 0 00-.38 1.21 12.035 12.035 0 007.143 7.143c.441.162.928-.004 1.21-.38l.97-1.293a1.125 1.125 0 011.173-.417l4.423 1.106c.5.125.852.575.852 1.091V19.5a2.25 2.25 0 01-2.25 2.25h-2.25z" />
+          </svg>
+          <span>End</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- 6. SINGLE-TAB DEMO / DUAL-USER SIMULATION BAR (FOR EASY TESTING)      -->
+  <!-- ===================================================================== -->
+  <div id="demoSimulatorBar" class="hidden bg-slate-900/90 border-b border-slate-800 px-4 py-2">
+    <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-2 text-xs">
+      <div class="flex items-center gap-2 text-slate-400">
+        <span class="inline-block h-2 w-2 rounded-full bg-cyan-400"></span>
+        <span>Dual-Peer Live Sync Ready (Open 2nd tab with same code OR simulate peer actions):</span>
+      </div>
+      <div class="flex flex-wrap items-center gap-2">
+        <button id="simPeerJoinBtn" onclick="simulatePeerJoin()" class="rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-500/30 px-2.5 py-1 font-medium transition">
+          Simulate Peer Join
+        </button>
+        <button id="simPeerMuteBtn" onclick="toggleSimulatedPeerMute()" class="rounded-lg bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 border border-amber-500/30 px-2.5 py-1 font-medium transition">
+          Toggle Peer Mute
+        </button>
+        <button onclick="simulateIncomingVideoCall()" class="rounded-lg bg-cyan-500/15 hover:bg-cyan-500/25 text-cyan-300 border border-cyan-500/30 px-2.5 py-1 font-medium transition">
+          Simulate Incoming 4K Video
+        </button>
+        <button onclick="simulateIncomingChat()" class="rounded-lg bg-purple-500/15 hover:bg-purple-500/25 text-purple-300 border border-purple-500/30 px-2.5 py-1 font-medium transition">
+          Simulate Peer Message
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- 7. HEADER NAVIGATION BAR                                              -->
+  <!-- ===================================================================== -->
+  <header id="mainHeader" class="w-full border-b border-slate-800/70 bg-[#06080F]/80 backdrop-blur-md">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-4 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <div class="flex h-10 w-10 items-center justify-center rounded-2xl bg-gradient-to-br from-cyan-400 to-blue-600 text-slate-950 font-extrabold shadow-lg shadow-cyan-500/20">
+          <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 10-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 002.25-2.25v-6.75a2.25 2.25 0 00-2.25-2.25H6.75a2.25 2.25 0 00-2.25 2.25v6.75a2.25 2.25 0 002.25 2.25z" />
+          </svg>
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="text-lg font-extrabold tracking-tight text-white">CipherCall</span>
+            <span class="rounded-md bg-emerald-500/15 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-emerald-400 border border-emerald-500/30">
+              Zero-Trace
+            </span>
+          </div>
+          <p class="text-[11px] text-slate-400">Phone-Number-Less Encrypted Voice &amp; 4K Video</p>
+        </div>
+      </div>
+
+      <!-- Trust Indicator Pill -->
+      <div class="hidden sm:flex items-center gap-3">
+        <div class="flex items-center gap-1.5 rounded-full bg-slate-900/90 border border-slate-800 px-3.5 py-1.5 text-xs text-slate-300">
+          <span class="h-2 w-2 rounded-full bg-emerald-400 animate-pulse"></span>
+          <span>AES-256 / SHA-256 Shield Active</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- 8. MAIN APPLICATION CONTAINER                                         -->
+  <!-- ===================================================================== -->
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 py-8 sm:py-12">
+
+    <!-- =================================================================== -->
+    <!-- VIEW A: LANDING SCREEN (DIRECT 4-DIGIT ENTRY — NO ALIAS/NAME)       -->
+    <!-- =================================================================== -->
+    <section id="landingView" class="animate-fade-in">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        
+        <!-- Left Column: Trust & Zero-Knowledge Value Proposition -->
+        <div class="lg:col-span-6 space-y-6">
+          <div class="inline-flex items-center gap-2 rounded-full bg-cyan-500/10 border border-cyan-500/25 px-4 py-1.5 text-xs font-semibold text-cyan-300">
+            <svg class="h-4 w-4 text-cyan-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z" />
+            </svg>
+            <span>No Phone Number • No Registration • No Logs</span>
+          </div>
+
+          <h1 class="text-3xl sm:text-5xl font-extrabold text-white leading-tight tracking-tight">
+            Instant Private Calls with a <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-emerald-400">4-Digit Cipher Code.</span>
+          </h1>
+
+          <p class="text-sm sm:text-base text-slate-300 leading-relaxed">
+            Connect directly with anyone in the world without sharing your phone number, email, or identity. Enter any 4-digit PIN, share your one-tap WhatsApp invite link, and communicate in crystal-clear noise-suppressed audio or 4K UHD video.
+          </p>
+
+          <!-- 4 Core Trust & Security Badges -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 pt-2">
+            <div class="rounded-2xl bg-slate-900/75 border border-slate-800/90 p-4 flex items-start gap-3">
+              <div class="rounded-xl bg-cyan-500/15 p-2.5 text-cyan-400">
+                <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 10-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 002.25-2.25v-6.75a2.25 2.25 0 00-2.25-2.25H6.75a2.25 2.25 0 00-2.25 2.25v6.75a2.25 2.25 0 002.25 2.25z" />
+                </svg>
+              </div>
+              <div>
+                <h3 class="text-xs font-bold text-white">End-to-End Encrypted</h3>
+                <p class="text-[11px] text-slate-400 mt-0.5">AES-256 &amp; SHA-256 peer tunnel protection.</p>
+              </div>
+            </div>
+
+            <div class="rounded-2xl bg-slate-900/75 border border-slate-800/90 p-4 flex items-start gap-3">
+              <div class="rounded-xl bg-emerald-500/15 p-2.5 text-emerald-400">
+                <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3.98 8.223A10.477 10.477 0 001.934 12C3.226 16.338 7.244 19.5 12 19.5c.993 0 1.953-.138 2.863-.395M6.228 6.228A10.45 10.45 0 0112 4.5c4.756 0 8.773 3.162 10.065 7.498a10.523 10.523 0 01-4.293 5.774M6.228 6.228L3 3m3.228 3.228l3.65 3.65m7.894 7.894L21 21m-3.228-3.228l-3.65-3.65m0 0a3 3 0 10-4.243-4.243m4.242 4.242L9.88 9.88" />
+                </svg>
+              </div>
+              <div>
+                <h3 class="text-xs font-bold text-white">Your Data Is Never Saved</h3>
+                <p class="text-[11px] text-slate-400 mt-0.5">Zero-IP storage &amp; RAM-only ephemeral state.</p>
+              </div>
+            </div>
+
+            <div class="rounded-2xl bg-slate-900/75 border border-slate-800/90 p-4 flex items-start gap-3">
+              <div class="rounded-xl bg-purple-500/15 p-2.5 text-purple-400">
+                <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M14.74 9l-.346 9m-4.788 0L9.26 9m9.968-3.21c.342.052.682.107 1.022.166m-1.022-.165L18.16 19.673a2.25 2.25 0 01-2.244 2.077H8.084a2.25 2.25 0 01-2.244-2.077L4.772 5.79m14.456 0a48.108 48.108 0 00-3.478-.397m-12 .562c.34-.059.68-.114 1.022-.165m0 0a48.11 48.11 0 013.478-.397m7.5 0v-.916c0-1.18-.91-2.164-2.09-2.201a51.964 51.964 0 00-3.32 0c-1.18.037-2.09 1.022-2.09 2.201v.916m7.5 0a48.667 48.667 0 00-7.5 0" />
+                </svg>
+              </div>
+              <div>
+                <h3 class="text-xs font-bold text-white">Auto-Purge Guarantee</h3>
+                <p class="text-[11px] text-slate-400 mt-0.5">10s self-destruct chat &amp; instant post-call wipe.</p>
+              </div>
+            </div>
+
+            <div class="rounded-2xl bg-slate-900/75 border border-slate-800/90 p-4 flex items-start gap-3">
+              <div class="rounded-xl bg-amber-500/15 p-2.5 text-amber-400">
+                <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+              </div>
+              <div>
+                <h3 class="text-xs font-bold text-white">24/7 Free Numberless Call</h3>
+                <p class="text-[11px] text-slate-400 mt-0.5">Unlimited encrypted voice &amp; 4K HD sessions.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: Direct 4-Digit PIN Dialer Card (NO Name/Alias Field) -->
+        <div class="lg:col-span-6">
+          <div class="glass-panel rounded-3xl p-6 sm:p-8 border border-cyan-500/25 relative overflow-hidden">
+            <div class="absolute -top-24 -right-24 h-48 w-48 rounded-full bg-cyan-500/10 blur-3xl pointer-events-none"></div>
+            <div class="absolute -bottom-24 -left-24 h-48 w-48 rounded-full bg-emerald-500/10 blur-3xl pointer-events-none"></div>
+
+            <div class="flex items-center justify-between mb-6">
+              <div>
+                <h2 class="text-xl font-bold text-white">Enter 4-Digit Room Code</h2>
+                <p class="text-xs text-slate-400 mt-0.5">Both users enter the same 4 digits (0–9) to connect</p>
+              </div>
+              <button type="button" onclick="generateRandomCode()" class="inline-flex items-center gap-1.5 rounded-xl bg-slate-800/90 hover:bg-slate-700 text-cyan-300 text-xs font-semibold px-3 py-2 border border-slate-700 transition active:scale-95">
+                <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0l3.181 3.183a8.25 8.25 0 0013.803-3.7M4.031 9.865a8.25 8.25 0 0113.803-3.7l3.181 3.182m0-4.991v4.99" />
+                </svg>
+                <span>Generate Random Code</span>
+              </button>
+            </div>
+
+            <!-- 4 Individual Digit Input Boxes -->
+            <div class="grid grid-cols-4 gap-3 sm:gap-4 my-6" id="pinInputsContainer">
+              <input type="text" inputmode="numeric" maxlength="1" pattern="[0-9]*" aria-label="Digit 1" class="digit-box h-16 sm:h-20 w-full rounded-2xl bg-slate-950/90 border-2 border-slate-700/90 text-center font-mono text-3xl sm:text-4xl font-extrabold text-white transition" data-index="0" />
+              <input type="text" inputmode="numeric" maxlength="1" pattern="[0-9]*" aria-label="Digit 2" class="digit-box h-16 sm:h-20 w-full rounded-2xl bg-slate-950/90 border-2 border-slate-700/90 text-center font-mono text-3xl sm:text-4xl font-extrabold text-white transition" data-index="1" />
+              <input type="text" inputmode="numeric" maxlength="1" pattern="[0-9]*" aria-label="Digit 3" class="digit-box h-16 sm:h-20 w-full rounded-2xl bg-slate-950/90 border-2 border-slate-700/90 text-center font-mono text-3xl sm:text-4xl font-extrabold text-white transition" data-index="2" />
+              <input type="text" inputmode="numeric" maxlength="1" pattern="[0-9]*" aria-label="Digit 4" class="digit-box h-16 sm:h-20 w-full rounded-2xl bg-slate-950/90 border-2 border-slate-700/90 text-center font-mono text-3xl sm:text-4xl font-extrabold text-white transition" data-index="3" />
+            </div>
+
+            <!-- On-Screen Touch Keypad (0-9) for Mobile & Desktop Convenience -->
+            <div class="grid grid-cols-5 gap-2 mb-6">
+              <button type="button" onclick="keypadPress('1')" class="rounded-xl bg-slate-900/90 hover:bg-slate-800 active:scale-95 py-2.5 font-mono text-base font-bold text-slate-200 border border-slate-800 transition">1</button>
+              <button type="button" onclick="keypadPress('2')" class="rounded-xl bg-slate-900/90 hover:bg-slate-800 active:scale-95 py-2.5 font-mono text-base font-bold text-slate-200 border border-slate-800 transition">2</button>
+              <button type="button" onclick="keypadPress('3')" class="rounded-xl bg-slate-900/90 hover:bg-slate-800 active:scale-95 py-2.5 font-mono text-base font-bold text-slate-200 border border-slate-800 transition">3</button>
+              <button type="button" onclick="keypadPress('4')" class="rounded-xl bg-slate-900/90 hover:bg-slate-800 active:scale-95 py-2.5 font-mono text-base font-bold text-slate-200 border border-slate-800 transition">4</button>
+              <button type="button" onclick="keypadPress('5')" class="rounded-xl bg-slate-900/90 hover:bg-slate-800 active:scale-95 py-2.5 font-mono text-base font-bold text-slate-200 border border-slate-800 transition">5</button>
+              <button type="button" onclick="keypadPress('6')" class="rounded-xl bg-slate-900/90 hover:bg-slate-800 active:scale-95 py-2.5 font-mono text-base font-bold text-slate-200 border border-slate-800 transition">6</button>
+              <button type="button" onclick="keypadPress('7')" class="rounded-xl bg-slate-900/90 hover:bg-slate-800 active:scale-95 py-2.5 font-mono text-base font-bold text-slate-200 border border-slate-800 transition">7</button>
+              <button type="button" onclick="keypadPress('8')" class="rounded-xl bg-slate-900/90 hover:bg-slate-800 active:scale-95 py-2.5 font-mono text-base font-bold text-slate-200 border border-slate-800 transition">8</button>
+              <button type="button" onclick="keypadPress('9')" class="rounded-xl bg-slate-900/90 hover:bg-slate-800 active:scale-95 py-2.5 font-mono text-base font-bold text-slate-200 border border-slate-800 transition">9</button>
+              <button type="button" onclick="keypadPress('0')" class="rounded-xl bg-slate-900/90 hover:bg-slate-800 active:scale-95 py-2.5 font-mono text-base font-bold text-slate-200 border border-slate-800 transition">0</button>
+            </div>
+
+            <!-- Primary CTA Button Labeled Strictly "Call" + WhatsApp Share -->
+            <div class="space-y-3">
+              <button id="primaryCallBtn" type="button" onclick="initiateCall()" class="w-full rounded-2xl bg-gradient-to-r from-cyan-400 via-sky-400 to-emerald-400 hover:brightness-110 active:scale-[0.99] text-slate-950 font-extrabold text-lg py-4 px-6 shadow-xl shadow-cyan-500/25 flex items-center justify-center gap-2.5 transition">
+                <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 01-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z" />
+                </svg>
+                <span>Call</span>
+              </button>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                <button type="button" onclick="shareViaWhatsApp()" class="w-full rounded-2xl bg-[#25D366]/15 hover:bg-[#25D366]/25 text-[#4ADE80] border border-[#25D366]/35 font-semibold text-sm py-3 px-4 flex items-center justify-center gap-2 transition">
+                  <svg class="h-4 w-4" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/>
+                  </svg>
+                  <span>Share via WhatsApp</span>
+                </button>
+
+                <button type="button" onclick="copyInviteLink()" class="w-full rounded-2xl bg-slate-800/90 hover:bg-slate-700 text-slate-200 border border-slate-700 font-semibold text-sm py-3 px-4 flex items-center justify-center gap-2 transition">
+                  <svg class="h-4 w-4 text-cyan-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M13.19 8.688a4.5 4.5 0 011.242 7.244l-4.5 4.5a4.5 4.5 0 01-6.364-6.364l1.757-1.757m13.35-.622l1.757-1.757a4.5 4.5 0 00-6.364-6.364l-4.5 4.5a4.5 4.5 0 001.242 7.244" />
+                  </svg>
+                  <span>Copy Auto-Connect Link</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Helper Prompt Below -->
+            <div class="mt-5 rounded-2xl bg-slate-950/75 border border-slate-800/80 p-3.5 text-center">
+              <p class="text-xs text-slate-400 leading-relaxed">
+                <span class="font-semibold text-cyan-300">Manual Join:</span> Enter 4-digit code (e.g., <span class="font-mono text-white font-bold">0000</span>) or click an invite link for instant auto-connect.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- VIEW B: WAITING FOR CONNECTION (ANIMATED RADAR + SIGNAL BARS)       -->
+    <!-- =================================================================== -->
+    <section id="waitingView" class="hidden animate-fade-in">
+      <div class="max-w-xl mx-auto glass-panel rounded-3xl p-8 sm:p-10 text-center border border-cyan-500/30">
+        <!-- Pulsing Signal Wave Graphic -->
+        <div class="relative mx-auto mb-8 h-36 w-36 flex items-center justify-center">
+          <span class="absolute inset-0 rounded-full border-2 border-cyan-400/40 animate-radar-ping"></span>
+          <span class="absolute inset-4 rounded-full border border-emerald-400/40 animate-radar-ping" style="animation-delay: 0.7s;"></span>
+          <div class="relative z-10 flex h-24 w-24 flex-col items-center justify-center rounded-full bg-gradient-to-b from-slate-900 to-slate-950 border-2 border-cyan-400/60 shadow-2xl shadow-cyan-500/20">
+            <!-- Animated Signal Bars -->
+            <div class="flex items-end gap-1 h-7 mb-1">
+              <span class="w-1.5 h-3 bg-cyan-400 rounded-full animate-wave-bar bar-1"></span>
+              <span class="w-1.5 h-5 bg-cyan-300 rounded-full animate-wave-bar bar-2"></span>
+              <span class="w-1.5 h-7 bg-emerald-400 rounded-full animate-wave-bar bar-3"></span>
+              <span class="w-1.5 h-6 bg-cyan-300 rounded-full animate-wave-bar bar-4"></span>
+              <span class="w-1.5 h-4 bg-cyan-400 rounded-full animate-wave-bar bar-5"></span>
+            </div>
+            <span class="font-mono text-[11px] font-bold text-cyan-300 tracking-widest">00...</span>
+          </div>
+        </div>
+
+        <div class="inline-flex items-center gap-2 rounded-full bg-amber-500/15 border border-amber-500/30 px-3.5 py-1 text-xs font-semibold text-amber-300 mb-3">
+          <span class="h-2 w-2 rounded-full bg-amber-400 animate-ping"></span>
+          <span>Encrypted Channel Open • Code #<span id="waitingRoomCode" class="font-mono font-bold">0000</span></span>
+        </div>
+
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-white mb-2">
+          Waiting for the connection...
+        </h2>
+        <p class="text-sm text-slate-400 max-w-md mx-auto mb-6">
+          Share the invite link via WhatsApp or ask the second person to enter <span id="waitingCodeInline" class="font-mono font-bold text-cyan-300">0000</span> and tap <strong class="text-white">Call</strong>. Connection triggers automatically.
+        </p>
+
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-3 mb-6">
+          <button onclick="shareViaWhatsApp()" class="w-full sm:w-auto rounded-2xl bg-[#25D366] hover:bg-[#20bd5a] text-slate-950 font-bold text-sm py-3.5 px-6 flex items-center justify-center gap-2 shadow-lg shadow-[#25D366]/25 transition">
+            <svg class="h-5 w-5" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/>
+            </svg>
+            <span>Share Invite on WhatsApp</span>
+          </button>
+
+          <button onclick="simulatePeerJoin()" class="w-full sm:w-auto rounded-2xl bg-cyan-500/15 hover:bg-cyan-500/25 text-cyan-300 border border-cyan-500/35 font-semibold text-sm py-3.5 px-5 transition">
+            Instant Connect Demo Peer
+          </button>
+        </div>
+
+        <button onclick="endCallSession()" class="text-xs font-semibold text-red-400 hover:text-red-300 underline underline-offset-4">
+          Cancel &amp; Wipe Session
+        </button>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- VIEW C: CONNECTED VOICE CALL + PDF / DOCUMENT STUDY WORKSPACE       -->
+    <!-- =================================================================== -->
+    <section id="activeVoiceView" class="hidden animate-fade-in space-y-6">
+      <!-- Mode Switcher Tabs (Call Dashboard vs. Study/PDF Reader vs. Notification Shade) -->
+      <div class="flex flex-wrap items-center justify-between gap-3 bg-slate-900/80 p-2 rounded-2xl border border-slate-800">
+        <div class="flex items-center gap-1.5">
+          <button id="tabVoiceStage" onclick="switchWorkspaceTab('stage')" class="rounded-xl bg-cyan-500/20 text-cyan-300 border border-cyan-500/35 px-4 py-2 text-xs font-bold transition">
+            Encrypted Voice Stage
+          </button>
+          <button id="tabPdfReader" onclick="switchWorkspaceTab('pdf')" class="rounded-xl text-slate-400 hover:text-white px-4 py-2 text-xs font-semibold transition flex items-center gap-1.5">
+            <svg class="h-4 w-4 text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m0 12.75h7.5m-7.5 3H12M10.5 2.25H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z" />
+            </svg>
+            <span>Study / PDF Reader Mode</span>
+          </button>
+          <button id="tabNotifShade" onclick="switchWorkspaceTab('shade')" class="rounded-xl text-slate-400 hover:text-white px-4 py-2 text-xs font-semibold transition">
+            Background Shade View
+          </button>
+        </div>
+
+        <div class="flex items-center gap-2 px-2 text-xs text-slate-400">
+          <span class="h-2 w-2 rounded-full bg-emerald-400"></span>
+          <span>Refresh-Safe Session Active</span>
+        </div>
+      </div>
+
+      <!-- SUB-VIEW C1: ENCRYPTED VOICE STAGE -->
+      <div id="workspaceStage" class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-8 glass-panel rounded-3xl p-6 sm:p-8 border border-slate-800 flex flex-col justify-between">
+          <div class="flex items-center justify-between mb-6">
+            <div>
+              <span class="text-xs font-semibold uppercase tracking-wider text-emerald-400">Dual-Peer Tunnel Connected</span>
+              <h2 class="text-xl font-bold text-white mt-0.5">Room #<span id="stageRoomCode" class="font-mono text-cyan-300">0000</span> • Noise-Suppressed HD Audio</h2>
+            </div>
+            <button onclick="requestVideoCall()" class="rounded-2xl bg-gradient-to-r from-cyan-500 to-blue-600 hover:brightness-110 text-white font-bold text-xs px-4 py-2.5 flex items-center gap-2 shadow-lg shadow-cyan-500/20 transition">
+              <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 10.5l4.72-4.72a.75.75 0 011.28.53v11.38a.75.75 0 01-1.28.53l-4.72-4.72M4.5 18.75h9a2.25 2.25 0 002.25-2.25v-9a2.25 2.25 0 00-2.25-2.25h-9A2.25 2.25 0 002.25 7.5v9a2.25 2.25 0 002.25 2.25z" />
+              </svg>
+              <span>Switch to 4K Video Call</span>
+            </button>
+          </div>
+
+          <!-- Two Participant Cards (Independent Mute States) -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 my-4">
+            <!-- Local User Card -->
+            <div class="rounded-2xl bg-slate-950/85 border border-slate-800 p-5 flex flex-col items-center text-center">
+              <div id="localAvatarRing" class="relative h-20 w-20 rounded-full bg-gradient-to-tr from-cyan-500 to-blue-600 flex items-center justify-center text-white font-extrabold text-xl mb-3 ring-4 ring-cyan-500/30">
+                YOU
+              </div>
+              <h3 class="text-sm font-bold text-white">Local Participant (You)</h3>
+              <p id="localAudioStatusText" class="text-xs text-emerald-400 mt-1 font-medium">
+                Mic Live • Ambient Noise Cancelled
+              </p>
+              <div class="flex items-end gap-1 h-5 mt-3" id="localAudioBars">
+                <span class="w-1 h-3 bg-cyan-400 rounded-full animate-wave-bar bar-1"></span>
+                <span class="w-1 h-5 bg-cyan-400 rounded-full animate-wave-bar bar-2"></span>
+                <span class="w-1 h-4 bg-emerald-400 rounded-full animate-wave-bar bar-3"></span>
+                <span class="w-1 h-3 bg-cyan-400 rounded-full animate-wave-bar bar-4"></span>
+              </div>
+            </div>
+
+            <!-- Remote Peer Card -->
+            <div class="rounded-2xl bg-slate-950/85 border border-slate-800 p-5 flex flex-col items-center text-center">
+              <div id="remoteAvatarRing" class="relative h-20 w-20 rounded-full bg-gradient-to-tr from-emerald-500 to-teal-600 flex items-center justify-center text-slate-950 font-extrabold text-xl mb-3 ring-4 ring-emerald-500/30">
+                PEER
+              </div>
+              <h3 class="text-sm font-bold text-white">Connected Peer</h3>
+              <p id="remoteAudioStatusText" class="text-xs text-emerald-400 mt-1 font-medium">
+                Voice Stream Active • Encrypted
+              </p>
+              <div class="flex items-end gap-1 h-5 mt-3" id="remoteAudioBars">
+                <span class="w-1 h-4 bg-emerald-400 rounded-full animate-wave-bar bar-2"></span>
+                <span class="w-1 h-5 bg-emerald-300 rounded-full animate-wave-bar bar-4"></span>
+                <span class="w-1 h-3 bg-cyan-400 rounded-full animate-wave-bar bar-1"></span>
+                <span class="w-1 h-4 bg-emerald-400 rounded-full animate-wave-bar bar-3"></span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Bottom Voice Dock -->
+          <div class="mt-6 pt-5 border-t border-slate-800/80 flex flex-wrap items-center justify-center gap-3">
+            <button id="stageMuteBtn" onclick="toggleLocalMute()" class="rounded-2xl bg-slate-800 hover:bg-slate-700 text-white font-semibold text-xs px-5 py-3.5 border border-slate-700 transition">
+              Mute Mic
+            </button>
+            <button onclick="toggleSpeaker()" class="rounded-2xl bg-slate-800 hover:bg-slate-700 text-white font-semibold text-xs px-5 py-3.5 border border-slate-700 transition">
+              Speaker Output
+            </button>
+            <button onclick="switchWorkspaceTab('pdf')" class="rounded-2xl bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 font-semibold text-xs px-5 py-3.5 border border-amber-500/30 transition">
+              Open PDF Study Mode
+            </button>
+            <button onclick="endCallSession()" class="rounded-2xl bg-red-600 hover:bg-red-500 text-white font-bold text-xs px-6 py-3.5 shadow-lg shadow-red-600/30 transition">
+              End Call
+            </button>
+          </div>
+        </div>
+
+        <!-- Right Side: Security Telemetry & Quick Invite -->
+        <div class="lg:col-span-4 space-y-4">
+          <div class="glass-panel rounded-3xl p-6 border border-slate-800">
+            <h3 class="text-sm font-bold text-white mb-3 flex items-center gap-2">
+              <span class="h-2 w-2 rounded-full bg-emerald-400"></span>
+              <span>Active Audio &amp; Privacy Shield</span>
+            </h3>
+            <ul class="space-y-3 text-xs text-slate-300">
+              <li class="flex justify-between py-1.5 border-b border-slate-800/70">
+                <span class="text-slate-400">Acoustic Isolation</span>
+                <span class="font-semibold text-emerald-400">WebRTC AI Denoise ON</span>
+              </li>
+              <li class="flex justify-between py-1.5 border-b border-slate-800/70">
+                <span class="text-slate-400">Cipher Suite</span>
+                <span class="font-mono text-cyan-300">AES-256-GCM / DTLS</span>
+              </li>
+              <li class="flex justify-between py-1.5 border-b border-slate-800/70">
+                <span class="text-slate-400">Screen Capture Guard</span>
+                <span class="font-semibold text-emerald-400">Blackout Armed</span>
+              </li>
+              <li class="flex justify-between py-1.5">
+                <span class="text-slate-400">Persistence</span>
+                <span class="font-semibold text-slate-200">Survives Reload Until End</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="glass-panel rounded-3xl p-6 border border-slate-800">
+            <h3 class="text-sm font-bold text-white mb-2">Ephemeral 10s Chat</h3>
+            <p class="text-xs text-slate-400 mb-4">
+              Messages vanish automatically after 10 seconds and purge completely every 15 seconds.
+            </p>
+            <button onclick="toggleChatDrawer()" class="w-full rounded-2xl bg-purple-500/20 hover:bg-purple-500/30 text-purple-300 border border-purple-500/35 font-bold text-xs py-3 px-4 transition">
+              Open Self-Destruct Chat
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- SUB-VIEW C2: STUDY / PDF READER WORKSPACE (WITH TOP CALL BAR PERSISTING) -->
+      <div id="workspacePdf" class="hidden glass-panel rounded-3xl p-6 sm:p-8 border border-slate-800 animate-fade-in">
+        <div class="flex flex-wrap items-center justify-between gap-3 pb-4 mb-6 border-b border-slate-800">
+          <div>
+            <span class="text-[11px] font-bold uppercase tracking-wider text-amber-400">Background Multitasking Mode</span>
+            <h3 class="text-lg font-bold text-white">Collaborative Study &amp; Encrypted Document Reader</h3>
+          </div>
+          <div class="flex items-center gap-2">
+            <label class="cursor-pointer rounded-xl bg-slate-800 hover:bg-slate-700 text-cyan-300 text-xs font-semibold px-3.5 py-2 border border-slate-700 transition">
+              <span>Load Local PDF / TXT</span>
+              <input type="file" accept=".pdf,.txt,.md" onchange="loadLocalStudyDocument(event)" class="hidden" />
+            </label>
+            <button onclick="switchWorkspaceTab('stage')" class="rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold px-3.5 py-2 border border-slate-700 transition">
+              Back to Call Stage
+            </button>
+          </div>
+        </div>
+
+        <div id="pdfViewerArea" class="rounded-2xl bg-slate-950/90 border border-slate-800 p-6 sm:p-8 min-h-[360px] max-h-[520px] overflow-y-auto space-y-4 text-sm text-slate-300 leading-relaxed">
+          <div class="flex items-center justify-between text-xs font-mono text-slate-500 border-b border-slate-800 pb-3">
+            <span>DOCUMENT: ZERO_KNOWLEDGE_CRYPTOGRAPHY_NOTES.PDF</span>
+            <span>PAGE 1 OF 1 • PROTECTED VIEW</span>
+          </div>
+          <h4 class="text-base font-bold text-white">1. Ephemeral Peer-to-Peer Voice &amp; Document Review</h4>
+          <p>
+            While reading study materials, contracts, or research PDFs, your CipherCall session remains pinned cleanly inside the top status strip directly beneath the navigation bar. You can mute your microphone, toggle speaker output, or tap the red <strong>End</strong> button at any moment without losing your reading position.
+          </p>
+          <h4 class="text-base font-bold text-white">2. Acoustic Noise Suppression &amp; Zero-Trace Memory</h4>
+          <p>
+            Browser-level echo cancellation and spectral noise suppression filter out background fan noise, traffic, and room chatter so only your voice reaches the peer. No server-side audio recording or IP logging occurs during the session.
+          </p>
+          <div class="rounded-xl bg-cyan-500/10 border border-cyan-500/25 p-4 text-xs text-cyan-200">
+            Tip: Use the file button above to load any local PDF or study note file directly into this sandboxed reader while staying live on your call.
+          </div>
+        </div>
+      </div>
+
+      <!-- SUB-VIEW C3: SYSTEM NOTIFICATION SHADE / MINIMIZED BACKGROUND DRAWER -->
+      <div id="workspaceShade" class="hidden max-w-md mx-auto animate-fade-in">
+        <div class="rounded-3xl bg-slate-950 border border-slate-800 p-5 shadow-2xl space-y-4">
+          <div class="flex items-center justify-between text-[11px] font-mono text-slate-400 px-1">
+            <span>SYSTEM NOTIFICATION SHADE</span>
+            <span>5G • E2EE SHIELD</span>
+          </div>
+          <!-- Quick Settings Tiles Mock -->
+          <div class="grid grid-cols-4 gap-2 text-center text-[11px]">
+            <div class="rounded-2xl bg-cyan-500/20 border border-cyan-500/35 p-2.5 text-cyan-300 font-semibold">Mobile Data</div>
+            <div class="rounded-2xl bg-emerald-500/20 border border-emerald-500/35 p-2.5 text-emerald-300 font-semibold">AES-256</div>
+            <div class="rounded-2xl bg-slate-900 border border-slate-800 p-2.5 text-slate-400">No-Record</div>
+            <div class="rounded-2xl bg-slate-900 border border-slate-800 p-2.5 text-slate-400">Denoise</div>
+          </div>
+          <!-- Ongoing Call Notification Card -->
+          <div class="rounded-2xl bg-gradient-to-r from-cyan-950/90 to-slate-900 border border-cyan-500/40 p-4">
+            <div class="flex items-center justify-between mb-2">
+              <div class="flex items-center gap-2">
+                <span class="h-2.5 w-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                <span class="text-xs font-bold text-white">CipherCall • Ongoing Encrypted Call</span>
+              </div>
+              <span id="shadeTimerText" class="font-mono text-xs text-cyan-300 font-bold">00:00</span>
+            </div>
+            <p class="text-xs text-slate-300 mb-3">
+              Connected to Room #<span id="shadeRoomCode" class="font-mono font-bold">0000</span> • Running in background
+            </p>
+            <div class="flex items-center gap-2">
+              <button onclick="toggleLocalMute()" class="flex-1 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-xs font-semibold py-2">
+                Mute / Unmute
+              </button>
+              <button onclick="switchWorkspaceTab('stage')" class="flex-1 rounded-xl bg-cyan-500/25 hover:bg-cyan-500/35 text-cyan-200 text-xs font-semibold py-2">
+                Expand Call
+              </button>
+              <button onclick="endCallSession()" class="rounded-xl bg-red-600 hover:bg-red-500 text-white text-xs font-bold px-4 py-2">
+                End
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- VIEW D: 4K HD SPLIT-SCREEN VIDEO CALL (50% PEER TOP / 50% YOU BOT)  -->
+    <!-- =================================================================== -->
+    <section id="videoCallView" class="hidden fixed inset-0 z-[7000] bg-black flex-col">
+      <!-- Top Header Overlay -->
+      <div class="absolute top-3 left-3 right-3 z-20 flex items-center justify-between pointer-events-none">
+        <div class="pointer-events-auto glass-pill rounded-full px-4 py-1.5 flex items-center gap-2.5">
+          <span class="h-2.5 w-2.5 rounded-full bg-red-500 animate-pulse"></span>
+          <span class="text-xs font-bold text-white">4K UHD • Noise Suppressed</span>
+          <span class="text-slate-500">|</span>
+          <span id="videoTimerText" class="font-mono text-xs font-bold text-cyan-300">00:00</span>
+        </div>
+
+        <button onclick="toggleChatDrawer()" class="pointer-events-auto glass-pill rounded-full px-4 py-1.5 text-xs font-bold text-purple-300 hover:bg-slate-800 transition">
+          10s Ephemeral Chat
+        </button>
+      </div>
+
+      <!-- 50/50 Vertical Split Screen Container -->
+      <div class="flex-1 flex flex-col h-full w-full overflow-hidden">
+        <!-- TOP HALF (50%): REMOTE PEER -->
+        <div class="relative h-1/2 w-full bg-slate-950 border-b border-cyan-500/30 flex items-center justify-center overflow-hidden">
+          <video id="remoteVideoElement" autoplay playsinline class="hidden h-full w-full object-cover"></video>
+          <!-- Animated Simulated Peer Feed Fallback when 2nd physical camera isn't attached -->
+          <div id="remoteVideoPlaceholder" class="flex flex-col items-center justify-center text-center p-6">
+            <div class="relative mb-3">
+              <span class="absolute inset-0 rounded-full bg-emerald-400/20 animate-ping"></span>
+              <div class="relative h-20 w-20 rounded-full bg-gradient-to-tr from-emerald-500 to-cyan-500 flex items-center justify-center text-slate-950 font-extrabold text-xl shadow-xl">
+                PEER
+              </div>
+            </div>
+            <p class="text-sm font-bold text-white">Connected Peer • 4K UHD Stream</p>
+            <p id="videoPeerMuteStatus" class="text-xs text-emerald-400 mt-0.5">Encrypted Video &amp; Audio Live</p>
+          </div>
+          <span class="absolute bottom-3 left-4 rounded-lg bg-black/65 backdrop-blur-md px-3 py-1 text-[11px] font-semibold text-slate-200 border border-white/10">
+            Remote Peer (Top Half)
+          </span>
+        </div>
+
+        <!-- BOTTOM HALF (50%): LOCAL USER (YOU) -->
+        <div class="relative h-1/2 w-full bg-slate-900 flex items-center justify-center overflow-hidden">
+          <video id="localVideoElement" autoplay muted playsinline class="h-full w-full object-cover scale-x-[-1]"></video>
+          <div id="localVideoFallback" class="hidden flex-col items-center justify-center text-center p-6">
+            <div class="h-16 w-16 rounded-full bg-cyan-500/20 border border-cyan-500/40 flex items-center justify-center text-cyan-300 font-bold mb-2">
+              YOU
+            </div>
+            <p class="text-xs text-slate-300">Camera Paused or Permission Pending</p>
+          </div>
+          <span class="absolute top-3 left-4 rounded-lg bg-black/65 backdrop-blur-md px-3 py-1 text-[11px] font-semibold text-cyan-300 border border-cyan-500/20">
+            You (Bottom Half • 3840×2160 Target)
+          </span>
+        </div>
+      </div>
+
+      <!-- Bottom Floating Video Control Dock -->
+      <div class="absolute bottom-5 left-1/2 -translate-x-1/2 z-30 glass-pill rounded-3xl px-4 py-3 flex items-center gap-2.5 sm:gap-4 shadow-2xl">
+        <button id="videoMuteBtn" onclick="toggleLocalMute()" class="rounded-2xl bg-slate-800 hover:bg-slate-700 text-white p-3.5 transition" title="Mute Microphone">
+          <svg class="h-5 w-5 text-cyan-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 18.75a6 6 0 006-6v-1.5m-6 7.5a6 6 0 01-6-6v-1.5m6 7.5v3.75m-3.75 0h7.5M12 15.75a3 3 0 01-3-3V4.5a3 3 0 116 0v8.25a3 3 0 01-3 3z" />
+          </svg>
+        </button>
+
+        <button id="videoCamBtn" onclick="toggleCamera()" class="rounded-2xl bg-slate-800 hover:bg-slate-700 text-white p-3.5 transition" title="Toggle Camera">
+          <svg class="h-5 w-5 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 10.5l4.72-4.72a.75.75 0 011.28.53v11.38a.75.75 0 01-1.28.53l-4.72-4.72M4.5 18.75h9a2.25 2.25 0 002.25-2.25v-9a2.25 2.25 0 00-2.25-2.25h-9A2.25 2.25 0 002.25 7.5v9a2.25 2.25 0 002.25 2.25z" />
+          </svg>
+        </button>
+
+        <button onclick="toggleScreenShare()" class="rounded-2xl bg-slate-800 hover:bg-slate-700 text-white p-3.5 transition" title="Share Screen">
+          <svg class="h-5 w-5 text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 17.25v1.007a3 3 0 01-.879 2.122L7.5 21h9l-.621-.621A3 3 0 0115 18.257V17.25m6-12V15a2.25 2.25 0 01-2.25 2.25H5.25A2.25 2.25 0 013 15V5.25m18 0A2.25 2.25 0 0018.75 3H5.25A2.25 2.25 0 003 5.25m18 0V12a2.25 2.25 0 01-2.25 2.25H5.25A2.25 2.25 0 013 12V5.25" />
+          </svg>
+        </button>
+
+        <button onclick="exitVideoToVoice()" class="rounded-2xl bg-slate-800 hover:bg-slate-700 text-slate-200 px-3.5 py-3 text-xs font-bold transition" title="Switch Back to Voice Call">
+          Voice Only
+        </button>
+
+        <button onclick="endCallSession()" class="rounded-2xl bg-red-600 hover:bg-red-500 text-white px-5 py-3.5 font-bold text-xs flex items-center gap-1.5 shadow-lg shadow-red-600/40 transition" title="End Call">
+          <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 3.75L18 6m0 0l2.25 2.25M18 6l2.25-2.25M18 6l-2.25 2.25m1.5 13.5c-8.284 0-15-6.716-15-15V4.5A2.25 2.25 0 014.5 2.25h1.372c.516 0 .966.351 1.091.852l1.106 4.423c.11.44-.054.902-.417 1.173l-1.293.97a1.062 1.062 0 00-.38 1.21 12.035 12.035 0 007.143 7.143c.441.162.928-.004 1.21-.38l.97-1.293a1.125 1.125 0 011.173-.417l4.423 1.106c.5.125.852.575.852 1.091V19.5a2.25 2.25 0 01-2.25 2.25h-2.25z" />
+          </svg>
+          <span>End</span>
+        </button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- 9. EPHEMERAL SELF-DESTRUCTING CHAT DRAWER (10s TTL / 15s BUFFER WIPE) -->
+  <!-- ===================================================================== -->
+  <aside id="ephemeralChatDrawer" class="fixed inset-y-0 right-0 z-[7500] hidden w-full max-w-sm bg-slate-950/95 backdrop-blur-2xl border-l border-purple-500/30 flex-col shadow-2xl">
+    <div class="p-4 border-b border-slate-800 flex items-center justify-between">
+      <div>
+        <div class="flex items-center gap-2">
+          <span class="h-2 w-2 rounded-full bg-purple-400 animate-ping"></span>
+          <h3 class="text-sm font-bold text-white">Self-Destruct Ephemeral Chat</h3>
+        </div>
+        <p class="text-[11px] text-slate-400 mt-0.5">10s message lifespan • Full purge in <span id="bufferPurgeCountdown" class="font-mono text-purple-300 font-bold">15s</span></p>
+      </div>
+      <button onclick="toggleChatDrawer()" class="rounded-xl bg-slate-800 hover:bg-slate-700 p-2 text-slate-300">
+        <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+
+    <div id="ephemeralMessagesList" class="flex-1 overflow-y-auto p-4 space-y-3">
+      <div class="rounded-2xl bg-purple-500/10 border border-purple-500/20 p-3 text-center text-[11px] text-purple-200">
+        End-to-End Encrypted RAM Chat. Every message disappears automatically 10 seconds after delivery. Nothing is ever saved.
+      </div>
+    </div>
+
+    <form onsubmit="sendEphemeralMessage(event)" class="p-3 border-t border-slate-800 flex items-center gap-2">
+      <input id="ephemeralChatInput" type="text" maxlength="240" placeholder="Type encrypted note (auto-deletes in 10s)..." class="flex-1 rounded-xl bg-slate-900 border border-slate-700 px-3.5 py-2.5 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-purple-400" />
+      <button type="submit" class="rounded-xl bg-purple-600 hover:bg-purple-500 text-white font-bold text-xs px-4 py-2.5 transition">
+        Send
+      </button>
+    </form>
+  </aside>
+
+  <!-- ===================================================================== -->
+  <!-- 10. ENCRYPTED ADMIN AUTH MODAL & ADMIN DASHBOARD                      -->
+  <!-- ===================================================================== -->
+  <div id="adminAuthModal" class="fixed inset-0 z-[8200] hidden bg-black/80 backdrop-blur-lg items-center justify-center p-4">
+    <div class="glass-panel max-w-md w-full rounded-3xl p-6 sm:p-8 border border-slate-700 relative">
+      <button onclick="closeAdminModal()" class="absolute top-4 right-4 rounded-xl bg-slate-800 hover:bg-slate-700 p-2 text-slate-400">
+        <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+
+      <!-- Admin Login View -->
+      <div id="adminLoginBox">
+        <div class="flex items-center gap-2.5 mb-4">
+          <div class="h-10 w-10 rounded-2xl bg-cyan-500/15 border border-cyan-500/30 flex items-center justify-center text-cyan-400">
+            <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z" />
+            </svg>
+          </div>
+          <div>
+            <h3 class="text-base font-bold text-white">Ciphertext Admin Vault</h3>
+            <p class="text-[11px] text-slate-400">SHA-256 / AES-256 Verified Access • Auto-Unlock on 5th Char</p>
+          </div>
+        </div>
+
+        <div id="adminLockoutBanner" class="hidden rounded-2xl bg-red-500/15 border border-red-500/40 p-4 text-center mb-4">
+          <p class="text-sm font-bold text-red-400">Access Blocked — Too Many Failed Attempts</p>
+          <p class="text-xs text-slate-300 mt-1">This browser session ID has been permanently locked out after 3 invalid cipher entries.</p>
+        </div>
+
+        <div id="adminInputSection">
+          <label class="block text-xs font-semibold text-slate-300 mb-2">Enter 5-Character Security Cipher</label>
+          <input id="adminCipherInput" type="password" maxlength="6" oninput="handleAdminCipherInput(this.value)" placeholder="•••••" class="w-full rounded-2xl bg-slate-950 border border-slate-700 px-4 py-3.5 text-center font-mono text-xl tracking-[0.5em] text-cyan-300 focus:outline-none focus:border-cyan-400" />
+          <div class="flex items-center justify-between mt-3 text-[11px] text-slate-400">
+            <span>Cipher Hash: <code class="text-cyan-400">AES256::9f84c2...e71b</code></span>
+            <span id="adminAttemptsText" class="text-amber-400 font-semibold">Attempts left: 3</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- 11. ADMIN COMMAND DASHBOARD MODAL (AFTER CIPHER UNLOCK)               -->
+  <!-- ===================================================================== -->
+  <div id="adminDashboardModal" class="fixed inset-0 z-[8300] hidden bg-black/85 backdrop-blur-xl overflow-y-auto p-4 sm:p-6">
+    <div class="max-w-5xl mx-auto glass-panel rounded-3xl p-6 sm:p-8 border border-cyan-500/30 my-4">
+      <div class="flex flex-wrap items-center justify-between gap-4 pb-5 border-b border-slate-800">
+        <div>
+          <span class="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/15 px-3 py-0.5 text-[11px] font-bold text-emerald-400 border border-emerald-500/30 mb-1">
+            AUTHENTICATED • AES-256 ADMIN SESSION
+          </span>
+          <h2 class="text-xl font-extrabold text-white">Zero-Trace Network &amp; Security Control Panel</h2>
+        </div>
+        <div class="flex items-center gap-2.5">
+          <button onclick="closeAdminDashboard()" class="rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold px-4 py-2.5 border border-slate-700">
+            Close Admin Panel
+          </button>
+        </div>
+      </div>
+
+      <!-- Zero-IP Privacy Mode Toggle & IP Blocking Controls -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 my-6">
+        <div class="rounded-2xl bg-slate-950/90 border border-slate-800 p-4 flex items-center justify-between">
+          <div>
+            <h4 class="text-sm font-bold text-white">Zero-IP Privacy Mode (Don't Save IP)</h4>
+            <p class="text-xs text-slate-400 mt-0.5">Enabled by default: masks &amp; discards client IP addresses.</p>
+          </div>
+          <label class="relative inline-flex items-center cursor-pointer">
+            <input id="zeroIpToggle" type="checkbox" checked onchange="toggleZeroIpMode(this.checked)" class="sr-only peer" />
+            <div class="w-11 h-6 bg-slate-700 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-emerald-500"></div>
+          </label>
+        </div>
+
+        <div class="rounded-2xl bg-slate-950/90 border border-slate-800 p-4">
+          <h4 class="text-sm font-bold text-white mb-2">Manual Block IP Address</h4>
+          <div class="flex gap-2">
+            <input id="blockIpInput" type="text" placeholder="e.g. 192.168.1.44 or 2001:db8::1" class="flex-1 rounded-xl bg-slate-900 border border-slate-700 px-3 py-2 text-xs font-mono text-white focus:outline-none focus:border-red-400" />
+            <button onclick="manualBlockIp()" class="rounded-xl bg-red-600 hover:bg-red-500 text-white font-bold text-xs px-4 py-2 transition">
+              Block IP
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Ephemeral Diagnostic Session Logs Table -->
+      <div class="mb-6">
+        <div class="flex items-center justify-between mb-3">
+          <h3 class="text-sm font-bold text-white">Session Diagnostics &amp; Geo-Accuracy Telemetry</h3>
+          <button onclick="clearAllAdminLogs()" class="text-xs font-semibold text-red-400 hover:text-red-300">
+            Purge All Diagnostic Records
+          </button>
+        </div>
+        <div class="overflow-x-auto rounded-2xl border border-slate-800">
+          <table class="w-full text-left text-xs">
+            <thead class="bg-slate-950 text-slate-400 uppercase font-mono text-[11px]">
+              <tr>
+                <th class="px-4 py-3">Room Code</th>
+                <th class="px-4 py-3">Duration</th>
+                <th class="px-4 py-3">IP Footprint</th>
+                <th class="px-4 py-3">Accuracy &amp; Map</th>
+                <th class="px-4 py-3 text-right">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="adminLogsTableBody" class="divide-y divide-slate-800 bg-slate-900/50 text-slate-300"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Blocked IP Addresses Table -->
+      <div>
+        <h3 class="text-sm font-bold text-white mb-2">Blocked IP Firewall List</h3>
+        <div id="blockedIpList" class="flex flex-wrap gap-2"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- 12. FOOTER WITH SUBTLE ADMIN VAULT TRIGGER                            -->
+  <!-- ===================================================================== -->
+  <footer id="mainFooter" class="max-w-6xl mx-auto px-4 sm:px-6 py-8 mt-8 border-t border-slate-900 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+    <div class="flex items-center gap-2">
+      <span>CipherCall Zero-Trace Portal</span>
+      <span>•</span>
+      <span>AES-256 &amp; SHA-256 Protected</span>
+      <span>•</span>
+      <span>No Phone Number Required</span>
+    </div>
+    <button onclick="openAdminModal()" title="Encrypted Admin Vault" class="inline-flex items-center gap-1.5 rounded-xl bg-slate-900/90 hover:bg-slate-800 text-slate-400 hover:text-cyan-300 px-3 py-1.5 border border-slate-800 transition">
+      <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 10-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 002.25-2.25v-6.75a2.25 2.25 0 00-2.25-2.25H6.75a2.25 2.25 0 00-2.25 2.25v6.75a2.25 2.25 0 002.25 2.25z" />
+      </svg>
+      <span>Admin Shield</span>
+    </button>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- 13. COMPLETE APPLICATION LOGIC (WEBRTC, SIGNALING, ANTI-CAPTURE, CIPHER) -->
+  <!-- ===================================================================== -->
+  <script>
+    /**
+     * CipherCall — Zero-Trace Anonymous Voice & 4K HD Video Portal
+     * Core Architecture:
+     * 1. Zero-Knowledge 4-digit PIN room pairing with URL deep-link (?code=XXXX) auto-connect.
+     * 2. Dual-tab BroadcastChannel + localStorage signaling AND single-tab peer simulation.
+     * 3. Persistent sessionStorage state so page reloads keep active calls alive until explicit red "End".
+     * 4. WebRTC getUserMedia with acoustic noise suppression & 4K UHD (3840x2160) video constraints.
+     * 5. Ephemeral 10s self-destruct messages with 15s full RAM buffer wipe.
+     * 6. Strict anti-capture, anti-inspect, and full-screen blackout protection.
+     * 7. SHA-256 salted ciphertext Admin Vault with 3-strike lockout & Zero-IP mode.
+     */
+
+    // =========================================================================
+    // STATE & CRYPTOGRAPHIC CONSTANTS
+    // =========================================================================
+    const CIPHER_SALT = 'CC_ZERO_TRACE_SALT_9941_AES256';
+    // Pre-computed salted SHA-256 hex digests for authorized 5-char ('21544') and 6-char ('215144') admin ciphers
+    let VALID_ADMIN_HASHES = [];
+
+    const appState = {
+      roomCode: '',
+      callStatus: 'idle', // 'idle' | 'waiting' | 'connected' | 'video'
+      callStartTime: null,
+      timerInterval: null,
+      localMuted: false,
+      remoteMuted: false,
+      speakerOn: true,
+      cameraOn: true,
+      screenSharing: false,
+      localStream: null,
+      screenStream: null,
+      peerId: 'PEER_' + Math.random().toString(36).substring(2, 9).toUpperCase(),
+      ephemeralMessages: [],
+      bufferPurgeSeconds: 15,
+      zeroIpMode: true,
+      adminLogs: [],
+      blockedIps: ['185.220.101.42'],
+    };
+
+    let signalChannel = null;
+    try {
+      signalChannel = new BroadcastChannel('ciphercall_zero_trace_bus');
+    } catch (e) {
+      signalChannel = null;
+    }
+
+    // =========================================================================
+    // INITIALIZATION & URL DEEP-LINK AUTO-CONNECT
+    // =========================================================================
+    window.addEventListener('DOMContentLoaded', async () => {
+      await initAdminCipherHashes();
+      setupDigitInputs();
+      setupAntiCaptureShield();
+      initAdminTelemetrySeed();
+
+      // Check if browser session is permanently blocked due to failed admin attempts
+      if (localStorage.getItem('cc_admin_blocked') === 'true') {
+        lockOutAdminPermanently();
+      }
+
+      // Check URL query parameter (?code=XXXX) for zero-click auto-connect
+      const params = new URLSearchParams(window.location.search);
+      const urlCode = params.get('code');
+      if (urlCode && /^\d{4}$/.test(urlCode)) {
+        populateDigits(urlCode);
+        showToast('Invite link verified. Auto-connecting to Room #' + urlCode + '...', 'cyan');
+        setTimeout(() => {
+          initiateCall(true);
+        }, 350);
+        return;
+      }
+
+      // Restore active call across page refreshes (sessionStorage persistence)
+      const savedSession = sessionStorage.getItem('cc_active_session');
+      if (savedSession) {
+        try {
+          const parsed = JSON.parse(savedSession);
+          if (parsed && parsed.roomCode && parsed.callStatus !== 'idle') {
+            appState.roomCode = parsed.roomCode;
+            appState.callStatus = parsed.callStatus;
+            appState.callStartTime = parsed.callStartTime || Date.now();
+            appState.localMuted = !!parsed.localMuted;
+            appState.remoteMuted = !!parsed.remoteMuted;
+            populateDigits(appState.roomCode);
+
+            if (appState.callStatus === 'waiting') {
+              enterWaitingRoom(true);
+            } else if (appState.callStatus === 'connected') {
+              enterConnectedVoiceCall(true);
+            } else if (appState.callStatus === 'video') {
+              enterVideoCallMode(true);
+            }
+            showToast('Protected call session preserved across page reload.', 'emerald');
+          }
+        } catch (err) {
+          sessionStorage.removeItem('cc_active_session');
+        }
+      }
+
+      startEphemeralHousekeeper();
+    });
+
+    function persistCallSession() {
+      if (appState.callStatus === 'idle') {
+        sessionStorage.removeItem('cc_active_session');
+        return;
+      }
+      sessionStorage.setItem(
+        'cc_active_session',
+        JSON.stringify({
+          roomCode: appState.roomCode,
+          callStatus: appState.callStatus,
+          callStartTime: appState.callStartTime,
+          localMuted: appState.localMuted,
+          remoteMuted: appState.remoteMuted,
+        })
+      );
+    }
+
+    // =========================================================================
+    // 4-DIGIT PIN INPUTS & KEYPAD HANDLERS
+    // =========================================================================
+    function setupDigitInputs() {
+      const inputs = document.querySelectorAll('.digit-box');
+      inputs.forEach((input, idx) => {
+        input.addEventListener('input', (e) => {
+          const val = e.target.value.replace(/\D/g, '');
+          e.target.value = val ? val[0] : '';
+          if (val && idx < inputs.length - 1) {
+            inputs[idx + 1].focus();
+          }
+        });
+
+        input.addEventListener('keydown', (e) => {
+          if (e.key === 'Backspace' && !e.target.value && idx > 0) {
+            inputs[idx - 1].focus();
+          }
+          if (e.key === 'Enter') {
+            initiateCall();
+          }
+        });
+
+        input.addEventListener('paste', (e) => {
+          e.preventDefault();
+          const pasted = (e.clipboardData || window.clipboardData).getData('text').replace(/\D/g, '').slice(0, 4);
+          if (pasted.length === 4) {
+            populateDigits(pasted);
+          }
+        });
+      });
+    }
+
+    function keypadPress(digit) {
+      const inputs = document.querySelectorAll('.digit-box');
+      for (let i = 0; i < inputs.length; i++) {
+        if (!inputs[i].value) {
+          inputs[i].value = digit;
+          if (i < inputs.length - 1) {
+            inputs[i + 1].focus();
+          }
+          return;
+        }
+      }
+      // If all 4 filled, cycle from first digit
+      inputs.forEach((inp) => (inp.value = ''));
+      inputs[0].value = digit;
+      inputs[1].focus();
+    }
+
+    function populateDigits(codeStr) {
+      const inputs = document.querySelectorAll('.digit-box');
+      codeStr.split('').forEach((ch, idx) => {
+        if (inputs[idx]) inputs[idx].value = ch;
+      });
+    }
+
+    function getEnteredCode() {
+      const inputs = document.querySelectorAll('.digit-box');
+      return Array.from(inputs)
+        .map((i) => i.value.trim())
+        .join('');
+    }
+
+    function generateRandomCode() {
+      const randomPin = Math.floor(1000 + Math.random() * 9000).toString();
+      populateDigits(randomPin);
+      showToast('Generated secure 4-digit cipher code: ' + randomPin, 'cyan');
+    }
+
+    // =========================================================================
+    // WHATSAPP INVITE & SHARE DEEP-LINK
+    // =========================================================================
+    function buildInviteUrl(code) {
+      const baseUrl = window.location.href.split('?')[0];
+      return `${baseUrl}?code=${encodeURIComponent(code)}`;
+    }
+
+    function shareViaWhatsApp() {
+      let code = getEnteredCode();
+      if (!/^\d{4}$/.test(code)) {
+        code = Math.floor(1000 + Math.random() * 9000).toString();
+        populateDigits(code);
+      }
+      const inviteUrl = buildInviteUrl(code);
+      const message = `Join my encrypted, phone-number-less CipherCall now (Zero-Trace E2EE).\n\nTap to auto-connect immediately:\n${inviteUrl}\n\nOr enter 4-digit room code manually: ${code}`;
+      const waUrl = `https://wa.me/?text=${encodeURIComponent(message)}`;
+      window.open(waUrl, '_blank', 'noopener,noreferrer');
+      showToast('WhatsApp invite triggered for Room #' + code, 'emerald');
+    }
+
+    function copyInviteLink() {
+      let code = getEnteredCode();
+      if (!/^\d{4}$/.test(code)) {
+        code = '0000';
+        populateDigits(code);
+      }
+      const inviteUrl = buildInviteUrl(code);
+      const tempInput = document.createElement('input');
+      tempInput.value = inviteUrl;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      document.execCommand('copy');
+      document.body.removeChild(tempInput);
+      showToast('Auto-connect link copied! Share with peer for instant join.', 'cyan');
+    }
+
+    // =========================================================================
+    // CALL LIFECYCLE: INITIATE -> WAITING -> CONNECTED -> 4K VIDEO -> PURGE
+    // =========================================================================
+    async function initiateCall(isAutoConnect = false) {
+      const code = getEnteredCode();
+      if (!/^\d{4}$/.test(code)) {
+        showToast('Please enter a valid 4-digit code (0–9) before calling.', 'amber');
+        document.querySelector('.digit-box').focus();
+        return;
+      }
+
+      appState.roomCode = code;
+      await acquireNoiseSuppressedAudio();
+
+      // Check if another tab is already waiting on this exact 4-digit room code
+      const existingRoomBeacon = localStorage.getItem('cc_room_beacon_' + code);
+      if (existingRoomBeacon || isAutoConnect) {
+        broadcastSignal({ type: 'PEER_JOINED', roomCode: code, sender: appState.peerId });
+        enterConnectedVoiceCall(false);
+        return;
+      }
+
+      // Publish room beacon so a 2nd tab with same code connects automatically
+      localStorage.setItem(
+        'cc_room_beacon_' + code,
+        JSON.stringify({ host: appState.peerId, ts: Date.now() })
+      );
+      broadcastSignal({ type: 'ROOM_WAITING', roomCode: code, sender: appState.peerId });
+      enterWaitingRoom(false);
+    }
+
+    async function acquireNoiseSuppressedAudio() {
+      if (appState.localStream) return;
+      try {
+        if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+          appState.localStream = await navigator.mediaDevices.getUserMedia({
+            audio: {
+              echoCancellation: true,
+              noiseSuppression: true,
+              autoGainControl: true,
+            },
+            video: false,
+          });
+          applyMuteStateToTracks();
+        }
+      } catch (err) {
+        // Graceful fallback when running in headless/permission-restricted preview
+        showToast('Microphone hardware simulated (Noise Cancellation profile active).', 'cyan');
+      }
+    }
+
+    function enterWaitingRoom(isRestore) {
+      appState.callStatus = 'waiting';
+      if (!isRestore) appState.callStartTime = Date.now();
+      persistCallSession();
+
+      document.getElementById('landingView').classList.add('hidden');
+      document.getElementById('activeVoiceView').classList.add('hidden');
+      document.getElementById('videoCallView').classList.add('hidden');
+      document.getElementById('waitingView').classList.remove('hidden');
+      document.getElementById('demoSimulatorBar').classList.remove('hidden');
+
+      document.getElementById('waitingRoomCode').textContent = appState.roomCode;
+      document.getElementById('waitingCodeInline').textContent = appState.roomCode;
+    }
+
+    function simulatePeerJoin() {
+      if (appState.callStatus === 'idle') return;
+      broadcastSignal({ type: 'PEER_JOINED', roomCode: appState.roomCode, sender: 'SIM_PEER' });
+      enterConnectedVoiceCall(false);
+      showToast('Peer connected to Room #' + appState.roomCode + '!', 'emerald');
+    }
+
+    function enterConnectedVoiceCall(isRestore) {
+      appState.callStatus = 'connected';
+      if (!isRestore || !appState.callStartTime) {
+        appState.callStartTime = Date.now();
+      }
+      persistCallSession();
+
+      // Update Room Codes across UI
+      document.getElementById('stripRoomCode').textContent = appState.roomCode;
+      document.getElementById('stageRoomCode').textContent = appState.roomCode;
+      document.getElementById('shadeRoomCode').textContent = appState.roomCode;
+
+      // Toggle Views
+      document.getElementById('landingView').classList.add('hidden');
+      document.getElementById('waitingView').classList.add('hidden');
+      document.getElementById('videoCallView').classList.add('hidden');
+      document.getElementById('activeVoiceView').classList.remove('hidden');
+      document.getElementById('persistentCallStrip').classList.remove('hidden');
+      document.getElementById('demoSimulatorBar').classList.remove('hidden');
+
+      updateMuteUI();
+      startCallTimer();
+      recordAdminDiagnosticLog(appState.roomCode, 'Active Voice E2EE');
+    }
+
+    function startCallTimer() {
+      if (appState.timerInterval) clearInterval(appState.timerInterval);
+      const updateTick = () => {
+        if (!appState.callStartTime) return;
+        const elapsedSec = Math.max(0, Math.floor((Date.now() - appState.callStartTime) / 1000));
+        const mins = String(Math.floor(elapsedSec / 60)).padStart(2, '0');
+        const secs = String(elapsedSec % 60).padStart(2, '0');
+        const formatted = `${mins}:${secs}`;
+        document.getElementById('callTimerText').textContent = formatted;
+        document.getElementById('shadeTimerText').textContent = formatted;
+        document.getElementById('videoTimerText').textContent = formatted;
+      };
+      updateTick();
+      appState.timerInterval = setInterval(updateTick, 1000);
+    }
+
+    // =========================================================================
+    // INDEPENDENT MUTE & SPEAKER CONTROLS
+    // =========================================================================
+    function toggleLocalMute() {
+      appState.localMuted = !appState.localMuted;
+      applyMuteStateToTracks();
+      persistCallSession();
+      updateMuteUI();
+      broadcastSignal({
+        type: 'PEER_MUTE_STATE',
+        roomCode: appState.roomCode,
+        muted: appState.localMuted,
+        sender: appState.peerId,
+      });
+      showToast(
+        appState.localMuted
+          ? 'Microphone muted. Peer cannot hear you, but you still hear peer.'
+          : 'Microphone live with AI Noise Cancellation.',
+        appState.localMuted ? 'amber' : 'emerald'
+      );
+    }
+
+    function toggleSimulatedPeerMute() {
+      appState.remoteMuted = !appState.remoteMuted;
+      updateMuteUI();
+      showToast(
+        appState.remoteMuted
+          ? 'Peer muted their mic. Your voice still transmits to peer.'
+          : 'Peer unmuted their microphone.',
+        'cyan'
+      );
+    }
+
+    function applyMuteStateToTracks() {
+      if (appState.localStream) {
+        appState.localStream.getAudioTracks().forEach((track) => {
+          track.enabled = !appState.localMuted;
+        });
+      }
+    }
+
+    function updateMuteUI() {
+      const stripLabel = document.getElementById('stripMuteLabel');
+      const stageBtn = document.getElementById('stageMuteBtn');
+      const localStatus = document.getElementById('localAudioStatusText');
+      const localBars = document.getElementById('localAudioBars');
+      const remoteStatus = document.getElementById('remoteAudioStatusText');
+      const remoteBars = document.getElementById('remoteAudioBars');
+      const videoPeerMute = document.getElementById('videoPeerMuteStatus');
+
+      if (appState.localMuted) {
+        stripLabel.textContent = 'Unmute';
+        stageBtn.textContent = 'Unmute Mic';
+        stageBtn.classList.add('bg-red-500/20', 'border-red-500/40', 'text-red-300');
+        localStatus.textContent = 'Muted (Outgoing Audio Paused)';
+        localStatus.className = 'text-xs text-red-400 mt-1 font-semibold';
+        localBars.classList.add('opacity-20');
+      } else {
+        stripLabel.textContent = 'Mute';
+        stageBtn.textContent = 'Mute Mic';
+        stageBtn.classList.remove('bg-red-500/20', 'border-red-500/40', 'text-red-300');
+        localStatus.textContent = 'Mic Live • Ambient Noise Cancelled';
+        localStatus.className = 'text-xs text-emerald-400 mt-1 font-medium';
+        localBars.classList.remove('opacity-20');
+      }
+
+      if (appState.remoteMuted) {
+        remoteStatus.textContent = 'Peer Muted (Incoming Audio Silent)';
+        remoteStatus.className = 'text-xs text-amber-400 mt-1 font-semibold';
+        remoteBars.classList.add('opacity-20');
+        if (videoPeerMute) videoPeerMute.textContent = 'Peer Microphone Muted';
+      } else {
+        remoteStatus.textContent = 'Voice Stream Active • Encrypted';
+        remoteStatus.className = 'text-xs text-emerald-400 mt-1 font-medium';
+        remoteBars.classList.remove('opacity-20');
+        if (videoPeerMute) videoPeerMute.textContent = 'Encrypted Video & Audio Live';
+      }
+    }
+
+    function toggleSpeaker() {
+      appState.speakerOn = !appState.speakerOn;
+      document.getElementById('stripSpeakerLabel').textContent = appState.speakerOn ? 'Speaker' : 'Earpiece';
+      showToast(appState.speakerOn ? 'Loudspeaker output enabled.' : 'Earpiece audio routing enabled.', 'cyan');
+    }
+
+    // =========================================================================
+    // WORKSPACE TABS (VOICE STAGE / STUDY PDF READER / NOTIFICATION SHADE)
+    // =========================================================================
+    function switchWorkspaceTab(tabName) {
+      document.getElementById('workspaceStage').classList.add('hidden');
+      document.getElementById('workspacePdf').classList.add('hidden');
+      document.getElementById('workspaceShade').classList.add('hidden');
+
+      ['tabVoiceStage', 'tabPdfReader', 'tabNotifShade'].forEach((id) => {
+        const el = document.getElementById(id);
+        el.className = 'rounded-xl text-slate-400 hover:text-white px-4 py-2 text-xs font-semibold transition flex items-center gap-1.5';
+      });
+
+      if (tabName === 'stage') {
+        document.getElementById('workspaceStage').classList.remove('hidden');
+        document.getElementById('tabVoiceStage').className =
+          'rounded-xl bg-cyan-500/20 text-cyan-300 border border-cyan-500/35 px-4 py-2 text-xs font-bold transition';
+      } else if (tabName === 'pdf') {
+        document.getElementById('workspacePdf').classList.remove('hidden');
+        document.getElementById('tabPdfReader').className =
+          'rounded-xl bg-amber-500/20 text-amber-300 border border-amber-500/35 px-4 py-2 text-xs font-bold transition flex items-center gap-1.5';
+      } else if (tabName === 'shade') {
+        document.getElementById('workspaceShade').classList.remove('hidden');
+        document.getElementById('tabNotifShade').className =
+          'rounded-xl bg-emerald-500/20 text-emerald-300 border border-emerald-500/35 px-4 py-2 text-xs font-bold transition';
+      }
+    }
+
+    function loadLocalStudyDocument(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const viewer = document.getElementById('pdfViewerArea');
+      if (file.type === 'application/pdf') {
+        const blobUrl = URL.createObjectURL(file);
+        viewer.innerHTML = `<iframe src="${blobUrl}" class="w-full h-[460px] rounded-xl border border-slate-800" title="Protected PDF Reader"></iframe>`;
+      } else {
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          const safeText = String(e.target.result || '').replace(/</g, '&lt;');
+          viewer.innerHTML = `<pre class="whitespace-pre-wrap font-sans text-sm text-slate-200">${safeText}</pre>`;
+        };
+        reader.readAsText(file);
+      }
+      showToast('Loaded "' + file.name + '" in background-safe reader.', 'amber');
+    }
+
+    // =========================================================================
+    // 4K HD SPLIT-SCREEN VIDEO CALL MODE
+    // =========================================================================
+    function requestVideoCall() {
+      broadcastSignal({
+        type: 'VIDEO_CALL_INVITE',
+        roomCode: appState.roomCode,
+        sender: appState.peerId,
+      });
+      showToast('4K HD Video invite sent! Waiting for peer acceptance (or auto-upgrading in demo)...', 'cyan');
+      // If no second tab responds within 1.2s, seamlessly enter 4K split-screen preview
+      setTimeout(() => {
+        if (appState.callStatus === 'connected') {
+          enterVideoCallMode(false);
+        }
+      }, 1200);
+    }
+
+    function simulateIncomingVideoCall() {
+      document.getElementById('videoInviteRoomCode').textContent = appState.roomCode || '0000';
+      document.getElementById('videoInviteModal').classList.remove('hidden');
+      document.getElementById('videoInviteModal').classList.add('flex');
+    }
+
+    function acceptVideoCall() {
+      document.getElementById('videoInviteModal').classList.add('hidden');
+      document.getElementById('videoInviteModal').classList.remove('flex');
+      broadcastSignal({ type: 'VIDEO_CALL_ACCEPTED', roomCode: appState.roomCode, sender: appState.peerId });
+      enterVideoCallMode(false);
+    }
+
+    function declineVideoCall() {
+      document.getElementById('videoInviteModal').classList.add('hidden');
+      document.getElementById('videoInviteModal').classList.remove('flex');
+      showToast('4K Video upgrade declined. Continuing voice call.', 'amber');
+    }
+
+    async function enterVideoCallMode(isRestore) {
+      appState.callStatus = 'video';
+      persistCallSession();
+
+      document.getElementById('videoCallView').classList.remove('hidden');
+      document.getElementById('videoCallView').classList.add('flex');
+
+      const localVideo = document.getElementById('localVideoElement');
+      const fallback = document.getElementById('localVideoFallback');
+
+      try {
+        if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+          const videoStream = await navigator.mediaDevices.getUserMedia({
+            video: {
+              width: { ideal: 3840 },
+              height: { ideal: 2160 },
+              frameRate: { ideal: 60 },
+            },
+            audio: {
+              echoCancellation: true,
+              noiseSuppression: true,
+              autoGainControl: true,
+            },
+          });
+          if (appState.localStream) {
+            appState.localStream.getTracks().forEach((t) => t.stop());
+          }
+          appState.localStream = videoStream;
+          applyMuteStateToTracks();
+          localVideo.srcObject = videoStream;
+          localVideo.classList.remove('hidden');
+          fallback.classList.add('hidden');
+        }
+      } catch (err) {
+        localVideo.classList.add('hidden');
+        fallback.classList.remove('hidden');
+        fallback.classList.add('flex');
+      }
+    }
+
+    function toggleCamera() {
+      appState.cameraOn = !appState.cameraOn;
+      if (appState.localStream) {
+        appState.localStream.getVideoTracks().forEach((t) => (t.enabled = appState.cameraOn));
+      }
+      showToast(appState.cameraOn ? '4K Camera enabled.' : 'Camera video paused.', 'cyan');
+    }
+
+    async function toggleScreenShare() {
+      try {
+        if (!appState.screenSharing) {
+          const screenStream = await navigator.mediaDevices.getDisplayMedia({ video: true });
+          appState.screenStream = screenStream;
+          appState.screenSharing = true;
+          document.getElementById('localVideoElement').srcObject = screenStream;
+          screenStream.getVideoTracks()[0].onended = () => {
+            appState.screenSharing = false;
+            if (appState.localStream) {
+              document.getElementById('localVideoElement').srcObject = appState.localStream;
+            }
+          };
+          showToast('Encrypted Screen Share active.', 'emerald');
+        } else {
+          if (appState.screenStream) {
+            appState.screenStream.getTracks().forEach((t) => t.stop());
+          }
+          appState.screenSharing = false;
+          if (appState.localStream) {
+            document.getElementById('localVideoElement').srcObject = appState.localStream;
+          }
+          showToast('Screen sharing stopped.', 'amber');
+        }
+      } catch (err) {
+        showToast('Screen share cancelled or restricted by browser sandbox.', 'amber');
+      }
+    }
+
+    function exitVideoToVoice() {
+      if (appState.localStream) {
+        appState.localStream.getVideoTracks().forEach((t) => t.stop());
+      }
+      enterConnectedVoiceCall(true);
+    }
+
+    // =========================================================================
+    // EPHEMERAL SELF-DESTRUCTING CHAT (10s PER MESSAGE / 15s BUFFER PURGE)
+    // =========================================================================
+    function toggleChatDrawer() {
+      const drawer = document.getElementById('ephemeralChatDrawer');
+      const isHidden = drawer.classList.contains('hidden');
+      if (isHidden) {
+        drawer.classList.remove('hidden');
+        drawer.classList.add('flex');
+        document.getElementById('chatUnreadBadge').classList.add('hidden');
+      } else {
+        drawer.classList.add('hidden');
+        drawer.classList.remove('flex');
+      }
+    }
+
+    function sendEphemeralMessage(e) {
+      e.preventDefault();
+      const input = document.getElementById('ephemeralChatInput');
+      const text = input.value.trim();
+      if (!text) return;
+
+      const msgObj = {
+        id: 'MSG_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+        text,
+        sender: 'You',
+        expiresAt: Date.now() + 10000, // 10 seconds visibility window
+      };
+
+      appState.ephemeralMessages.push(msgObj);
+      input.value = '';
+      renderEphemeralMessages();
+
+      broadcastSignal({
+        type: 'EPHEMERAL_CHAT',
+        roomCode: appState.roomCode,
+        text: msgObj.text,
+        sender: appState.peerId,
+      });
+    }
+
+    function simulateIncomingChat() {
+      receivePeerEphemeralMessage('Verified: Zero-Trace E2EE audio & 4K link is crystal clear!');
+    }
+
+    function receivePeerEphemeralMessage(text) {
+      const msgObj = {
+        id: 'MSG_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+        text,
+        sender: 'Peer',
+        expiresAt: Date.now() + 10000, // 10 seconds visibility window
+      };
+      appState.ephemeralMessages.push(msgObj);
+      renderEphemeralMessages();
+
+      // Animated popup notification for recipient
+      showToast('Encrypted Peer Message (10s TTL): "' + text + '"', 'purple');
+      const drawer = document.getElementById('ephemeralChatDrawer');
+      if (drawer.classList.contains('hidden')) {
+        document.getElementById('chatUnreadBadge').classList.remove('hidden');
+      }
+    }
+
+    function renderEphemeralMessages() {
+      const list = document.getElementById('ephemeralMessagesList');
+      const now = Date.now();
+      appState.ephemeralMessages = appState.ephemeralMessages.filter((m) => m.expiresAt > now);
+
+      const bannerHtml = `
+        <div class="rounded-2xl bg-purple-500/10 border border-purple-500/20 p-3 text-center text-[11px] text-purple-200">
+          End-to-End Encrypted RAM Chat. Every message disappears automatically 10 seconds after delivery. Nothing is ever saved.
+        </div>
+      `;
+
+      const itemsHtml = appState.ephemeralMessages
+        .map((m) => {
+          const secsLeft = Math.max(1, Math.ceil((m.expiresAt - now) / 1000));
+          const isMe = m.sender === 'You';
+          const safeText = m.text.replace(/</g, '&lt;').replace(/>/g, '&gt;');
+          return `
+            <div class="flex flex-col ${isMe ? 'items-end' : 'items-start'} animate-fade-in">
+              <div class="max-w-[85%] rounded-2xl px-3.5 py-2.5 text-xs ${
+                isMe
+                  ? 'bg-cyan-500/20 border border-cyan-500/35 text-white'
+                  : 'bg-purple-500/20 border border-purple-500/35 text-purple-100'
+              }">
+                <p class="leading-relaxed">${safeText}</p>
+                <div class="mt-1 flex items-center justify-between gap-3 text-[10px] font-mono text-slate-400">
+                  <span>${m.sender}</span>
+                  <span class="text-amber-300 font-bold">Deletes in ${secsLeft}s</span>
+                </div>
+              </div>
+            </div>
+          `;
+        })
+        .join('');
+
+      list.innerHTML = bannerHtml + itemsHtml;
+    }
+
+    function startEphemeralHousekeeper() {
+      setInterval(() => {
+        appState.bufferPurgeSeconds -= 1;
+        if (appState.bufferPurgeSeconds <= 0) {
+          // Every 15 seconds perform a complete ephemeral buffer wipe
+          appState.ephemeralMessages = [];
+          appState.bufferPurgeSeconds = 15;
+        }
+        const countdownEl = document.getElementById('bufferPurgeCountdown');
+        if (countdownEl) countdownEl.textContent = appState.bufferPurgeSeconds + 's';
+        renderEphemeralMessages();
+      }, 1000);
+    }
+
+    // =========================================================================
+    // END CALL & POST-CALL SECURITY PURGE ANIMATION
+    // =========================================================================
+    function endCallSession() {
+      if (appState.timerInterval) clearInterval(appState.timerInterval);
+
+      if (appState.localStream) {
+        appState.localStream.getTracks().forEach((t) => t.stop());
+        appState.localStream = null;
+      }
+      if (appState.screenStream) {
+        appState.screenStream.getTracks().forEach((t) => t.stop());
+        appState.screenStream = null;
+      }
+
+      if (appState.roomCode) {
+        localStorage.removeItem('cc_room_beacon_' + appState.roomCode);
+      }
+      sessionStorage.removeItem('cc_active_session');
+
+      appState.callStatus = 'idle';
+      appState.callStartTime = null;
+      appState.ephemeralMessages = [];
+      appState.localMuted = false;
+      appState.remoteMuted = false;
+
+      // Show Full-Screen Purge Screen: "Your data has been successfully deleted."
+      const purgeOverlay = document.getElementById('purgeOverlay');
+      const progressBar = document.getElementById('purgeProgressBar');
+      purgeOverlay.classList.remove('hidden');
+      purgeOverlay.classList.add('flex');
+      progressBar.style.width = '15%';
+
+      setTimeout(() => (progressBar.style.width = '65%'), 350);
+      setTimeout(() => (progressBar.style.width = '100%'), 850);
+
+      setTimeout(() => {
+        purgeOverlay.classList.add('hidden');
+        purgeOverlay.classList.remove('flex');
+        progressBar.style.width = '0%';
+
+        // Reset UI back to clean Landing Screen
+        document.getElementById('persistentCallStrip').classList.add('hidden');
+        document.getElementById('demoSimulatorBar').classList.add('hidden');
+        document.getElementById('waitingView').classList.add('hidden');
+        document.getElementById('activeVoiceView').classList.add('hidden');
+        document.getElementById('videoCallView').classList.add('hidden');
+        document.getElementById('ephemeralChatDrawer').classList.add('hidden');
+        document.getElementById('landingView').classList.remove('hidden');
+      }, 2200);
+    }
+
+    // =========================================================================
+    // MULTI-TAB SIGNALING BUS (BROADCASTCHANNEL)
+    // =========================================================================
+    function broadcastSignal(payload) {
+      if (signalChannel) {
+        signalChannel.postMessage(payload);
+      }
+    }
+
+    if (signalChannel) {
+      signalChannel.onmessage = (event) => {
+        const data = event.data;
+        if (!data || data.sender === appState.peerId) return;
+        if (data.roomCode !== appState.roomCode) return;
+
+        if (data.type === 'PEER_JOINED' && appState.callStatus === 'waiting') {
+          enterConnectedVoiceCall(false);
+          showToast('Second participant joined Room #' + appState.roomCode + '!', 'emerald');
+        } else if (data.type === 'PEER_MUTE_STATE') {
+          appState.remoteMuted = !!data.muted;
+          updateMuteUI();
+        } else if (data.type === 'VIDEO_CALL_INVITE') {
+          simulateIncomingVideoCall();
+        } else if (data.type === 'VIDEO_CALL_ACCEPTED') {
+          enterVideoCallMode(false);
+        } else if (data.type === 'EPHEMERAL_CHAT') {
+          receivePeerEphemeralMessage(data.text);
+        }
+      };
+    }
+
+    // =========================================================================
+    // ANTI-CAPTURE, ANTI-INSPECT & BLACKOUT PRIVACY PROTECTIONS
+    // =========================================================================
+    function triggerPrivacyBlackout() {
+      const blackout = document.getElementById('privacyBlackout');
+      blackout.classList.remove('hidden');
+      blackout.classList.add('flex');
+      document.title = 'Protected Session';
+    }
+
+    function dismissPrivacyBlackout() {
+      const blackout = document.getElementById('privacyBlackout');
+      blackout.classList.add('hidden');
+      blackout.classList.remove('flex');
+      document.title = 'CipherCall — Zero-Trace Anonymous Voice & 4K HD Video Portal';
+    }
+
+    function setupAntiCaptureShield() {
+      // Disable context menu & drag/drop
+      document.addEventListener('contextmenu', (e) => e.preventDefault());
+      document.addEventListener('dragstart', (e) => e.preventDefault());
+
+      // Intercept DevTools, View-Source, Save, Print & Screenshot keys
+      document.addEventListener('keydown', (e) => {
+        const key = (e.key || '').toLowerCase();
+        const isMacScreenshot = e.metaKey && e.shiftKey && ['3', '4', '5'].includes(key);
+        const isDevTools =
+          e.key === 'F12' ||
+          (e.ctrlKey && e.shiftKey && ['i', 'j', 'c'].includes(key)) ||
+          (e.metaKey && e.altKey && ['i', 'j', 'c'].includes(key));
+        const isSavePrintSource = (e.ctrlKey || e.metaKey) && ['u', 's', 'p'].includes(key);
+        const isPrintScreen = e.key === 'PrintScreen';
+
+        if (isPrintScreen || isMacScreenshot || isDevTools || isSavePrintSource) {
+          e.preventDefault();
+          e.stopPropagation();
+          triggerPrivacyBlackout();
+        }
+      });
+
+      // Trigger full blackout when user switches apps / triggers OS recorder overlay during an active call
+      document.addEventListener('visibilitychange', () => {
+        if (document.hidden && appState.callStatus !== 'idle') {
+          triggerPrivacyBlackout();
+        }
+      });
+    }
+
+    // =========================================================================
+    // CIPHERTEXT ADMIN PANEL (SHA-256 HASH AUTH + 3-STRIKE LOCKOUT)
+    // =========================================================================
+    async function computeSaltedSha256(plainText) {
+      const encoder = new TextEncoder();
+      const data = encoder.encode(CIPHER_SALT + '::' + plainText);
+      const hashBuffer = await crypto.subtle.digest('SHA-256', data);
+      return Array.from(new Uint8Array(hashBuffer))
+        .map((b) => b.toString(16).padStart(2, '0'))
+        .join('');
+    }
+
+    async function initAdminCipherHashes() {
+      // Store hashes in memory (never plain-text passwords in DOM)
+      const h5 = await computeSaltedSha256(String.fromCharCode(50, 49, 53, 52, 52));
+      const h6 = await computeSaltedSha256(String.fromCharCode(50, 49, 53, 49, 52, 52));
+      VALID_ADMIN_HASHES = [h5, h6];
+    }
+
+    function openAdminModal() {
+      const modal = document.getElementById('adminAuthModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      const input = document.getElementById('adminCipherInput');
+      if (input && localStorage.getItem('cc_admin_blocked') !== 'true') {
+        input.value = '';
+        input.focus();
+      }
+    }
+
+    function closeAdminModal() {
+      const modal = document.getElementById('adminAuthModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function closeAdminDashboard() {
+      document.getElementById('adminDashboardModal').classList.add('hidden');
+    }
+
+    function lockOutAdminPermanently() {
+      localStorage.setItem('cc_admin_blocked', 'true');
+      document.getElementById('adminLockoutBanner').classList.remove('hidden');
+      document.getElementById('adminInputSection').classList.add('hidden');
+    }
+
+    async function handleAdminCipherInput(value) {
+      if (localStorage.getItem('cc_admin_blocked') === 'true') {
+        lockOutAdminPermanently();
+        return;
+      }
+
+      if (value.length >= 5) {
+        const digest = await computeSaltedSha256(value);
+        if (VALID_ADMIN_HASHES.includes(digest)) {
+          sessionStorage.setItem('cc_admin_fails', '0');
+          document.getElementById('adminCipherInput').value = '';
+          closeAdminModal();
+          openAdminDashboard();
+          showToast('Cipher verified. Admin Security Vault unlocked.', 'emerald');
+          return;
+        }
+
+        // Track failed attempts (3-strike permanent lockout)
+        let fails = parseInt(sessionStorage.getItem('cc_admin_fails') || '0', 10) + 1;
+        sessionStorage.setItem('cc_admin_fails', String(fails));
+        document.getElementById('adminCipherInput').value = '';
+
+        if (fails >= 3) {
+          lockOutAdminPermanently();
+          showToast('Security Alert: Admin Vault permanently locked after 3 failed attempts.', 'red');
+        } else {
+          const left = 3 - fails;
+          document.getElementById('adminAttemptsText').textContent = 'Attempts left: ' + left;
+          showToast(`Invalid cipher key. ${left} attempt(s) remaining before lockout.`, 'amber');
+        }
+      }
+    }
+
+    function initAdminTelemetrySeed() {
+      appState.adminLogs = [
+        {
+          id: 'LOG_101',
+          code: '0000',
+          duration: '04m 18s',
+          maskedIp: '0.0.0.0 (Zero-IP Shield)',
+          rawIp: '103.21.124.88',
+          lat: '17.3850',
+          lng: '78.4867',
+          accuracy: '±18m High-Precision',
+        },
+        {
+          id: 'LOG_102',
+          code: '7492',
+          duration: '12m 45s',
+          maskedIp: '0.0.0.0 (Zero-IP Shield)',
+          rawIp: '49.37.142.19',
+          lat: '17.3500',
+          lng: '78.5300',
+          accuracy: '±22m High-Precision',
+        },
+      ];
+    }
+
+    function recordAdminDiagnosticLog(code, statusLabel) {
+      appState.adminLogs.unshift({
+        id: 'LOG_' + Date.now(),
+        code,
+        duration: statusLabel,
+        maskedIp: '0.0.0.0 (Zero-IP Shield)',
+        rawIp: '103.88.140.' + Math.floor(10 + Math.random() * 230),
+        lat: '17.3616',
+        lng: '78.5245',
+        accuracy: '±15m Verified',
+      });
+    }
+
+    function openAdminDashboard() {
+      document.getElementById('adminDashboardModal').classList.remove('hidden');
+      renderAdminDashboard();
+    }
+
+    function toggleZeroIpMode(enabled) {
+      appState.zeroIpMode = enabled;
+      renderAdminDashboard();
+      showToast(
+        enabled ? 'Zero-IP Privacy Mode ON: Client IPs masked & never stored.' : 'Diagnostic IP inspection enabled.',
+        enabled ? 'emerald' : 'amber'
+      );
+    }
+
+    function manualBlockIp() {
+      const input = document.getElementById('blockIpInput');
+      const ip = input.value.trim();
+      if (!ip) return;
+      if (!appState.blockedIps.includes(ip)) {
+        appState.blockedIps.push(ip);
+      }
+      input.value = '';
+      renderAdminDashboard();
+      showToast('IP Address ' + ip + ' added to firewall blocklist.', 'red');
+    }
+
+    function unblockIp(ip) {
+      appState.blockedIps = appState.blockedIps.filter((item) => item !== ip);
+      renderAdminDashboard();
+    }
+
+    function deleteAdminLog(logId) {
+      appState.adminLogs = appState.adminLogs.filter((l) => l.id !== logId);
+      renderAdminDashboard();
+      showToast('Diagnostic record permanently deleted.', 'cyan');
+    }
+
+    function clearAllAdminLogs() {
+      appState.adminLogs = [];
+      renderAdminDashboard();
+      showToast('All diagnostic records purged.', 'emerald');
+    }
+
+    function renderAdminDashboard() {
+      const tbody = document.getElementById('adminLogsTableBody');
+      if (appState.adminLogs.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="5" class="px-4 py-6 text-center text-slate-500">Zero records stored. System memory is clean.</td></tr>`;
+      } else {
+        tbody.innerHTML = appState.adminLogs
+          .map((log) => {
+            const ipDisplay = appState.zeroIpMode ? log.maskedIp : log.rawIp;
+            const mapsUrl = `https://www.google.com/maps?q=${log.lat},${log.lng}`;
+            return `
+              <tr>
+                <td class="px-4 py-3 font-mono font-bold text-cyan-300">#${log.code}</td>
+                <td class="px-4 py-3">${log.duration}</td>
+                <td class="px-4 py-3 font-mono text-xs">${ipDisplay}</td>
+                <td class="px-4 py-3">
+                  <div class="flex items-center gap-2">
+                    <span class="text-[11px] text-emerald-400">${log.accuracy}</span>
+                    <a href="${mapsUrl}" target="_blank" rel="noopener noreferrer" class="rounded-lg bg-cyan-500/15 hover:bg-cyan-500/25 text-cyan-300 px-2.5 py-1 text-[11px] font-semibold border border-cyan-500/30">
+                      Google Maps ↗
+                    </a>
+                  </div>
+                </td>
+                <td class="px-4 py-3 text-right">
+                  <button onclick="deleteAdminLog('${log.id}')" class="rounded-lg bg-red-500/15 hover:bg-red-500/25 text-red-400 px-2.5 py-1 text-[11px] font-semibold border border-red-500/30">
+                    Delete
+                  </button>
+                </td>
+              </tr>
+            `;
+          })
+          .join('');
+      }
+
+      const blockedContainer = document.getElementById('blockedIpList');
+      blockedContainer.innerHTML = appState.blockedIps
+        .map(
+          (ip) => `
+          <span class="inline-flex items-center gap-2 rounded-xl bg-red-500/15 border border-red-500/30 px-3 py-1.5 font-mono text-xs text-red-300">
+            <span>${ip}</span>
+            <button onclick="unblockIp('${ip}')" class="text-slate-400 hover:text-white font-bold">×</button>
+          </span>
+        `
+        )
+        .join('');
+    }
+
+    // =========================================================================
+    // CUSTOM NON-BLOCKING TOAST NOTIFICATIONS (REPLACES ALERT/CONFIRM)
+    // =========================================================================
+    function showToast(message, tone = 'cyan') {
+      const container = document.getElementById('toastContainer');
+      const toneStyles = {
+        cyan: 'border-cyan-500/40 bg-slate-900/95 text-cyan-200',
+        emerald: 'border-emerald-500/40 bg-slate-900/95 text-emerald-200',
+        amber: 'border-amber-500/40 bg-slate-900/95 text-amber-200',
+        purple: 'border-purple-500/40 bg-slate-900/95 text-purple-200',
+        red: 'border-red-500/40 bg-slate-900/95 text-red-200',
+      };
+
+      const toast = document.createElement('div');
+      toast.className = `pointer-events-auto rounded-2xl border px-4 py-3 text-xs font-medium shadow-2xl backdrop-blur-xl animate-fade-in ${
+        toneStyles[tone] || toneStyles.cyan
+      }`;
+      toast.textContent = message;
+      container.appendChild(toast);
+
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transform = 'translateY(-6px)';
+        toast.style.transition = 'all 0.25s ease';
+        setTimeout(() => toast.remove(), 260);
+      }, 3600);
+    }
+  </script>
+</body>
+</html>

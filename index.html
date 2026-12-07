@@ -29,10 +29,8 @@
         html { scroll-behavior: smooth; }
         body { background: var(--bg); color: var(--text); min-height: 100vh; display: flex; flex-direction: column; transition: background 0.3s, color 0.3s; }
 
-        /* Full-Screen Fixed App Overlay (Fixes Mobile Iframe Cutoff Completely) */
-        body.fullscreen-app-mode {
-            overflow: hidden !important;
-        }
+        /* 100% Pure Full-Screen App Mode (Zero Top Black Bar) */
+        body.fullscreen-app-mode { overflow: hidden !important; }
         body.fullscreen-app-mode #sec-utility,
         body.fullscreen-app-mode #sec-header,
         body.fullscreen-app-mode #sec-footer {
@@ -48,32 +46,11 @@
             display: flex;
             flex-direction: column;
         }
-        .tb-topbar {
-            background: #0f172a;
-            color: #fff;
-            padding: 10px 14px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 10px;
-            flex-shrink: 0;
-            height: 52px;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
-        }
-        .tb-title {
-            font-size: 14.5px;
-            font-weight: 700;
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
-            flex: 1;
-            text-align: center;
-        }
         .tb-iframe-wrap {
             position: relative;
             flex: 1;
             width: 100%;
-            height: calc(100dvh - 52px);
+            height: 100dvh;
             background: #fff;
             overflow: hidden;
         }
@@ -235,37 +212,37 @@
             align-items: center; justify-content: center;
         }
 
-        /* Testbook-Style Full-Page Exam Portal (Horizontal Timer Enforced) */
+        /* Compact Full-Page Local Exam Portal */
         .tb-exam-shell {
             position: fixed; inset: 0; width: 100vw; height: 100dvh; z-index: 9500;
             display: flex; flex-direction: column; background: var(--bg);
         }
         .exam-header-bar {
             display: flex; justify-content: space-between; align-items: center;
-            gap: 10px; background: #0f172a; color: #fff; padding: 10px 14px;
+            gap: 8px; background: #0f172a; color: #fff; padding: 8px 12px;
             flex-shrink: 0;
         }
         .timer-badge {
-            background: #dc2626; color: #fff; padding: 6px 12px; border-radius: 6px;
-            font-weight: 800; font-size: 14px; letter-spacing: 0.8px;
+            background: #dc2626; color: #fff; padding: 5px 10px; border-radius: 6px;
+            font-weight: 800; font-size: 13.5px; letter-spacing: 0.5px;
             white-space: nowrap !important; flex-shrink: 0 !important;
         }
         .tb-exam-body {
-            flex: 1; overflow-y: auto; padding: 14px; max-width: 900px; width: 100%; margin: 0 auto;
+            flex: 1; overflow-y: auto; padding: 10px 12px; max-width: 900px; width: 100%; margin: 0 auto;
         }
         .exam-q-box {
             background: var(--card-bg); border: 1px solid var(--border); border-radius: 10px;
-            padding: 16px; margin-bottom: 14px; box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+            padding: 12px 14px; margin-bottom: 10px; box-shadow: 0 2px 6px rgba(0,0,0,0.04);
         }
         .exam-opt {
-            display: flex; align-items: center; gap: 10px; padding: 11px 14px; margin: 8px 0;
+            display: flex; align-items: center; gap: 8px; padding: 9px 12px; margin: 6px 0;
             border: 1px solid var(--border); border-radius: 8px; background: var(--bg);
-            cursor: pointer; font-size: 14.5px;
+            cursor: pointer; font-size: 14px;
         }
         .exam-opt:hover { border-color: var(--primary); }
         .tb-exam-footer {
             background: var(--card-bg); border-top: 1px solid var(--border);
-            padding: 12px 16px; display: flex; justify-content: space-between; gap: 10px; flex-shrink: 0;
+            padding: 10px 14px; display: flex; justify-content: space-between; gap: 10px; flex-shrink: 0;
         }
 
         /* Footer & 360-Degree Neon Visitor Box */
@@ -349,21 +326,52 @@
         .badge-safe { background: #dcfce7; color: #15803d; padding: 2px 6px; border-radius: 4px; font-weight: 600; }
         .map-link { color: #2563eb; font-weight: 700; text-decoration: underline; }
 
-        /* Clean Compact Print / PDF Export */
+        /* Clean Multi-Page PDF Print Engine (Zero Buttons, Zero Edges, Unlimited Pages) */
         #printContainer { display: none; }
         @media print {
+            html, body {
+                height: auto !important;
+                overflow: visible !important;
+                background: #fff !important;
+                color: #000 !important;
+                margin: 0 !important;
+                padding: 0 !important;
+            }
             body > *:not(#printContainer) { display: none !important; }
             #printContainer {
                 display: block !important;
+                width: 100% !important;
                 background: #fff !important;
                 color: #000 !important;
-                padding: 0 !important;
-                margin: 0 !important;
+                font-size: 12.5px !important;
+                line-height: 1.45 !important;
             }
-            .print-q { page-break-inside: avoid; border-bottom: 1px solid #ddd; padding: 8px 0; font-size: 13px; }
+            #printContainer button,
+            #printContainer nav,
+            #printContainer header,
+            #printContainer footer,
+            #printContainer .no-print,
+            #printContainer select,
+            #printContainer input[type="button"],
+            #printContainer input[type="submit"] {
+                display: none !important;
+            }
+            .print-q, .question-box, .q-card, .exam-q-box {
+                page-break-inside: avoid !important;
+                break-inside: avoid !important;
+                border-bottom: 1px solid #d1d5db !important;
+                padding: 8px 0 !important;
+                margin-bottom: 6px !important;
+            }
             .print-opt { padding: 3px 6px; margin: 2px 0; border-radius: 4px; }
-            .print-opt.green-tick { background: #dcfce7 !important; color: #14532d !important; font-weight: 700; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-            @page { margin: 12mm; size: A4; }
+            .print-opt.green-tick {
+                background: #dcfce7 !important;
+                color: #14532d !important;
+                font-weight: 700 !important;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+            @page { margin: 10mm; size: A4; }
         }
     </style>
 </head>
@@ -413,7 +421,7 @@
 
 <script>
 /* ==========================================================================
-   1. ANTI-INSPECT & CIPHER STREAM
+   1. ANTI-INSPECT, CIPHER STREAM & REFRESH PROTECTION DURING ACTIVE EXAM
    ========================================================================== */
 (function(){
     document.addEventListener('contextmenu', function(e) {
@@ -436,6 +444,48 @@
         document.body.setAttribute('data-vault-hash', s.slice(0, 28));
     }, 1000);
 })();
+
+// Prevent accidental refresh/back while an exam is locked to IP
+window.addEventListener("beforeunload", function (e) {
+    const active = getActiveExamByIP();
+    if (active && active.status === "in_progress" && Date.now() < active.endTime) {
+        e.preventDefault();
+        e.returnValue = "Exam is in progress! Your timer is still running.";
+        return e.returnValue;
+    }
+});
+
+// Listen to messages from GitHub /Post iframes (Back button, Print/PDF, IP Lock)
+window.addEventListener("message", function (e) {
+    if (!e.data || typeof e.data !== "object") return;
+    if (e.data.type === "SSC247_GO_HOME") {
+        redirectHome();
+    } else if (e.data.type === "SSC247_PRINT_HTML") {
+        triggerParentCleanPrint(e.data.title || "SSC247 Exam", e.data.html || "");
+    } else if (e.data.type === "SSC247_GH_EXAM_LOCK") {
+        saveActiveExamByIP({
+            uid: e.data.uid,
+            isGitHub: true,
+            endTime: e.data.endTime || (Date.now() + 180 * 60 * 1000),
+            status: "in_progress"
+        });
+    } else if (e.data.type === "SSC247_GH_EXAM_SUBMIT") {
+        clearActiveExamByIP();
+    }
+});
+
+function triggerParentCleanPrint(title, rawHtml) {
+    const pc = document.getElementById("printContainer");
+    pc.innerHTML = `<div style="border-bottom:2px solid #000;padding-bottom:6px;margin-bottom:10px;">
+        <h2 style="margin:0;font-size:16px;">${title} - SSC247.com</h2>
+    </div>` + rawHtml;
+    const origTitle = document.title;
+    document.title = `${title} - SSC247.com`;
+    setTimeout(() => {
+        window.print();
+        setTimeout(() => { document.title = origTitle; pc.innerHTML = ""; }, 1200);
+    }, 150);
+}
 
 /* ==========================================================================
    2. CRYPTOGRAPHIC SIGNATURES (ZERO PLAINTEXT PASSWORDS)
@@ -542,7 +592,7 @@ function setFullscreenMode(enabled) {
 }
 
 /* ==========================================================================
-   4. IP-BASED PERSISTENT EXAM SESSION STORAGE
+   4. IP-BASED PERSISTENT EXAM SESSION STORAGE (SURVIVES REFRESH & CLEAR)
    ========================================================================== */
 function saveActiveExamByIP(session) {
     const ip = currentVisitor.ip || "LOCAL";
@@ -755,7 +805,7 @@ function redirectHome() {
 }
 
 /* ==========================================================================
-   8. CLEAN POST CARDS (PDFs FOLDER ALWAYS SHOWS "OPEN PDF", NEVER "START EXAM")
+   8. CLEAN POST CARDS
    ========================================================================== */
 function renderPosts() {
     setFullscreenMode(false);
@@ -806,14 +856,41 @@ function renderPosts() {
 }
 
 /* ==========================================================================
-   9. FULL-SCREEN MOBILE-PERFECT GITHUB VIEWER + HORIZONTAL TIMER AUTO-FIX
+   9. PURE FULL-SCREEN GITHUB POST VIEWER (COMPACT 1-SCREEN LAYOUT + PRINT BRIDGE)
    ========================================================================== */
-function injectMobileAndTimerFix(rawHtml) {
-    const fixTag = `
+function injectExamAndPdfBridge(rawHtml, postObj) {
+    const safeTitle = (postObj.title || "SSC247").replace(/'/g, "\\'");
+    const safeUid = (postObj.uid || "").replace(/'/g, "\\'");
+
+    const bridgeTag = `
         <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
         <style>
-            html, body { max-width: 100vw !important; overflow-x: hidden !important; }
-            /* Force Horizontal Timer (Prevents Vertical Stacking on Mobile) */
+            html, body {
+                max-width: 100vw !important;
+                overflow-x: hidden !important;
+                margin: 0 !important;
+                padding: 0 !important;
+            }
+            /* Compact Horizontal Header so Question + All Options + Buttons Fit on 1 Mobile Screen */
+            header, .header, .top-bar, .exam-header {
+                padding: 6px 10px !important;
+                display: flex !important;
+                flex-wrap: nowrap !important;
+                align-items: center !important;
+                justify-content: space-between !important;
+                gap: 6px !important;
+            }
+            header h1, header h2, .header h1, .header h2, .exam-title {
+                font-size: 13px !important;
+                line-height: 1.2 !important;
+                margin: 0 !important;
+                white-space: nowrap !important;
+                overflow: hidden !important;
+                text-overflow: ellipsis !important;
+                flex: 1 !important;
+                min-width: 0 !important;
+            }
+            /* Force Horizontal Timer (Zero Vertical Breaking) */
             [id*="timer" i], [class*="timer" i], [id*="clock" i], [class*="clock" i] {
                 white-space: nowrap !important;
                 word-break: keep-all !important;
@@ -824,14 +901,69 @@ function injectMobileAndTimerFix(rawHtml) {
                 flex-shrink: 0 !important;
                 min-width: max-content !important;
                 height: auto !important;
+                font-size: 12.5px !important;
+                padding: 4px 8px !important;
                 line-height: 1.2 !important;
-                padding: 6px 12px !important;
             }
-        </style>`;
+            /* Compact Question & Options Spacing for Single-Screen Fit */
+            .question-box, .q-box, .card {
+                padding: 10px 12px !important;
+                margin: 6px auto !important;
+            }
+            .option, .opt, .option-btn, label.exam-opt {
+                padding: 8px 10px !important;
+                margin: 5px 0 !important;
+                font-size: 13.5px !important;
+                line-height: 1.3 !important;
+            }
+        </style>
+        <script>
+            // 1. Clean Multi-Page Print Bridge to Parent Window (Fixes Mobile PDF Download)
+            window.print = function() {
+                try {
+                    const clone = document.body.cloneNode(true);
+                    clone.querySelectorAll('button, nav, header, footer, script, .no-print, select').forEach(el => el.remove());
+                    window.parent.postMessage({
+                        type: 'SSC247_PRINT_HTML',
+                        title: '${safeTitle}',
+                        html: clone.innerHTML
+                    }, '*');
+                } catch (e) {}
+            };
+
+            // 2. Remove Duplicate 00:00 Timer & Wire Bottom Back / Start / Submit Buttons
+            window.addEventListener('DOMContentLoaded', function() {
+                // Hide duplicate static 00:00 timer if more than one timer exists
+                const timers = Array.from(document.querySelectorAll('[id*="timer" i], [class*="timer" i]'));
+                if (timers.length > 1) {
+                    timers.forEach(t => {
+                        if (/^00:00(:00)?$/.test((t.textContent || '').trim())) {
+                            t.style.display = 'none';
+                        }
+                    });
+                }
+
+                // Wire Back / Back to Home Page buttons inside iframe to parent Home
+                document.addEventListener('click', function(e) {
+                    const btn = e.target.closest('button, a');
+                    if (!btn) return;
+                    const txt = (btn.textContent || '').toLowerCase().trim();
+                    if (txt.includes('back to home') || txt === '← back' || txt === 'back') {
+                        e.preventDefault();
+                        window.parent.postMessage({ type: 'SSC247_GO_HOME' }, '*');
+                    } else if (txt.includes('start exam')) {
+                        window.parent.postMessage({ type: 'SSC247_GH_EXAM_LOCK', uid: '${safeUid}' }, '*');
+                    } else if (txt.includes('submit exam')) {
+                        window.parent.postMessage({ type: 'SSC247_GH_EXAM_SUBMIT' }, '*');
+                    }
+                }, true);
+            });
+        <\/script>`;
+
     if (/<head[^>]*>/i.test(rawHtml)) {
-        return rawHtml.replace(/<head[^>]*>/i, match => match + fixTag);
+        return rawHtml.replace(/<head[^>]*>/i, match => match + bridgeTag);
     }
-    return fixTag + rawHtml;
+    return bridgeTag + rawHtml;
 }
 
 async function openGitHubPost(uid) {
@@ -840,15 +972,10 @@ async function openGitHubPost(uid) {
 
     clearPdfFloatNav();
     setFullscreenMode(true);
-    const isPdf = (p.postType === "pdf") || p.folder.toLowerCase().includes("pdf") || currentSlide.toLowerCase().includes("pdf");
 
+    // Pure 100% Full-Screen Overlay (NO top black bar!)
     document.getElementById("mainViewport").innerHTML = `
         <div class="tb-fullscreen-overlay">
-            <div class="tb-topbar">
-                <button class="back-btn" onclick="redirectHome()">← Back</button>
-                <div class="tb-title">${p.title}</div>
-                <div>${isPdf ? `<button class="btn-green" onclick="document.getElementById('ghPostFrame').contentWindow.print()">⬇ Download PDF</button>` : '<span style="width:50px;display:inline-block;"></span>'}</div>
-            </div>
             <div class="tb-iframe-wrap" id="ghFrameContainer">
                 <div style="text-align:center;padding:40px;color:#334155;font-weight:600;">Loading ${p.title}...</div>
             </div>
@@ -857,7 +984,7 @@ async function openGitHubPost(uid) {
     try {
         const res = await fetch(`${p.downloadUrl}?t=${Date.now()}`);
         const rawHtml = await res.text();
-        const enhancedHtml = injectMobileAndTimerFix(rawHtml);
+        const enhancedHtml = injectExamAndPdfBridge(rawHtml, p);
 
         document.getElementById("ghFrameContainer").innerHTML = `<iframe id="ghPostFrame" class="gh-post-frame" sandbox="allow-scripts allow-forms allow-popups allow-modals allow-same-origin"></iframe>`;
         document.getElementById("ghPostFrame").srcdoc = enhancedHtml;
@@ -894,7 +1021,7 @@ function openPost(uid) {
         <div class="viewer-box animate-in">
             <div class="no-print" style="display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;margin-bottom:16px;">
                 <button class="back-btn" onclick="redirectHome()">← Back to Home</button>
-                <button class="btn-green" onclick="window.print()">⬇ Download PDF</button>
+                <button class="btn-green" onclick="triggerParentCleanPrint('${p.title.replace(/'/g, "\\'")}', document.getElementById('livePostContent').innerHTML)">⬇ Download PDF</button>
             </div>
             <span class="badge no-print">${p.folder}</span>
             <h1 style="margin:6px 0 12px;">${p.title}</h1>
@@ -904,18 +1031,26 @@ function openPost(uid) {
 }
 
 /* ==========================================================================
-   10. IP-LOCKED EXAM ENGINE (AUTO-RESUME + POST-SUBMIT GREEN TICK KEY PDF)
+   10. IP-LOCKED EXAM ENGINE (AUTO-RESUME EVEN WITH NEW NAME / CLEAR)
    ========================================================================== */
 function checkAndResumeActiveExam() {
     const active = getActiveExamByIP();
     if (!active || active.status !== "in_progress") return false;
-    const p = appState.posts.find(x => x.uid === active.uid);
-    if (!p) { clearActiveExamByIP(); return false; }
 
     if (Date.now() >= active.endTime) {
+        if (active.isGitHub) { clearActiveExamByIP(); return false; }
         submitActiveExam(true);
         return true;
     }
+
+    if (active.isGitHub) {
+        const gh = githubLivePosts.find(x => x.uid === active.uid);
+        if (gh) { openGitHubPost(gh.uid); return true; }
+        return false;
+    }
+
+    const p = appState.posts.find(x => x.uid === active.uid);
+    if (!p) { clearActiveExamByIP(); return false; }
     renderLiveExamScreen(p, active);
     return true;
 }
@@ -924,10 +1059,13 @@ function openExamPortal(p) {
     clearPdfFloatNav();
     const active = getActiveExamByIP();
 
-    if (active && active.uid === p.uid && active.status === "in_progress") {
-        if (Date.now() >= active.endTime) { submitActiveExam(true); return; }
-        renderLiveExamScreen(p, active);
-        return;
+    // If IP already has an active exam, resume it immediately
+    if (active && active.status === "in_progress" && Date.now() < active.endTime) {
+        if (!active.isGitHub) {
+            const lockedPost = appState.posts.find(x => x.uid === active.uid) || p;
+            renderLiveExamScreen(lockedPost, active);
+            return;
+        }
     }
 
     setFullscreenMode(false);
@@ -937,7 +1075,7 @@ function openExamPortal(p) {
             <span class="badge">${p.folder}</span>
             <h2 style="margin-bottom:6px;">${p.title}</h2>
             <p style="font-size:13px;color:var(--muted);margin-bottom:16px;">
-                Duration: <b>${p.durationMins || 15} Minutes</b> • Session is locked to your IP (${currentVisitor.ip}) until submitted.
+                Duration: <b>${p.durationMins || 15} Minutes</b> • Session is locked to your IP until submitted.
             </p>
             <input type="text" id="candName" class="input-ctrl" placeholder="Enter Your Full Name">
             <div style="display:flex;gap:16px;margin-bottom:16px;font-size:14px;font-weight:600;">
@@ -949,6 +1087,16 @@ function openExamPortal(p) {
 }
 
 function startFreshExam(uid) {
+    // Even if user enters a new name/gender, check IP lock first!
+    const existing = getActiveExamByIP();
+    if (existing && existing.status === "in_progress" && Date.now() < existing.endTime && !existing.isGitHub) {
+        const lockedPost = appState.posts.find(x => x.uid === existing.uid);
+        if (lockedPost) {
+            renderLiveExamScreen(lockedPost, existing);
+            return;
+        }
+    }
+
     const p = appState.posts.find(x => x.uid === uid);
     const name = document.getElementById("candName").value.trim();
     const gender = document.querySelector('input[name="candGender"]:checked').value;
@@ -980,7 +1128,7 @@ function renderLiveExamScreen(p, session) {
         const parsed = parseExamQuestions(p.htmlContent);
         questionsHtml = parsed.map((item, i) => `
             <div class="exam-q-box">
-                <div style="font-weight:700;margin-bottom:10px;font-size:15.5px;">Q${i+1}. ${item.q}</div>
+                <div style="font-weight:700;margin-bottom:8px;font-size:14.5px;">Q${i+1}. ${item.q}</div>
                 ${item.opts.map((o, oi) => `
                     <label class="exam-opt">
                         <input type="radio" name="eq_${i}" ${session.answers[i] === oi ? 'checked' : ''} onchange="recordExamAns(${i}, ${oi})">
@@ -995,15 +1143,15 @@ function renderLiveExamScreen(p, session) {
         <div class="tb-exam-shell">
             <div class="exam-header-bar">
                 <div style="min-width:0;">
-                    <div style="font-weight:700;font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${p.title}</div>
-                    <div style="font-size:11.5px;opacity:0.85;">${session.name} (${session.gender})</div>
+                    <div style="font-weight:700;font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${p.title}</div>
+                    <div style="font-size:11px;opacity:0.85;">${session.name} (${session.gender})</div>
                 </div>
                 <div class="timer-badge" id="examTimerDisplay">--:--</div>
             </div>
             <div class="tb-exam-body" id="liveExamQuestions">${questionsHtml}</div>
             <div class="tb-exam-footer">
-                <span style="font-size:12px;color:var(--muted);align-self:center;">Auto-saved to IP</span>
-                <button class="btn-green" style="padding:10px 22px;font-size:14px;" onclick="if(confirm('Submit Exam now?')) submitActiveExam(false)">✅ Submit Exam</button>
+                <span style="font-size:12px;color:var(--muted);align-self:center;">IP Locked</span>
+                <button class="btn-green" style="padding:9px 20px;font-size:13.5px;" onclick="if(confirm('Submit Exam now?')) submitActiveExam(false)">✅ Submit Exam</button>
             </div>
         </div>`;
     runEmbeddedScripts("liveExamQuestions");
@@ -1049,7 +1197,7 @@ function submitActiveExam(isAuto) {
             <p style="margin-bottom:20px;color:var(--muted);">Questions Attempted: <b>${answeredCount}</b></p>
             <div style="display:flex;flex-direction:column;gap:10px;margin-bottom:16px;">
                 <button class="btn-primary" onclick="downloadSubmittedExam(false)">⬇ Download Question Paper (PDF)</button>
-                <button class="btn-green" style="padding:11px;" onclick="downloadSubmittedExam(true)">✅ Download Key with Green Tick (PDF)</button>
+                <button class="btn-green" style="padding:11px;" onclick="downloadSubmittedExam(true)">✅ Download Answer Key (Green Tick PDF)</button>
             </div>
             <button class="back-btn" style="width:100%;" onclick="redirectHome()">← Back to Home</button>
         </div>`;
@@ -1059,7 +1207,6 @@ function downloadSubmittedExam(withGreenTick) {
     if (!lastSubmittedExamData || !lastSubmittedExamData.post) return;
     const { post, session } = lastSubmittedExamData;
     const parsed = parseExamQuestions(post.htmlContent);
-    const pc = document.getElementById("printContainer");
 
     const qHtml = parsed.map((item, i) => `
         <div class="print-q">
@@ -1072,17 +1219,10 @@ function downloadSubmittedExam(withGreenTick) {
             }).join('')}
         </div>`).join('');
 
-    pc.innerHTML = `
-        <div style="border-bottom:2px solid #000;padding-bottom:8px;margin-bottom:10px;">
-            <h2 style="margin:0;">${post.title} - SSC247.com</h2>
-            <div style="font-size:12px;">Candidate: ${session.name} (${session.gender}) • ${withGreenTick ? 'Answer Key (Green Tick)' : 'Question Paper'}</div>
-        </div>
-        ${qHtml}`;
-
-    const origTitle = document.title;
-    document.title = `${post.title} - ${withGreenTick ? 'Key' : 'Paper'} - SSC247.com`;
-    window.print();
-    setTimeout(() => { document.title = origTitle; pc.innerHTML = ""; }, 1000);
+    triggerParentCleanPrint(
+        `${post.title} (${withGreenTick ? 'Answer Key' : 'Question Paper'})`,
+        `<div style="font-size:12px;margin-bottom:8px;">Candidate: ${session.name} (${session.gender})</div>` + qHtml
+    );
 }
 
 /* ==========================================================================
@@ -1112,7 +1252,7 @@ function unlockPrivateFolder(uid) {
         <div class="viewer-box animate-in">
             <div class="no-print" style="display:flex;justify-content:space-between;margin-bottom:16px;">
                 <button class="back-btn" onclick="redirectHome()">← Back to Home</button>
-                <button class="btn-green" onclick="window.print()">⬇ Download PDF</button>
+                <button class="btn-green" onclick="triggerParentCleanPrint('${pf.publicTitle.replace(/'/g, "\\'")}', document.getElementById('livePfContent').innerHTML)">⬇ Download PDF</button>
             </div>
             <h2 style="margin-bottom:12px;">${pf.publicTitle}</h2>
             <div id="livePfContent">${pf.htmlContent}</div>

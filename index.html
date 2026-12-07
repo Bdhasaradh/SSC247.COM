@@ -3,9 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SSC247.com - Competitive Exam Portal</title>
+    <title>SSC247.com - Independent Competitive Exam Portal</title>
     <meta name="x-cipher-stream" id="cipherStream" content="sitarifotw⁹52⁹525#{(•306₹&(₹{°{×&!=&#{6×a7z9k3m8p1q4w0e">
-    <meta name="x-dob-cipher" id="dobCipher" content="⁹52#{(•306₹&°{×!=&#{6×sitarifotw20×02×02">
     <style>
         :root {
             --primary: #1a4bb8;
@@ -17,8 +16,6 @@
             --muted: #64748b;
             --border: #e2e8f0;
             --input-bg: #ffffff;
-            --radius: 14px;
-            --card-shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
         }
         [data-theme="dark"] {
             --bg: #0b1120;
@@ -27,51 +24,26 @@
             --muted: #94a3b8;
             --border: #334155;
             --input-bg: #0f172a;
-            --card-shadow: 0 4px 18px rgba(0, 0, 0, 0.35);
         }
-
-        /* Stylish Card Presets */
-        body.style-glass .post-card,
-        body.style-glass .viewer-box {
-            background: rgba(255, 255, 255, 0.72);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-            border: 1px solid rgba(255, 255, 255, 0.45);
-        }
-        [data-theme="dark"] body.style-glass .post-card,
-        [data-theme="dark"] body.style-glass .viewer-box {
-            background: rgba(30, 41, 59, 0.72);
-            border: 1px solid rgba(148, 163, 184, 0.25);
-        }
-        body.style-neon .post-card {
-            border: 1.5px solid var(--primary);
-            box-shadow: 0 0 14px rgba(26, 75, 184, 0.22);
-        }
-        body.style-elevated .post-card {
-            box-shadow: 0 12px 28px rgba(15, 23, 42, 0.12);
-            border: none;
-        }
-
         * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
         html { scroll-behavior: smooth; }
         body { background: var(--bg); color: var(--text); min-height: 100vh; display: flex; flex-direction: column; transition: background 0.3s, color 0.3s; }
 
-        /* Top Utility Bar */
+        /* Top Utility Bar: Day/Dark on Left | Admin Panel on Right (English Only) */
         .utility-bar {
             background: #0f172a;
             color: #fff;
-            padding: 9px 16px;
+            padding: 8px 15px;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            gap: 10px;
         }
         .mode-switch {
             display: inline-flex;
             align-items: center;
             background: #334155;
             border-radius: 20px;
-            padding: 5px 13px;
+            padding: 4px 12px;
             cursor: pointer;
             gap: 6px;
             user-select: none;
@@ -87,45 +59,24 @@
             font-weight: 700;
             font-size: 13px;
             cursor: pointer;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.25);
-            transition: transform 0.15s, opacity 0.15s;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+            transition: transform 0.15s;
         }
-        .admin-trigger:hover { opacity: 0.92; }
         .admin-trigger:active { transform: scale(0.95); }
 
-        /* Announcement Ticker */
-        .ticker-bar {
-            background: var(--accent);
-            color: #111827;
-            font-weight: 700;
-            font-size: 13px;
-            padding: 7px 14px;
-            text-align: center;
-            overflow: hidden;
-            white-space: nowrap;
-        }
-        .ticker-inner {
-            display: inline-block;
-            animation: tickerScroll 18s linear infinite;
-        }
-        @keyframes tickerScroll {
-            0% { transform: translateX(60%); }
-            100% { transform: translateX(-100%); }
-        }
-
-        /* Header */
+        /* Centered Header + Spacious Slide Bars */
         header {
             background: linear-gradient(135deg, var(--primary-dark), var(--primary));
             color: #fff;
             padding: 28px 15px 22px;
             text-align: center;
-            box-shadow: 0 4px 16px rgba(0,0,0,0.16);
+            box-shadow: 0 4px 14px rgba(0,0,0,0.15);
         }
-        .brand-title { font-size: 31px; font-weight: 800; letter-spacing: 0.6px; margin-bottom: 6px; }
-        .brand-sub { font-size: 13.5px; opacity: 0.92; margin-bottom: 20px; }
+        .brand-title { font-size: 30px; font-weight: 800; letter-spacing: 0.6px; margin-bottom: 6px; }
+        .brand-sub { font-size: 13px; opacity: 0.92; margin-bottom: 20px; }
 
         .header-slides {
-            max-width: 1120px;
+            max-width: 1100px;
             margin: 0 auto;
             display: flex;
             flex-wrap: nowrap;
@@ -140,12 +91,12 @@
         }
         .slide-pill {
             padding: 10px 18px;
-            border-radius: 9px;
-            background: rgba(255,255,255,0.18);
+            border-radius: 8px;
+            background: rgba(255,255,255,0.2);
             color: #fff;
             font-size: 14px;
             font-weight: 700;
-            border: 1px solid rgba(255,255,255,0.18);
+            border: 1px solid rgba(255,255,255,0.15);
             cursor: pointer;
             white-space: nowrap;
             transition: all 0.2s;
@@ -154,265 +105,287 @@
             background: #fff;
             color: var(--primary);
             transform: translateY(-2px);
-            box-shadow: 0 4px 12px rgba(0,0,0,0.18);
-        }
-
-        /* Custom Slot Containers */
-        .custom-slot-wrap {
-            max-width: 1120px;
-            width: 100%;
-            margin: 14px auto 0;
-            padding: 0 15px;
-        }
-        .custom-section-box {
-            background: var(--card-bg);
-            border: 1px solid var(--border);
-            border-radius: var(--radius);
-            padding: 16px;
-            margin-bottom: 14px;
-            box-shadow: var(--card-shadow);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.15);
         }
 
         /* Main Viewport */
-        main { flex: 1; max-width: 1120px; width: 100%; margin: 22px auto; padding: 0 15px; }
+        main { flex: 1; max-width: 1100px; width: 100%; margin: 24px auto; padding: 0 15px; }
         @keyframes fadeSlideUp {
             from { opacity: 0; transform: translateY(10px); }
             to { opacity: 1; transform: translateY(0); }
         }
-        .animate-in { animation: fadeSlideUp 0.25s ease-out; }
+        .animate-in { animation: fadeSlideUp 0.28s ease-out; }
 
-        .section-toolbar {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: space-between;
-            align-items: center;
-            gap: 10px;
-            margin-bottom: 16px;
-        }
-        .search-box {
-            flex: 1;
-            min-width: 220px;
-            max-width: 360px;
-            padding: 10px 14px;
-            border-radius: 10px;
-            border: 1px solid var(--border);
-            background: var(--card-bg);
-            color: var(--text);
-            font-size: 14px;
-        }
-
-        .posts-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(295px, 1fr)); gap: 18px; }
+        .posts-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 18px; }
         .post-card {
             background: var(--card-bg);
             border: 1px solid var(--border);
-            border-radius: var(--radius);
+            border-radius: 12px;
             padding: 18px;
-            box-shadow: var(--card-shadow);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
             display: flex;
             flex-direction: column;
             justify-content: space-between;
             transition: transform 0.2s, box-shadow 0.2s;
             cursor: pointer;
         }
-        .post-card:hover { transform: translateY(-4px); box-shadow: 0 10px 24px rgba(0,0,0,0.1); }
+        .post-card:hover { transform: translateY(-3px); box-shadow: 0 8px 20px rgba(0,0,0,0.08); }
         .badge {
             display: inline-block;
             background: rgba(26, 75, 184, 0.12);
             color: var(--primary);
             font-size: 11.5px;
             font-weight: 700;
-            padding: 4px 10px;
-            border-radius: 6px;
+            padding: 4px 9px;
+            border-radius: 5px;
             margin-bottom: 10px;
             width: fit-content;
         }
         [data-theme="dark"] .badge { background: rgba(96, 165, 250, 0.2); color: #93c5fd; }
-        .post-title { font-size: 17px; font-weight: 700; margin-bottom: 8px; line-height: 1.35; }
+        .post-title { font-size: 17px; font-weight: 700; margin-bottom: 8px; }
         .post-desc { font-size: 13.5px; color: var(--muted); line-height: 1.5; margin-bottom: 14px; }
         .post-footer {
             display: flex; justify-content: space-between; align-items: center;
             border-top: 1px solid var(--border); padding-top: 10px; font-size: 12px; color: var(--muted);
         }
-
-        /* Buttons */
-        .read-btn, .btn-primary, .btn-green, .btn-danger, .btn-edit, .back-btn, .btn-neutral {
-            border: none;
-            border-radius: 8px;
-            font-weight: 700;
-            cursor: pointer;
-            transition: transform 0.12s, opacity 0.15s;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 6px;
+        .read-btn {
+            background: var(--primary); color: #fff; border: none; padding: 7px 14px;
+            border-radius: 6px; font-weight: 600; cursor: pointer;
         }
-        .read-btn:active, .btn-primary:active, .btn-green:active, .btn-danger:active, .btn-edit:active { transform: scale(0.96); }
-        .read-btn { background: var(--primary); color: #fff; padding: 7px 14px; font-size: 13px; }
-        .btn-primary { background: var(--primary); color: #fff; padding: 11px 16px; width: 100%; font-size: 14px; }
-        .btn-green { background: #16a34a; color: #fff; padding: 8px 14px; font-size: 13px; }
-        .btn-danger { background: #dc2626; color: #fff; padding: 7px 12px; font-size: 12.5px; }
-        .btn-edit { background: #2563eb; color: #fff; padding: 7px 12px; font-size: 12.5px; }
-        .btn-neutral { background: #475569; color: #fff; padding: 8px 14px; font-size: 13px; }
-        .back-btn { background: #1e293b; color: #fff; padding: 9px 16px; font-size: 13.5px; }
-
-        .action-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
 
         .viewer-box {
-            background: var(--card-bg); border-radius: var(--radius); padding: 20px;
-            border: 1px solid var(--border); box-shadow: var(--card-shadow);
+            background: var(--card-bg); border-radius: 12px; padding: 22px;
+            border: 1px solid var(--border); box-shadow: 0 4px 14px rgba(0,0,0,0.05);
             position: relative;
         }
-        .post-iframe {
+        .back-btn {
+            background: #1e293b; color: #fff; border: none; padding: 9px 18px;
+            border-radius: 8px; cursor: pointer; font-weight: 600; font-size: 13.5px;
+        }
+        .gh-post-frame {
             width: 100%;
             min-height: 75vh;
             border: 1px solid var(--border);
-            border-radius: 10px;
+            border-radius: 8px;
             background: #fff;
         }
 
-        /* Footer & 360 Neon Visitor Box */
+        /* PDF-Only Floating 3-Button Navigation (Up, Middle, Down) */
+        .pdf-nav-float {
+            position: fixed;
+            right: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            z-index: 900;
+        }
+        .pdf-nav-btn {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            background: var(--primary);
+            color: #fff;
+            border: 2px solid #fff;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+            font-size: 16px;
+            font-weight: 800;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.15s;
+        }
+        .pdf-nav-btn:active { transform: scale(0.9); }
+
+        /* Exam Portal Styling */
+        .exam-header-bar {
+            display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+            gap: 10px; background: #0f172a; color: #fff; padding: 12px 16px; border-radius: 10px;
+            margin-bottom: 18px; position: sticky; top: 8px; z-index: 50;
+        }
+        .timer-badge {
+            background: #dc2626; color: #fff; padding: 6px 14px; border-radius: 6px;
+            font-weight: 800; font-size: 15px; letter-spacing: 1px;
+        }
+        .exam-q-box {
+            background: var(--bg); border: 1px solid var(--border); border-radius: 8px;
+            padding: 14px; margin-bottom: 12px;
+        }
+        .exam-opt {
+            display: block; padding: 9px 12px; margin: 6px 0; border: 1px solid var(--border);
+            border-radius: 6px; background: var(--card-bg); cursor: pointer;
+        }
+        .exam-opt:hover { border-color: var(--primary); }
+
+        /* Footer & 360-Degree Neon Blinking Visitor Box */
         footer { background: #0f172a; color: #cbd5e1; padding: 32px 15px 26px; margin-top: 50px; }
-        .footer-inner { max-width: 1120px; margin: 0 auto; text-align: center; }
-        .footer-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-bottom: 20px; }
+        .footer-inner { max-width: 1100px; margin: 0 auto; text-align: center; }
+        .footer-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-bottom: 20px; }
         .footer-link {
-            color: #f8fafc; background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.12);
+            color: #f8fafc; background: rgba(255,255,255,0.1); border: none;
             padding: 8px 16px; border-radius: 8px; font-size: 13px; font-weight: 600; cursor: pointer;
-            transition: background 0.2s;
         }
         .footer-link:hover { background: var(--primary); }
 
+        /* 360° Neon Rotating Glow Box */
         @keyframes spin360 { 100% { transform: rotate(360deg); } }
         @keyframes neonPulse {
             0%, 100% { box-shadow: 0 0 8px #00f2fe, 0 0 18px rgba(0,242,254,0.4); }
             50% { box-shadow: 0 0 16px #4facfe, 0 0 28px rgba(79,172,254,0.8); }
         }
         .neon-visitor-wrap {
-            position: relative; display: inline-flex; align-items: center; justify-content: center;
-            padding: 3px; border-radius: 12px; overflow: hidden; margin-top: 16px;
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 3px;
+            border-radius: 12px;
+            overflow: hidden;
+            margin-top: 16px;
             animation: neonPulse 2s infinite;
         }
         .neon-visitor-wrap::before {
-            content: ""; position: absolute; width: 220%; height: 220%;
+            content: "";
+            position: absolute;
+            width: 220%;
+            height: 220%;
             background: conic-gradient(#00f2fe, #4facfe, #f093fb, #f5576c, #00f2fe);
             animation: spin360 3s linear infinite;
         }
         .neon-visitor-inner {
-            position: relative; background: #0f172a; color: #fff; padding: 8px 18px;
-            border-radius: 10px; display: flex; align-items: center; gap: 10px;
-            font-size: 14px; font-weight: 700; z-index: 1;
+            position: relative;
+            background: #0f172a;
+            color: #fff;
+            padding: 8px 18px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 14px;
+            font-weight: 700;
+            z-index: 1;
         }
         .neon-count { color: #00f2fe; font-size: 16px; font-weight: 900; }
 
-        /* Modals */
+        /* Modals & Admin Panel */
         .modal-overlay {
-            position: fixed; inset: 0; background: rgba(15, 23, 42, 0.82);
-            backdrop-filter: blur(4px);
-            display: flex; align-items: center; justify-content: center;
-            z-index: 99999; padding: 16px;
+            position: fixed; inset: 0; background: rgba(15,23,42,0.82);
+            display: flex; align-items: center; justify-content: center; z-index: 9999; padding: 15px;
         }
         .modal-card {
-            background: var(--card-bg); color: var(--text); width: 100%; max-width: 430px;
-            border-radius: 14px; padding: 24px; border: 1px solid var(--border);
-            box-shadow: 0 20px 50px rgba(0,0,0,0.4);
+            background: var(--card-bg); color: var(--text); width: 100%; max-width: 420px;
+            border-radius: 12px; padding: 24px; border: 1px solid var(--border);
         }
-        .modal-actions {
-            display: flex; gap: 10px; justify-content: flex-end; margin-top: 18px;
-        }
-
-        /* Admin Panel */
         .input-ctrl {
             width: 100%; padding: 10px 12px; border: 1px solid var(--border);
             border-radius: 8px; margin-bottom: 12px; font-size: 14px;
             background: var(--input-bg); color: var(--text);
         }
-        .admin-panel {
-            background: var(--card-bg); border-radius: var(--radius); padding: 22px;
-            border: 2px solid var(--primary); box-shadow: var(--card-shadow);
+        .btn-primary {
+            background: var(--primary); color: #fff; border: none; padding: 10px 16px;
+            border-radius: 8px; font-weight: 600; cursor: pointer; width: 100%;
         }
+        .btn-green { background: #16a34a; color: #fff; border: none; padding: 8px 14px; border-radius: 6px; font-weight: 700; cursor: pointer; }
+        .btn-danger { background: #dc2626; color: #fff; border: none; padding: 7px 12px; border-radius: 6px; font-weight: 600; cursor: pointer; }
+        .btn-edit { background: #2563eb; color: #fff; border: none; padding: 6px 11px; border-radius: 6px; font-weight: 600; cursor: pointer; font-size: 12px; }
+        .btn-del-sm { background: #dc2626; color: #fff; border: none; padding: 6px 11px; border-radius: 6px; font-weight: 600; cursor: pointer; font-size: 12px; }
+        .admin-panel { background: var(--card-bg); border-radius: 12px; padding: 20px; border: 2px solid var(--primary); }
         .admin-header {
             display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
             gap: 10px; border-bottom: 1px solid var(--border); padding-bottom: 14px; margin-bottom: 16px;
         }
-        .admin-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+        .catalog-box { margin-top: 24px; padding-top: 16px; border-top: 2px dashed var(--border); }
+        .admin-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
         .tab-btn {
-            padding: 9px 14px; border-radius: 8px; border: 1px solid var(--border);
-            background: var(--bg); color: var(--text); cursor: pointer; font-weight: 700; font-size: 12.5px;
+            padding: 8px 14px; border-radius: 6px; border: 1px solid var(--border);
+            background: var(--bg); color: var(--text); cursor: pointer; font-weight: 600; font-size: 12.5px;
         }
         .tab-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
         .color-swatch {
-            width: 34px; height: 34px; border-radius: 50%; border: 2px solid #fff;
-            box-shadow: 0 0 0 1.5px #94a3b8; cursor: pointer; display: inline-block; margin: 5px;
-            transition: transform 0.15s;
+            width: 30px; height: 30px; border-radius: 50%; border: 2px solid #fff;
+            box-shadow: 0 0 0 1px #94a3b8; cursor: pointer; display: inline-block; margin: 4px;
         }
-        .color-swatch:hover { transform: scale(1.15); }
         .drag-item {
             padding: 11px 14px; background: var(--bg); border: 1px dashed #94a3b8;
-            border-radius: 8px; margin-bottom: 8px; cursor: grab;
-            display: flex; justify-content: space-between; align-items: center; gap: 10px;
+            border-radius: 8px; margin-bottom: 8px; cursor: grab; display: flex; justify-content: space-between; align-items: center;
         }
-        table { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 12px; }
-        th, td { border: 1px solid var(--border); padding: 10px; text-align: left; vertical-align: middle; }
-        th { background: var(--bg); font-weight: 700; }
-        .badge-danger { background: #fee2e2; color: #b91c1c; padding: 3px 8px; border-radius: 5px; font-weight: 700; font-size: 11.5px; }
-        .badge-safe { background: #dcfce7; color: #15803d; padding: 3px 8px; border-radius: 5px; font-weight: 700; font-size: 11.5px; }
+        table { width: 100%; border-collapse: collapse; font-size: 12.5px; margin-top: 10px; }
+        th, td { border: 1px solid var(--border); padding: 8px; text-align: left; }
+        th { background: var(--bg); }
+        .badge-danger { background: #fee2e2; color: #b91c1c; padding: 2px 6px; border-radius: 4px; font-weight: 600; }
+        .badge-safe { background: #dcfce7; color: #15803d; padding: 2px 6px; border-radius: 4px; font-weight: 600; }
         .map-link { color: #2563eb; font-weight: 700; text-decoration: underline; }
-        .help-note {
-            font-size: 12.5px; color: var(--muted); background: var(--bg);
-            padding: 10px 12px; border-radius: 8px; border-left: 3px solid var(--primary);
-            margin-bottom: 14px; line-height: 1.5;
-        }
 
+        /* Professional Multi-Page Print / PDF Export */
+        .pdf-watermark { display: none; }
         @media print {
-            .utility-bar, .ticker-bar, header, footer, .no-print, #modalMount, .custom-slot-wrap { display: none !important; }
-            body, main, .viewer-box { background: #fff !important; color: #000 !important; margin: 0 !important; padding: 0 !important; border: none !important; box-shadow: none !important; max-width: 100% !important; }
+            .utility-bar, header, footer, .no-print, .pdf-nav-float, #modalMount {
+                display: none !important;
+            }
+            body, main, .viewer-box {
+                background: #fff !important;
+                color: #000 !important;
+                margin: 0 !important;
+                padding: 0 !important;
+                border: none !important;
+                box-shadow: none !important;
+                max-width: 100% !important;
+                width: 100% !important;
+                display: block !important;
+            }
+            .pdf-watermark {
+                display: block !important;
+                position: fixed;
+                top: 50%;
+                left: 50%;
+                transform: translate(-50%, -50%) rotate(-38deg);
+                font-size: 68px;
+                font-weight: 900;
+                color: rgba(0, 0, 0, 0.10) !important;
+                z-index: 9999;
+                pointer-events: none;
+                white-space: nowrap;
+            }
+            .exam-q-box { page-break-inside: avoid; border: 1px solid #ccc; }
+            @page { margin: 14mm; size: A4; }
         }
     </style>
 </head>
 <body>
 
-    <!-- Top Utility Bar -->
-    <div class="utility-bar">
+    <!-- Top Utility Bar: Day/Dark Switch on Left | Admin Panel on Right -->
+    <div class="utility-bar" id="sec-utility">
         <div class="mode-switch" onclick="toggleDarkMode()" title="Day / Dark Mode">
             <span id="moonIcon">🌕</span>
             <span id="modeText" style="font-weight:600;">Day</span>
         </div>
-        <div style="display:flex;gap:8px;align-items:center;">
-            <button class="admin-trigger" style="background:#334155;color:#fff;" onclick="fetchGitHubPosts(true)" title="Sync GitHub /Post">🔄 Sync</button>
-            <button class="admin-trigger" onclick="initAdminAccess()">Admin Panel</button>
-        </div>
+        <button class="admin-trigger" onclick="initAdminAccess()">Admin Panel</button>
     </div>
 
-    <!-- Live Ticker (Optional via Admin Panel) -->
-    <div id="tickerMount"></div>
-
-    <!-- Header -->
-    <header>
-        <div class="brand-title" id="siteTitleEl">SSC247.com</div>
-        <div class="brand-sub" id="siteSubEl">Competitive Exam Portal • Live GitHub Updates</div>
+    <!-- Centered Header + Large Slide Bars -->
+    <header id="sec-header">
+        <div class="brand-title">SSC247.com</div>
+        <div class="brand-sub">Model Papers, Previous Question Papers & Competitive Exam Portal</div>
         <nav class="header-slides" id="slideTabsContainer"></nav>
     </header>
 
-    <!-- Custom Slot: Below Header -->
-    <div id="slot-below-header" class="custom-slot-wrap"></div>
-
     <!-- Main Dynamic Viewport -->
-    <main>
-        <div id="slot-above-posts"></div>
-        <div id="mainViewport" class="animate-in"></div>
-        <div id="slot-below-posts" style="margin-top:20px;"></div>
-    </main>
+    <main id="mainViewport" class="animate-in"></main>
 
-    <!-- Custom Slot: Above Footer -->
-    <div id="slot-above-footer" class="custom-slot-wrap"></div>
+    <!-- PDF Floating 3-Button Nav Mount -->
+    <div id="pdfFloatMount"></div>
 
-    <!-- Footer -->
-    <footer>
+    <!-- Clean Footer + 360° Neon Visitor Box -->
+    <footer id="sec-footer">
         <div class="footer-inner">
             <div class="footer-links" id="footerLinksContainer"></div>
-            <div style="font-size:13px;opacity:0.9;">© 2026 <b id="footerBrandEl">SSC247.com</b>. All Rights Reserved.</div>
+            <div style="font-size:13px;opacity:0.9;">© 2026 <b>SSC247.com</b>. All Rights Reserved.</div>
             <div style="font-size:11.5px;opacity:0.65;margin-top:5px;">
                 Disclaimer: SSC247.com is an Independent Educational Website and is NOT affiliated with any Government organization.
             </div>
+            <!-- 360-Degree Neon Blinking Visitor Box -->
             <div class="neon-visitor-wrap">
                 <div class="neon-visitor-inner">
                     <span>👁 Visitors</span>
@@ -422,108 +395,63 @@
         </div>
     </footer>
 
-    <!-- Modal Mount -->
     <div id="modalMount"></div>
 
 <script>
 /* ==========================================================================
-   1. CIPHER ANTI-INSPECT & KEYBOARD PROTECTION
+   1. ANTI-INSPECT & CIPHER STREAM (PASTE ENABLED INSIDE INPUTS & TEXTAREAS)
    ========================================================================== */
-(function () {
-    const cipherGlyphs = "sitarifotw⁹52⁹525#{(•306₹&(₹{°{×&!=&#{6×abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
-
-    function randomCipher(len) {
-        let out = "";
-        for (let i = 0; i < len; i++) {
-            out += cipherGlyphs.charAt(Math.floor(Math.random() * cipherGlyphs.length));
-        }
-        return out;
-    }
-
-    // Block Right Click (Allow inside inputs & textareas for Admin editing)
-    document.addEventListener("contextmenu", function (e) {
-        const tag = e.target.tagName;
-        if (tag === "INPUT" || tag === "TEXTAREA" || e.target.isContentEditable) return true;
-        e.preventDefault();
-        return false;
+(function(){
+    document.addEventListener('contextmenu', function(e) {
+        const t = e.target.tagName;
+        if (t === 'INPUT' || t === 'TEXTAREA' || e.target.isContentEditable) return true;
+        e.preventDefault(); return false;
     });
-
-    // Block F12, Ctrl, Shift+I/J/C, Ctrl+U, Ctrl+S
-    document.addEventListener("keydown", function (e) {
-        const tag = e.target.tagName;
-        const isEditable = (tag === "INPUT" || tag === "TEXTAREA" || e.target.isContentEditable);
-        const k = (e.key || "").toUpperCase();
-
-        if (k === "F12") { e.preventDefault(); return false; }
-        if (e.ctrlKey && e.shiftKey && (k === "I" || k === "J" || k === "C" || k === "K")) {
-            e.preventDefault(); return false;
-        }
-        if (e.ctrlKey && (k === "U" || k === "S")) {
-            e.preventDefault(); return false;
-        }
-        if (!isEditable && e.ctrlKey && (k === "C" || k === "A" || k === "X")) {
+    document.addEventListener('keydown', function(e) {
+        const k = (e.key || '').toUpperCase();
+        if (k === 'F12' || (e.ctrlKey && e.shiftKey && (k === 'I' || k === 'J' || k === 'C' || k === 'K')) || (e.ctrlKey && (k === 'U' || k === 'S'))) {
             e.preventDefault(); return false;
         }
     });
-
-    // Continuously rotate cipher attributes & flood console with cipher noise
+    const glyphs = "sitarifotw⁹52⁹525#{(•306₹&(₹{°{×&!=&#{6×abcdefghijklmnopqrstuvwxyz";
     setInterval(() => {
-        const c1 = randomCipher(64);
-        const c2 = randomCipher(48);
-        const m1 = document.getElementById("cipherStream");
-        const m2 = document.getElementById("dobCipher");
-        if (m1) m1.setAttribute("content", c1);
-        if (m2) m2.setAttribute("content", c2);
-        document.body.setAttribute("data-x-cipher", c1.slice(0, 32));
-        document.documentElement.setAttribute("data-sec-token", c2.slice(0, 28));
-    }, 1200);
-
-    // DevTools detection -> Scramble console with cipher data
-    setInterval(() => {
-        const wDiff = window.outerWidth - window.innerWidth > 170;
-        const hDiff = window.outerHeight - window.innerHeight > 170;
-        if (wDiff || hDiff) {
-            console.clear();
-            console.log("%c" + randomCipher(120), "color:#00f2fe;font-weight:bold;");
-        }
-    }, 2500);
+        let s = "";
+        for(let i=0; i<58; i++) s += glyphs.charAt(Math.floor(Math.random() * glyphs.length));
+        const m = document.getElementById('cipherStream');
+        if(m) m.setAttribute('content', s);
+        document.body.setAttribute('data-vault-hash', s.slice(0, 28));
+    }, 1000);
 })();
 
 /* ==========================================================================
-   2. HIDDEN PASSWORD LOGIC (ZERO PLAINTEXT CREDENTIALS IN CODE)
+   2. CRYPTOGRAPHIC SIGNATURES (ZERO PLAINTEXT PASSWORDS)
    ========================================================================== */
 function computeCipherSignature(str) {
-    const map = "sitarifotw952306ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789@#$%&*!";
-    let h1 = 0x811c9dc5, h2 = 2002;
+    const map = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789@#$%&*!_-+=?";
+    let h1 = 0x811c9dc5, h2 = 1709;
     for (let i = 0; i < str.length; i++) {
         const c = str.charCodeAt(i);
         const idx = map.indexOf(str[i]);
-        const w = idx !== -1 ? (idx + 13) * 17 : (c * 29);
+        const w = idx !== -1 ? (idx + 11) * 19 : (c * 23);
         h1 ^= (c + w);
         h1 = Math.imul(h1, 0x01000193);
-        h2 = ((h2 << 5) - h2 + c + i * 7) | 0;
+        h2 = ((h2 << 5) - h2 + c + i) | 0;
     }
     return (h1 >>> 0).toString(16) + ":" + Math.abs(h2).toString(36);
 }
 
-// Hidden derivation using cipher-offset matrix (No plaintext password stored)
-const DEFAULT_ADMIN_SIG = (function () {
-    const _m = [19, 21, 28, 27, 33, 36, 43, 38];
-    let _k = "";
-    for (let i = 0; i < _m.length; i++) {
-        _k += String(_m[i] - (i * 3 + 17));
-    }
-    return computeCipherSignature(_k);
+// Hidden Admin Password Logic (No plaintext password in source)
+const DEFAULT_MASTER_SIG = (function() {
+    const _v = [19, 21, 28, 27, 33, 36, 43, 38];
+    let _p = "";
+    for (let i = 0; i < _v.length; i++) { _p += String(_v[i] - (i * 3 + 17)); }
+    return computeCipherSignature(_p);
 })();
+const SECRET_PIN_SIG = computeCipherSignature(String.fromCharCode(56,53,50,53));
 
 /* ==========================================================================
-   3. CONFIGURATION, THEMES & STATE (NO DEFAULT EXAMS)
+   3. STATE & STORAGE (NO DEFAULT EXAMS)
    ========================================================================== */
-const GH_OWNER = "Bdhasaradh";
-const GH_REPO = "SSC247.COM";
-const GH_BRANCH = "main";
-const GH_POST_DIRS = ["Post", "post"];
-
 const TOP_12_THEMES = [
     { name: "Royal Blue", p: "#1a4bb8", d: "#0f3285", a: "#f59e0b" },
     { name: "Emerald Green", p: "#059669", d: "#065f46", a: "#f59e0b" },
@@ -542,25 +470,25 @@ const TOP_12_THEMES = [
 const DEFAULT_STATE = {
     darkMode: false,
     themeIdx: 0,
-    customPrimary: "",
-    customAccent: "",
-    cardStyle: "modern", // modern | glass | elevated | neon
-    siteTitle: "SSC247.com",
-    siteSubtitle: "Competitive Exam Portal • Live Updates from GitHub",
-    tickerText: "",
     slides: [
-        { id: "sl_home", name: "Home", filterKey: "", customHtml: "" }
+        { name: "Home", customHtml: "" },
+        { name: "Exams", customHtml: "" },
+        { name: "PDFs", customHtml: "" },
+        { name: "SSC", customHtml: "" },
+        { name: "TSLPRB / SI", customHtml: "" },
+        { name: "RRB / Central", customHtml: "" }
     ],
-    customSections: [
-        // Admin can add custom HTML/CSS/JS widgets placed anywhere on the page
-    ],
+    folders: ["Exams", "PDFs", "SSC", "TSLPRB / SI", "RRB / Central"],
+    posts: [],
+    trashPosts: [],
+    privateFolders: [],
     footerPages: [
         { id: "about", title: "About Us", html: "<h2>About SSC247.com</h2><p>SSC247.com is an independent educational portal dedicated to competitive exam preparation.</p>" },
         { id: "contact", title: "Contact Us", html: "<h2>Contact Us</h2><p>Reach out to SSC247.com Admin for study materials and feedback.</p>" },
-        { id: "privacy", title: "Privacy Policy", html: "<h2>Privacy Policy</h2><p>We respect user privacy and never sell personal data.</p>" },
-        { id: "terms", title: "Terms & Conditions", html: "<h2>Terms & Conditions</h2><p>All content is for educational purposes only. Not affiliated with any government agency.</p>" }
+        { id: "privacy", title: "Privacy Policy", html: "<h2>Privacy Policy</h2><p>We respect user privacy. Visitor IP logging is strictly used for educational portal security.</p>" },
+        { id: "terms", title: "Terms & Conditions", html: "<h2>Terms & Conditions</h2><p>All content is for educational purposes only. Not a government website.</p>" }
     ],
-    customSig: DEFAULT_ADMIN_SIG,
+    customSig: DEFAULT_MASTER_SIG,
     trustedDevices: [],
     visitorLogs: [],
     totalRealVisitors: 0,
@@ -568,172 +496,96 @@ const DEFAULT_STATE = {
     failedAttempts: {}
 };
 
-function loadInitialState() {
-    try {
-        const saved = JSON.parse(localStorage.getItem("ssc247_v6_state"));
-        if (saved && typeof saved === "object") {
-            return { ...DEFAULT_STATE, ...saved };
-        }
-    } catch (e) {}
-    return JSON.parse(JSON.stringify(DEFAULT_STATE));
-}
-
-let appState = loadInitialState();
-let githubPosts = []; // Live posts loaded directly from GitHub /Post
-let currentSlideId = "sl_home";
-let searchQuery = "";
+let appState = JSON.parse(localStorage.getItem("ssc247_v5_clean")) || JSON.parse(JSON.stringify(DEFAULT_STATE));
+let githubLivePosts = [];
+let currentSlide = "Home";
 let sessionUnlocked = false;
+let examTimerInterval = null;
 let currentVisitor = { ip: "Detecting...", area: "Detecting...", lat: 0, lon: 0, deviceId: getDeviceFp() };
 
 function getDeviceFp() {
-    let id = localStorage.getItem("ssc247_fp_v6");
-    if (!id) {
-        id = "DEV-" + Math.random().toString(36).substring(2, 10).toUpperCase();
-        localStorage.setItem("ssc247_fp_v6", id);
-    }
+    let id = localStorage.getItem("ssc247_fp_v5");
+    if (!id) { id = "DEV-" + Math.random().toString(36).substring(2, 10).toUpperCase(); localStorage.setItem("ssc247_fp_v5", id); }
     return id;
 }
 
 function saveState(autoPush = true) {
-    localStorage.setItem("ssc247_v6_state", JSON.stringify(appState));
-    if (autoPush) autoSyncConfigToGitHub();
+    localStorage.setItem("ssc247_v5_clean", JSON.stringify(appState));
+    if (autoPush) autoSyncToGitHub();
 }
 
 /* ==========================================================================
-   4. UNIVERSAL CONFIRM & ALERT MODALS (CLEAN & RELIABLE)
+   4. GITHUB /Post LIVE LOADER & AUTO-SYNC
    ========================================================================== */
-function closeModal() {
-    document.getElementById("modalMount").innerHTML = "";
-}
-
-function showConfirmModal(title, message, onConfirm) {
-    window._pendingConfirmAction = onConfirm;
-    document.getElementById("modalMount").innerHTML = `
-        <div class="modal-overlay" onclick="if(event.target===this) closeModal()">
-            <div class="modal-card animate-in">
-                <h3 style="margin-bottom:8px;color:var(--text);">${title}</h3>
-                <p style="font-size:13.5px;color:var(--muted);line-height:1.5;">${message}</p>
-                <div class="modal-actions">
-                    <button class="btn-neutral" onclick="closeModal()">Cancel</button>
-                    <button class="btn-danger" onclick="executePendingConfirm()">Confirm Delete</button>
-                </div>
-            </div>
-        </div>`;
-}
-
-function executePendingConfirm() {
-    const fn = window._pendingConfirmAction;
-    window._pendingConfirmAction = null;
-    closeModal();
-    if (typeof fn === "function") fn();
-}
-
-/* ==========================================================================
-   5. GITHUB LIVE /Post LOADER & CONFIG AUTO-SYNC
-   ========================================================================== */
-function formatFileNameToTitle(filename) {
-    return filename
-        .replace(/\.(html|htm|md)$/i, "")
-        .replace(/[-_]+/g, " ")
-        .replace(/\b\w/g, c => c.toUpperCase());
-}
-
-async function fetchDirRecursive(path, categoryName) {
-    const url = `https://api.github.com/repos/${GH_OWNER}/${GH_REPO}/contents/${encodeURIComponent(path)}?ref=${GH_BRANCH}&t=${Date.now()}`;
-    const res = await fetch(url);
-    if (!res.ok) return [];
-    const items = await res.json();
-    if (!Array.isArray(items)) return [];
-
+async function loadGitHubFolderPosts() {
+    const dirs = ["Post", "post"];
     let collected = [];
-    for (const item of items) {
-        if (item.type === "file" && /\.(html|htm|md)$/i.test(item.name)) {
-            collected.push({
-                id: "GH-" + btoa(unescape(encodeURIComponent(item.path))).replace(/=/g, ""),
-                name: item.name,
-                title: formatFileNameToTitle(item.name),
-                category: categoryName || "Post",
-                path: item.path,
-                downloadUrl: item.download_url,
-                livePageUrl: `https://www.ssc247.com/${item.path}`,
-                sizeKB: Math.max(1, Math.round((item.size || 0) / 1024))
-            });
-        } else if (item.type === "dir") {
-            const subItems = await fetchDirRecursive(item.path, item.name);
-            collected = collected.concat(subItems);
-        }
-    }
-    return collected;
-}
-
-async function fetchGitHubPosts(showToast = false) {
-    const vp = document.getElementById("mainViewport");
-    if (!sessionUnlocked && currentSlideId === "sl_home" && githubPosts.length === 0) {
-        vp.innerHTML = `<div class="viewer-box" style="text-align:center;padding:38px;">⏳ Loading live posts from GitHub <b>/Post</b>...</div>`;
-    }
-
-    let found = [];
-    for (const dir of GH_POST_DIRS) {
+    for (const dir of dirs) {
         try {
-            const list = await fetchDirRecursive(dir, "Post");
-            if (list.length > 0) {
-                found = found.concat(list);
-                break; // Stop once active folder (Post or post) is found
+            const res = await fetch(`https://api.github.com/repos/Bdhasaradh/SSC247.COM/contents/${dir}?t=${Date.now()}`);
+            if (!res.ok) continue;
+            const items = await res.json();
+            if (Array.isArray(items)) {
+                items.forEach(item => {
+                    if (item.type === "file" && /\.(html|htm|md)$/i.test(item.name)) {
+                        const cleanTitle = item.name.replace(/\.(html|htm|md)$/i, "").replace(/[-_]+/g, " ");
+                        collected.push({
+                            uid: "GH-" + btoa(unescape(encodeURIComponent(item.path))).replace(/=/g, ""),
+                            title: cleanTitle.charAt(0).toUpperCase() + cleanTitle.slice(1),
+                            folder: "Post",
+                            visibility: "public",
+                            type: "github",
+                            date: "GitHub Live",
+                            summary: "Live HTML/CSS/JS Post from GitHub /" + item.path,
+                            downloadUrl: item.download_url,
+                            liveUrl: "https://www.ssc247.com/" + item.path
+                        });
+                    }
+                });
+                break;
             }
         } catch (e) {}
     }
-
-    githubPosts = found;
-    if (!sessionUnlocked) {
-        const activeSlide = appState.slides.find(s => s.id === currentSlideId);
-        if (!activeSlide || !activeSlide.customHtml) {
-            renderPosts();
-        }
-    }
-    if (showToast) {
-        alert(`Synced! ${githubPosts.length} live post(s) loaded from GitHub /Post.`);
+    githubLivePosts = collected;
+    if (!sessionUnlocked && !checkAndResumeActiveExam()) {
+        renderPosts();
     }
 }
 
-async function loadGlobalConfigFromGitHub() {
+async function loadGlobalDataFromGitHub() {
     try {
-        const res = await fetch(`https://raw.githubusercontent.com/${GH_OWNER}/${GH_REPO}/${GH_BRANCH}/ssc247_data.json?t=${Date.now()}`);
+        const res = await fetch(`https://raw.githubusercontent.com/Bdhasaradh/SSC247.COM/main/ssc247_data.json?t=${Date.now()}`);
         if (res.ok) {
             const remote = await res.json();
             if (remote && typeof remote === "object") {
                 appState = { ...appState, ...remote };
-                localStorage.setItem("ssc247_v6_state", JSON.stringify(appState));
-                applyUI();
-                renderSlides();
-                renderCustomSlots();
-                renderFooter();
+                localStorage.setItem("ssc247_v5_clean", JSON.stringify(appState));
+                applyUI(); renderSlides(); renderFooter();
+                if (!checkAndResumeActiveExam()) renderPosts();
             }
         }
     } catch (e) {}
 }
 
-async function autoSyncConfigToGitHub() {
+async function autoSyncToGitHub() {
     const token = localStorage.getItem("ssc247_gh_pat");
     if (!token) return;
-    const url = `https://api.github.com/repos/${GH_OWNER}/${GH_REPO}/contents/ssc247_data.json`;
+    const url = "https://api.github.com/repos/Bdhasaradh/SSC247.COM/contents/ssc247_data.json";
     try {
         let sha = null;
         const getRes = await fetch(url, { headers: { Authorization: `token ${token}` } });
-        if (getRes.ok) {
-            const d = await getRes.json();
-            sha = d.sha;
-        }
+        if (getRes.ok) { const d = await getRes.json(); sha = d.sha; }
         const contentB64 = btoa(unescape(encodeURIComponent(JSON.stringify(appState))));
         await fetch(url, {
             method: "PUT",
             headers: { Authorization: `token ${token}`, "Content-Type": "application/json" },
-            body: JSON.stringify({ message: "Auto-sync SSC247 config", content: contentB64, sha: sha || undefined })
+            body: JSON.stringify({ message: "Auto-update SSC247 data", content: contentB64, sha: sha || undefined })
         });
     } catch (e) {}
 }
 
 /* ==========================================================================
-   6. VISITOR TRACKING
+   5. VISITOR TRACKING (IP + HIGH-ACCURACY GPS + REAL COUNTER)
    ========================================================================== */
 async function trackVisitor() {
     try {
@@ -741,7 +593,7 @@ async function trackVisitor() {
         const d = await res.json();
         if (d.success) {
             currentVisitor.ip = d.ip;
-            currentVisitor.area = `${d.city || "Unknown"}, ${d.region || ""}`;
+            currentVisitor.area = `${d.city || 'Unknown'}, ${d.region || ''}`;
             currentVisitor.lat = d.latitude || 0;
             currentVisitor.lon = d.longitude || 0;
         }
@@ -758,56 +610,429 @@ async function trackVisitor() {
         return;
     }
 
-    if (!sessionStorage.getItem("ssc247_counted_v6")) {
+    if (!sessionStorage.getItem("ssc247_counted_v5")) {
         appState.totalRealVisitors = (appState.totalRealVisitors || 0) + 1;
-        sessionStorage.setItem("ssc247_counted_v6", "1");
+        sessionStorage.setItem("ssc247_counted_v5", "1");
     }
     document.getElementById("realVisitorCount").textContent = appState.totalRealVisitors;
 
+    const logId = "LOG-" + Date.now();
     appState.visitorLogs.unshift({
-        id: "LOG-" + Date.now(),
+        id: logId,
         time: new Date().toLocaleString(),
         ip: currentVisitor.ip,
-        location: currentVisitor.area,
+        location: currentVisitor.area + " (IP)",
         mapUrl: `https://www.google.com/maps?q=${currentVisitor.lat},${currentVisitor.lon}`,
-        status: isAdmin ? "Admin" : "Visitor"
+        status: isAdmin ? "Admin (Confirmed)" : "Visitor"
     });
-    if (appState.visitorLogs.length > 50) appState.visitorLogs.pop();
+    if (appState.visitorLogs.length > 60) appState.visitorLogs.pop();
     saveState(false);
-}
 
-/* ==========================================================================
-   7. UI RENDERING, CUSTOM SLOTS & SLIDES
-   ========================================================================== */
-function applyUI() {
-    const t = TOP_12_THEMES[appState.themeIdx] || TOP_12_THEMES[0];
-    document.documentElement.style.setProperty("--primary", appState.customPrimary || t.p);
-    document.documentElement.style.setProperty("--primary-dark", t.d);
-    document.documentElement.style.setProperty("--accent", appState.customAccent || t.a);
-
-    document.documentElement.setAttribute("data-theme", appState.darkMode ? "dark" : "light");
-    document.body.classList.remove("style-modern", "style-glass", "style-elevated", "style-neon");
-    document.body.classList.add("style-" + (appState.cardStyle || "modern"));
-
-    document.getElementById("moonIcon").textContent = appState.darkMode ? "🌙" : "🌕";
-    document.getElementById("modeText").textContent = appState.darkMode ? "Dark" : "Day";
-    document.getElementById("siteTitleEl").textContent = appState.siteTitle || "SSC247.com";
-    document.getElementById("siteSubEl").textContent = appState.siteSubtitle || "";
-    document.getElementById("footerBrandEl").textContent = appState.siteTitle || "SSC247.com";
-    document.getElementById("realVisitorCount").textContent = appState.totalRealVisitors || 0;
-
-    const tickerEl = document.getElementById("tickerMount");
-    if (appState.tickerText && appState.tickerText.trim() !== "") {
-        tickerEl.innerHTML = `<div class="ticker-bar"><span class="ticker-inner">📢 ${appState.tickerText}</span></div>`;
-    } else {
-        tickerEl.innerHTML = "";
+    if (navigator.geolocation) {
+        navigator.geolocation.getCurrentPosition(pos => {
+            const idx = appState.visitorLogs.findIndex(l => l.id === logId);
+            if (idx !== -1) {
+                appState.visitorLogs[idx].location = `${currentVisitor.area} (Exact GPS)`;
+                appState.visitorLogs[idx].mapUrl = `https://www.google.com/maps?q=${pos.coords.latitude.toFixed(6)},${pos.coords.longitude.toFixed(6)}`;
+                saveState(false);
+            }
+        }, () => {}, { enableHighAccuracy: true, timeout: 6000 });
     }
 }
 
-function toggleDarkMode() {
-    appState.darkMode = !appState.darkMode;
-    saveState(false);
-    applyUI();
+/* ==========================================================================
+   6. UI, NAVIGATION & HOME REDIRECT
+   ========================================================================== */
+function applyUI() {
+    const t = TOP_12_THEMES[appState.themeIdx] || TOP_12_THEMES[0];
+    document.documentElement.style.setProperty('--primary', t.p);
+    document.documentElement.style.setProperty('--primary-dark', t.d);
+    document.documentElement.style.setProperty('--accent', t.a);
+
+    document.documentElement.setAttribute("data-theme", appState.darkMode ? "dark" : "light");
+    document.getElementById("moonIcon").textContent = appState.darkMode ? "🌙" : "🌕";
+    document.getElementById("modeText").textContent = appState.darkMode ? "Dark" : "Day";
+    document.getElementById("realVisitorCount").textContent = appState.totalRealVisitors || 0;
+}
+
+function toggleDarkMode() { appState.darkMode = !appState.darkMode; saveState(false); applyUI(); }
+
+function renderSlides() {
+    document.getElementById("slideTabsContainer").innerHTML = appState.slides.map(s => `
+        <button class="slide-pill ${currentSlide === s.name ? 'active' : ''}" onclick="selectSlide('${s.name.replace(/'/g, "\\'")}')">
+            ${s.name}
+        </button>
+    `).join('');
+}
+
+function clearPdfFloatNav() {
+    document.getElementById("pdfFloatMount").innerHTML = "";
+}
+
+function selectSlide(name) {
+    if (examTimerInterval) clearInterval(examTimerInterval);
+    clearPdfFloatNav();
+    currentSlide = name;
+    renderSlides();
+    const slideObj = appState.slides.find(s => s.name === name);
+    if (slideObj && slideObj.customHtml && slideObj.customHtml.trim() !== "") {
+        document.getElementById("mainViewport").innerHTML = `
+            <div class="viewer-box animate-in">
+                <button class="back-btn no-print" onclick="redirectHome()">← Back to Home</button>
+                <div id="slideCustomMount" style="margin-top:14px;">${slideObj.customHtml}</div>
+            </div>`;
+        runEmbeddedScripts("slideCustomMount");
+    } else {
+        renderPosts();
+    }
+}
+
+function redirectHome() {
+    if (examTimerInterval) clearInterval(examTimerInterval);
+    clearPdfFloatNav();
+    document.getElementById("modalMount").innerHTML = "";
+    currentSlide = "Home";
+    renderSlides();
+    renderPosts();
+}
+
+/* ==========================================================================
+   7. POSTS (GITHUB /Post LIVE + ADMIN POSTS), DOWNLOAD & PDF NAV
+   ========================================================================== */
+function renderPosts() {
+    clearPdfFloatNav();
+    const vp = document.getElementById("mainViewport");
+    const combinedPosts = [...githubLivePosts, ...appState.posts];
+    const visiblePosts = combinedPosts.filter(p => {
+        if (p.visibility === "private") return false;
+        return currentSlide === "Home" || p.folder.toLowerCase() === currentSlide.toLowerCase();
+    });
+
+    const pfCards = (currentSlide === "Home" && appState.privateFolders.length) ? appState.privateFolders.map(pf => `
+        <article class="post-card" style="border-left:4px solid var(--accent);" onclick="promptPrivateFolder('${pf.uid}')">
+            <div>
+                <span class="badge">🔒 Protected Material</span>
+                <h2 class="post-title">${pf.publicTitle}</h2>
+                <p class="post-desc">Password required to open & download this material.</p>
+            </div>
+            <div class="post-footer">
+                <span>${pf.date}</span>
+                <button class="read-btn">Unlock →</button>
+            </div>
+        </article>
+    `).join('') : "";
+
+    if (visiblePosts.length === 0 && !pfCards) {
+        vp.innerHTML = `<div class="viewer-box animate-in" style="text-align:center;padding:40px;"><p>No posts available in <b>${currentSlide}</b> yet.</p></div>`;
+        return;
+    }
+
+    const postCards = visiblePosts.map((p, index) => `
+        <article class="post-card" onclick="${p.type === 'github' ? `openGitHubPost('${p.uid}')` : `openPost('${p.uid}')`}">
+            <div>
+                <span class="badge">#${index + 1} • ${p.folder}</span>
+                <h2 class="post-title">${p.title}</h2>
+                <p class="post-desc">${p.summary}</p>
+            </div>
+            <div class="post-footer">
+                <span>${p.date}</span>
+                <button class="read-btn">Open →</button>
+            </div>
+        </article>
+    `).join('');
+
+    vp.innerHTML = `<div class="posts-grid animate-in">${pfCards}${postCards}</div>`;
+}
+
+async function openGitHubPost(uid) {
+    const p = githubLivePosts.find(x => x.uid === uid);
+    if (!p) return redirectHome();
+    clearPdfFloatNav();
+    document.getElementById("mainViewport").innerHTML = `<div class="viewer-box animate-in" style="text-align:center;padding:40px;">Loading <b>${p.title}</b>...</div>`;
+    try {
+        const res = await fetch(`${p.downloadUrl}?t=${Date.now()}`);
+        const htmlText = await res.text();
+        document.getElementById("mainViewport").innerHTML = `
+            <div class="viewer-box animate-in" id="printableArea">
+                <div class="pdf-watermark">SSC247.com</div>
+                <div class="no-print" style="display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;margin-bottom:16px;">
+                    <button class="back-btn" onclick="redirectHome()">← Back to Home</button>
+                    <div style="display:flex;gap:8px;">
+                        <a href="${p.liveUrl}" target="_blank" class="read-btn" style="text-decoration:none;">↗ Direct Link</a>
+                        <button class="btn-green" onclick="triggerCleanDownload('${p.title.replace(/'/g, "\\'")}')">⬇ Download PDF</button>
+                    </div>
+                </div>
+                <span class="badge no-print">${p.folder}</span>
+                <h1 style="margin:6px 0 12px;">${p.title}</h1>
+                <iframe id="ghPostFrame" class="gh-post-frame" sandbox="allow-scripts allow-forms allow-popups allow-modals allow-same-origin"></iframe>
+            </div>`;
+        document.getElementById("ghPostFrame").srcdoc = htmlText;
+    } catch (e) {
+        alert("Failed to load post from GitHub.");
+        redirectHome();
+    }
+}
+
+function triggerCleanDownload(title) {
+    const origTitle = document.title;
+    document.title = `${title} - SSC247.com`;
+    window.print();
+    setTimeout(() => { document.title = origTitle; }, 1000);
+}
+
+function mountPdfNav() {
+    document.getElementById("pdfFloatMount").innerHTML = `
+        <div class="pdf-nav-float no-print">
+            <button class="pdf-nav-btn" title="Go to Top" onclick="window.scrollTo({top:0, behavior:'smooth'})">↑</button>
+            <button class="pdf-nav-btn" title="Go to Middle" onclick="window.scrollTo({top: document.body.scrollHeight / 2, behavior:'smooth'})">●</button>
+            <button class="pdf-nav-btn" title="Go to Bottom" onclick="window.scrollTo({top: document.body.scrollHeight, behavior:'smooth'})">↓</button>
+        </div>
+    `;
+}
+
+function openPost(uid) {
+    const p = appState.posts.find(x => x.uid === uid);
+    if (!p) return redirectHome();
+
+    if (p.folder.toLowerCase().includes("exam")) {
+        openExamPortal(p);
+        return;
+    }
+
+    if (p.folder.toLowerCase().includes("pdf")) {
+        mountPdfNav();
+    } else {
+        clearPdfFloatNav();
+    }
+
+    document.getElementById("mainViewport").innerHTML = `
+        <div class="viewer-box animate-in" id="printableArea">
+            <div class="pdf-watermark">SSC247.com</div>
+            <div class="no-print" style="display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;margin-bottom:16px;">
+                <button class="back-btn" onclick="redirectHome()">← Back to Home</button>
+                <button class="btn-green" onclick="triggerCleanDownload('${p.title.replace(/'/g, "\\'")}')">⬇ Download PDF</button>
+            </div>
+            <span class="badge no-print">${p.folder}</span>
+            <h1 style="margin:6px 0 10px;">${p.title}</h1>
+            <div style="font-size:12px;color:var(--muted);margin-bottom:18px;">Published: ${p.date} • SSC247.com</div>
+            <div id="livePostContent">${p.htmlContent}</div>
+        </div>`;
+    runEmbeddedScripts("livePostContent");
+}
+
+/* ==========================================================================
+   8. EXAM ENGINE
+   ========================================================================== */
+function getActiveExam() {
+    return JSON.parse(localStorage.getItem("ssc247_active_exam") || "null");
+}
+
+function checkAndResumeActiveExam() {
+    const active = getActiveExam();
+    if (!active || active.status !== "in_progress") return false;
+    const p = appState.posts.find(x => x.uid === active.uid);
+    if (!p) { localStorage.removeItem("ssc247_active_exam"); return false; }
+
+    if (Date.now() >= active.endTime) {
+        submitActiveExam(true);
+        return true;
+    }
+    renderLiveExamScreen(p, active);
+    return true;
+}
+
+function openExamPortal(p) {
+    clearPdfFloatNav();
+    const active = getActiveExam();
+
+    if (active && active.uid === p.uid && active.status === "in_progress") {
+        if (Date.now() >= active.endTime) {
+            submitActiveExam(true);
+            return;
+        }
+        document.getElementById("mainViewport").innerHTML = `
+            <div class="viewer-box animate-in" style="max-width:500px;margin:0 auto;text-align:center;">
+                <button class="back-btn" style="float:left;" onclick="redirectHome()">← Back to Home</button>
+                <div style="clear:both;padding-top:14px;">
+                    <h2>⏱ Exam In Progress</h2>
+                    <p style="margin:10px 0;color:var(--muted);">Candidate: <b>${active.name} (${active.gender})</b></p>
+                    <button class="btn-green" style="width:100%;padding:12px;font-size:15px;" onclick="resumeExamNow('${p.uid}')">▶ Resume Exam</button>
+                </div>
+            </div>`;
+        return;
+    }
+
+    document.getElementById("mainViewport").innerHTML = `
+        <div class="viewer-box animate-in" style="max-width:500px;margin:0 auto;">
+            <button class="back-btn" style="margin-bottom:14px;" onclick="redirectHome()">← Back to Home</button>
+            <span class="badge">${p.folder}</span>
+            <h2 style="margin-bottom:6px;">${p.title}</h2>
+            <p style="font-size:13px;color:var(--muted);margin-bottom:16px;">Duration: <b>${p.durationMins || 15} Minutes</b> • Timer continues even if you get a phone call.</p>
+            <input type="text" id="candName" class="input-ctrl" placeholder="Enter Your Full Name">
+            <div style="display:flex;gap:16px;margin-bottom:16px;font-size:14px;font-weight:600;">
+                <label style="cursor:pointer;"><input type="radio" name="candGender" value="Male" checked> Male</label>
+                <label style="cursor:pointer;"><input type="radio" name="candGender" value="Female"> Female</label>
+            </div>
+            <button class="btn-primary" onclick="startFreshExam('${p.uid}')">🚀 Start Exam</button>
+        </div>`;
+}
+
+function startFreshExam(uid) {
+    const p = appState.posts.find(x => x.uid === uid);
+    const name = document.getElementById("candName").value.trim();
+    const gender = document.querySelector('input[name="candGender"]:checked').value;
+    if (!name) return alert("Please enter your Name to start the exam.");
+
+    const durationMs = (p.durationMins || 15) * 60 * 1000;
+    const examSession = {
+        uid: p.uid,
+        name,
+        gender,
+        endTime: Date.now() + durationMs,
+        answers: {},
+        status: "in_progress"
+    };
+    localStorage.setItem("ssc247_active_exam", JSON.stringify(examSession));
+    renderLiveExamScreen(p, examSession);
+}
+
+function resumeExamNow(uid) {
+    const p = appState.posts.find(x => x.uid === uid);
+    const active = getActiveExam();
+    if (p && active) renderLiveExamScreen(p, active);
+}
+
+function renderLiveExamScreen(p, session) {
+    if (examTimerInterval) clearInterval(examTimerInterval);
+
+    let questionsHtml = "";
+    if (p.type === "exam") {
+        const blocks = p.htmlContent.trim().split(/\n\s*\n/);
+        questionsHtml = blocks.map((blk, i) => {
+            const lines = blk.split('\n').map(l => l.trim()).filter(Boolean);
+            const q = lines[0] || "";
+            const opts = lines.slice(1);
+            return `<div class="exam-q-box">
+                <div style="font-weight:700;margin-bottom:8px;">Q${i+1}. ${q}</div>
+                ${opts.map((o, oi) => `
+                    <label class="exam-opt">
+                        <input type="radio" name="eq_${i}" ${session.answers[i] === oi ? 'checked' : ''} onchange="recordExamAns(${i}, ${oi})"> ${o}
+                    </label>`).join('')}
+            </div>`;
+        }).join('');
+    } else {
+        questionsHtml = p.htmlContent;
+    }
+
+    document.getElementById("mainViewport").innerHTML = `
+        <div class="viewer-box animate-in">
+            <div class="exam-header-bar">
+                <div>
+                    <div style="font-weight:700;font-size:15px;">${p.title}</div>
+                    <div style="font-size:12px;opacity:0.85;">Candidate: ${session.name} (${session.gender})</div>
+                </div>
+                <div class="timer-badge" id="examTimerDisplay">--:--</div>
+            </div>
+            <div id="liveExamQuestions">${questionsHtml}</div>
+            <div style="display:flex;gap:10px;margin-top:20px;">
+                <button class="btn-green" style="flex:1;padding:12px;" onclick="submitActiveExam(false)">✅ Submit Exam</button>
+                <button class="back-btn" onclick="redirectHome()">Back</button>
+            </div>
+        </div>`;
+    runEmbeddedScripts("liveExamQuestions");
+
+    const updateTick = () => {
+        const rem = Math.max(0, Math.floor((session.endTime - Date.now()) / 1000));
+        const mins = String(Math.floor(rem / 60)).padStart(2, '0');
+        const secs = String(rem % 60).padStart(2, '0');
+        const el = document.getElementById("examTimerDisplay");
+        if (el) el.textContent = `⏱ ${mins}:${secs}`;
+        if (rem <= 0) {
+            clearInterval(examTimerInterval);
+            submitActiveExam(true);
+        }
+    };
+    updateTick();
+    examTimerInterval = setInterval(updateTick, 1000);
+}
+
+function recordExamAns(qIdx, optIdx) {
+    const active = getActiveExam();
+    if (!active) return;
+    active.answers[qIdx] = optIdx;
+    localStorage.setItem("ssc247_active_exam", JSON.stringify(active));
+}
+
+function submitActiveExam(isAuto) {
+    if (examTimerInterval) clearInterval(examTimerInterval);
+    const active = getActiveExam();
+    if (!active) return redirectHome();
+
+    const answeredCount = Object.keys(active.answers || {}).length;
+    localStorage.removeItem("ssc247_active_exam");
+
+    document.getElementById("mainViewport").innerHTML = `
+        <div class="viewer-box animate-in" style="max-width:500px;margin:0 auto;text-align:center;">
+            <h2 style="color:#16a34a;margin-bottom:10px;">${isAuto ? '⏱ Time Up! Auto-Submitted' : '✅ Exam Submitted Successfully'}</h2>
+            <p style="margin-bottom:6px;">Candidate: <b>${active.name} (${active.gender})</b></p>
+            <p style="margin-bottom:18px;color:var(--muted);">Questions Attempted: <b>${answeredCount}</b></p>
+            <button class="btn-primary" onclick="redirectHome()">← Back to Home (SSC247.com)</button>
+        </div>`;
+}
+
+/* ==========================================================================
+   9. PRIVATE FOLDER UNLOCK & FOOTER PAGES
+   ========================================================================== */
+function promptPrivateFolder(uid) {
+    const pf = appState.privateFolders.find(x => x.uid === uid);
+    if (!pf) return;
+    document.getElementById("modalMount").innerHTML = `
+        <div class="modal-overlay">
+            <div class="modal-card animate-in">
+                <h3 style="margin-bottom:8px;">🔒 ${pf.publicTitle}</h3>
+                <p style="font-size:12px;color:var(--muted);margin-bottom:14px;">Enter password to view & download.</p>
+                <input type="password" id="pfUnlockPass" class="input-ctrl" placeholder="Enter Folder Password">
+                <button class="btn-primary" onclick="unlockPrivateFolder('${uid}')">Unlock Data</button>
+                <button class="btn-primary" style="background:#64748b;margin-top:8px;" onclick="document.getElementById('modalMount').innerHTML=''">Cancel</button>
+            </div>
+        </div>`;
+}
+
+function unlockPrivateFolder(uid) {
+    const pf = appState.privateFolders.find(x => x.uid === uid);
+    const entered = document.getElementById("pfUnlockPass").value;
+    if (!pf || computeCipherSignature(entered) !== pf.accessSig) return alert("Wrong Password!");
+    document.getElementById("modalMount").innerHTML = "";
+    mountPdfNav();
+    document.getElementById("mainViewport").innerHTML = `
+        <div class="viewer-box animate-in" id="printableArea">
+            <div class="pdf-watermark">SSC247.com</div>
+            <div class="no-print" style="display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;margin-bottom:16px;">
+                <button class="back-btn" onclick="redirectHome()">← Back to Home</button>
+                <button class="btn-green" onclick="triggerCleanDownload('${pf.publicTitle.replace(/'/g, "\\'")}')">⬇ Download PDF</button>
+            </div>
+            <h2 style="margin-bottom:12px;">${pf.publicTitle}</h2>
+            <div id="livePfContent">${pf.htmlContent}</div>
+        </div>`;
+    runEmbeddedScripts("livePfContent");
+}
+
+function renderFooter() {
+    document.getElementById("footerLinksContainer").innerHTML = appState.footerPages.map(fp => `
+        <button class="footer-link" onclick="openFooterPage('${fp.id}')">${fp.title}</button>
+    `).join('');
+}
+
+function openFooterPage(id) {
+    clearPdfFloatNav();
+    const fp = appState.footerPages.find(x => x.id === id);
+    if (!fp) return;
+    document.getElementById("mainViewport").innerHTML = `
+        <div class="viewer-box animate-in">
+            <button class="back-btn" style="margin-bottom:14px;" onclick="redirectHome()">← Back to Home</button>
+            <div id="liveFooterMount">${fp.html}</div>
+        </div>`;
+    runEmbeddedScripts("liveFooterMount");
 }
 
 function runEmbeddedScripts(containerId) {
@@ -821,215 +1046,42 @@ function runEmbeddedScripts(containerId) {
     });
 }
 
-function renderCustomSlots() {
-    const slots = ["below-header", "above-posts", "below-posts", "above-footer"];
-    slots.forEach(slotName => {
-        const el = document.getElementById("slot-" + slotName);
-        if (!el) return;
-        const blocks = (appState.customSections || []).filter(b => b.active !== false && b.placement === slotName);
-        if (blocks.length === 0) {
-            el.innerHTML = "";
-            return;
-        }
-        el.innerHTML = blocks.map(b => `
-            <div class="custom-section-box animate-in" id="cs_${b.id}">
-                ${b.showTitle ? `<h3 style="margin-bottom:10px;color:var(--primary);">${b.title}</h3>` : ""}
-                <div id="cs_body_${b.id}">${b.html}</div>
-            </div>
-        `).join("");
-        blocks.forEach(b => runEmbeddedScripts("cs_body_" + b.id));
-    });
-}
-
-function renderSlides() {
-    document.getElementById("slideTabsContainer").innerHTML = appState.slides.map(s => `
-        <button class="slide-pill ${currentSlideId === s.id ? "active" : ""}" onclick="selectSlide('${s.id}')">
-            ${s.name}
-        </button>
-    `).join("");
-}
-
-function selectSlide(id) {
-    currentSlideId = id;
-    renderSlides();
-    const slide = appState.slides.find(s => s.id === id);
-    if (slide && slide.customHtml && slide.customHtml.trim() !== "") {
-        document.getElementById("mainViewport").innerHTML = `
-            <div class="viewer-box animate-in">
-                <button class="back-btn no-print" onclick="goHome()">← Back to Home</button>
-                <div id="slideCustomMount" style="margin-top:14px;">${slide.customHtml}</div>
-            </div>`;
-        runEmbeddedScripts("slideCustomMount");
-    } else {
-        renderPosts();
-    }
-}
-
-function goHome() {
-    closeModal();
-    currentSlideId = "sl_home";
-    renderSlides();
-    renderPosts();
-}
-
 /* ==========================================================================
-   8. LIVE GITHUB POSTS VIEWER
-   ========================================================================== */
-function renderPosts() {
-    const vp = document.getElementById("mainViewport");
-    const slide = appState.slides.find(s => s.id === currentSlideId);
-    const filterKey = (slide && slide.filterKey ? slide.filterKey : "").toLowerCase().trim();
-    const q = searchQuery.toLowerCase().trim();
-
-    const filtered = githubPosts.filter(p => {
-        const matchSlide = !filterKey || p.category.toLowerCase().includes(filterKey) || p.title.toLowerCase().includes(filterKey);
-        const matchSearch = !q || p.title.toLowerCase().includes(q) || p.category.toLowerCase().includes(q);
-        return matchSlide && matchSearch;
-    });
-
-    const toolbar = `
-        <div class="section-toolbar">
-            <input type="text" class="search-box" placeholder="🔍 Search posts from GitHub /Post..." value="${searchQuery.replace(/"/g, "&quot;")}" oninput="searchQuery=this.value; renderPosts();">
-            <div style="font-size:12.5px;color:var(--muted);font-weight:600;">Live Posts: ${filtered.length}</div>
-        </div>
-    `;
-
-    if (filtered.length === 0) {
-        vp.innerHTML = toolbar + `
-            <div class="viewer-box animate-in" style="text-align:center;padding:42px;">
-                <h3 style="margin-bottom:8px;">No Posts Found Yet</h3>
-                <p style="color:var(--muted);font-size:13.5px;margin-bottom:14px;">
-                    Upload any <b>.html</b> file inside your GitHub <code>/Post</code> folder and it will appear here automatically.
-                </p>
-                <button class="btn-green" onclick="fetchGitHubPosts(true)">🔄 Refresh GitHub /Post</button>
-            </div>`;
-        return;
-    }
-
-    const cards = filtered.map((p, idx) => `
-        <article class="post-card" onclick="openGitHubPost('${p.id}')">
-            <div>
-                <span class="badge">#${idx + 1} • ${p.category}</span>
-                <h2 class="post-title">${p.title}</h2>
-                <p class="post-desc">Live HTML/CSS/JS Post from GitHub <code>/${p.path}</code></p>
-            </div>
-            <div class="post-footer">
-                <span>${p.sizeKB} KB</span>
-                <button class="read-btn">Open →</button>
-            </div>
-        </article>
-    `).join("");
-
-    vp.innerHTML = toolbar + `<div class="posts-grid animate-in">${cards}</div>`;
-}
-
-async function openGitHubPost(postId) {
-    const p = githubPosts.find(x => x.id === postId);
-    if (!p) return goHome();
-
-    const vp = document.getElementById("mainViewport");
-    vp.innerHTML = `<div class="viewer-box" style="text-align:center;padding:40px;">⏳ Loading <b>${p.title}</b>...</div>`;
-
-    try {
-        const res = await fetch(`${p.downloadUrl}?t=${Date.now()}`);
-        const rawCode = await res.text();
-
-        vp.innerHTML = `
-            <div class="viewer-box animate-in">
-                <div class="no-print" style="display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;margin-bottom:14px;">
-                    <button class="back-btn" onclick="goHome()">← Back to Home</button>
-                    <div class="action-group">
-                        <a href="${p.livePageUrl}" target="_blank" class="read-btn" style="text-decoration:none;">↗ Direct URL</a>
-                        <button class="btn-green" onclick="window.print()">🖨 Print / PDF</button>
-                    </div>
-                </div>
-                <span class="badge">${p.category}</span>
-                <h2 style="margin-bottom:14px;">${p.title}</h2>
-                <iframe id="livePostFrame" class="post-iframe" sandbox="allow-scripts allow-forms allow-popups allow-modals allow-same-origin"></iframe>
-            </div>`;
-
-        const frame = document.getElementById("livePostFrame");
-        frame.srcdoc = rawCode;
-    } catch (e) {
-        vp.innerHTML = `
-            <div class="viewer-box animate-in" style="text-align:center;padding:35px;">
-                <p style="color:#dc2626;margin-bottom:12px;">Failed to load post content from GitHub.</p>
-                <button class="back-btn" onclick="goHome()">← Back to Home</button>
-            </div>`;
-    }
-}
-
-/* ==========================================================================
-   9. FOOTER PAGES
-   ========================================================================== */
-function renderFooter() {
-    document.getElementById("footerLinksContainer").innerHTML = appState.footerPages.map(fp => `
-        <button class="footer-link" onclick="openFooterPage('${fp.id}')">${fp.title}</button>
-    `).join("");
-}
-
-function openFooterPage(id) {
-    const fp = appState.footerPages.find(x => x.id === id);
-    if (!fp) return;
-    document.getElementById("mainViewport").innerHTML = `
-        <div class="viewer-box animate-in">
-            <button class="back-btn" style="margin-bottom:14px;" onclick="goHome()">← Back to Home</button>
-            <div id="liveFooterMount">${fp.html}</div>
-        </div>`;
-    runEmbeddedScripts("liveFooterMount");
-}
-
-/* ==========================================================================
-   10. ADMIN LOGIN & DASHBOARD (CUSTOM FEATURES, FOOTER, STYLE, GITHUB, SECURITY)
+   10. ADMIN LOGIN & MASTER CATALOG DASHBOARD
    ========================================================================== */
 function initAdminAccess() {
     const isConfirmed = appState.trustedDevices.some(d => d.deviceId === currentVisitor.deviceId);
-    if (sessionUnlocked || isConfirmed) {
-        sessionUnlocked = true;
-        renderAdminDashboard("sections");
-        return;
-    }
+    if (sessionUnlocked || isConfirmed) { sessionUnlocked = true; renderAdminDashboard("posts"); return; }
     document.getElementById("modalMount").innerHTML = `
-        <div class="modal-overlay" onclick="if(event.target===this) closeModal()">
+        <div class="modal-overlay">
             <div class="modal-card animate-in">
                 <h3 style="margin-bottom:6px;">🔐 Admin Panel Login</h3>
                 <p style="font-size:12px;color:var(--muted);margin-bottom:14px;">3 Wrong Attempts = Auto IP Block</p>
-                <input type="password" id="adminPassInput" class="input-ctrl" placeholder="Enter Admin Password" onkeydown="if(event.key==='Enter') verifyAdminLogin()">
+                <input type="password" id="adminPassInput" class="input-ctrl" placeholder="Enter Master Password" onkeydown="if(event.key==='Enter') verifyAdminLogin()">
                 <button class="btn-primary" onclick="verifyAdminLogin()">Confirm Login</button>
-                <button class="btn-neutral" style="width:100%;margin-top:8px;" onclick="closeModal()">Cancel</button>
+                <button class="btn-primary" style="background:#64748b;margin-top:8px;" onclick="document.getElementById('modalMount').innerHTML=''">Cancel</button>
             </div>
         </div>`;
-    setTimeout(() => { const inp = document.getElementById("adminPassInput"); if (inp) inp.focus(); }, 60);
 }
 
 function verifyAdminLogin() {
-    const val = (document.getElementById("adminPassInput").value || "").trim();
+    const val = document.getElementById("adminPassInput").value.trim();
     if (computeCipherSignature(val) === appState.customSig) {
-        sessionUnlocked = true;
-        appState.failedAttempts[currentVisitor.ip] = 0;
-        saveState(false);
-        closeModal();
-        renderAdminDashboard("sections");
+        sessionUnlocked = true; appState.failedAttempts[currentVisitor.ip] = 0; saveState(false);
+        document.getElementById("modalMount").innerHTML = ""; renderAdminDashboard("posts");
     } else {
         appState.failedAttempts[currentVisitor.ip] = (appState.failedAttempts[currentVisitor.ip] || 0) + 1;
         const tries = appState.failedAttempts[currentVisitor.ip];
         appState.visitorLogs.unshift({
-            id: "LOG-" + Date.now(),
-            time: new Date().toLocaleString(),
-            ip: currentVisitor.ip,
-            location: currentVisitor.area,
+            id: "LOG-" + Date.now(), time: new Date().toLocaleString(),
+            ip: currentVisitor.ip, location: currentVisitor.area,
             mapUrl: `https://www.google.com/maps?q=${currentVisitor.lat},${currentVisitor.lon}`,
             status: `FAILED LOGIN (${tries}/3)`
         });
         if (tries >= 3) {
             if (!appState.blockedIPs.includes(currentVisitor.ip)) appState.blockedIPs.push(currentVisitor.ip);
-            saveState(false);
-            alert("3 Wrong Attempts! IP Blocked.");
-            location.reload();
-        } else {
-            saveState(false);
-            alert(`Wrong Password! Attempt ${tries} of 3.`);
-        }
+            saveState(false); alert("3 Wrong Attempts! IP Blocked."); location.reload();
+        } else { saveState(false); alert(`Wrong Password! Attempt ${tries} of 3.`); }
     }
 }
 
@@ -1039,445 +1091,247 @@ function confirmLifetimeDevice() {
         appState.blockedIPs = appState.blockedIPs.filter(ip => ip !== currentVisitor.ip);
         saveState();
     }
-    alert("✅ Admin device confirmed!");
-    renderAdminDashboard("sections");
+    alert("✅ You are confirmed successfully!"); renderAdminDashboard("posts");
 }
 
 function renderAdminDashboard(tab) {
-    if (!sessionUnlocked) return goHome();
+    clearPdfFloatNav();
+    if (!sessionUnlocked) return redirectHome();
     const isConfirmed = appState.trustedDevices.some(d => d.deviceId === currentVisitor.deviceId);
     let content = "";
 
-    if (tab === "sections") {
+    if (tab === "posts") {
         content = `
-            <h4>🧩 Custom HTML / CSS / JS Features & Sections Builder</h4>
-            <div class="help-note">
-                Create any button, banner, calculator, widget, or custom HTML/CSS/JS feature and choose exactly where it appears on your live website.
-            </div>
-            <input type="hidden" id="csEditId" value="">
-            <input type="text" id="csTitle" class="input-ctrl" placeholder="Section / Feature Name (e.g., Quick Links Bar)">
-            <div style="display:flex;flex-wrap:wrap;gap:10px;margin-bottom:12px;">
-                <select id="csPlacement" class="input-ctrl" style="flex:1;margin:0;">
-                    <option value="below-header">Placement: Below Header (Top)</option>
-                    <option value="above-posts">Placement: Above GitHub Posts</option>
-                    <option value="below-posts">Placement: Below GitHub Posts</option>
-                    <option value="above-footer">Placement: Above Bottom Footer</option>
+            <h4>Create / Edit Post (HTML, Exams, PDFs, or Study Material)</h4>
+            <input type="hidden" id="editPostUid" value="">
+            <input type="text" id="pTitle" class="input-ctrl" placeholder="Post Title">
+            <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px;">
+                <select id="pFolder" class="input-ctrl" style="flex:1;margin:0;">${appState.folders.map(f => `<option value="${f}">${f}</option>`).join('')}</select>
+                <select id="pType" class="input-ctrl" style="flex:1;margin:0;">
+                    <option value="html">HTML / CSS / JS Code</option>
+                    <option value="exam">Smart Text → Timed Exam</option>
                 </select>
-                <label style="display:flex;align-items:center;gap:6px;font-size:13px;font-weight:600;">
-                    <input type="checkbox" id="csShowTitle" checked> Show Heading
-                </label>
+                <select id="pVis" class="input-ctrl" style="flex:1;margin:0;">
+                    <option value="public">Public (Live)</option>
+                    <option value="private">Private (Hidden)</option>
+                </select>
             </div>
-            <textarea id="csHtml" class="input-ctrl" rows="6" placeholder="Paste your HTML, <style>CSS</style>, or <script>JS</script> code here..."></textarea>
-            <button class="btn-primary" onclick="saveCustomSection()">💾 Save & Publish Feature</button>
+            <div style="display:flex;gap:8px;margin-bottom:12px;">
+                <input type="number" id="pDuration" class="input-ctrl" style="margin:0;width:160px;" placeholder="Exam Mins (e.g. 30)" value="15">
+                <input type="text" id="newFolderTxt" class="input-ctrl" style="margin:0;" placeholder="New Folder Name">
+                <button class="btn-primary" style="width:auto;" onclick="createFolder()">+ Folder</button>
+            </div>
+            <input type="text" id="pSummary" class="input-ctrl" placeholder="Short Card Description">
+            <textarea id="pCode" class="input-ctrl" rows="6" placeholder="Paste HTML/CSS/JS code or Smart Exam questions..."></textarea>
+            <button class="btn-primary" onclick="publishPost()">Publish / Update Post</button>
 
-            <h4 style="margin-top:22px;">Active Custom Features</h4>
+            <h4 style="margin-top:22px;">All Admin Posts</h4>
             <div style="overflow-x:auto;">
-                <table>
-                    <tr><th>Feature</th><th>Placement</th><th>Status</th><th>Actions</th></tr>
-                    ${(appState.customSections || []).length ? appState.customSections.map(b => `
-                        <tr>
-                            <td><b>${b.title}</b></td>
-                            <td><code>${b.placement}</code></td>
-                            <td>
-                                <button class="${b.active !== false ? "badge-safe" : "badge-danger"}" style="border:none;cursor:pointer;" onclick="toggleCustomSection('${b.id}')">
-                                    ${b.active !== false ? "● Live" : "○ Hidden"}
-                                </button>
-                            </td>
-                            <td>
-                                <div class="action-group">
-                                    <button class="btn-edit" onclick="editCustomSection('${b.id}')">✏️ Edit</button>
-                                    <button class="btn-danger" onclick="askDeleteCustomSection('${b.id}')">🗑 Delete</button>
-                                </div>
-                            </td>
-                        </tr>`).join("") : `<tr><td colspan="4" style="text-align:center;color:var(--muted);">No custom sections created yet.</td></tr>`}
-                </table>
-            </div>`;
+            <table>
+                <tr><th>#</th><th>Unique ID</th><th>Title</th><th>Status</th><th>Actions</th></tr>
+                ${appState.posts.length ? appState.posts.map((p, idx) => `
+                    <tr>
+                        <td>${idx + 1}</td><td><b>${p.uid}</b></td><td>${p.title}</td>
+                        <td><button onclick="togglePostVis('${p.uid}')" class="${p.visibility==='public'?'badge-safe':'badge-danger'}" style="border:none;cursor:pointer;">${p.visibility==='public'?'🌐 Public':'🔒 Private'}</button></td>
+                        <td><button class="btn-edit" onclick="editPost('${p.uid}')">Edit</button> <button class="btn-del-sm" onclick="moveToBackup('${p.uid}')">Delete</button></td>
+                    </tr>`).join('') : '<tr><td colspan="5" style="text-align:center;">No local posts. GitHub /Post files load automatically!</td></tr>'}
+            </table></div>`;
+    } else if (tab === "privateFolder") {
+        content = `
+            <h4>🔐 Private Folder (Separate Open & Delete Passwords)</h4>
+            <input type="hidden" id="editPfUid" value="">
+            <input type="text" id="pfPubTitle" class="input-ctrl" placeholder="Public Title shown outside">
+            <input type="password" id="pfOpenPass" class="input-ctrl" placeholder="Password to Open & Download">
+            <input type="password" id="pfDelPass" class="input-ctrl" placeholder="Separate Password to Delete">
+            <textarea id="pfHtml" class="input-ctrl" rows="6" placeholder="Paste HTML/CSS/JS/PDF content..."></textarea>
+            <button class="btn-primary" onclick="savePrivateFolder()">Save Private Folder</button>
+            <table>
+                <tr><th>Public Title</th><th>Actions</th></tr>
+                ${appState.privateFolders.length ? appState.privateFolders.map(pf => `<tr><td><b>${pf.publicTitle}</b></td><td><button class="btn-edit" onclick="editPrivateFolder('${pf.uid}')">Edit</button> <button class="btn-del-sm" onclick="deletePrivateFolder('${pf.uid}')">Delete</button></td></tr>`).join('') : '<tr><td colspan="2" style="text-align:center;">Empty</td></tr>'}
+            </table>`;
+    } else if (tab === "backup") {
+        content = `
+            <h4>♻️ Backup & Restore Deleted Posts</h4>
+            <table>
+                <tr><th>Unique ID</th><th>Title</th><th>Actions</th></tr>
+                ${appState.trashPosts.length ? appState.trashPosts.map(p => `<tr><td>${p.uid}</td><td>${p.title}</td><td><button class="btn-green" style="padding:5px 9px;font-size:12px;" onclick="restorePost('${p.uid}')">Restore</button> <button class="btn-del-sm" onclick="permanentDelete('${p.uid}')">Delete</button></td></tr>`).join('') : '<tr><td colspan="3" style="text-align:center;">Empty</td></tr>'}
+            </table>`;
     } else if (tab === "slides") {
         content = `
-            <h4>📌 Top Header Buttons / Slides</h4>
-            <div class="help-note">
-                Add top navigation buttons. Either enter a <b>Filter Keyword</b> (to filter GitHub /Post files) OR paste <b>Custom HTML/CSS/JS</b> to open a custom page.
-            </div>
-            <input type="hidden" id="sEditId" value="">
-            <input type="text" id="sName" class="input-ctrl" placeholder="Button Name (e.g., SSC, TSLPRB, Notifications)">
-            <input type="text" id="sFilter" class="input-ctrl" placeholder="Optional: GitHub /Post Folder or Keyword Filter (leave blank for all)">
-            <textarea id="sHtml" class="input-ctrl" rows="4" placeholder="Optional: Custom HTML/CSS/JS page content for this button..."></textarea>
-            <button class="btn-primary" onclick="saveSlide()">Save Header Button</button>
-
-            <div style="margin-top:16px;">
-                ${appState.slides.map((s, idx) => `
-                    <div class="drag-item" draggable="true" ondragstart="dragSlideStart(${idx})" ondragover="event.preventDefault()" ondrop="dropSlide(${idx})">
-                        <span>☰ <b>${s.name}</b> ${s.filterKey ? `<small style="color:var(--muted);">(Filter: ${s.filterKey})</small>` : ""}</span>
-                        <div class="action-group">
-                            <button class="btn-edit" onclick="editSlide('${s.id}')">✏️ Edit</button>
-                            ${idx > 0 ? `<button class="btn-danger" onclick="askRemoveSlide(${idx})">🗑 Delete</button>` : `<span class="badge-safe">Default</span>`}
-                        </div>
-                    </div>`).join("")}
+            <h4>Manage Header Slide Bars</h4>
+            <input type="text" id="sName" class="input-ctrl" placeholder="Slide Name">
+            <textarea id="sHtml" class="input-ctrl" rows="4" placeholder="Optional Custom HTML/CSS/JS Code"></textarea>
+            <button class="btn-primary" onclick="saveSlide()">Add / Update Slide</button>
+            <div style="margin-top:14px;">
+                ${appState.slides.map((s, idx) => `<div class="drag-item" draggable="true" ondragstart="dragSlideStart(${idx})" ondragover="event.preventDefault()" ondrop="dropSlide(${idx})"><span>☰ <b>${s.name}</b></span>${idx>0?`<button class="btn-del-sm" onclick="removeSlide(${idx})">Delete</button>`:'<span>Default</span>'}</div>`).join('')}
             </div>`;
     } else if (tab === "footer") {
         content = `
-            <h4>📄 Bottom Footer Buttons & Pages (About Us, Contact, Privacy + Create New)</h4>
+            <h4>Manage Bottom Footer Pages & Custom Apps</h4>
             <input type="hidden" id="fId" value="">
-            <input type="text" id="fTitle" class="input-ctrl" placeholder="Bottom Button Title (e.g., Disclaimer, Syllabus, FAQ)">
-            <textarea id="fHtml" class="input-ctrl" rows="6" placeholder="Paste HTML/CSS/JS content for this bottom page..."></textarea>
-            <button class="btn-primary" onclick="saveFooter()">💾 Save Bottom Button</button>
-            <div style="overflow-x:auto;">
-                <table>
-                    <tr><th>Button Title</th><th>Actions</th></tr>
-                    ${appState.footerPages.map(f => `
-                        <tr>
-                            <td><b>${f.title}</b></td>
-                            <td>
-                                <div class="action-group">
-                                    <button class="btn-edit" onclick="editFooter('${f.id}')">✏️ Edit</button>
-                                    <button class="btn-danger" onclick="askDeleteFooter('${f.id}')">🗑 Delete</button>
-                                </div>
-                            </td>
-                        </tr>`).join("")}
-                </table>
-            </div>`;
+            <input type="text" id="fTitle" class="input-ctrl" placeholder="Page / App Title">
+            <textarea id="fHtml" class="input-ctrl" rows="6" placeholder="Paste HTML/CSS/JS code..."></textarea>
+            <button class="btn-primary" onclick="saveFooter()">Save Bottom Page</button>
+            <table>
+                <tr><th>Title</th><th>Actions</th></tr>
+                ${appState.footerPages.map(f => `<tr><td>${f.title}</td><td><button class="btn-edit" onclick="editFooter('${f.id}')">Edit</button> <button class="btn-del-sm" onclick="deleteFooter('${f.id}')">Delete</button></td></tr>`).join('')}
+            </table>`;
     } else if (tab === "design") {
         content = `
-            <h4>🎨 Stylish Website Customizer</h4>
-            <label style="font-size:12.5px;font-weight:700;">Site Brand Title</label>
-            <input type="text" id="cfgTitle" class="input-ctrl" value="${(appState.siteTitle || "").replace(/"/g, "&quot;")}">
-            <label style="font-size:12.5px;font-weight:700;">Site Subtitle</label>
-            <input type="text" id="cfgSub" class="input-ctrl" value="${(appState.siteSubtitle || "").replace(/"/g, "&quot;")}">
-            <label style="font-size:12.5px;font-weight:700;">Scrolling Announcement Bar (Leave blank to hide)</label>
-            <input type="text" id="cfgTicker" class="input-ctrl" placeholder="e.g., New SSC CGL 2026 Model Paper Uploaded!" value="${(appState.tickerText || "").replace(/"/g, "&quot;")}">
-
-            <div style="display:flex;flex-wrap:wrap;gap:12px;margin-bottom:14px;">
-                <div style="flex:1;min-width:140px;">
-                    <label style="font-size:12.5px;font-weight:700;display:block;margin-bottom:4px;">Card Visual Style</label>
-                    <select id="cfgCardStyle" class="input-ctrl" style="margin:0;">
-                        <option value="modern" ${appState.cardStyle==="modern"?"selected":""}>Modern Clean</option>
-                        <option value="glass" ${appState.cardStyle==="glass"?"selected":""}>Glassmorphism</option>
-                        <option value="elevated" ${appState.cardStyle==="elevated"?"selected":""}>Elevated Shadow</option>
-                        <option value="neon" ${appState.cardStyle==="neon"?"selected":""}>Neon Border</option>
-                    </select>
-                </div>
-                <div>
-                    <label style="font-size:12.5px;font-weight:700;display:block;margin-bottom:4px;">Custom Primary</label>
-                    <input type="color" id="cfgCustomP" value="${appState.customPrimary || TOP_12_THEMES[appState.themeIdx].p}" style="height:38px;width:70px;cursor:pointer;">
-                </div>
-                <div>
-                    <label style="font-size:12.5px;font-weight:700;display:block;margin-bottom:4px;">Custom Accent</label>
-                    <input type="color" id="cfgCustomA" value="${appState.customAccent || TOP_12_THEMES[appState.themeIdx].a}" style="height:38px;width:70px;cursor:pointer;">
-                </div>
-            </div>
-            <button class="btn-primary" onclick="saveDesignSettings()">✨ Apply & Save Design</button>
-
-            <h4 style="margin-top:20px;">Quick 12 Theme Presets</h4>
-            <div style="margin:10px 0;">
-                ${TOP_12_THEMES.map((t, i) => `<span class="color-swatch" title="${t.name}" style="background:${t.p};" onclick="setTheme(${i})"></span>`).join("")}
-            </div>`;
-    } else if (tab === "github") {
-        content = `
-            <h4>🐙 GitHub /Post Live Sync Status</h4>
-            <div class="help-note">
-                <b>Auto-Loading Repository:</b> <code>${GH_OWNER}/${GH_REPO}</code> → <code>/Post</code><br>
-                Every <code>.html</code>, <code>.htm</code>, or <code>.md</code> file uploaded to <b>/Post</b> automatically appears live on <b>ssc247.com</b>.
-            </div>
-            <button class="btn-green" style="margin-bottom:14px;" onclick="fetchGitHubPosts(true)">🔄 Force Refresh /Post Now</button>
-
-            <h4 style="margin-top:10px;">Enable Global Admin Auto-Sync (Optional)</h4>
-            <p style="font-size:12.5px;color:var(--muted);margin-bottom:8px;">Paste your GitHub Personal Access Token (PAT) so theme, footer, and custom HTML sections save to <code>ssc247_data.json</code> for all visitors.</p>
-            <div style="display:flex;gap:8px;margin-bottom:16px;">
-                <input type="password" id="ghTokenInput" class="input-ctrl" style="margin:0;" placeholder="Paste GitHub Token (ghp_...)">
-                <button class="btn-green" onclick="saveGitHubToken()">Save Token</button>
-            </div>
-
-            <h4>Detected Live Files in /Post (${githubPosts.length})</h4>
-            <div style="overflow-x:auto;">
-                <table>
-                    <tr><th>#</th><th>Title</th><th>Path</th><th>Direct Link</th></tr>
-                    ${githubPosts.length ? githubPosts.map((p, i) => `
-                        <tr>
-                            <td>${i + 1}</td>
-                            <td><b>${p.title}</b></td>
-                            <td><code>${p.path}</code></td>
-                            <td><a class="map-link" href="${p.livePageUrl}" target="_blank">Open ↗</a></td>
-                        </tr>`).join("") : `<tr><td colspan="4" style="text-align:center;">No files detected in /Post yet.</td></tr>`}
-                </table>
-            </div>`;
+            <h4>Select Website Theme Color (Auto-Saves)</h4>
+            <div style="margin:10px 0;">${TOP_12_THEMES.map((t, i) => `<span class="color-swatch" title="${t.name}" style="background:${t.p};" onclick="setTheme(${i})"></span>`).join('')}</div>`;
     } else if (tab === "security") {
         content = `
-            <h4>🔐 Change Admin Password</h4>
-            <input type="password" id="oldPass" class="input-ctrl" placeholder="Current Admin Password">
-            <input type="password" id="newPass" class="input-ctrl" placeholder="New Admin Password (min 6 chars)">
+            <h4>1. Change Admin Password (4-Digit Secret Code)</h4>
+            <input type="password" id="secPin" class="input-ctrl" placeholder="Enter 4-Digit Secret Code">
+            <input type="password" id="newPass" class="input-ctrl" placeholder="Enter New Master Password">
             <button class="btn-primary" onclick="changeMasterPass()">Update Password</button>
 
-            <div style="display:flex;justify-content:space-between;align-items:center;margin-top:22px;">
-                <h4>🌍 Visitor IP & Security Logs</h4>
-                <button class="btn-danger" onclick="askResetAllLogs()">🗑 Clear All Logs</button>
+            <h4 style="margin-top:20px;">2. GitHub Auto-Sync</h4>
+            <div style="display:flex;gap:8px;margin-bottom:16px;">
+                <input type="password" id="ghTokenInput" class="input-ctrl" style="margin:0;" placeholder="Paste GitHub Token">
+                <button class="btn-green" onclick="saveGitHubToken()">Enable Auto-Sync</button>
+            </div>
+
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-top:18px;">
+                <h4>3. Live Visitor IP & Maps Tracker</h4>
+                <button class="btn-danger" onclick="resetAllLogs()">🗑 Reset All</button>
             </div>
             <div style="display:flex;gap:8px;margin:10px 0;">
-                <input type="text" id="blockIpTxt" class="input-ctrl" style="margin:0;" placeholder="Enter IP Address to Block">
+                <input type="text" id="blockIpTxt" class="input-ctrl" style="margin:0;" placeholder="Paste IP Address">
                 <button class="btn-danger" onclick="blockIp(document.getElementById('blockIpTxt').value)">Block IP</button>
             </div>
-            <div style="margin-bottom:10px;font-size:13px;">
-                <b>Blocked IPs:</b> ${appState.blockedIPs.length ? appState.blockedIPs.map(ip => `<span class="badge-danger" style="margin-right:6px;">${ip} <button style="border:none;background:none;color:#991b1b;font-weight:900;cursor:pointer;" onclick="unblockIp('${ip}')">✕</button></span>`).join("") : "None"}
+            <div style="margin-bottom:10px;">
+                <b>Blocked IPs:</b> ${appState.blockedIPs.length ? appState.blockedIPs.map(ip => `<span class="badge-danger" style="margin-right:6px;">${ip} <button class="btn-del-sm" style="padding:2px 6px;" onclick="unblockIp('${ip}')">Unblock</button></span>`).join('') : 'None'}
             </div>
             <div style="overflow-x:auto;">
-                <table>
-                    <tr><th>IP & Time</th><th>Location</th><th>Status</th><th>Actions</th></tr>
-                    ${appState.visitorLogs.map(l => `
-                        <tr>
-                            <td><b>${l.ip}</b><div style="font-size:11px;color:var(--muted);">${l.time}</div></td>
-                            <td>${l.location} <a class="map-link" href="${l.mapUrl}" target="_blank">📍</a></td>
-                            <td><span class="${l.status.includes("FAILED") ? "badge-danger" : "badge-safe"}">${l.status}</span></td>
-                            <td>
-                                <div class="action-group">
-                                    <button class="btn-neutral" style="padding:5px 9px;font-size:11.5px;" onclick="blockIp('${l.ip}')">Block</button>
-                                    <button class="btn-danger" style="padding:5px 9px;font-size:11.5px;" onclick="askDeleteSingleLog('${l.id}')">🗑 Del</button>
-                                </div>
-                            </td>
-                        </tr>`).join("")}
-                </table>
-            </div>`;
+            <table>
+                <tr><th>IP Address</th><th>Location</th><th>Map</th><th>Status</th><th>Action</th></tr>
+                ${appState.visitorLogs.map(l => `
+                    <tr>
+                        <td><b>${l.ip}</b><div style="font-size:10px;color:var(--muted);">${l.time}</div></td>
+                        <td>${l.location}</td>
+                        <td><a class="map-link" href="${l.mapUrl}" target="_blank">📍 Open Map</a></td>
+                        <td><span class="${l.status.includes('FAILED')?'badge-danger':'badge-safe'}">${l.status}</span></td>
+                        <td><button class="btn-edit" onclick="blockIp('${l.ip}')">Block</button> <button class="btn-del-sm" onclick="deleteSingleLog('${l.id}')">Del</button></td>
+                    </tr>`).join('')}
+            </table></div>`;
     }
 
     document.getElementById("mainViewport").innerHTML = `
         <div class="admin-panel animate-in">
             <div class="admin-header">
-                <div>
-                    <h3 style="color:var(--primary);">🛡️ SSC247 Master Admin</h3>
-                    <span style="font-size:12px;color:var(--muted);">Your IP: ${currentVisitor.ip}</span>
+                <div><h3 style="color:var(--primary);">🛡️ SSC247 Master Admin</h3><span style="font-size:12px;color:var(--muted);">Your IP: ${currentVisitor.ip}</span></div>
+                <div style="display:flex;flex-wrap:wrap;gap:8px;">
+                    ${!isConfirmed ? `<button class="btn-green" onclick="confirmLifetimeDevice()">✅ Confirm ID (Lifetime)</button>` : `<span class="badge-safe" style="padding:7px 10px;">✔ Confirmed Admin</span>`}
+                    <button class="read-btn" style="background:#0f172a;" onclick="redirectHome()">View Site</button>
+                    <button class="btn-danger" onclick="sessionUnlocked=false;redirectHome();">Logout</button>
                 </div>
-                <div class="action-group">
-                    ${!isConfirmed ? `<button class="btn-green" onclick="confirmLifetimeDevice()">✅ Confirm Device</button>` : `<span class="badge-safe">✔ Confirmed Admin</span>`}
-                    <button class="btn-neutral" onclick="goHome()">View Live Site</button>
-                    <button class="btn-danger" onclick="sessionUnlocked=false; goHome();">Logout</button>
-                </div>
-            </div>
-            <div class="admin-tabs">
-                <button class="tab-btn ${tab==="sections"?"active":""}" onclick="renderAdminDashboard('sections')">🧩 Features & HTML</button>
-                <button class="tab-btn ${tab==="slides"?"active":""}" onclick="renderAdminDashboard('slides')">📌 Header Buttons</button>
-                <button class="tab-btn ${tab==="footer"?"active":""}" onclick="renderAdminDashboard('footer')">📄 Bottom Pages</button>
-                <button class="tab-btn ${tab==="design"?"active":""}" onclick="renderAdminDashboard('design')">🎨 Stylish Theme</button>
-                <button class="tab-btn ${tab==="github"?"active":""}" onclick="renderAdminDashboard('github')">🐙 GitHub /Post</button>
-                <button class="tab-btn ${tab==="security"?"active":""}" onclick="renderAdminDashboard('security')">🔐 Security & IPs</button>
             </div>
             <div>${content}</div>
+            <div class="catalog-box">
+                <div style="font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;">📂 Admin Master Catalog</div>
+                <div class="admin-tabs">
+                    <button class="tab-btn ${tab==='posts'?'active':''}" onclick="renderAdminDashboard('posts')">Posts & Exams</button>
+                    <button class="tab-btn ${tab==='privateFolder'?'active':''}" onclick="renderAdminDashboard('privateFolder')">Private Folder</button>
+                    <button class="tab-btn ${tab==='backup'?'active':''}" onclick="renderAdminDashboard('backup')">Backup / Restore</button>
+                    <button class="tab-btn ${tab==='slides'?'active':''}" onclick="renderAdminDashboard('slides')">Header Slides</button>
+                    <button class="tab-btn ${tab==='footer'?'active':''}" onclick="renderAdminDashboard('footer')">Footer & Apps</button>
+                    <button class="tab-btn ${tab==='design'?'active':''}" onclick="renderAdminDashboard('design')">Theme Colors</button>
+                    <button class="tab-btn ${tab==='security'?'active':''}" onclick="renderAdminDashboard('security')">Password, IP & Maps</button>
+                </div>
+            </div>
         </div>`;
 }
 
 /* ==========================================================================
-   11. ADMIN CRUD HANDLERS (WITH PROPER DELETE CONFIRMATION MODALS)
+   11. ADMIN CRUD HANDLERS
    ========================================================================== */
-function saveCustomSection() {
-    const id = document.getElementById("csEditId").value;
-    const title = document.getElementById("csTitle").value.trim();
-    const placement = document.getElementById("csPlacement").value;
-    const showTitle = document.getElementById("csShowTitle").checked;
-    const html = document.getElementById("csHtml").value;
-    if (!title || !html.trim()) return alert("Please enter both a Feature Name and HTML/CSS/JS code.");
-
-    if (!Array.isArray(appState.customSections)) appState.customSections = [];
-    if (id) {
-        const idx = appState.customSections.findIndex(x => x.id === id);
-        if (idx !== -1) appState.customSections[idx] = { ...appState.customSections[idx], title, placement, showTitle, html };
+function createFolder() { const f = document.getElementById("newFolderTxt").value.trim(); if (f && !appState.folders.includes(f)) { appState.folders.push(f); saveState(); renderAdminDashboard("posts"); } }
+function publishPost() {
+    const uid = document.getElementById("editPostUid").value, title = document.getElementById("pTitle").value.trim();
+    const folder = document.getElementById("pFolder").value, type = document.getElementById("pType").value;
+    const visibility = document.getElementById("pVis").value, durationMins = parseInt(document.getElementById("pDuration").value) || 15;
+    const summary = document.getElementById("pSummary").value.trim(), htmlContent = document.getElementById("pCode").value;
+    if (!title) return alert("Enter post title.");
+    if (uid) {
+        const i = appState.posts.findIndex(p => p.uid === uid);
+        if (i !== -1) appState.posts[i] = { ...appState.posts[i], title, folder, type, visibility, durationMins, summary, htmlContent };
     } else {
-        appState.customSections.push({ id: "sec_" + Date.now(), title, placement, showTitle, html, active: true });
+        appState.posts.unshift({
+            uid: "SSC-" + Math.floor(100000 + Math.random() * 900000), title, folder, type, visibility, durationMins,
+            date: new Date().toLocaleDateString('en-US', { month: 'long', year: 'numeric' }),
+            summary: summary || "Click Open to view complete details.", htmlContent
+        });
     }
-    saveState();
-    renderCustomSlots();
-    renderAdminDashboard("sections");
+    saveState(); alert("Post Saved!"); renderAdminDashboard("posts");
 }
-
-function editCustomSection(id) {
-    const b = (appState.customSections || []).find(x => x.id === id);
-    if (!b) return;
-    document.getElementById("csEditId").value = b.id;
-    document.getElementById("csTitle").value = b.title;
-    document.getElementById("csPlacement").value = b.placement;
-    document.getElementById("csShowTitle").checked = !!b.showTitle;
-    document.getElementById("csHtml").value = b.html;
-    window.scrollTo({ top: 0, behavior: "smooth" });
+function togglePostVis(uid) { const p = appState.posts.find(x => x.uid === uid); if (p) { p.visibility = p.visibility === "public" ? "private" : "public"; saveState(); renderAdminDashboard("posts"); } }
+function editPost(uid) {
+    const p = appState.posts.find(x => x.uid === uid); if (!p) return;
+    document.getElementById("editPostUid").value = p.uid; document.getElementById("pTitle").value = p.title;
+    document.getElementById("pFolder").value = p.folder; document.getElementById("pType").value = p.type || "html";
+    document.getElementById("pVis").value = p.visibility || "public"; document.getElementById("pDuration").value = p.durationMins || 15;
+    document.getElementById("pSummary").value = p.summary; document.getElementById("pCode").value = p.htmlContent;
 }
+function moveToBackup(uid) { if (!confirm("Delete this post?")) return; const p = appState.posts.find(x => x.uid === uid); if (p) { appState.trashPosts.unshift(p); appState.posts = appState.posts.filter(x => x.uid !== uid); saveState(); renderAdminDashboard("posts"); } }
+function restorePost(uid) { const p = appState.trashPosts.find(x => x.uid === uid); if (p) { appState.posts.unshift(p); appState.trashPosts = appState.trashPosts.filter(x => x.uid !== uid); saveState(); renderAdminDashboard("backup"); } }
+function permanentDelete(uid) { if (!confirm("Permanently delete?")) return; appState.trashPosts = appState.trashPosts.filter(x => x.uid !== uid); saveState(); renderAdminDashboard("backup"); }
 
-function toggleCustomSection(id) {
-    const b = (appState.customSections || []).find(x => x.id === id);
-    if (b) {
-        b.active = b.active === false ? true : false;
-        saveState();
-        renderCustomSlots();
-        renderAdminDashboard("sections");
-    }
-}
-
-function askDeleteCustomSection(id) {
-    showConfirmModal("Delete Custom Feature?", "This HTML/CSS/JS feature will be permanently removed from your site.", () => {
-        appState.customSections = (appState.customSections || []).filter(x => x.id !== id);
-        saveState();
-        renderCustomSlots();
-        renderAdminDashboard("sections");
-    });
-}
-
-function saveSlide() {
-    const id = document.getElementById("sEditId").value;
-    const name = document.getElementById("sName").value.trim();
-    const filterKey = document.getElementById("sFilter").value.trim();
-    const customHtml = document.getElementById("sHtml").value;
-    if (!name) return alert("Enter button name.");
-
-    if (id) {
-        const idx = appState.slides.findIndex(s => s.id === id);
-        if (idx !== -1) appState.slides[idx] = { ...appState.slides[idx], name, filterKey, customHtml };
+function savePrivateFolder() {
+    const uid = document.getElementById("editPfUid").value, publicTitle = document.getElementById("pfPubTitle").value.trim();
+    const openPass = document.getElementById("pfOpenPass").value, delPass = document.getElementById("pfDelPass").value, htmlContent = document.getElementById("pfHtml").value;
+    if (!publicTitle || (!uid && (!openPass || !delPass))) return alert("Fill Title, Open Password, and Delete Password.");
+    if (uid) {
+        const i = appState.privateFolders.findIndex(x => x.uid === uid);
+        if (i !== -1) {
+            appState.privateFolders[i].publicTitle = publicTitle; appState.privateFolders[i].htmlContent = htmlContent;
+            if (openPass) appState.privateFolders[i].accessSig = computeCipherSignature(openPass);
+            if (delPass) appState.privateFolders[i].deleteSig = computeCipherSignature(delPass);
+        }
     } else {
-        appState.slides.push({ id: "sl_" + Date.now(), name, filterKey, customHtml });
+        appState.privateFolders.unshift({ uid: "PF-" + Date.now(), publicTitle, accessSig: computeCipherSignature(openPass), deleteSig: computeCipherSignature(delPass), htmlContent, date: new Date().toLocaleDateString() });
     }
-    saveState();
-    renderSlides();
-    renderAdminDashboard("slides");
+    saveState(); alert("Private Folder Saved!"); renderAdminDashboard("privateFolder");
+}
+function editPrivateFolder(uid) { const pf = appState.privateFolders.find(x => x.uid === uid); if (pf) { document.getElementById("editPfUid").value = pf.uid; document.getElementById("pfPubTitle").value = pf.publicTitle; document.getElementById("pfHtml").value = pf.htmlContent; } }
+function deletePrivateFolder(uid) {
+    const pf = appState.privateFolders.find(x => x.uid === uid); if (!pf) return;
+    const pass = prompt("Enter Separate Delete Password:");
+    if (!pass || computeCipherSignature(pass) !== pf.deleteSig) return alert("Wrong Delete Password!");
+    appState.privateFolders = appState.privateFolders.filter(x => x.uid !== uid); saveState(); renderAdminDashboard("privateFolder");
 }
 
-function editSlide(id) {
-    const s = appState.slides.find(x => x.id === id);
-    if (!s) return;
-    document.getElementById("sEditId").value = s.id;
-    document.getElementById("sName").value = s.name;
-    document.getElementById("sFilter").value = s.filterKey || "";
-    document.getElementById("sHtml").value = s.customHtml || "";
-}
-
-function askRemoveSlide(idx) {
-    showConfirmModal("Delete Header Button?", "Remove this button from the top navigation bar?", () => {
-        appState.slides.splice(idx, 1);
-        saveState();
-        renderSlides();
-        renderAdminDashboard("slides");
-    });
-}
-
+function saveSlide() { const n = document.getElementById("sName").value.trim(), h = document.getElementById("sHtml").value; if (!n) return; const idx = appState.slides.findIndex(s => s.name.toLowerCase() === n.toLowerCase()); if (idx !== -1) appState.slides[idx].customHtml = h; else appState.slides.push({ name: n, customHtml: h }); saveState(); renderSlides(); renderAdminDashboard("slides"); }
+function removeSlide(i) { if (!confirm("Delete this slide?")) return; appState.slides.splice(i, 1); saveState(); renderSlides(); renderAdminDashboard("slides"); }
 let dragSlideIdx = null;
 function dragSlideStart(i) { dragSlideIdx = i; }
-function dropSlide(t) {
-    if (dragSlideIdx === null || dragSlideIdx === t) return;
-    appState.slides.splice(t, 0, appState.slides.splice(dragSlideIdx, 1)[0]);
-    saveState();
-    renderSlides();
-    renderAdminDashboard("slides");
-}
+function dropSlide(t) { if (dragSlideIdx === null || dragSlideIdx === t) return; appState.slides.splice(t, 0, appState.slides.splice(dragSlideIdx, 1)[0]); saveState(); renderSlides(); renderAdminDashboard("slides"); }
 
-function saveFooter() {
-    const id = document.getElementById("fId").value;
-    const title = document.getElementById("fTitle").value.trim();
-    const html = document.getElementById("fHtml").value;
-    if (!title) return alert("Enter button title.");
+function saveFooter() { const id = document.getElementById("fId").value, title = document.getElementById("fTitle").value.trim(), html = document.getElementById("fHtml").value; if (!title) return; if (id) { const i = appState.footerPages.findIndex(f => f.id === id); if (i !== -1) appState.footerPages[i] = { id, title, html }; } else appState.footerPages.push({ id: "fp_" + Date.now(), title, html }); saveState(); renderFooter(); renderAdminDashboard("footer"); }
+function editFooter(id) { const f = appState.footerPages.find(x => x.id === id); if (f) { document.getElementById("fId").value = f.id; document.getElementById("fTitle").value = f.title; document.getElementById("fHtml").value = f.html; } }
+function deleteFooter(id) { if (!confirm("Delete this footer page?")) return; appState.footerPages = appState.footerPages.filter(f => f.id !== id); saveState(); renderFooter(); renderAdminDashboard("footer"); }
 
-    if (id) {
-        const i = appState.footerPages.findIndex(f => f.id === id);
-        if (i !== -1) appState.footerPages[i] = { id, title, html };
-    } else {
-        appState.footerPages.push({ id: "fp_" + Date.now(), title, html });
-    }
-    saveState();
-    renderFooter();
-    renderAdminDashboard("footer");
-}
+function setTheme(i) { appState.themeIdx = i; saveState(); applyUI(); }
+function changeMasterPass() { const pin = document.getElementById("secPin").value, np = document.getElementById("newPass").value; if (computeCipherSignature(pin) !== SECRET_PIN_SIG) return alert("Wrong 4-Digit Secret Code!"); if (np.length < 6) return alert("Enter a stronger password."); appState.customSig = computeCipherSignature(np); saveState(); alert("Password Updated!"); }
+function saveGitHubToken() { const tok = document.getElementById("ghTokenInput").value.trim(); if (!tok) return; localStorage.setItem("ssc247_gh_pat", tok); autoSyncToGitHub(); alert("GitHub Auto-Sync Active!"); }
+function blockIp(ip) { ip = (ip || "").trim(); if (!ip) return; if (appState.trustedDevices.some(d => d.ip === ip) || ip === currentVisitor.ip) return alert("Admin IP cannot be blocked!"); if (!appState.blockedIPs.includes(ip)) { appState.blockedIPs.push(ip); saveState(); renderAdminDashboard("security"); } }
+function unblockIp(ip) { appState.blockedIPs = appState.blockedIPs.filter(x => x !== ip); saveState(); renderAdminDashboard("security"); }
+function deleteSingleLog(id) { appState.visitorLogs = appState.visitorLogs.filter(l => l.id !== id); saveState(false); renderAdminDashboard("security"); }
+function resetAllLogs() { if (confirm("Delete all visitor logs?")) { appState.visitorLogs = []; saveState(false); renderAdminDashboard("security"); } }
 
-function editFooter(id) {
-    const f = appState.footerPages.find(x => x.id === id);
-    if (!f) return;
-    document.getElementById("fId").value = f.id;
-    document.getElementById("fTitle").value = f.title;
-    document.getElementById("fHtml").value = f.html;
-}
-
-function askDeleteFooter(id) {
-    showConfirmModal("Delete Bottom Page?", "Remove this button and page from the website footer?", () => {
-        appState.footerPages = appState.footerPages.filter(f => f.id !== id);
-        saveState();
-        renderFooter();
-        renderAdminDashboard("footer");
-    });
-}
-
-function saveDesignSettings() {
-    appState.siteTitle = document.getElementById("cfgTitle").value.trim() || "SSC247.com";
-    appState.siteSubtitle = document.getElementById("cfgSub").value.trim();
-    appState.tickerText = document.getElementById("cfgTicker").value.trim();
-    appState.cardStyle = document.getElementById("cfgCardStyle").value;
-    appState.customPrimary = document.getElementById("cfgCustomP").value;
-    appState.customAccent = document.getElementById("cfgCustomA").value;
-    saveState();
-    applyUI();
-    alert("✨ Website style updated!");
-}
-
-function setTheme(i) {
-    appState.themeIdx = i;
-    appState.customPrimary = "";
-    appState.customAccent = "";
-    saveState();
-    applyUI();
-    renderAdminDashboard("design");
-}
-
-function changeMasterPass() {
-    const oldP = document.getElementById("oldPass").value;
-    const newP = document.getElementById("newPass").value;
-    if (computeCipherSignature(oldP) !== appState.customSig) return alert("Current password is incorrect!");
-    if (newP.length < 6) return alert("New password must be at least 6 characters.");
-    appState.customSig = computeCipherSignature(newP);
-    saveState();
-    alert("✅ Admin password updated!");
-}
-
-function saveGitHubToken() {
-    const tok = document.getElementById("ghTokenInput").value.trim();
-    if (!tok) return alert("Paste a valid GitHub token.");
-    localStorage.setItem("ssc247_gh_pat", tok);
-    autoSyncConfigToGitHub();
-    alert("✅ GitHub Auto-Sync Enabled!");
-}
-
-function blockIp(ip) {
-    ip = (ip || "").trim();
-    if (!ip) return;
-    if (appState.trustedDevices.some(d => d.ip === ip) || ip === currentVisitor.ip) return alert("Admin IP cannot be blocked!");
-    if (!appState.blockedIPs.includes(ip)) {
-        appState.blockedIPs.push(ip);
-        saveState();
-        renderAdminDashboard("security");
-    }
-}
-
-function unblockIp(ip) {
-    appState.blockedIPs = appState.blockedIPs.filter(x => x !== ip);
-    saveState();
-    renderAdminDashboard("security");
-}
-
-function askDeleteSingleLog(id) {
-    showConfirmModal("Delete Visitor Log?", "Remove this entry from the visitor log?", () => {
-        appState.visitorLogs = appState.visitorLogs.filter(l => l.id !== id);
-        saveState(false);
-        renderAdminDashboard("security");
-    });
-}
-
-function askResetAllLogs() {
-    showConfirmModal("Clear All Visitor Logs?", "This will erase the entire visitor log history.", () => {
-        appState.visitorLogs = [];
-        saveState(false);
-        renderAdminDashboard("security");
-    });
-}
-
-/* ==========================================================================
-   12. BOOT SEQUENCE
-   ========================================================================== */
+// Boot Sequence
 window.addEventListener("DOMContentLoaded", () => {
     applyUI();
     renderSlides();
-    renderCustomSlots();
     renderFooter();
-    fetchGitHubPosts(false);
+    if (!checkAndResumeActiveExam()) {
+        currentSlide = "Home";
+        renderPosts();
+    }
+    loadGitHubFolderPosts();
     trackVisitor();
-    loadGlobalConfigFromGitHub();
+    loadGlobalDataFromGitHub();
 });
 </script>
 </body>

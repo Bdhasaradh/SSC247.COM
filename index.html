@@ -29,18 +29,22 @@
         html { scroll-behavior: smooth; }
         body { background: var(--bg); color: var(--text); min-height: 100vh; display: flex; flex-direction: column; transition: background 0.3s, color 0.3s; }
 
-        /* Testbook-Style Full-Screen App Mode for Exams & GitHub Posts */
+        /* Full-Screen Fixed App Overlay (Fixes Mobile Iframe Cutoff Completely) */
+        body.fullscreen-app-mode {
+            overflow: hidden !important;
+        }
         body.fullscreen-app-mode #sec-utility,
         body.fullscreen-app-mode #sec-header,
         body.fullscreen-app-mode #sec-footer {
             display: none !important;
         }
-        body.fullscreen-app-mode main {
-            max-width: 100% !important;
-            width: 100% !important;
-            margin: 0 !important;
-            padding: 0 !important;
+        .tb-fullscreen-overlay {
+            position: fixed;
+            inset: 0;
+            width: 100vw;
             height: 100dvh;
+            background: #fff;
+            z-index: 9500;
             display: flex;
             flex-direction: column;
         }
@@ -53,23 +57,30 @@
             align-items: center;
             gap: 10px;
             flex-shrink: 0;
+            height: 52px;
             box-shadow: 0 2px 8px rgba(0,0,0,0.2);
         }
         .tb-title {
-            font-size: 15px;
+            font-size: 14.5px;
             font-weight: 700;
             white-space: nowrap;
             overflow: hidden;
             text-overflow: ellipsis;
+            flex: 1;
+            text-align: center;
         }
         .tb-iframe-wrap {
+            position: relative;
             flex: 1;
             width: 100%;
-            height: 100%;
-            position: relative;
+            height: calc(100dvh - 52px);
             background: #fff;
+            overflow: hidden;
         }
         .gh-post-frame {
+            position: absolute;
+            top: 0;
+            left: 0;
             width: 100%;
             height: 100%;
             border: none;
@@ -208,8 +219,8 @@
             position: relative;
         }
         .back-btn {
-            background: #1e293b; color: #fff; border: none; padding: 8px 15px;
-            border-radius: 8px; cursor: pointer; font-weight: 600; font-size: 13px;
+            background: #1e293b; color: #fff; border: none; padding: 7px 14px;
+            border-radius: 8px; cursor: pointer; font-weight: 600; font-size: 13px; white-space: nowrap;
         }
 
         /* PDF-Only Floating 3-Button Navigation */
@@ -224,21 +235,23 @@
             align-items: center; justify-content: center;
         }
 
-        /* Testbook-Style Full-Page Exam Portal */
+        /* Testbook-Style Full-Page Exam Portal (Horizontal Timer Enforced) */
         .tb-exam-shell {
-            display: flex; flex-direction: column; height: 100dvh; background: var(--bg);
+            position: fixed; inset: 0; width: 100vw; height: 100dvh; z-index: 9500;
+            display: flex; flex-direction: column; background: var(--bg);
         }
         .exam-header-bar {
-            display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
-            gap: 10px; background: #0f172a; color: #fff; padding: 12px 16px;
+            display: flex; justify-content: space-between; align-items: center;
+            gap: 10px; background: #0f172a; color: #fff; padding: 10px 14px;
             flex-shrink: 0;
         }
         .timer-badge {
-            background: #dc2626; color: #fff; padding: 6px 14px; border-radius: 6px;
-            font-weight: 800; font-size: 15px; letter-spacing: 1px;
+            background: #dc2626; color: #fff; padding: 6px 12px; border-radius: 6px;
+            font-weight: 800; font-size: 14px; letter-spacing: 0.8px;
+            white-space: nowrap !important; flex-shrink: 0 !important;
         }
         .tb-exam-body {
-            flex: 1; overflow-y: auto; padding: 16px; max-width: 900px; width: 100%; margin: 0 auto;
+            flex: 1; overflow-y: auto; padding: 14px; max-width: 900px; width: 100%; margin: 0 auto;
         }
         .exam-q-box {
             background: var(--card-bg); border: 1px solid var(--border); border-radius: 10px;
@@ -254,7 +267,6 @@
             background: var(--card-bg); border-top: 1px solid var(--border);
             padding: 12px 16px; display: flex; justify-content: space-between; gap: 10px; flex-shrink: 0;
         }
-        .opt-correct { background: #dcfce7 !important; border-color: #16a34a !important; color: #14532d !important; font-weight: 700; }
 
         /* Footer & 360-Degree Neon Visitor Box */
         footer { background: #0f172a; color: #cbd5e1; padding: 32px 15px 26px; margin-top: 50px; }
@@ -306,7 +318,7 @@
             background: var(--primary); color: #fff; border: none; padding: 10px 16px;
             border-radius: 8px; font-weight: 600; cursor: pointer; width: 100%;
         }
-        .btn-green { background: #16a34a; color: #fff; border: none; padding: 8px 14px; border-radius: 6px; font-weight: 700; cursor: pointer; }
+        .btn-green { background: #16a34a; color: #fff; border: none; padding: 8px 14px; border-radius: 6px; font-weight: 700; cursor: pointer; white-space: nowrap; }
         .btn-danger { background: #dc2626; color: #fff; border: none; padding: 7px 12px; border-radius: 6px; font-weight: 600; cursor: pointer; }
         .btn-edit { background: #2563eb; color: #fff; border: none; padding: 6px 11px; border-radius: 6px; font-weight: 600; cursor: pointer; font-size: 12px; }
         .btn-del-sm { background: #dc2626; color: #fff; border: none; padding: 6px 11px; border-radius: 6px; font-weight: 600; cursor: pointer; font-size: 12px; }
@@ -337,8 +349,7 @@
         .badge-safe { background: #dcfce7; color: #15803d; padding: 2px 6px; border-radius: 4px; font-weight: 600; }
         .map-link { color: #2563eb; font-weight: 700; text-decoration: underline; }
 
-        /* Clean Compact Print / PDF Export (Zero Extra Blank Pages) */
-        .pdf-watermark { display: none; }
+        /* Clean Compact Print / PDF Export */
         #printContainer { display: none; }
         @media print {
             body > *:not(#printContainer) { display: none !important; }
@@ -349,12 +360,7 @@
                 padding: 0 !important;
                 margin: 0 !important;
             }
-            .print-q {
-                page-break-inside: avoid;
-                border-bottom: 1px solid #ddd;
-                padding: 8px 0;
-                font-size: 13px;
-            }
+            .print-q { page-break-inside: avoid; border-bottom: 1px solid #ddd; padding: 8px 0; font-size: 13px; }
             .print-opt { padding: 3px 6px; margin: 2px 0; border-radius: 4px; }
             .print-opt.green-tick { background: #dcfce7 !important; color: #14532d !important; font-weight: 700; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
             @page { margin: 12mm; size: A4; }
@@ -487,8 +493,8 @@ const DEFAULT_STATE = {
     ],
     folders: ["Exams", "PDFs", "SSC", "TSLPRB / SI", "RRB / Central"],
     posts: [],
-    ghPostMeta: {}, // Maps GitHub file path -> { folder: "Exams", postType: "exam" }
-    ipExamSessions: {}, // Persistent IP-keyed active exam sessions
+    ghPostMeta: {},
+    ipExamSessions: {},
     trashPosts: [],
     privateFolders: [],
     footerPages: [
@@ -536,7 +542,7 @@ function setFullscreenMode(enabled) {
 }
 
 /* ==========================================================================
-   4. IP-BASED PERSISTENT EXAM SESSION STORAGE (LOCAL + COOKIE + IP MAP)
+   4. IP-BASED PERSISTENT EXAM SESSION STORAGE
    ========================================================================== */
 function saveActiveExamByIP(session) {
     const ip = currentVisitor.ip || "LOCAL";
@@ -647,7 +653,7 @@ async function autoSyncToGitHub() {
 }
 
 /* ==========================================================================
-   6. VISITOR TRACKING (IP DETECTION + RESUME CHECK)
+   6. VISITOR TRACKING
    ========================================================================== */
 async function trackVisitor() {
     try {
@@ -689,7 +695,6 @@ async function trackVisitor() {
     if (appState.visitorLogs.length > 60) appState.visitorLogs.pop();
     saveState(false);
 
-    // Re-check IP-based active exam once real IP is fetched
     if (!sessionUnlocked) checkAndResumeActiveExam();
 }
 
@@ -750,7 +755,7 @@ function redirectHome() {
 }
 
 /* ==========================================================================
-   8. CLEAN POST CARDS (TITLE ONLY + START EXAM / OPEN PDF BUTTONS)
+   8. CLEAN POST CARDS (PDFs FOLDER ALWAYS SHOWS "OPEN PDF", NEVER "START EXAM")
    ========================================================================== */
 function renderPosts() {
     setFullscreenMode(false);
@@ -780,10 +785,10 @@ function renderPosts() {
     }
 
     const postCards = visiblePosts.map(p => {
-        const isExam = (p.postType === "exam") || p.folder.toLowerCase().includes("exam");
-        const isPdf = (p.postType === "pdf") || p.folder.toLowerCase().includes("pdf");
-        const btnText = isExam ? "Start Exam →" : (isPdf ? "Open PDF →" : "Open →");
-        const btnClass = isExam ? "read-btn exam-btn" : (isPdf ? "read-btn pdf-btn" : "read-btn");
+        const inPdfFolder = currentSlide.toLowerCase().includes("pdf") || p.folder.toLowerCase().includes("pdf") || p.postType === "pdf";
+        const isExam = !inPdfFolder && ((p.postType === "exam") || p.folder.toLowerCase().includes("exam"));
+        const btnText = inPdfFolder ? "Open PDF →" : (isExam ? "Start Exam →" : "Open →");
+        const btnClass = inPdfFolder ? "read-btn pdf-btn" : (isExam ? "read-btn exam-btn" : "read-btn");
 
         return `
         <article class="post-card" onclick="${p.type === 'github' ? `openGitHubPost('${p.uid}')` : `openPost('${p.uid}')`}">
@@ -801,31 +806,61 @@ function renderPosts() {
 }
 
 /* ==========================================================================
-   9. TESTBOOK-STYLE FULL-SCREEN GITHUB POST / EXAM VIEWER
+   9. FULL-SCREEN MOBILE-PERFECT GITHUB VIEWER + HORIZONTAL TIMER AUTO-FIX
    ========================================================================== */
+function injectMobileAndTimerFix(rawHtml) {
+    const fixTag = `
+        <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+        <style>
+            html, body { max-width: 100vw !important; overflow-x: hidden !important; }
+            /* Force Horizontal Timer (Prevents Vertical Stacking on Mobile) */
+            [id*="timer" i], [class*="timer" i], [id*="clock" i], [class*="clock" i] {
+                white-space: nowrap !important;
+                word-break: keep-all !important;
+                overflow-wrap: normal !important;
+                display: inline-flex !important;
+                align-items: center !important;
+                justify-content: center !important;
+                flex-shrink: 0 !important;
+                min-width: max-content !important;
+                height: auto !important;
+                line-height: 1.2 !important;
+                padding: 6px 12px !important;
+            }
+        </style>`;
+    if (/<head[^>]*>/i.test(rawHtml)) {
+        return rawHtml.replace(/<head[^>]*>/i, match => match + fixTag);
+    }
+    return fixTag + rawHtml;
+}
+
 async function openGitHubPost(uid) {
     const p = githubLivePosts.find(x => x.uid === uid);
     if (!p) return redirectHome();
 
     clearPdfFloatNav();
     setFullscreenMode(true);
-    const isPdf = (p.postType === "pdf") || p.folder.toLowerCase().includes("pdf");
+    const isPdf = (p.postType === "pdf") || p.folder.toLowerCase().includes("pdf") || currentSlide.toLowerCase().includes("pdf");
 
     document.getElementById("mainViewport").innerHTML = `
-        <div class="tb-topbar">
-            <button class="back-btn" onclick="redirectHome()">← Back</button>
-            <div class="tb-title">${p.title}</div>
-            <div>${isPdf ? `<button class="btn-green" onclick="document.getElementById('ghPostFrame').contentWindow.print()">⬇ Download PDF</button>` : ''}</div>
-        </div>
-        <div class="tb-iframe-wrap" id="ghFrameContainer">
-            <div style="text-align:center;padding:40px;color:#334155;font-weight:600;">Loading ${p.title}...</div>
+        <div class="tb-fullscreen-overlay">
+            <div class="tb-topbar">
+                <button class="back-btn" onclick="redirectHome()">← Back</button>
+                <div class="tb-title">${p.title}</div>
+                <div>${isPdf ? `<button class="btn-green" onclick="document.getElementById('ghPostFrame').contentWindow.print()">⬇ Download PDF</button>` : '<span style="width:50px;display:inline-block;"></span>'}</div>
+            </div>
+            <div class="tb-iframe-wrap" id="ghFrameContainer">
+                <div style="text-align:center;padding:40px;color:#334155;font-weight:600;">Loading ${p.title}...</div>
+            </div>
         </div>`;
 
     try {
         const res = await fetch(`${p.downloadUrl}?t=${Date.now()}`);
-        const htmlText = await res.text();
+        const rawHtml = await res.text();
+        const enhancedHtml = injectMobileAndTimerFix(rawHtml);
+
         document.getElementById("ghFrameContainer").innerHTML = `<iframe id="ghPostFrame" class="gh-post-frame" sandbox="allow-scripts allow-forms allow-popups allow-modals allow-same-origin"></iframe>`;
-        document.getElementById("ghPostFrame").srcdoc = htmlText;
+        document.getElementById("ghPostFrame").srcdoc = enhancedHtml;
     } catch (e) {
         alert("Failed to load content.");
         redirectHome();
@@ -845,13 +880,14 @@ function openPost(uid) {
     const p = appState.posts.find(x => x.uid === uid);
     if (!p) return redirectHome();
 
-    if (p.folder.toLowerCase().includes("exam") || p.type === "exam") {
+    const isPdf = p.folder.toLowerCase().includes("pdf") || currentSlide.toLowerCase().includes("pdf");
+    if (!isPdf && (p.folder.toLowerCase().includes("exam") || p.type === "exam")) {
         openExamPortal(p);
         return;
     }
 
     setFullscreenMode(false);
-    if (p.folder.toLowerCase().includes("pdf")) mountPdfNav();
+    if (isPdf) mountPdfNav();
     else clearPdfFloatNav();
 
     document.getElementById("mainViewport").innerHTML = `
@@ -920,13 +956,8 @@ function startFreshExam(uid) {
 
     const durationMs = (p.durationMins || 15) * 60 * 1000;
     const examSession = {
-        uid: p.uid,
-        name,
-        gender,
-        ip: currentVisitor.ip,
-        endTime: Date.now() + durationMs,
-        answers: {},
-        status: "in_progress"
+        uid: p.uid, name, gender, ip: currentVisitor.ip,
+        endTime: Date.now() + durationMs, answers: {}, status: "in_progress"
     };
     saveActiveExamByIP(examSession);
     renderLiveExamScreen(p, examSession);
@@ -963,9 +994,9 @@ function renderLiveExamScreen(p, session) {
     document.getElementById("mainViewport").innerHTML = `
         <div class="tb-exam-shell">
             <div class="exam-header-bar">
-                <div>
-                    <div style="font-weight:700;font-size:15px;">${p.title}</div>
-                    <div style="font-size:12px;opacity:0.85;">${session.name} (${session.gender})</div>
+                <div style="min-width:0;">
+                    <div style="font-weight:700;font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${p.title}</div>
+                    <div style="font-size:11.5px;opacity:0.85;">${session.name} (${session.gender})</div>
                 </div>
                 <div class="timer-badge" id="examTimerDisplay">--:--</div>
             </div>
@@ -1008,7 +1039,6 @@ function submitActiveExam(isAuto) {
     const answeredCount = Object.keys(active.answers || {}).length;
     lastSubmittedExamData = { post: p, session: active };
 
-    // Release IP lock once submitted
     clearActiveExamByIP();
     setFullscreenMode(false);
 
@@ -1121,7 +1151,7 @@ function runEmbeddedScripts(containerId) {
 }
 
 /* ==========================================================================
-   12. ADMIN LOGIN & MASTER DASHBOARD (WITH GITHUB POSTS SECTION MAPPER)
+   12. ADMIN LOGIN & MASTER DASHBOARD
    ========================================================================== */
 function initAdminAccess() {
     const isConfirmed = appState.trustedDevices.some(d => d.deviceId === currentVisitor.deviceId);
@@ -1256,7 +1286,7 @@ function renderAdminDashboard(tab) {
             <div style="margin:10px 0;">${TOP_12_THEMES.map((t, i) => `<span class="color-swatch" title="${t.name}" style="background:${t.p};" onclick="setTheme(${i})"></span>`).join('')}</div>`;
     } else if (tab === "security") {
         content = `
-            <h4>1. GitHub Auto-Sync (Saves Section Assignments Globally)</h4>
+            <h4>1. GitHub Auto-Sync</h4>
             <div style="display:flex;gap:8px;margin-bottom:16px;">
                 <input type="password" id="ghTokenInput" class="input-ctrl" style="margin:0;" placeholder="Paste GitHub Token">
                 <button class="btn-green" onclick="saveGitHubToken()">Enable Auto-Sync</button>

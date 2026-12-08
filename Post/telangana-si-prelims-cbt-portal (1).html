@@ -1,0 +1,2750 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="description" content="Telangana State Police SI Prelims 2026 Hard Level CBT Online Mock Exam Portal - 100 Questions (Arithmetic & Reasoning) with SVG Diagrams, Bilingual Telugu & English Switcher, Instant Scorecard and PDF Export.">
+<meta name="keywords" content="Telangana SI Prelims 2026, TGPSC, TSLPRB, CBT Exam Portal, Telugu Reasoning Mock Test, Arithmetic Mock Test">
+<meta name="robots" content="index, follow">
+<title>Telangana SI Prelims 2026 — CBT Exam Portal (100 Questions | 200 Marks)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Telugu:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ===== BLOGGER FULL-SCREEN ISOLATION OVERRIDES ===== */
+header:not(#cbt-portal-root *), footer:not(#cbt-portal-root *), aside:not(#q-drawer), nav:not(#cbt-portal-root *), .header-outer, .footer-outer, .sidebar-container,
+.bg-photo-container, .bg-photo-overlay, .post-footer, .blog-pager, .comments,
+.Attribution, #Attribution1, .widget.Attribution, .navbar, #navbar, .fauxborder-left,
+.ads-container, .adsbygoogle, ins.adsbygoogle, .feed-links, .footer-wrapper {
+  display: none !important;
+  visibility: hidden !important;
+  height: 0 !important;
+  overflow: hidden !important;
+}
+
+:root {
+  --portal-bg: #f1f5f9;
+  --admin-bg: #ffffff;
+  --portal-text: #0f172a;
+  --card-bg: #ffffff;
+  --border-col: #cbd5e1;
+  --primary: #1d4ed8;
+  --primary-hover: #1e40af;
+  --success: #16a34a;
+  --danger: #dc2626;
+  --suspect: #0ea5e9;
+  --muted: #64748b;
+}
+
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+html, body {
+  margin: 0 !important;
+  padding: 0 !important;
+  background: var(--portal-bg) !important;
+  color: var(--portal-text);
+  font-family: 'Inter', 'Noto Sans Telugu', system-ui, -apple-system, sans-serif;
+  overflow-x: hidden;
+}
+
+/* Main Full-Screen Fixed Portal Wrapper */
+#cbt-portal-root {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  overflow-y: auto;
+  overflow-x: hidden;
+  background: var(--portal-bg);
+  color: var(--portal-text);
+  display: flex;
+  flex-direction: column;
+}
+
+.cbt-hidden { display: none !important; }
+
+/* ===== LANDING / CANDIDATE LOGIN SCREEN ===== */
+#login-view {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 16px 40px;
+  width: 100%;
+}
+
+.login-stack {
+  width: 100%;
+  max-width: 820px;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.login-top-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 26px; /* ~1 inch gap between Admin Panel trigger & Login card */
+  flex-wrap: wrap;
+}
+
+.portal-main-title {
+  font-size: clamp(20px, 3vw, 28px);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--portal-text);
+  margin: 0;
+  line-height: 1.25;
+}
+
+.admin-trigger-btn {
+  height: 44px;
+  padding: 0 18px;
+  min-width: 132px;
+  background: #0f172a;
+  color: #ffffff;
+  border: none;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.18);
+  transition: transform 0.15s ease, background 0.15s ease;
+  white-space: nowrap;
+}
+.admin-trigger-btn:hover { background: #1e293b; transform: translateY(-1px); }
+
+.login-card {
+  width: 100%;
+  background: var(--card-bg);
+  border: 1px solid var(--border-col);
+  border-radius: 18px;
+  padding: 34px 36px;
+  box-shadow: 0 14px 36px rgba(15, 23, 42, 0.08);
+}
+
+.login-card-header {
+  border-bottom: 1px solid #e2e8f0;
+  padding-bottom: 16px;
+  margin-bottom: 24px;
+}
+.login-card-header h2 {
+  margin: 0 0 6px;
+  font-size: 22px;
+  font-weight: 800;
+  color: var(--portal-text);
+}
+.login-meta-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+}
+.meta-pill {
+  font-size: 12px;
+  font-weight: 600;
+  padding: 4px 11px;
+  border-radius: 999px;
+  background: #eff6ff;
+  color: #1d4ed8;
+  border: 1px solid #bfdbfe;
+}
+
+.form-group { margin-bottom: 20px; }
+.form-label {
+  display: block;
+  font-size: 14px;
+  font-weight: 700;
+  margin-bottom: 8px;
+  color: var(--portal-text);
+}
+.text-input {
+  width: 100%;
+  height: 50px;
+  padding: 0 16px;
+  font-size: 16px;
+  font-weight: 600;
+  border: 2px solid #cbd5e1;
+  border-radius: 12px;
+  outline: none;
+  color: #0f172a;
+  background: #f8fafc;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+.text-input:focus {
+  border-color: var(--primary);
+  background: #ffffff;
+  box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.14);
+}
+
+.gender-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+.gender-btn {
+  height: 50px;
+  border-radius: 12px;
+  border: 2px solid #cbd5e1;
+  background: #f8fafc;
+  color: #334155;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+.gender-btn.active {
+  border-color: var(--primary);
+  background: #eff6ff;
+  color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.12);
+}
+
+.start-exam-btn {
+  width: 100%;
+  height: 54px;
+  background: var(--primary);
+  color: #ffffff;
+  border: none;
+  border-radius: 12px;
+  font-size: 17px;
+  font-weight: 800;
+  cursor: pointer;
+  margin-top: 8px;
+  box-shadow: 0 8px 20px rgba(29, 78, 216, 0.28);
+  transition: background 0.15s ease, transform 0.15s ease;
+}
+.start-exam-btn:hover { background: var(--primary-hover); transform: translateY(-1px); }
+
+.back-home-small {
+  display: block;
+  margin: 14px auto 0;
+  padding: 9px 18px;
+  background: transparent;
+  border: 1px solid #cbd5e1;
+  border-radius: 9px;
+  color: #475569;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.back-home-small:hover { background: #e2e8f0; color: #0f172a; }
+
+/* ===== EXAM INTERFACE ===== */
+#exam-view {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+.exam-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: #ffffff;
+  border-bottom: 1px solid #e2e8f0;
+  padding: 10px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+}
+
+.topbar-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+@keyframes langPulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(29, 78, 216, 0.35); }
+  50% { box-shadow: 0 0 0 6px rgba(29, 78, 216, 0); }
+}
+
+.lang-switcher {
+  height: 40px;
+  padding: 0 14px;
+  font-size: 14px;
+  font-weight: 700;
+  border-radius: 10px;
+  border: 2px solid var(--primary);
+  background: #eff6ff;
+  color: var(--primary);
+  cursor: pointer;
+  outline: none;
+  animation: langPulse 2.4s infinite;
+  flex-shrink: 0;
+}
+
+.exam-title-bar {
+  font-size: 15px;
+  font-weight: 800;
+  color: #0f172a;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+@keyframes timerPulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.78; }
+}
+
+.digital-timer {
+  font-family: 'Inter', monospace;
+  font-size: 18px;
+  font-weight: 800;
+  color: #dc2626;
+  background: #fef2f2;
+  border: 1.5px solid #fecaca;
+  padding: 6px 13px;
+  border-radius: 10px;
+  letter-spacing: 0.04em;
+  animation: timerPulse 1.8s infinite;
+  white-space: nowrap;
+}
+
+.q-sec-timer {
+  font-family: 'Inter', monospace;
+  font-size: 13px;
+  font-weight: 700;
+  color: #0369a1;
+  background: #e0f2fe;
+  border: 1px solid #bae6fd;
+  padding: 6px 10px;
+  border-radius: 8px;
+  white-space: nowrap;
+}
+
+.palette-toggle-btn {
+  width: 44px;
+  height: 42px;
+  border-radius: 10px;
+  border: 2px solid #0f172a;
+  background: #0f172a;
+  color: #ffffff;
+  font-size: 22px;
+  font-weight: 800;
+  line-height: 1;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.palette-toggle-btn:hover { background: #1e293b; }
+
+.exam-main {
+  flex: 1;
+  width: 100%;
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 16px 14px 24px;
+  display: flex;
+  flex-direction: column;
+}
+
+.q-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border-col);
+  border-radius: 16px;
+  padding: 20px 22px;
+  box-shadow: 0 6px 22px rgba(15, 23, 42, 0.05);
+  overflow-wrap: break-word;
+  word-wrap: break-word;
+}
+
+.q-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-bottom: 12px;
+  margin-bottom: 14px;
+  border-bottom: 1px solid #e2e8f0;
+  flex-wrap: wrap;
+}
+
+.q-counter {
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--primary);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.q-sec-badge {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: #f1f5f9;
+  color: #334155;
+  border: 1px solid #cbd5e1;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.q-candidate-info {
+  font-size: 13px;
+  font-weight: 700;
+  color: #475569;
+}
+
+.q-text {
+  font-family: 'Noto Sans Telugu', 'Inter', sans-serif;
+  font-size: 17px;
+  line-height: 1.65;
+  font-weight: 500;
+  color: var(--portal-text);
+  margin-bottom: 14px;
+  white-space: pre-line;
+  overflow-wrap: break-word;
+}
+.q-text strong, .opt-text strong {
+  font-weight: 800;
+  color: #0f172a;
+}
+
+.q-diagram-box {
+  margin: 10px 0 14px;
+  padding: 8px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  overflow-x: auto;
+}
+
+.options-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.opt-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 2px solid #e2e8f0;
+  background: #ffffff;
+  cursor: pointer;
+  transition: all 0.14s ease;
+  text-align: left;
+  width: 100%;
+}
+.opt-card:hover { border-color: #93c5fd; background: #f8fafc; }
+.opt-card.selected {
+  border-color: var(--primary);
+  background: #eff6ff;
+  box-shadow: 0 2px 10px rgba(29, 78, 216, 0.12);
+}
+
+.opt-badge {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: #f1f5f9;
+  color: #334155;
+  font-weight: 800;
+  font-size: 14px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  border: 1.5px solid #cbd5e1;
+}
+.opt-card.selected .opt-badge {
+  background: var(--primary);
+  color: #ffffff;
+  border-color: var(--primary);
+}
+
+.opt-text {
+  font-family: 'Noto Sans Telugu', 'Inter', sans-serif;
+  font-size: 15.5px;
+  line-height: 1.45;
+  color: var(--portal-text);
+  font-weight: 500;
+  overflow-wrap: break-word;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+/* Adaptive Compact Mode for Long Questions / SVG */
+.q-card.long-q-compact { padding: 13px 15px; }
+.q-card.long-q-compact .q-card-header { padding-bottom: 8px; margin-bottom: 9px; }
+.q-card.long-q-compact .q-text { font-size: 14.8px; line-height: 1.48; margin-bottom: 9px; }
+.q-card.long-q-compact .q-diagram-box { margin: 6px 0 9px; padding: 5px; }
+.q-card.long-q-compact .options-list { gap: 7px; }
+.q-card.long-q-compact .opt-card { padding: 8px 11px; gap: 10px; }
+.q-card.long-q-compact .opt-badge { width: 29px; height: 29px; font-size: 13px; }
+.q-card.long-q-compact .opt-text { font-size: 14px; line-height: 1.35; }
+
+/* Bottom Controls */
+.action-controls {
+  margin-top: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.ctrl-row-1 {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+
+.ctrl-btn {
+  height: 44px;
+  border-radius: 10px;
+  font-size: 13.5px;
+  font-weight: 700;
+  border: 1.5px solid #cbd5e1;
+  background: #ffffff;
+  color: #0f172a;
+  cursor: pointer;
+  transition: all 0.14s ease;
+  padding: 0 8px;
+  white-space: nowrap;
+}
+.ctrl-btn:hover { background: #f1f5f9; }
+.ctrl-btn.btn-suspect {
+  background: #0ea5e9;
+  border-color: #0284c7;
+  color: #ffffff;
+}
+.ctrl-btn.btn-suspect:hover { background: #0284c7; }
+.ctrl-btn.btn-next {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #ffffff;
+}
+.ctrl-btn.btn-next:hover { background: var(--primary-hover); }
+
+.ctrl-row-2 {
+  display: flex;
+  justify-content: center;
+}
+.nav-mode-btn {
+  width: 100%;
+  height: 38px;
+  border-radius: 9px;
+  border: 1.5px dashed #94a3b8;
+  background: #f8fafc;
+  color: #334155;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.nav-mode-btn.auto-active {
+  border-style: solid;
+  border-color: #16a34a;
+  background: #f0fdf4;
+  color: #15803d;
+}
+
+.ctrl-row-3 {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 4px;
+}
+
+.btn-back-small {
+  height: 38px;
+  padding: 0 14px;
+  border-radius: 9px;
+  border: 1.5px solid #cbd5e1;
+  background: #ffffff;
+  color: #475569;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.btn-submit-smart {
+  height: 44px;
+  padding: 0 26px;
+  border-radius: 10px;
+  border: none;
+  background: #16a34a;
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(22, 163, 74, 0.28);
+}
+.btn-submit-smart:hover { background: #15803d; }
+
+/* ===== FLOATING SECTIONAL QUESTION NAVIGATOR DRAWER ===== */
+#drawer-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 100020;
+  background: rgba(15, 23, 42, 0.35);
+}
+
+#q-drawer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 390px;
+  max-width: 92vw;
+  z-index: 100021;
+  background: #ffffff;
+  box-shadow: -8px 0 30px rgba(15, 23, 42, 0.22);
+  display: flex;
+  flex-direction: column;
+  padding: 16px;
+}
+
+.drawer-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid #e2e8f0;
+  padding-bottom: 12px;
+  margin-bottom: 10px;
+}
+.drawer-header h3 { margin: 0; font-size: 16px; font-weight: 800; color: #0f172a; }
+.drawer-close-btn {
+  width: 38px;
+  height: 36px;
+  border-radius: 9px;
+  border: 1px solid #e2e8f0;
+  background: #f1f5f9;
+  color: #0f172a;
+  font-size: 16px;
+  font-weight: 800;
+  cursor: pointer;
+}
+.drawer-close-btn:hover { background: #e2e8f0; }
+
+.drawer-legend {
+  display: flex;
+  justify-content: space-between;
+  gap: 6px;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #0f172a;
+  padding: 10px 12px;
+  background: #f8fafc;
+  border: 1px solid #f1f5f9;
+  border-radius: 10px;
+  margin-bottom: 10px;
+}
+.leg-item { display: inline-flex; align-items: center; gap: 6px; }
+.leg-dot { width: 13px; height: 13px; border-radius: 4px; display: inline-block; }
+
+.drawer-sec-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  margin-bottom: 12px;
+}
+.sec-filter-btn {
+  padding: 7px 6px;
+  border-radius: 8px;
+  border: 1.5px solid #cbd5e1;
+  background: #ffffff;
+  color: #334155;
+  font-size: 11.5px;
+  font-weight: 700;
+  cursor: pointer;
+  text-align: center;
+}
+.sec-filter-btn.active {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #ffffff;
+}
+
+.drawer-body {
+  flex: 1;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+.drawer-sec-group {
+  margin-bottom: 16px;
+}
+.drawer-sec-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 13px;
+  font-weight: 800;
+  color: #0f172a;
+  background: #f1f5f9;
+  padding: 7px 10px;
+  border-radius: 8px;
+  margin-bottom: 9px;
+  border-left: 4px solid var(--primary);
+}
+.drawer-sec-count {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--primary);
+  background: #ffffff;
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+
+.palette-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 8px;
+}
+.pal-num {
+  height: 44px;
+  border-radius: 10px;
+  border: 1.5px solid #fecaca;
+  font-size: 15.5px;
+  font-weight: 800;
+  cursor: pointer;
+  color: #991b1b;
+  background: #fee2e2; /* Unattempted = Soft Blush Red like Example 2 */
+  transition: transform 0.1s ease;
+}
+.pal-num:active { transform: scale(0.95); }
+.pal-num.answered {
+  background: #16a34a;
+  border-color: #15803d;
+  color: #ffffff;
+}
+.pal-num.suspected {
+  background: #0284c7;
+  border-color: #0369a1;
+  color: #ffffff;
+}
+.pal-num.current {
+  border: 2.5px solid #0f172a !important;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.18);
+}
+
+/* ===== CELEBRATION & MODALS ===== */
+.cbt-modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100050;
+  background: rgba(15, 23, 42, 0.58);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+.cbt-modal-box {
+  background: #ffffff;
+  border-radius: 16px;
+  padding: 24px;
+  width: 100%;
+  max-width: 420px;
+  box-shadow: 0 20px 50px rgba(15, 23, 42, 0.3);
+  text-align: center;
+  position: relative;
+  z-index: 2;
+}
+.cbt-modal-box h3 { margin: 0 0 10px; font-size: 20px; font-weight: 800; color: #0f172a; }
+.cbt-modal-box p { margin: 0 0 20px; font-size: 14.5px; color: #475569; }
+.modal-btn-row { display: flex; gap: 12px; justify-content: center; }
+.modal-btn {
+  flex: 1;
+  height: 44px;
+  border-radius: 10px;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  border: none;
+}
+.modal-btn-yes { background: #16a34a; color: #ffffff; }
+.modal-btn-no { background: #e2e8f0; color: #0f172a; }
+
+/* Flower Petals Animation */
+#petal-container {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 1;
+}
+.petal {
+  position: absolute;
+  top: -30px;
+  width: 16px;
+  height: 22px;
+  border-radius: 150% 0 150% 0;
+  opacity: 0.9;
+  animation: petalFall linear forwards;
+}
+@keyframes petalFall {
+  0% { transform: translateY(0) rotate(0deg) translateX(0); opacity: 1; }
+  100% { transform: translateY(105vh) rotate(520deg) translateX(60px); opacity: 0.2; }
+}
+
+/* ===== RESULT / SCORECARD SCREEN ===== */
+#result-view {
+  width: 100%;
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 22px 14px 48px;
+}
+
+.scorecard-header {
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: 16px;
+  padding: 22px;
+  margin-bottom: 18px;
+  text-align: center;
+  box-shadow: 0 6px 20px rgba(15, 23, 42, 0.05);
+}
+.scorecard-header h2 { margin: 0 0 6px; font-size: 22px; font-weight: 800; color: #0f172a; }
+.scorecard-sub { font-size: 14px; font-weight: 600; color: #475569; margin-bottom: 16px; }
+
+.score-grid-8 {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  margin-bottom: 18px;
+}
+.stat-card {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 12px 8px;
+  text-align: center;
+}
+.stat-label { font-size: 11.5px; font-weight: 700; color: #64748b; text-transform: uppercase; margin-bottom: 4px; }
+.stat-val { font-size: 20px; font-weight: 800; color: #0f172a; }
+.stat-val.green { color: #16a34a; }
+.stat-val.red { color: #dc2626; }
+.stat-val.blue { color: #1d4ed8; }
+
+.pdf-btn-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 12px;
+}
+.pdf-dl-btn {
+  height: 46px;
+  border-radius: 10px;
+  border: none;
+  font-size: 13.5px;
+  font-weight: 700;
+  cursor: pointer;
+  color: #ffffff;
+  padding: 0 12px;
+}
+.pdf-dl-btn.qpaper { background: #0f172a; }
+.pdf-dl-btn.anskey { background: #16a34a; }
+
+.result-home-btn {
+  margin-top: 12px;
+  width: 100%;
+  max-width: 260px;
+  height: 42px;
+  border-radius: 10px;
+  border: 1.5px solid #cbd5e1;
+  background: #ffffff;
+  color: #0f172a;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.result-home-btn:hover { background: #f1f5f9; }
+
+.review-card {
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: 14px;
+  padding: 16px 18px;
+  margin-bottom: 12px;
+  overflow-wrap: break-word;
+}
+.review-q-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+  font-size: 13px;
+  font-weight: 800;
+}
+.status-pill {
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 800;
+}
+.status-pill.right { background: #dcfce7; color: #15803d; }
+.status-pill.wrong { background: #fee2e2; color: #b91c1c; }
+.status-pill.skipped { background: #f1f5f9; color: #475569; }
+
+.rev-opt {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 12px;
+  border-radius: 10px;
+  border: 1.5px solid #e2e8f0;
+  margin-bottom: 7px;
+  font-size: 14.5px;
+  font-family: 'Noto Sans Telugu', 'Inter', sans-serif;
+}
+.rev-opt.is-correct {
+  border-color: #16a34a;
+  background: #f0fdf4;
+}
+.rev-opt.is-wrong {
+  border-color: #dc2626;
+  background: #fef2f2;
+}
+.rev-badge {
+  min-width: 34px;
+  height: 30px;
+  padding: 0 7px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  font-weight: 800;
+  background: #f1f5f9;
+  color: #334155;
+  flex-shrink: 0;
+}
+.rev-opt.is-correct .rev-badge {
+  background: #16a34a;
+  color: #ffffff;
+}
+.rev-opt.is-wrong .rev-badge {
+  background: #dc2626;
+  color: #ffffff;
+}
+
+/* ===== ADMIN LOGIN & 5-TAB CONTROL PANEL ===== */
+#admin-login-modal .cbt-modal-box { max-width: 380px; }
+.pin-display {
+  width: 100%;
+  height: 52px;
+  font-size: 24px;
+  font-weight: 800;
+  letter-spacing: 0.25em;
+  text-align: center;
+  border: 2px solid #cbd5e1;
+  border-radius: 12px;
+  margin-bottom: 14px;
+  background: #f8fafc;
+}
+.numpad-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.numpad-key {
+  height: 50px;
+  border-radius: 10px;
+  border: 1px solid #cbd5e1;
+  background: #f8fafc;
+  font-size: 20px;
+  font-weight: 800;
+  color: #0f172a;
+  cursor: pointer;
+}
+.numpad-key:hover { background: #e2e8f0; }
+
+#admin-panel-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 100060;
+  background: rgba(15, 23, 42, 0.65);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px;
+}
+.admin-shell {
+  width: 100%;
+  max-width: 1080px;
+  max-height: 92vh;
+  background: var(--admin-bg);
+  color: var(--portal-text);
+  border-radius: 16px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  box-shadow: 0 24px 60px rgba(15, 23, 42, 0.35);
+}
+.admin-head {
+  background: #0f172a;
+  color: #ffffff;
+  padding: 14px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.admin-head h3 { margin: 0; font-size: 17px; font-weight: 800; }
+.admin-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 10px 14px;
+  background: #f1f5f9;
+  border-bottom: 1px solid #cbd5e1;
+}
+.admin-tab-btn {
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+  color: #334155;
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.admin-tab-btn.active {
+  background: var(--primary);
+  color: #ffffff;
+  border-color: var(--primary);
+}
+.admin-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 18px;
+}
+.admin-section-box {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 14px;
+  margin-bottom: 14px;
+}
+.sync-id-box {
+  background: #eff6ff;
+  border: 1.5px solid #93c5fd;
+  border-radius: 10px;
+  padding: 10px 14px;
+  font-family: monospace;
+  font-size: 14px;
+  font-weight: 800;
+  color: #1e40af;
+  margin-bottom: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.admin-table-wrap { overflow-x: auto; }
+.admin-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12.5px;
+  background: #ffffff;
+}
+.admin-table th, .admin-table td {
+  border: 1px solid #e2e8f0;
+  padding: 8px 10px;
+  text-align: left;
+  white-space: nowrap;
+}
+.admin-table th { background: #1e293b; color: #ffffff; font-weight: 700; }
+
+.swatch-cols-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+}
+.swatch-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin: 10px 0;
+}
+.swatch-btn {
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  border: 2px solid #cbd5e1;
+  cursor: pointer;
+}
+
+.admin-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+.admin-input, .admin-select {
+  width: 100%;
+  height: 40px;
+  padding: 0 10px;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 8px;
+  font-size: 13.5px;
+  background: #ffffff;
+  color: #0f172a;
+}
+.adm-btn {
+  padding: 8px 14px;
+  border-radius: 8px;
+  border: none;
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+  color: #ffffff;
+  background: var(--primary);
+}
+.adm-btn.danger { background: #dc2626; }
+.adm-btn.success { background: #16a34a; }
+.adm-btn.dark { background: #334155; }
+
+/* Toast Notification */
+#cbt-toast {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 100090;
+  background: #0f172a;
+  color: #ffffff;
+  padding: 11px 20px;
+  border-radius: 10px;
+  font-size: 13.5px;
+  font-weight: 700;
+  box-shadow: 0 10px 28px rgba(15, 23, 42, 0.3);
+  max-width: 90vw;
+  text-align: center;
+}
+
+/* ===== PRINT / DUAL PDF ENGINE ===== */
+#pdf-print-sheet { display: none; }
+
+@media print {
+  @page { margin: 12mm; size: A4 portrait; }
+  body > *:not(#pdf-print-sheet) { display: none !important; }
+  #cbt-portal-root { display: none !important; }
+  #pdf-print-sheet {
+    display: block !important;
+    background: #ffffff !important;
+    color: #000000 !important;
+    font-family: 'Noto Sans Telugu', 'Inter', sans-serif !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+  .pdf-q-block {
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+    border-bottom: 1px solid #e2e8f0;
+    padding: 10px 0 12px;
+    margin-bottom: 6px;
+  }
+  .pdf-q-title {
+    font-size: 13.5px;
+    font-weight: 700;
+    line-height: 1.5;
+    margin-bottom: 6px;
+    white-space: pre-line;
+  }
+  .pdf-opts-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px 14px;
+    margin-top: 6px;
+  }
+  .pdf-opt-item {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 12.5px;
+    padding: 4px 6px;
+    border-radius: 6px;
+  }
+  .pdf-opt-circle {
+    min-width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    border: 1.5px solid #334155;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 800;
+    flex-shrink: 0;
+  }
+  .pdf-opt-circle.pdf-correct {
+    background: #16a34a !important;
+    border-color: #16a34a !important;
+    color: #ffffff !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}
+
+@media (max-width: 720px) {
+  .login-card { padding: 22px 18px; }
+  .score-grid-8 { grid-template-columns: repeat(2, 1fr); }
+  .pdf-btn-row { grid-template-columns: 1fr; }
+  .swatch-cols-3 { grid-template-columns: 1fr; }
+  .admin-form-grid { grid-template-columns: 1fr; }
+  .ctrl-row-1 { gap: 6px; }
+  .ctrl-btn { font-size: 12px; height: 42px; }
+  .exam-title-bar { display: none; }
+}
+</style>
+</head>
+<body>
+
+<div id="cbt-portal-root">
+  <!-- ===== 1. CANDIDATE LOGIN VIEW ===== -->
+  <section id="login-view">
+    <div class="login-stack">
+      <div class="login-top-row">
+        <h1 id="main-exam-title" class="portal-main-title">Telangana SI Prelims 2026 — Hard Level CBT Exam</h1>
+        <button id="open-admin-btn" class="admin-trigger-btn" type="button">Admin Panel</button>
+      </div>
+
+      <div class="login-card">
+        <div class="login-card-header">
+          <h2>Candidate Login</h2>
+          <div class="login-meta-badges">
+            <span class="meta-pill">100 Questions</span>
+            <span class="meta-pill">Arithmetic (1–50) + Reasoning (51–100)</span>
+            <span class="meta-pill" id="meta-marks-pill">200 Marks</span>
+            <span class="meta-pill" id="meta-time-pill">03:00:00</span>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="student-name-input">Candidate Name</label>
+          <input id="student-name-input" class="text-input" type="text" inputmode="text" maxlength="20" autocomplete="off" placeholder="Enter your full name in English">
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Select Gender</label>
+          <div class="gender-row">
+            <button type="button" class="gender-btn" data-gender="Male">Male</button>
+            <button type="button" class="gender-btn" data-gender="Female">Female</button>
+          </div>
+        </div>
+
+        <button id="start-exam-btn" class="start-exam-btn" type="button">Start Exam</button>
+        <button id="login-home-btn" class="back-home-small" type="button">Back to Home Page</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 2. ACTIVE EXAM VIEW ===== -->
+  <section id="exam-view" class="cbt-hidden">
+    <div class="exam-topbar">
+      <div class="topbar-left">
+        <select id="exam-lang-select" class="lang-switcher" aria-label="Select Language">
+          <option value="te">Telugu</option>
+          <option value="en">English</option>
+        </select>
+        <div id="exam-topbar-title" class="exam-title-bar">Telangana SI Prelims 2026 — Hard Level CBT Exam</div>
+      </div>
+      <div class="topbar-right">
+        <div id="sec-q-timer" class="q-sec-timer cbt-hidden">00:30</div>
+        <div id="exam-timer" class="digital-timer">03:00:00</div>
+        <button id="open-palette-btn" class="palette-toggle-btn" type="button" aria-label="Open Question Navigator">&#9776;</button>
+      </div>
+    </div>
+
+    <div class="exam-main">
+      <div id="question-card" class="q-card">
+        <div class="q-card-header">
+          <div class="q-counter">
+            <span id="q-progress-text">Question 1 of 100</span>
+            <span id="q-section-badge" class="q-sec-badge">Arithmetic</span>
+          </div>
+          <div id="q-candidate-label" class="q-candidate-info"></div>
+        </div>
+
+        <div id="q-text-container" class="q-text"></div>
+        <div id="q-diagram-container" class="q-diagram-box cbt-hidden"></div>
+        <div id="q-options-container" class="options-list"></div>
+      </div>
+
+      <div class="action-controls">
+        <div class="ctrl-row-1">
+          <button id="btn-prev" class="ctrl-btn" type="button">&larr; Previous</button>
+          <button id="btn-clear" class="ctrl-btn" type="button">Clear</button>
+          <button id="btn-suspect" class="ctrl-btn btn-suspect" type="button">Suspect</button>
+          <button id="btn-next" class="ctrl-btn btn-next" type="button">Next &rarr;</button>
+        </div>
+        <div class="ctrl-row-2">
+          <button id="btn-nav-mode" class="nav-mode-btn" type="button">Navigation Mode: Manual Next</button>
+        </div>
+        <div class="ctrl-row-3">
+          <button id="btn-exam-back" class="btn-back-small" type="button">&larr; Back</button>
+          <button id="btn-submit-exam" class="btn-submit-smart" type="button">Submit Exam</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 3. RESULT / SCORECARD VIEW ===== -->
+  <section id="result-view" class="cbt-hidden">
+    <div class="scorecard-header">
+      <h2 id="res-exam-title">Examination Scorecard</h2>
+      <div id="res-candidate-sub" class="scorecard-sub"></div>
+
+      <div class="score-grid-8">
+        <div class="stat-card"><div class="stat-label">Total Questions</div><div id="st-total" class="stat-val">100</div></div>
+        <div class="stat-card"><div class="stat-label">Attempted</div><div id="st-att" class="stat-val blue">0</div></div>
+        <div class="stat-card"><div class="stat-label">Right Answers</div><div id="st-right" class="stat-val green">0</div></div>
+        <div class="stat-card"><div class="stat-label">Wrong Answers</div><div id="st-wrong" class="stat-val red">0</div></div>
+        <div class="stat-card"><div class="stat-label">Positive Marks</div><div id="st-pos" class="stat-val green">0</div></div>
+        <div class="stat-card"><div class="stat-label">Negative Marks</div><div id="st-neg" class="stat-val red">0</div></div>
+        <div class="stat-card"><div class="stat-label">Total Score</div><div id="st-score" class="stat-val blue">0</div></div>
+        <div class="stat-card"><div class="stat-label">Percentage %</div><div id="st-pct" class="stat-val">0%</div></div>
+      </div>
+
+      <div class="pdf-btn-row">
+        <button id="btn-pdf-qpaper" class="pdf-dl-btn qpaper" type="button">Download Question Paper (Without Answers)</button>
+        <button id="btn-pdf-anskey" class="pdf-dl-btn anskey" type="button">Download Answer Key (With Green Tick Answers)</button>
+      </div>
+      <button id="btn-res-home" class="result-home-btn" type="button">&larr; Back to Home</button>
+    </div>
+
+    <div id="answer-key-review-list"></div>
+  </section>
+</div>
+
+<!-- ===== FLOATING SECTIONAL QUESTION NAVIGATOR DRAWER ===== -->
+<div id="drawer-backdrop" class="cbt-hidden"></div>
+<div id="q-drawer" class="cbt-hidden" role="dialog" aria-label="Question Navigator">
+  <div class="drawer-header">
+    <h3>Question Navigator</h3>
+    <button id="close-drawer-btn" class="drawer-close-btn" type="button">X</button>
+  </div>
+  <div class="drawer-legend">
+    <span class="leg-item"><span class="leg-dot" style="background:#16a34a;"></span>Answered</span>
+    <span class="leg-item"><span class="leg-dot" style="background:#fee2e2;border:1.5px solid #f87171;"></span>Unattempted</span>
+    <span class="leg-item"><span class="leg-dot" style="background:#0284c7;"></span>Suspected</span>
+  </div>
+  <div class="drawer-sec-tabs">
+    <button type="button" class="sec-filter-btn active" data-sec="ALL">All (1–100)</button>
+    <button type="button" class="sec-filter-btn" data-sec="Arithmetic">Arithmetic (1–50)</button>
+    <button type="button" class="sec-filter-btn" data-sec="Reasoning">Reasoning (51–100)</button>
+  </div>
+  <div id="drawer-sections-body" class="drawer-body"></div>
+</div>
+
+<!-- ===== SUBMIT CONFIRMATION MODAL ===== -->
+<div id="submit-confirm-modal" class="cbt-modal-overlay cbt-hidden">
+  <div class="cbt-modal-box">
+    <h3>Submit Examination</h3>
+    <p>Do you want to submit the exam?</p>
+    <div class="modal-btn-row">
+      <button id="confirm-submit-yes" class="modal-btn modal-btn-yes" type="button">Yes</button>
+      <button id="confirm-submit-no" class="modal-btn modal-btn-no" type="button">No</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== CELEBRATION MODAL ===== -->
+<div id="celebration-modal" class="cbt-modal-overlay cbt-hidden">
+  <div id="petal-container"></div>
+  <div class="cbt-modal-box">
+    <h3>Your Submission is Successful!</h3>
+    <p>Your responses have been evaluated. Click below to view your detailed scorecard and answer key.</p>
+    <button id="btn-view-result" class="modal-btn modal-btn-yes" style="width:100%;" type="button">View Result</button>
+  </div>
+</div>
+
+<!-- ===== ADMIN PIN LOGIN / RECOVERY / BLOCKED MODAL ===== -->
+<div id="admin-login-modal" class="cbt-modal-overlay cbt-hidden">
+  <div class="cbt-modal-box" id="admin-pin-box">
+    <h3>Admin Security Access</h3>
+    <p>Enter your 8-digit Admin PIN</p>
+    <input id="admin-pin-input" class="pin-display" type="password" inputmode="numeric" maxlength="10" readonly placeholder="••••••••">
+    <div class="numpad-grid" id="admin-numpad">
+      <button type="button" class="numpad-key" data-k="1">1</button>
+      <button type="button" class="numpad-key" data-k="2">2</button>
+      <button type="button" class="numpad-key" data-k="3">3</button>
+      <button type="button" class="numpad-key" data-k="4">4</button>
+      <button type="button" class="numpad-key" data-k="5">5</button>
+      <button type="button" class="numpad-key" data-k="6">6</button>
+      <button type="button" class="numpad-key" data-k="7">7</button>
+      <button type="button" class="numpad-key" data-k="8">8</button>
+      <button type="button" class="numpad-key" data-k="9">9</button>
+      <button type="button" class="numpad-key" data-k="CLR" style="font-size:13px;">Clear</button>
+      <button type="button" class="numpad-key" data-k="0">0</button>
+      <button type="button" class="numpad-key" data-k="DEL" style="font-size:13px;">Back</button>
+    </div>
+    <div style="margin-bottom:10px;">
+      <button id="toggle-recovery-btn" type="button" style="background:none;border:none;color:#1d4ed8;font-size:12.5px;font-weight:700;cursor:pointer;">Forgot PIN / Recovery Access</button>
+    </div>
+    <button id="close-admin-login" class="modal-btn modal-btn-no" style="width:100%;" type="button">Cancel</button>
+  </div>
+
+  <!-- Recovery Box -->
+  <div class="cbt-modal-box cbt-hidden" id="admin-recovery-box">
+    <h3>PIN Recovery &amp; Reset</h3>
+    <p>Enter Recovery Code or Master Passphrase</p>
+    <input id="recovery-code-input" class="admin-input" type="password" placeholder="Enter recovery code or master key" style="margin-bottom:10px;">
+    <input id="recovery-new-pin" class="admin-input cbt-hidden" type="password" inputmode="numeric" maxlength="8" placeholder="Enter new 8-digit numeric PIN" style="margin-bottom:10px;">
+    <div class="modal-btn-row">
+      <button id="btn-verify-recovery" class="modal-btn modal-btn-yes" type="button">Verify</button>
+      <button id="btn-cancel-recovery" class="modal-btn modal-btn-no" type="button">Back</button>
+    </div>
+  </div>
+
+  <!-- Access Blocked Contact Form -->
+  <div class="cbt-modal-box cbt-hidden" id="admin-blocked-box">
+    <h3 style="color:#dc2626;">Access Blocked</h3>
+    <p>Your IP address has been temporarily blocked due to repeated failed login attempts. Submit an unblock request below.</p>
+    <input id="blk-name" class="admin-input" type="text" placeholder="Your Full Name" style="margin-bottom:8px;">
+    <input id="blk-mobile" class="admin-input" type="tel" placeholder="Mobile Number" style="margin-bottom:8px;">
+    <input id="blk-reason" class="admin-input" type="text" placeholder="Reason for Login" style="margin-bottom:12px;">
+    <div class="modal-btn-row">
+      <button id="btn-send-unblock" class="modal-btn modal-btn-yes" type="button">Send</button>
+      <button id="btn-close-blocked" class="modal-btn modal-btn-no" type="button">Close</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== 5-TAB ADMIN CONTROL PANEL ===== -->
+<div id="admin-panel-modal" class="cbt-hidden">
+  <div class="admin-shell">
+    <div class="admin-head">
+      <h3>Admin Control Panel</h3>
+      <button id="close-admin-panel" class="adm-btn danger" type="button">Close Panel</button>
+    </div>
+    <div class="admin-tabs">
+      <button type="button" class="admin-tab-btn active" data-tab="tab1">1. Security &amp; Login Logs</button>
+      <button type="button" class="admin-tab-btn" data-tab="tab2">2. Blocked / Failed IP Control</button>
+      <button type="button" class="admin-tab-btn" data-tab="tab3">3. Exam &amp; Timer Setup</button>
+      <button type="button" class="admin-tab-btn" data-tab="tab4">4. Background &amp; Text Colours</button>
+      <button type="button" class="admin-tab-btn" data-tab="tab5">5. Student Analytics &amp; Maps</button>
+    </div>
+    <div class="admin-body">
+      <!-- TAB 1 -->
+      <div id="tab1" class="admin-tab-pane">
+        <div class="sync-id-box">
+          <span>Unique Post Synchronization ID (Permanent):</span>
+          <span id="perm-sync-id">SYNC-TGSI2026-94F7C2A8</span>
+        </div>
+        <div class="admin-section-box">
+          <h4 style="margin:0 0 10px;">Lifetime Auto-Login &amp; Session Control</h4>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;">
+            <span id="autologin-status" style="font-size:13px;font-weight:700;color:#475569;">Status: Not Active</span>
+            <button id="btn-confirm-autologin" class="adm-btn success" type="button">Confirm Lifetime Auto-Login</button>
+            <button id="btn-logout-all" class="adm-btn danger" type="button">Logout All Devices</button>
+          </div>
+        </div>
+        <div class="admin-section-box">
+          <h4 style="margin:0 0 10px;">Update Numeric Admin PIN</h4>
+          <div class="admin-form-grid">
+            <input id="upd-auth-code" class="admin-input" type="password" inputmode="numeric" placeholder="Authorization Code">
+            <input id="upd-new-pin" class="admin-input" type="password" inputmode="numeric" maxlength="8" placeholder="New 8-Digit Numeric PIN">
+          </div>
+          <button id="btn-update-pin" class="adm-btn" style="margin-top:10px;" type="button">Update PIN</button>
+        </div>
+        <div class="admin-section-box">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;flex-wrap:wrap;gap:8px;">
+            <h4 style="margin:0;">Admin Login / Logout Logs</h4>
+            <div style="display:flex;gap:8px;">
+              <button id="btn-del-sel-logs" class="adm-btn dark" type="button">Delete Selected Logs</button>
+              <button id="btn-reset-logs" class="adm-btn danger" type="button">Reset All Logs</button>
+            </div>
+          </div>
+          <div class="admin-table-wrap">
+            <table class="admin-table">
+              <thead><tr><th><input type="checkbox" id="chk-all-logs"></th><th>Action</th><th>IP Address &amp; Exact Location</th><th>Timestamp</th><th>Device</th><th>Manage</th></tr></thead>
+              <tbody id="admin-logs-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 2 -->
+      <div id="tab2" class="admin-tab-pane cbt-hidden">
+        <div class="admin-section-box">
+          <h4 style="margin:0 0 10px;">Manual IP Blocker</h4>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;">
+            <input id="manual-block-ip" class="admin-input" style="max-width:280px;" type="text" placeholder="Enter IP to block (e.g. 103.21.45.12)">
+            <button id="btn-manual-block" class="adm-btn danger" type="button">Block IP</button>
+          </div>
+        </div>
+        <div class="admin-section-box">
+          <h4 style="margin:0 0 10px;">Blocked &amp; Failed IP Records</h4>
+          <div class="admin-table-wrap">
+            <table class="admin-table">
+              <thead><tr><th>IP Address</th><th>Location / Region</th><th>Failed Attempts</th><th>Last Attempt</th><th>Status</th><th>Action</th></tr></thead>
+              <tbody id="blocked-ip-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 3 -->
+      <div id="tab3" class="admin-tab-pane cbt-hidden">
+        <div class="admin-section-box">
+          <h4 style="margin:0 0 12px;">Exam Configuration &amp; Timer Rules</h4>
+          <div class="admin-form-grid">
+            <div>
+              <label class="form-label">Exam Portal Title</label>
+              <input id="cfg-title" class="admin-input" type="text">
+            </div>
+            <div>
+              <label class="form-label">Default Exam Language</label>
+              <select id="cfg-lang" class="admin-select">
+                <option value="te">Telugu</option>
+                <option value="en">English</option>
+              </select>
+            </div>
+            <div>
+              <label class="form-label">Full Exam Duration (Minutes)</label>
+              <select id="cfg-duration" class="admin-select"></select>
+            </div>
+            <div>
+              <label class="form-label">Sectional Per-Question Timer</label>
+              <select id="cfg-qtimer" class="admin-select">
+                <option value="0">Disabled</option>
+                <option value="15">15s</option>
+                <option value="30">30s</option>
+                <option value="45">45s</option>
+                <option value="60">60s</option>
+                <option value="90">90s</option>
+              </select>
+            </div>
+            <div>
+              <label class="form-label">Minimum Questions to Submit</label>
+              <select id="cfg-min-att" class="admin-select"></select>
+            </div>
+            <div>
+              <label class="form-label">Marks Per Right Answer</label>
+              <input id="cfg-pos-marks" class="admin-input" type="number" step="0.5" min="0.5">
+            </div>
+            <div>
+              <label class="form-label">Negative Marks Per Wrong Answer</label>
+              <select id="cfg-neg-marks" class="admin-select">
+                <option value="0">0</option>
+                <option value="0.1">0.1</option>
+                <option value="0.2">0.2</option>
+                <option value="0.25">0.25</option>
+                <option value="0.3">0.3</option>
+                <option value="0.5">0.5</option>
+                <option value="1">1</option>
+                <option value="2">2</option>
+                <option value="3">3</option>
+              </select>
+            </div>
+          </div>
+          <button id="btn-save-settings" class="adm-btn success" style="margin-top:14px;" type="button">Save Exam Settings</button>
+        </div>
+      </div>
+
+      <!-- TAB 4 -->
+      <div id="tab4" class="admin-tab-pane cbt-hidden">
+        <div class="swatch-cols-3">
+          <div class="admin-section-box">
+            <h4 style="margin:0 0 6px;">Portal Background Colour</h4>
+            <div id="swatches-portal-bg" class="swatch-grid"></div>
+            <div style="display:flex;align-items:center;gap:8px;margin-top:8px;">
+              <input type="color" id="pick-portal-bg" value="#f1f5f9">
+              <button type="button" id="rst-portal-bg" class="adm-btn dark">Reset Default</button>
+            </div>
+          </div>
+          <div class="admin-section-box">
+            <h4 style="margin:0 0 6px;">Admin Panel Background Colour</h4>
+            <div id="swatches-admin-bg" class="swatch-grid"></div>
+            <div style="display:flex;align-items:center;gap:8px;margin-top:8px;">
+              <input type="color" id="pick-admin-bg" value="#ffffff">
+              <button type="button" id="rst-admin-bg" class="adm-btn dark">Reset Default</button>
+            </div>
+          </div>
+          <div class="admin-section-box">
+            <h4 style="margin:0 0 6px;">Text Colour</h4>
+            <div id="swatches-text-col" class="swatch-grid"></div>
+            <div style="display:flex;align-items:center;gap:8px;margin-top:8px;">
+              <input type="color" id="pick-text-col" value="#0f172a">
+              <button type="button" id="rst-text-col" class="adm-btn dark">Reset Default</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 5 -->
+      <div id="tab5" class="admin-tab-pane cbt-hidden">
+        <div class="admin-section-box">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px;">
+            <select id="analytics-filter" class="admin-select" style="max-width:210px;">
+              <option value="ALL">All Candidates</option>
+              <option value="Submitted">Submitted</option>
+              <option value="In Progress">In Progress</option>
+            </select>
+            <div style="display:flex;gap:8px;">
+              <button id="btn-del-sel-students" class="adm-btn dark" type="button">Delete Selected</button>
+              <button id="btn-reset-students" class="adm-btn danger" type="button">Reset All Data</button>
+            </div>
+          </div>
+          <div class="admin-table-wrap">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th><input type="checkbox" id="chk-all-students"></th>
+                  <th>Student Name</th><th>Gender</th><th>IP Address</th>
+                  <th>Exact Place / Area (Mandal)</th><th>District / State</th>
+                  <th>Exact GPS Map</th><th>Status</th><th>Attempted</th><th>Marks</th><th>Percentage %</th>
+                </tr>
+              </thead>
+              <tbody id="analytics-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Toast & Print Container -->
+<div id="cbt-toast" class="cbt-hidden"></div>
+<div id="pdf-print-sheet"></div>
+
+<script>
+(function() {
+  "use strict";
+
+  /* ===== PERMANENT UNIQUE POST SYNCHRONIZATION ID (READ-ONLY) ===== */
+  const SYNC_ID = "SYNC-TGSI2026-94F7C2A8";
+  const K_CFG = SYNC_ID + "_CFG";
+  const K_THEME = SYNC_ID + "_THEME";
+  const K_PIN = SYNC_ID + "_PINH";
+  const K_AUTO = SYNC_ID + "_AUTOLOGIN";
+  const K_LOGS = SYNC_ID + "_LOGS";
+  const K_BLK = SYNC_ID + "_BLK";
+  const K_SESS = SYNC_ID + "_SESS_";
+  const K_STUD = SYNC_ID + "_STUDENTS";
+
+  /* ===== ENCRYPTED CREDENTIALS (SHA-256 + SALT) ===== */
+  const SALT = "TGSI2026_CBT_SECURE_SALT_94F7";
+  const DEF_PIN_HASH = "2e15e4dba8c295a7413f6a36e89eaaf9c2d1134a7e6780a6b60c1355b53b117b";
+  const REC_CODE_HASH = "74898095bf4b524f0b7ea77f3a21e0aff850267f4d6fdda6be06b60c06968e5f";
+  const AUTH_CODE_HASH = "95c181986ae42f0f5c1f514eb2606339c5b8c8f8c4260a4c43a1bf1f136fc025";
+  const MASTER_HASH = "3003d30f26090d2f02c47b23c69873e84a94d5aacf8fa4eaeb3d9710410e22c9";
+  const ALERT_EP_B64 = "aHR0cHM6Ly9mb3Jtc3VibWl0LmNvL2FqYXgvYmh1a3lhZGhhc2FyYWRoMTQzQGdtYWlsLmNvbQ==";
+
+  /* ===== COMPLETE 100-QUESTION DATASET (Q1-50 ARITHMETIC, Q51-100 REASONING) ===== */
+  const QUESTIONS = [{"id": 1, "sec": "Arithmetic", "ans": 0, "q_te": "x = 1.3̄ అయినప్పుడు, x² విలువ ఎంత?", "q_en": "If x = 1.3̄, then x² =", "opts_te": ["1.7̄", "1.6̄", "1.9̄", "1.8̄"], "opts_en": ["1.7̄", "1.6̄", "1.9̄", "1.8̄"]}, {"id": 2, "sec": "Arithmetic", "ans": 3, "q_te": "ఒక దుకాణదారుడు ఒక వస్తువును అమ్మడానికి కొనుగోలుదారులకు మూడు రకాల ఎంపికలను ఇస్తున్నారు:\nA. రెండు వరుస తగ్గింపులు 5% మరియు 10%, ఆపై సేవల పన్ను 5%\nB. సేవల పన్ను 5%, ఆపై రెండు వరుస తగ్గింపులు 7% మరియు 8%\nC. రెండు వరుస తగ్గింపులు 7% మరియు 9%, ఆపై సేవల పన్ను 5%\nకొనుగోలుదారునికి ఏ ఎంపిక సరైనది?", "q_en": "A shopkeeper sells an article, offering three options to the buyers:\nA. Two successive discounts of 5% and 10%, followed by a 5% service tax\nB. A service tax of 5% and then two successive discounts of 7% and 8%\nC. Two successive discounts of 7% and 9%, followed by a 5% service tax\nWhich option is best for the buyer?", "opts_te": ["A మాత్రమే", "A కాని C కాని", "B మాత్రమే", "C మాత్రమే"], "opts_en": ["A only", "Either A or C", "B only", "C only"]}, {"id": 3, "sec": "Arithmetic", "ans": 1, "q_te": "ముగ్గురు వ్యక్తులైన A, B మరియు C ల సంపాదన కింది విధంగా ఉంది: A మరియు B ల మొత్తం సంపాదనకు రెట్టింపు అనేది B మరియు C ల మొత్తం సంపాదనకు మూడు రెట్లుగా ఉంది. A మరియు C ల మొత్తం సంపాదన అనేది B మరియు C ల మొత్తం సంపాదనకు రెండు రెట్లుగా ఉంది. A మరియు C సంపాదనల భేదం అనేది B సంపాదనకు k రెట్లు అయినప్పుడు k =", "q_en": "Three persons A, B and C have their earnings as follows: Twice the sum of earnings of A and B is thrice the sum of earnings of B and C. The sum of earnings of A and C is twice the sum of earnings of B and C. If the difference between the earnings of A and C is k times the earnings of B, then k =", "opts_te": ["1", "4", "2", "3"], "opts_en": ["1", "4", "2", "3"]}, {"id": 4, "sec": "Arithmetic", "ans": 0, "q_te": "90 మరియు 990 ల మధ్య 6 తో అంతమయ్యే సంఖ్యలు ఎన్ని ఉన్నాయి?", "q_en": "How many numbers are there between 90 and 990 which end with the digit 6?", "opts_te": ["90", "92", "89", "91"], "opts_en": ["90", "92", "89", "91"]}, {"id": 5, "sec": "Arithmetic", "ans": 2, "q_te": "ఒక రోజులో ఎన్నిసార్లు ఒక గడియారంలోని ముల్లులు ఒకే సరళరేఖలో ఉంటూ ఏకీభవించకుండా ఉంటాయి?", "q_en": "How many times in a day will the hands of a clock be in a straight line but not coincide?", "opts_te": ["44", "24", "22", "48"], "opts_en": ["44", "24", "22", "48"]}, {"id": 6, "sec": "Arithmetic", "ans": 1, "q_te": "ఇద్దరు వ్యక్తులు P మరియు Q లు 5 : 4 నిష్పత్తిలో పెట్టుబడితో ఒక ఉమ్మడి వ్యాపారాన్ని ప్రారంభించిరి. సంవత్సరాంత లాభంలో 20% వేతనాలకు పోగా, మిగిలిన లాభంలో P వాటా ₹3,00,000 అయితే మొత్తం లాభం (రూ. లక్షలలో):", "q_en": "Two persons P and Q start a joint business with investments in the ratio 5 : 4. 20% of the total year-end profit goes towards salaries. If P's share in the remaining profit is ₹3,00,000, then the total year-end profit (in lakhs of rupees) is:", "opts_te": ["6.65", "6.75", "5.75", "6.50"], "opts_en": ["6.65", "6.75", "5.75", "6.50"]}, {"id": 7, "sec": "Arithmetic", "ans": 1, "q_te": "కొంత సొమ్ముపై సాలీనా ఒకే వడ్డీ రేటు 16% తో 2 సంవత్సరాలలో చక్రవడ్డీ, బారువడ్డీల భేదం ₹800 అవుతుంది. అప్పుడు ఆ సొమ్ము (రూపాయలలో):", "q_en": "The difference between compound interest and simple interest on a sum at the same rate of interest of 16% p.a. for 2 years is ₹800. Then the sum (in rupees) is:", "opts_te": ["31,750", "31,250", "32,000", "31,500"], "opts_en": ["31,750", "31,250", "32,000", "31,500"]}, {"id": 8, "sec": "Arithmetic", "ans": 3, "q_te": "ఒక వ్యక్తి ఒక వస్తువుపై ఉన్న ప్రకటిత వెలపై 20% తగ్గించి అమ్మగా 20% లాభం పొందాడు. ఆ వస్తువు ప్రకటిత వెల ₹513 అయితే దాని కొన్న వెల ఎంత?", "q_en": "A person sells an article at a discount of 20% on its marked price and still makes a profit of 20%. If the marked price is ₹513, then what is its cost price?", "opts_te": ["₹345", "₹344", "₹350", "₹342"], "opts_en": ["₹345", "₹344", "₹350", "₹342"]}, {"id": 9, "sec": "Arithmetic", "ans": 1, "q_te": "ఎంత సొమ్ముపై సాలీనా 8% చక్రవడ్డీ రేటుతో 2 సంవత్సరాలలో చక్రవడ్డీ ₹26,000 అవుతుంది?", "q_en": "On what sum will the compound interest be ₹26,000 at an interest rate of 8% p.a. in 2 years?", "opts_te": ["₹1,56,500", "₹1,56,250", "₹1,56,750", "₹1,57,000"], "opts_en": ["₹1,56,500", "₹1,56,250", "₹1,56,750", "₹1,57,000"]}, {"id": 10, "sec": "Arithmetic", "ans": 2, "q_te": "పదకొండు సంఖ్యలను ఆరోహణ క్రమంలో అమర్చినారు. వాటిలో మూడవ అతి పెద్ద సంఖ్య 25/2. ఏ రెండు వరుస సంఖ్యల భేదమైనా సమానంగా ఉంది. వాటిలో అతి చిన్న సంఖ్య 3/2. అప్పుడు ఈ పదకొండు సంఖ్యల సగటు:", "q_en": "Eleven numbers are arranged in ascending order. The third greatest number is 25/2. Any two successive numbers differ by the same number. The smallest among these is 3/2. Then, the average of these eleven numbers is:", "opts_te": ["29", "19/3", "67/8", "17/3"], "opts_en": ["29", "19/3", "67/8", "17/3"]}, {"id": 11, "sec": "Arithmetic", "ans": 3, "q_te": "ఒక దుకాణదారుడు ఒక వస్తువును ₹540 కు అమ్మితే x% లాభం పొందగలడు. అతను గనుక దానిని ₹360 కు అమ్మినచో అతనికి x% నష్టం వాటిల్లుతుంది. అప్పుడు ఆ వస్తువు యొక్క అసలు కొన్న ధర ఎంత?", "q_en": "A storekeeper sells an article for ₹540 and makes a profit of x%. If he sells it for ₹360, he will incur a loss of x%. Then what is the original cost price of the article?", "opts_te": ["₹425", "₹440", "₹400", "₹450"], "opts_en": ["₹425", "₹440", "₹400", "₹450"]}, {"id": 12, "sec": "Arithmetic", "ans": 3, "q_te": "5 గురు వ్యక్తులు రోజుకు 5 గంటల చొప్పున 5 రోజులు పని చేస్తే 5 వస్తువులను తయారు చేయగలరు. 10 మంది వ్యక్తులను పనిలోకి తీసుకొని రోజుకు 10 గంటలు పనిచేయిస్తే 10 రోజులలో ఎన్ని వస్తువులు తయారు చేయగలరు?", "q_en": "5 persons working for 5 hours a day can produce 5 articles in 5 days. If 10 persons are engaged in working 10 hours a day for 10 days, how many articles can be produced?", "opts_te": ["35", "10", "30", "40"], "opts_en": ["35", "10", "30", "40"]}, {"id": 13, "sec": "Arithmetic", "ans": 0, "q_te": "ఒక వ్యక్తి ఒక పనిలో 4/5 వ భాగాన్ని 12 రోజులలో పూర్తి చేయగలడు. ఆ పని గనక 60% పెరిగినచో, ఈ పనిని పూర్తి చేయుటకు ఆ వ్యక్తికి ఎన్ని రోజులు పడుతుంది?", "q_en": "A person can complete 4/5th of a job in 12 days. If the work of that job is increased by 60%, then the number of days required by the person to complete this job is:", "opts_te": ["24 రోజులు", "26 రోజులు", "25 రోజులు", "23 రోజులు"], "opts_en": ["24 days", "26 days", "25 days", "23 days"]}, {"id": 14, "sec": "Arithmetic", "ans": 1, "q_te": "రెండు ధన సంఖ్యల లబ్దం p. వాటిలో ఒకటి 1 కంటే పెద్దది. అప్పుడు p అనేది:", "q_en": "The product of two positive numbers is p. If one of them is greater than 1, then p is:", "opts_te": ["రెండవ సంఖ్య 1 కంటే పెద్దది అయినప్పుడు 1 కంటే చిన్నది", "రెండవ సంఖ్య 1 కంటే పెద్దది అయినప్పుడు 1 కంటే పెద్దది", "రెండో సంఖ్య యొక్క విలువతో నిమిత్తం లేకుండా ఎల్లప్పుడూ 1 కంటే పెద్దది", "రెండవ సంఖ్య 1 కంటే చిన్నది అయినప్పుడు 1 కంటే పెద్దది"], "opts_en": ["less than 1, whenever the other number is greater than 1", "greater than 1, whenever the other number is greater than 1", "Always greater than 1, irrespective of the value of the other number", "greater than 1, whenever the other number is less than 1"]}, {"id": 15, "sec": "Arithmetic", "ans": 1, "q_te": "ఒక దీర్ఘ చతురస్రం R యొక్క పొడవు, వెడల్పులు వరుసగా 15 మరియు 10. పొడవును స్థిరంగా ఉంచి, వెడల్పును పెంచినప్పుడు ఏర్పడే దీర్ఘ చతురస్రం R₁ యొక్క కర్ణం 20% పెరుగుతోంది. R యొక్క వైశాల్యం కంటే R₁ యొక్క వైశాల్యంలోని పెరుగుదల శాతం:", "q_en": "The length and breadth of a rectangle R are 15 and 10 respectively. When keeping the length fixed and increasing the breadth, the diagonal of the newly formed rectangle R₁ is increased by 20%. The percentage increase in the area of R₁ over the area of R is:", "opts_te": ["55%", "55.88%", "56.88%", "54.88%"], "opts_en": ["55%", "55.88%", "56.88%", "54.88%"]}, {"id": 16, "sec": "Arithmetic", "ans": 3, "q_te": "7% వడ్డీ రేటుతో ₹30,000 సొమ్ముపై ఎన్ని సంవత్సరాలలో బారువడ్డీ ₹5,250 అవుతుంది?", "q_en": "In how many years will the simple interest on a sum of ₹30,000 become ₹5,250 at an interest rate of 7%?", "opts_te": ["2¼ సంవత్సరాలు", "3 సంవత్సరాలు", "2 సంవత్సరాలు", "2½ సంవత్సరాలు"], "opts_en": ["2¼ years", "3 years", "2 years", "2½ years"]}, {"id": 17, "sec": "Arithmetic", "ans": 1, "q_te": "450 మంది పట్టే సామర్థ్యం గల ఒక సినిమా హాలులో A, B మరియు C లనే మూడు రకాల టిక్కెట్లను అమ్ముతారు. A, B మరియు C రకాల మొత్తం టిక్కెట్ల సంఖ్యలు వరుసగా 100, 150, 200. వాటి ధరలు వరుసగా ₹200, ₹150 మరియు ₹100. ఒక చిత్రం విడుదలైన మొదటి రోజు హాలు నిండిపోయింది. రెండో రోజు A, B మరియు C రకాల టిక్కెట్లు వరుసగా 80, 130, 180 అమ్ముడుపోయినాయి. ఆ హాలులో రోజుకి ఒకే ఆట ప్రదర్శితమవుతుంటే, మొదటి రోజు కన్నా రెండో రోజు మొత్తం బాక్స్-ఆఫీసు కలెక్షన్లు ఎంత శాతం తగ్గాయి?", "q_en": "A cinema hall sells three types of tickets A, B and C, and the hall's capacity is 450. The total available tickets of types A, B and C are 100, 150 and 200, respectively. The prices of one ticket for types A, B and C are ₹200, ₹150 and ₹100, respectively. On the first day of a movie's release, the show was houseful. On the second day the numbers of tickets sold of types A, B and C were 80, 130 and 180, respectively. Assuming that the hall runs only one show a day, by what percent was the total box-office collection reduced on the second day compared to the first day?", "opts_te": ["18.2%", "14.4%", "14.5%", "18.1%"], "opts_en": ["18.2%", "14.4%", "14.5%", "18.1%"]}, {"id": 18, "sec": "Arithmetic", "ans": 3, "q_te": "100! − 99! అనే సంఖ్య చివరన ఎన్ని సున్నాలతో అంతమవుతుంది?", "q_en": "With how many zeros does the number 100! − 99! end?", "opts_te": ["19", "21", "20", "22"], "opts_en": ["19", "21", "20", "22"]}, {"id": 19, "sec": "Arithmetic", "ans": 0, "q_te": "రెండు రకాల వ్యక్తుల సమూహాలు A మరియు B లు ఉన్నాయి. A లో ఒకే సామర్థ్యం గల 12 మంది, B లో ఒకే సామర్థ్యం గల 15 మంది కలరు. A లోని 12 మంది ఒక పనిని ఒక రోజులో పూర్తి చేయగలరు. కాగా B లోని 15 మంది కూడా ఆ పనిని ఒక రోజులో పూర్తి చేయగలరు. A నుండి నలుగురు వ్యక్తులు, B నుండి 10 మందిని పనిలోకి తీసుకుంటే, ఆ పని ఎన్ని రోజులలో పూర్తి అవుతుంది?", "q_en": "There are two groups of persons, A and B. A has 12 members having equal efficiency and B has 15 members of equal efficiency. The 12 members of A can complete a piece of work in one day, while the same work can be completed by 15 members of B in one day. If four members from A and 10 members from B are hired to complete the work, in how many days will the work be completed?", "opts_te": ["ఒక రోజు", "మూడు రోజులు", "1½ రోజులు", "రెండు రోజులు"], "opts_en": ["One day", "Three days", "1½ days", "Two days"]}, {"id": 20, "sec": "Arithmetic", "ans": 3, "q_te": "ఇద్దరు వ్యక్తులైన P మరియు Q ల నెలసరి ఆదాయాలు 5 : 4 నిష్పత్తిలో ఉండగా వారి ఖర్చుల నిష్పత్తి 3 : 2 గా ఉంది. ఇద్దరూ సమానమైన మొత్తం ₹8,000 ప్రతి నెల పొదుపు చేస్తే, వారి ఆదాయాల మొత్తం ఎంత?", "q_en": "Two persons, P and Q, have their monthly incomes in the ratio 5 : 4 and their expenditures are in the ratio 3 : 2. If each saves the same amount of ₹8,000 per month, then what is the sum of their incomes?", "opts_te": ["₹32,000", "₹54,000", "₹48,000", "₹36,000"], "opts_en": ["₹32,000", "₹54,000", "₹48,000", "₹36,000"]}, {"id": 21, "sec": "Arithmetic", "ans": 1, "q_te": "కొంత సొమ్ముపై 10 సంవత్సరాలలో బారువడ్డీ అనేది ఆ సొమ్ములో 3/5 వ వంతు అవుతుంది. అప్పుడు వడ్డీ రేటు:", "q_en": "The simple interest on a sum becomes 3/5 of the sum in 10 years. Then the rate of interest is:", "opts_te": ["4%", "6%", "5%", "7%"], "opts_en": ["4%", "6%", "5%", "7%"]}, {"id": 22, "sec": "Arithmetic", "ans": 2, "q_te": "ఒక బైకరు కొంత దూరం d ను, t సమయంలో s వేగంతో పూర్తి చేయగలరు. అదే దూరాన్ని 25% తక్కువ సమయంలో పూర్తి చేయుటకు అతను తన వేగాన్ని పెంచాల్సిన శాతం:", "q_en": "A biker covers a distance d in a certain time t at a certain speed s. To cover the same distance, and to reduce the time by 25%, the biker has to increase his speed by:", "opts_te": ["32⅓%", "35⅓%", "33⅓%", "34⅓%"], "opts_en": ["32⅓%", "35⅓%", "33⅓%", "34⅓%"]}, {"id": 23, "sec": "Arithmetic", "ans": 3, "q_te": "ప్రకటిత వెల ₹250 గా గల ఒక వస్తువును P అనే వ్యక్తి 10% తగ్గింపుతో కొన్నారు. తరువాత P దానిని మరొక వ్యక్తి R కు ₹264 కు అమ్మెను. P పొందిన లాభ శాతం ఎంత?", "q_en": "An article with a marked price of ₹250 is bought by a person P at a discount of 10%. Later, P sells it to another person R for ₹264. What is the percentage profit gained by P?", "opts_te": ["43/3%", "12%", "14%", "52/3%"], "opts_en": ["43/3%", "12%", "14%", "52/3%"]}, {"id": 24, "sec": "Arithmetic", "ans": 3, "q_te": "ఒక కాంట్రాక్టర్ ఒక పనిని 31 రోజులలో అనుకున్న సమయానికి పూర్తి చేయుటకు ఒప్పుకొనెను. అందుకుగాను అతడు 50 మందిని పనిలోకి తీసుకునెను. 25 రోజులు పని చేశాక (25/34)వ వంతు పని పూర్తి అయింది. అతడు మరికొంత మందిని తీసుకుని ఆ పనిని అనుకున్న సమయానికి పూర్తి చేయడమైనది. 25 రోజుల తరువాత అతను మరింత ఎక్కువగా ఎంత మందిని తీసుకున్నాడు?", "q_en": "A contractor agrees to complete a job in a scheduled time of 31 days. He engages 50 persons for the purpose. After working for 25 days, (25/34)th part of the work is completed. He employs some additional workers to complete the job on time. The number of extra workers taken after 25 days is:", "opts_te": ["75", "30", "20", "25"], "opts_en": ["75", "30", "20", "25"]}, {"id": 25, "sec": "Arithmetic", "ans": 2, "q_te": "ముగ్గురు వ్యక్తులు A, B మరియు C ల నడక వేగాలు క్రింది విధంగా ఉన్నాయి. A యొక్క వేగం B వేగానికి 1½ రెట్లు. B యొక్క వేగం C యొక్క వేగానికి 3/4 రెట్లు. 72 నిమిషాలలో C ఎంత దూరం పూర్తి చేయగలరో అంతే దూరాన్ని A పూర్తి చేయుటకు పట్టు కాలం:", "q_en": "Walking speeds of three persons A, B and C are as follows. A is 1½ times as fast as B, and B is 3/4 times as fast as C. The distance covered by C in 72 minutes will be covered by A in:", "opts_te": ["61 నిమిషాలు", "62 నిమిషాలు", "64 నిమిషాలు", "60 నిమిషాలు"], "opts_en": ["61 minutes", "62 minutes", "64 minutes", "60 minutes"]}, {"id": 26, "sec": "Arithmetic", "ans": 3, "q_te": "ఒక వృత్తం ఒక యూనిట్ భుజం కల్గిన క్రమ షడ్భుజిని పరివృత్తం చేస్తోంది. షడ్భుజి వెలుపల, వృత్తం లోపల గల ప్రాంత వైశాల్యం (చ. యూనిట్లలో):", "q_en": "A circle circumscribes a regular hexagon of unit side. Then the area of the portion outside the hexagon and inside the circle is (in sq. units):", "opts_te": ["π − 6/(5√5)", "π − (5√3)/4", "π − (2/3)√2", "π − (3/2)√3"], "opts_en": ["π − 6/(5√5)", "π − (5√3)/4", "π − (2/3)√2", "π − (3/2)√3"]}, {"id": 27, "sec": "Arithmetic", "ans": 2, "q_te": "1/3 : 1/5 : 1/7 నిష్పత్తిలో ₹2,13,000 ను ముగ్గురు వ్యక్తులైన P, Q మరియు R లకు పంచారు. P మరియు R లు పొందే మొత్తాల భేదం (రూపాయలలో):", "q_en": "The amount of ₹2,13,000 is to be distributed among three persons P, Q and R in the ratio 1/3 : 1/5 : 1/7. Then, the difference between the amounts received by P and R (in rupees) is:", "opts_te": ["70,000", "40,000", "60,000", "50,000"], "opts_en": ["70,000", "40,000", "60,000", "50,000"]}, {"id": 28, "sec": "Arithmetic", "ans": 2, "q_te": "1², 2², 3², ..., 95² సంఖ్యల సగటు:", "q_en": "The average of the numbers 1², 2², 3², ..., 95² is:", "opts_te": ["3076", "3176", "3056", "3156"], "opts_en": ["3076", "3176", "3056", "3156"]}, {"id": 29, "sec": "Arithmetic", "ans": 0, "q_te": "ఒక స్థూపం భూపరిధి 220 సెం.మీ మరియు దాని ఎత్తు వ్యాసార్థానికి రెండింతలు. అప్పుడు దాని సంపూర్ణతల వైశాల్యం (చ.సెం.మీ.లలో):", "q_en": "A cylinder has a base perimeter of 220 cm and its height is double the radius. Then its total surface area (in sq. cm) is:", "opts_te": ["23100", "23400", "23200", "23000"], "opts_en": ["23100", "23400", "23200", "23000"]}, {"id": 30, "sec": "Arithmetic", "ans": 0, "q_te": "(a + b) లో a% = b, (b + c) లో b% = c మరియు (c + a) లో c% = a అయితే, (a + b + c)abc = k(a²b + b²c + c²a) అవుతుంది. ఇక్కడ k =", "q_en": "If a% of (a + b) = b, b% of (b + c) = c and c% of (c + a) = a, then (a + b + c)abc = k(a²b + b²c + c²a), where k =", "opts_te": ["50", "100", "40", "60"], "opts_en": ["50", "100", "40", "60"]}, {"id": 31, "sec": "Arithmetic", "ans": 2, "q_te": "ఒక పనిని పూర్తి చేయడంలో ముగ్గురు వ్యక్తులు P, Q మరియు R ల పని సామర్థ్యాలు క్రింది విధంగా ఉన్నాయి: పనిలో 1/5 వ భాగాన్ని 4 రోజులలో P పూర్తి చేయగలరు; పనిలో 3/10 వ భాగాన్ని 6 రోజులలో Q పూర్తి చేయగలరు; కాగా పనిలో 1/3 వ భాగాన్ని 5 రోజులలో R పూర్తి చేయగలరు. అప్పుడు ముగ్గురూ కలిసి ఆ పనిని ప్రారంభిస్తే, పని పూర్తి కావడానికి పట్టు రోజుల సంఖ్య?", "q_en": "In completing a job, the efficiencies of three persons P, Q and R are as follows: P can complete 1/5th of the work in 4 days, Q can complete 3/10th of the work in 6 days, while R can complete 1/3rd of the work in 5 days. If all three start working together, then the work will be completed in how many days?", "opts_te": ["4 రోజులు", "5 రోజులు", "6 రోజులు", "7 రోజులు"], "opts_en": ["4 days", "5 days", "6 days", "7 days"]}, {"id": 32, "sec": "Arithmetic", "ans": 2, "q_te": "ఒక వృద్ధాశ్రమంలోని వృద్ధుల సగటు వయస్సు 84 సంవత్సరాలు. ఆశ్రమం నుండి ఇద్దరు వదలి వెళ్ళగా మరొక ఇద్దరు చేరగా, సగటు వయస్సు 84 సంవత్సరాలు మారలేదు. వదలి వెళ్ళిన ఇద్దరిలో ఒకరి వయస్సు 70 సంవత్సరాలు, చేరిన ఇద్దరిలో ఒకరి వయస్సు 90 సంవత్సరాలు. ఆ నలుగురిలో మిగిలిన ఇద్దరి వయస్సుల భేదం (సంవత్సరాలలో):", "q_en": "The average age of the senior citizens in an Ashram is 84 years. When two senior citizens leave the Ashram and another two join the Ashram, the average age of 84 years remains unchanged. If the age of one of the citizens out of the two who left is 70 years and the age of one of the citizens out of the two who joined is 90 years, then the difference of the ages (in years) of the other two citizens out of the four citizens is:", "opts_te": ["45", "35", "20", "30"], "opts_en": ["45", "35", "20", "30"]}, {"id": 33, "sec": "Arithmetic", "ans": 1, "q_te": "ముగ్గురు వ్యక్తులు P, Q మరియు R లు ఒక ఉమ్మడి వ్యాపారాన్ని 3 : 5 : 4 పెట్టుబడుల నిష్పత్తిలో ప్రారంభించిరి. రెండో సంవత్సరం ప్రారంభంలో మొదటి సంవత్సరం లాభం పంచుకొని, ఆపై వారి పెట్టుబడులను వరుసగా 30%, 20% మరియు 25% పెంచిరి. రెండో సంవత్సరం చివరన P, Q మరియు R లు లాభాలలో వారి వాటాలను పంచుకునే నిష్పత్తి:", "q_en": "Three persons P, Q and R started a joint business with investments in the ratio 3 : 5 : 4. At the beginning of the 2nd year, they shared the profit of the 1st year and then they increased their investments by 30%, 20% and 25%, respectively. Then the ratio of profits earned during the 2nd year to be shared by P, Q and R is:", "opts_te": ["37 : 61 : 50", "39 : 60 : 50", "37 : 60 : 50", "41 : 60 : 50"], "opts_en": ["37 : 61 : 50", "39 : 60 : 50", "37 : 60 : 50", "41 : 60 : 50"]}, {"id": 34, "sec": "Arithmetic", "ans": 2, "q_te": "బారువడ్డీతో కొంత సొమ్ము 25 సంవత్సరాలలో మూడింతలవుతుంది. అదే వడ్డీ రేటుతో అదే సొమ్ము ఎన్ని సంవత్సరాలలో ఐదింతలవుతుంది?", "q_en": "A sum triples in 25 years at simple interest. At the same rate of interest, in how many years will the sum become fivefold?", "opts_te": ["36 సంవత్సరాలు", "40 సంవత్సరాలు", "50 సంవత్సరాలు", "42 సంవత్సరాలు"], "opts_en": ["36 years", "40 years", "50 years", "42 years"]}, {"id": 35, "sec": "Arithmetic", "ans": 1, "q_te": "2a అనేది c కన్న b% ఎక్కువగా, 2b అనేది a కన్న c% ఎక్కువగా మరియు 2c అనేది b కన్న a% ఎక్కువగా ఉండేటట్లు మూడు ధనసంఖ్యలయిన a, b మరియు c లు ఉన్నవి. అప్పుడు (ab + bc + ca) / (a + b + c) =", "q_en": "Three positive numbers a, b and c are such that 2a is b% more than c, 2b is c% more than a and 2c is a% more than b. Then (ab + bc + ca) / (a + b + c) =", "opts_te": ["1/50", "100", "1/100", "50"], "opts_en": ["1/50", "100", "1/100", "50"]}, {"id": 36, "sec": "Arithmetic", "ans": 0, "q_te": "మూసి ఉన్న ఒక దీర్ఘచతురస్రాకారపు చెక్క పెట్టె యొక్క లోపలి కొలతలు 15 సెం.మీ., 20 సెం.మీ., 25 సెం.మీ. మరియు చెక్క ఘనపరిమాణం 4092 సెం.మీ.³. అప్పుడు ఆ చెక్క యొక్క మందం (సెం.మీ.లలో):", "q_en": "A closed rectangular wooden box has inner dimensions of 15 cm, 20 cm and 25 cm and the volume of wood is 4092 cm³. Then the thickness of the wood (in cm) is:", "opts_te": ["3/2", "1", "2", "3"], "opts_en": ["3/2", "1", "2", "3"]}, {"id": 37, "sec": "Arithmetic", "ans": 1, "q_te": "a₁, a₂, a₃, a₄, a₅, a₆ అనే సంఖ్యల అనుక్రమంలోని మొదటి నాలుగు సంఖ్యల సగటు 40. a₅ : a₆ = 2 : 3 మరియు అన్ని aᵢ ల సగటు 50. అప్పుడు a₅ =", "q_en": "In the sequence of numbers a₁, a₂, a₃, a₄, a₅, a₆, the average of the first four numbers is 40. The ratio a₅ : a₆ = 2 : 3 and the average of all aᵢ is 50. Then a₅ =", "opts_te": ["52", "56", "54", "50"], "opts_en": ["52", "56", "54", "50"]}, {"id": 38, "sec": "Arithmetic", "ans": 1, "q_te": "ఒక ΔABC లోని భుజాలు 1/5 : 1/6 : 1/9 నిష్పత్తిలో ఉండటమే కాక దాని అత్యంత పెద్ద భుజం పొడవు 72 సెం.మీ. ΔABC వైశాల్యం k√89999 అయినచో k =", "q_en": "The sides of a ΔABC are in the ratio 1/5 : 1/6 : 1/9 and the largest side is of length 72 cm. If the area of ΔABC is k√89999, then k =", "opts_te": ["1/4", "4", "1/2", "2"], "opts_en": ["1/4", "4", "1/2", "2"]}, {"id": 39, "sec": "Arithmetic", "ans": 1, "q_te": "a₁, a₂, a₃, a₄, a₅, a₆, a₇ అనుక్రమంలోని సంఖ్యల సగటు 21. మొదటి మూడు సంఖ్యల సగటు 14 మరియు చివరి మూడు సంఖ్యల సగటు 23. అప్పుడు మొదటి నాలుగు సంఖ్యల సగటు:", "q_en": "The average of the numbers in the sequence a₁, a₂, a₃, a₄, a₅, a₆, a₇ is 21. The average of the first three numbers is 14 and the average of the last three numbers is 23. Then the average of the first four numbers is:", "opts_te": ["20.5", "19.5", "18", "22"], "opts_en": ["20.5", "19.5", "18", "22"]}, {"id": 40, "sec": "Arithmetic", "ans": 3, "q_te": "ఒక వ్యక్తి P యొక్క పని సామర్థ్యం, మరొక వ్యక్తి Q యొక్క పని సామర్థ్యానికి రెండు రెట్లు. P ఒక్కడే ఒక పనిని పూర్తి చేయుటకు Q కన్నా 30 రోజులు తక్కువగా తీసుకుంటాడు. అప్పుడు ఆ ఇద్దరూ కలిసి ఆ పనిని ఎన్ని రోజులలో పూర్తి చేయగలరు?", "q_en": "The working efficiency of a person P is twice that of another person Q. P alone can finish the job in 30 fewer days than Q. In how many days can they together finish the job?", "opts_te": ["25 రోజులు", "21 రోజులు", "18 రోజులు", "20 రోజులు"], "opts_en": ["25 days", "21 days", "18 days", "20 days"]}, {"id": 41, "sec": "Arithmetic", "ans": 1, "q_te": "రకం A కి చెందిన 6 యంత్రాలను రోజుకి 8 గంటలు నడిపితే 15 లీటర్ల ఇంధనం ఖర్చు అవుతుంది. రకం B కి చెందిన 4 యంత్రాలను రోజుకి 8 గంటలు నడిపితే 10 లీటర్ల ఇంధనం ఖర్చు అవుతుంది. ఒక్కొక్క రకానికి చెందిన 10 యంత్రాలను రోజుకి 10 గంటలు నడిపితే రోజుకు ఎంత ఇంధనం ఖర్చు అవుతుంది?", "q_en": "6 machines of Type A running for 8 hours a day consume 15 litres of fuel. 4 machines of Type B running for 8 hours a day consume 10 litres of fuel. If 10 machines of each type run for 10 hours a day, how much fuel will be consumed in a day?", "opts_te": ["32⅔ లీటర్లు", "62½ లీటర్లు", "31¼ లీటర్లు", "64⅔ లీటర్లు"], "opts_en": ["32⅔ litres", "62½ litres", "31¼ litres", "64⅔ litres"]}, {"id": 42, "sec": "Arithmetic", "ans": 1, "q_te": "క్రింది ఇచ్చిన ఐచ్ఛికాలలో ఏ సంవత్సరం లీపు సంవత్సరం కాదు?", "q_en": "Which of the following years is not a leap year?", "opts_te": ["1896", "1900", "1904", "1888"], "opts_en": ["1896", "1900", "1904", "1888"]}, {"id": 43, "sec": "Arithmetic", "ans": 3, "q_te": "ఒక ΔABC లో, కోణం A అనేది B కన్నా ఎంత ఎక్కువ కోణం ఉందో అంత కోణం C కంటే తక్కువగా ఉంది. 2 sin B = 1 అయినప్పుడు A : B : C =", "q_en": "In ΔABC, the angle A is greater than B, but is smaller than C by the same difference. If 2 sin B = 1, then A : B : C =", "opts_te": ["1 : √3 : 2", "3 : 1 : 2", "2 : √3 : 1", "2 : 1 : 3"], "opts_en": ["1 : √3 : 2", "3 : 1 : 2", "2 : √3 : 1", "2 : 1 : 3"]}, {"id": 44, "sec": "Arithmetic", "ans": 0, "q_te": "ముగ్గురు వ్యక్తులు P, Q మరియు R లు వరుసగా 5 రోజులు, 6 రోజులు, 7 రోజుల పాటు పనిచేసి ఒక పనిని పూర్తిచేసి మొత్తం ₹1,32,500 సంపాదించిరి. వారి రోజువారీ వేతనాల నిష్పత్తి 3 : 4 : 2 అయితే R యొక్క వాటా (రూ.లలో):", "q_en": "Three persons P, Q and R earn a total of ₹1,32,500 for completing a job while working for 5 days, 6 days and 7 days respectively. If their daily wages are in the ratio 3 : 4 : 2, then the share of R (in rupees) is:", "opts_te": ["35,000", "36,000", "34,000", "36,500"], "opts_en": ["35,000", "36,000", "34,000", "36,500"]}, {"id": 45, "sec": "Arithmetic", "ans": 1, "q_te": "40 మంది విద్యార్థులు గల ఒక తరగతిలోని విద్యార్థుల సగటు ఎత్తు 152 సెం.మీ. ఎత్తు 160 సెం.మీ. గల ఒక విద్యార్థి P తరగతి నుండి వెళ్ళిపోగా మరొక విద్యార్థి Q చేరెను. తత్ఫలితంగా విద్యార్థుల సగటు ఎత్తు 151.8 సెం.మీ.గా మారింది. అప్పుడు Q యొక్క ఎత్తు (సెం.మీ.లలో):", "q_en": "In a class of 40 students, the average height of the students is 152 cm. Student P, of height 160 cm, left the class and another student, Q, joined. As a result of this, the average height of the students became 151.8 cm. Then the height of Q (in cm) is:", "opts_te": ["153", "152", "151", "154"], "opts_en": ["153", "152", "151", "154"]}, {"id": 46, "sec": "Arithmetic", "ans": 0, "q_te": "మూడు సంఖ్యలు P, Q మరియు R ల నుండి వరుసగా 90%, 92% మరియు 84% తగ్గించగా సమాన ఫలితం 2,000 వచ్చేటట్లు ఉన్నాయి. అప్పుడు ఆ సంఖ్యల మొత్తం:", "q_en": "Three numbers P, Q and R are such that after reducing them by 90%, 92% and 84% respectively, they yield the same value 2000. Then the sum of the three numbers is:", "opts_te": ["57,500", "54,500", "57,000", "58,000"], "opts_en": ["57,500", "54,500", "57,000", "58,000"]}, {"id": 47, "sec": "Arithmetic", "ans": 1, "q_te": "ప్రసాద్ ₹2,24,000 పెట్టుబడితో ఒక వ్యాపారాన్ని ప్రారంభించెను. 5 నెలల తరువాత ఖురేషీ అనే వ్యక్తి కొంత మొత్తం పెట్టుబడితో ప్రసాద్ తో జతకలిసెను. సంవత్సరాంత లాభంలో ప్రసాద్ వాటా ఖురేషీ వాటాకు 1½ రెట్లు అయితే ఖురేషీ పెట్టిన పెట్టుబడి (రూ.లలో):", "q_en": "Prasad starts a business with an investment of ₹2,24,000. After 5 months, Qureshi joins Prasad with some investment. If, in the year-end profit, the share of Prasad is 1½ times the share of Qureshi, then the investment (in rupees) made by Qureshi is:", "opts_te": ["2,62,000", "2,56,000", "2,72,000", "2,60,000"], "opts_en": ["2,62,000", "2,56,000", "2,72,000", "2,60,000"]}, {"id": 48, "sec": "Arithmetic", "ans": 2, "q_te": "6 చే భాగించినప్పుడు 5 ను శేషంగా ఇచ్చే మొదటి 100 సహజ సంఖ్యల సగటు:", "q_en": "The average of the first 100 natural numbers which leave a remainder of 5 when divided by 6 is:", "opts_te": ["308", "306", "302", "304"], "opts_en": ["308", "306", "302", "304"]}, {"id": 49, "sec": "Arithmetic", "ans": 3, "q_te": "₹4,20,000 పెట్టుబడితో ఒక వ్యక్తి P ఒక వ్యాపారాన్ని ప్రారంభించెను. కొన్ని నెలల తర్వాత P తో Q అనే మరో వ్యక్తి ₹7,20,000 పెట్టుబడితో జతకలిసెను. సంవత్సరాంత లాభంలో వారు లాభాన్ని సమానంగా పంచుకొంటే, ఎన్ని నెలల తర్వాత P తో Q జతకలిసెను?", "q_en": "A person P starts a business with an investment of ₹4,20,000. After a few months another person Q joins hands with P with an investment of ₹7,20,000. At the end of the year, if they share the profit equally, then after how many months did Q join P?", "opts_te": ["6 నెలలు", "4 నెలలు", "7 నెలలు", "5 నెలలు"], "opts_en": ["6 months", "4 months", "7 months", "5 months"]}, {"id": 50, "sec": "Arithmetic", "ans": 2, "q_te": "P అనే వ్యక్తి ఒక వస్తువును 10% లాభంతో మరొక వ్యక్తి Q కు అమ్మాడు. మరొక వ్యక్తి R కు Q దానిని 10% నష్టానికి అమ్మెను. P యొక్క కొన్న ధరతో పోల్చితే, R యొక్క కొన్న ధరలోని తగ్గుదల శాతం?", "q_en": "A person P sells an article at a profit of 10% to another person Q. Then, Q sells it to another person R at a loss of 10%. What is the percentage decrease in the cost price of R when compared to the cost price of P?", "opts_te": ["3%", "4%", "1%", "2%"], "opts_en": ["3%", "4%", "1%", "2%"]}, {"id": 51, "sec": "Reasoning", "ans": 3, "q_te": "క్రింది శ్రేణిలో లుప్త అక్షరంను కనుక్కోండి:\nAZE, EBI, I_O, OPU", "q_en": "Find the missing letter in the following series:\nAZE, EBI, I_O, OPU", "opts_te": ["R", "S", "U", "T"], "opts_en": ["R", "S", "U", "T"]}, {"id": 52, "sec": "Reasoning", "ans": 0, "q_te": "ఒక సమావేశ స్థలానికి 8:30 గంటలకు 15 నిమిషాల ముందు చేరుకున్న అమర్, 40 నిమిషాలు ఆలస్యంగా వచ్చిన వ్యక్తి కంటే అర్ధగంట ముందు వచ్చినట్లు గుర్తించాడు. సమావేశం యొక్క నిర్ధారిత సమయం ఎంత?", "q_en": "Reaching the place of a meeting 15 minutes before 8:30 hrs, Amar found himself half an hour earlier than the man who was 40 minutes late. What was the scheduled time of the meeting?", "opts_te": ["8:05 hrs", "8:00 hrs", "8:15 hrs", "8:45 hrs"], "opts_en": ["8:05 hrs", "8:00 hrs", "8:15 hrs", "8:45 hrs"]}, {"id": 53, "sec": "Reasoning", "ans": 1, "q_te": "క్రింది అనుక్రమంలోని తరువాతి పదం కనుక్కోండి:\n2/√5, 4/5, 6/(5√5), 8/25, ?", "q_en": "Find the next term in the following sequence:\n2/√5, 4/5, 6/(5√5), 8/25, ?", "opts_te": ["2/(25√5)", "2/(5√5)", "1/5", "1/(25√5)"], "opts_en": ["2/(25√5)", "2/(5√5)", "1/5", "1/(25√5)"]}, {"id": 54, "sec": "Reasoning", "ans": 1, "q_te": "క్రింది అక్షరాల శ్రేణిలో నాలుగు ఖాళీలు ఉన్నాయి. ఆ శ్రేణి ఒక నిర్దిష్ట పద్ధతిని పాటించేటట్లు ఇచ్చిన ఎంపికలలో సరైన అక్షరాల క్రమాన్ని ఎంచుకొని ఆ ఖాళీలను పూరించండి:\nab_abaa_abba_aababb_", "q_en": "The following sequence of letters has four blanks in it. Fill in the blanks with the correct sequence of letters from the options given such that the sequence follows a definite pattern:\nab_abaa_abba_aababb_", "opts_te": ["bbaa", "bbba", "abbb", "baba"], "opts_en": ["bbaa", "bbba", "abbb", "baba"]}, {"id": 55, "sec": "Reasoning", "ans": 0, "q_te": "ప్రశ్న (Q) తర్వాత ప్రకటన (A) మరియు ప్రకటన (B) ఇవ్వబడ్డాయి.\nప్రశ్న (Q): తరగతిలోని 27 మంది విద్యార్థులైన S₁, S₂, ..., S₂₇ సగటు ఎత్తును కనుగొనండి.\nప్రకటన (A): వారిలో మొదటి 14 మంది విద్యార్థుల సగటు ఎత్తు 161 సెం.మీ.\nప్రకటన (B): వారిలో చివరి 14 మంది విద్యార్థుల మొత్తం ఎత్తు 2268 సెం.మీ.\nప్రశ్న (Q) కు సమాధానమివ్వడానికి, క్రింది వాటిలో ఏది సరైనది?", "q_en": "The question (Q) is followed by two Statements (A) and (B).\nQuestion (Q): Find the average height of the students in a class of 27 students S₁, S₂, ..., S₂₇.\nStatement (A): The average height of the first fourteen students is 161 cm.\nStatement (B): The sum of the heights of the last fourteen students is 2268 cm.\nTo answer the question (Q), which of the following is Correct?", "opts_te": ["(A) గానీ (B) గానీ పై ప్రశ్నకు సమాధానం ఇవ్వలేవు.", "(B) మాత్రమే పై ప్రశ్నకు సమాధానం ఇవ్వడానికి సరిపోతుంది.", "(A) మరియు (B) రెండూ కలిపి మాత్రమే పై ప్రశ్నకు సమాధానం ఇవ్వగలవు.", "(A) మాత్రమే పై ప్రశ్నకు సమాధానం ఇవ్వడానికి సరిపోతుంది."], "opts_en": ["Neither (A) nor (B) answers the question.", "(B) Only is sufficient to answer the question.", "Only (A) and (B) together answer the question.", "(A) Only is sufficient to answer the question."]}, {"id": 56, "sec": "Reasoning", "ans": 3, "q_te": "సూచన (56–59): టీ (T), కాఫీ (C) మరియు గ్రీన్ టీ (G) లను సేవించడం గురించి 110 మందిపై జరిపిన ఒక సర్వేలో: 45 మంది సరిగ్గా ఏవేని రెండింటిని మాత్రమే సేవిస్తారు; 30 మంది C మరియు G రెండింటినీ సేవిస్తారు; 55 మంది G ని, 56 మంది T ని, 66 మంది C ని సేవిస్తారు; 15 మంది మూడింటినీ సేవిస్తారు; G ని మాత్రమే సేవించేవారు 11.\nప్రశ్న: మూడింటిలో దేనినీ సేవించని వారెందరు?", "q_en": "Directions (56–59): A survey on 110 people about taking Tea (T), Coffee (C) and Green Tea (G) revealed: Exactly 45 take any two of the three; 30 take C and G; 55 take G; 56 take T; 66 take C; 15 take All the three; and 11 take Only G.\nQuestion: How many take None of the three?", "opts_te": ["11", "9", "10", "8"], "opts_en": ["11", "9", "10", "8"]}, {"id": 57, "sec": "Reasoning", "ans": 2, "q_te": "సూచన (56–59): 110 మంది సర్వేలో సరిగ్గా ఏవేని రెండింటిని మాత్రమే సేవించేవారు 45; C & G = 30; G = 55; T = 56; C = 66; మూడింటినీ సేవించేవారు 15; G మాత్రమే = 11.\nప్రశ్న: C ని మాత్రమే సేవించే వారెంత మంది?", "q_en": "Directions (56–59): In the survey of 110 people (Exactly two = 45; C & G = 30; G = 55; T = 56; C = 66; All three = 15; Only G = 11).\nQuestion: The number of people who take Only C is:", "opts_te": ["24", "25", "20", "22"], "opts_en": ["24", "25", "20", "22"]}, {"id": 58, "sec": "Reasoning", "ans": 2, "q_te": "సూచన (56–59): 110 మంది సర్వేలో సరిగ్గా ఏవేని రెండింటిని మాత్రమే సేవించేవారు 45; C & G = 30; G = 55; T = 56; C = 66; మూడింటినీ సేవించేవారు 15; G మాత్రమే = 11.\nప్రశ్న: కనీసం రెండు పానీయాలను సేవించే వారి సంఖ్య ఎంత?", "q_en": "Directions (56–59): In the survey of 110 people (Exactly two = 45; C & G = 30; G = 55; T = 56; C = 66; All three = 15; Only G = 11).\nQuestion: The number of people who take at least two drinks is:", "opts_te": ["58", "62", "60", "64"], "opts_en": ["58", "62", "60", "64"]}, {"id": 59, "sec": "Reasoning", "ans": 1, "q_te": "సూచన (56–59): 110 మంది సర్వేలో సరిగ్గా ఏవేని రెండింటిని మాత్రమే సేవించేవారు 45; C & G = 30; G = 55; T = 56; C = 66; మూడింటినీ సేవించేవారు 15; G మాత్రమే = 11.\nప్రశ్న: C మరియు G లను సేవిస్తూ T ని సేవించని వారు ఎంతమంది?", "q_en": "Directions (56–59): In the survey of 110 people (Exactly two = 45; C & G = 30; G = 55; T = 56; C = 66; All three = 15; Only G = 11).\nQuestion: How many take both C and G but not T?", "opts_te": ["14", "15", "46", "13"], "opts_en": ["14", "15", "46", "13"]}, {"id": 60, "sec": "Reasoning", "ans": 2, "q_te": "మొదటి రెండు వృత్తాలలోని అంకెలు ఒక నిర్దిష్ట నియమాన్ని పాటిస్తున్నాయి. 3వ వృత్తంలో కూడా అదే నియమాన్ని పాటించేటట్లు ఉండే క్రమ యుగ్మం (x, y) ను కనుక్కోండి.", "q_en": "In each of the first two circles, the numbers follow a certain pattern. Find the ordered pair (x, y) such that the numbers in the 3rd circle also follow the same pattern.", "svg": "<svg viewBox=\"0 0 600 190\" width=\"100%\" style=\"max-width:560px;height:auto;display:block;margin:8px auto;\" xmlns=\"http://www.w3.org/2000/svg\">\n      <g font-family=\"Inter,sans-serif\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#0f172a\">\n        <!-- Circle 1 -->\n        <circle cx=\"95\" cy=\"95\" r=\"52\" fill=\"#f8fafc\" stroke=\"#1e293b\" stroke-width=\"2.2\"/>\n        <line x1=\"43\" y1=\"95\" x2=\"147\" y2=\"95\" stroke=\"#1e293b\" stroke-width=\"1.8\"/>\n        <text x=\"95\" y=\"78\" font-size=\"18\" fill=\"#1d4ed8\">48</text>\n        <text x=\"95\" y=\"122\" font-size=\"18\" fill=\"#1d4ed8\">42</text>\n        <text x=\"68\" y=\"32\" font-size=\"15\">4</text><text x=\"122\" y=\"32\" font-size=\"15\">6</text>\n        <text x=\"26\" y=\"100\" font-size=\"15\">2</text><text x=\"164\" y=\"100\" font-size=\"15\">7</text>\n        <text x=\"68\" y=\"170\" font-size=\"15\">3</text><text x=\"122\" y=\"170\" font-size=\"15\">2</text>\n        <!-- Circle 2 -->\n        <circle cx=\"300\" cy=\"95\" r=\"52\" fill=\"#f8fafc\" stroke=\"#1e293b\" stroke-width=\"2.2\"/>\n        <line x1=\"248\" y1=\"95\" x2=\"352\" y2=\"95\" stroke=\"#1e293b\" stroke-width=\"1.8\"/>\n        <text x=\"300\" y=\"78\" font-size=\"18\" fill=\"#1d4ed8\">180</text>\n        <text x=\"300\" y=\"122\" font-size=\"18\" fill=\"#1d4ed8\">150</text>\n        <text x=\"273\" y=\"32\" font-size=\"15\">9</text><text x=\"327\" y=\"32\" font-size=\"15\">5</text>\n        <text x=\"231\" y=\"100\" font-size=\"15\">4</text><text x=\"369\" y=\"100\" font-size=\"15\">3</text>\n        <text x=\"273\" y=\"170\" font-size=\"15\">10</text><text x=\"327\" y=\"170\" font-size=\"15\">5</text>\n        <!-- Circle 3 -->\n        <circle cx=\"505\" cy=\"95\" r=\"52\" fill=\"#f8fafc\" stroke=\"#1e293b\" stroke-width=\"2.2\"/>\n        <line x1=\"453\" y1=\"95\" x2=\"557\" y2=\"95\" stroke=\"#1e293b\" stroke-width=\"1.8\"/>\n        <text x=\"505\" y=\"78\" font-size=\"18\" fill=\"#1d4ed8\">160</text>\n        <text x=\"505\" y=\"122\" font-size=\"18\" fill=\"#1d4ed8\">240</text>\n        <text x=\"478\" y=\"32\" font-size=\"15\" fill=\"#dc2626\">y</text><text x=\"532\" y=\"32\" font-size=\"15\">8</text>\n        <text x=\"436\" y=\"100\" font-size=\"15\">10</text><text x=\"574\" y=\"100\" font-size=\"15\">5</text>\n        <text x=\"478\" y=\"170\" font-size=\"15\">12</text><text x=\"532\" y=\"170\" font-size=\"15\" fill=\"#dc2626\">x</text>\n      </g>\n    </svg>", "opts_te": ["(6, 5)", "(5, 6)", "(4, 2)", "(2, 4)"], "opts_en": ["(6, 5)", "(5, 6)", "(4, 2)", "(2, 4)"]}, {"id": 61, "sec": "Reasoning", "ans": 0, "q_te": "దిగువ ఇచ్చిన నాలుగు ఐచ్ఛికాలలో మూడు ఒక నిర్దిష్ట విధములో ఒక సముదాయంగా ఏర్పడతాయి. ఈ సముదాయంలో సరిపడని లేదా ఇమడని ఐచ్ఛికమును గుర్తించండి:", "q_en": "Three of the following four given options are alike in a certain way and form a group. Identify the one that does not fit this group:", "opts_te": ["సింహం", "జీబ్రా", "ఏనుగు", "హిప్పోపోటమస్"], "opts_en": ["Lion", "Zebra", "Elephant", "Hippopotamus"]}, {"id": 62, "sec": "Reasoning", "ans": 2, "q_te": "ఒక కుటుంబం వివిధ పద్దుల కింద 2023, 2024 మరియు 2025 సంవత్సరాలలో చేసిన ఖర్చుల శాతం పట్టిక ఆధారంగా: 2023లో కుటుంబం యొక్క వార్షిక ఆదాయం ₹8,40,000 అయితే, ఆహారం, దుస్తులు మరియు విద్యపై చేసిన మొత్తం ఖర్చు కంటే పొదుపు మరియు ఇతరాలపై చేసిన మొత్తం ఖర్చు ఎంత ఎక్కువ?", "q_en": "Based on the family's percentage expenditure table for 2023, 2024 and 2025: If the annual income of the family in 2023 is ₹8,40,000, then by what amount does the spending on Savings and Others exceed the spending on Food, Clothing and Education?", "html_te": "<div style=\"overflow-x:auto;margin:8px 0;\"><table style=\"width:100%;max-width:520px;border-collapse:collapse;margin:0 auto;background:#fff;\"><thead><tr><th style=\"border:1px solid #cbd5e1;padding:6px 8px;background:#1e293b;color:#fff;font-size:13px;\">సంవత్సరం</th><th style=\"border:1px solid #cbd5e1;padding:6px 8px;background:#1e293b;color:#fff;font-size:13px;\">ఆహారం</th><th style=\"border:1px solid #cbd5e1;padding:6px 8px;background:#1e293b;color:#fff;font-size:13px;\">దుస్తులు</th><th style=\"border:1px solid #cbd5e1;padding:6px 8px;background:#1e293b;color:#fff;font-size:13px;\">విద్య</th><th style=\"border:1px solid #cbd5e1;padding:6px 8px;background:#1e293b;color:#fff;font-size:13px;\">పొదుపు</th><th style=\"border:1px solid #cbd5e1;padding:6px 8px;background:#1e293b;color:#fff;font-size:13px;\">ఇతరములు</th></tr></thead><tbody><tr><td style=\"border:1px solid #cbd5e1;padding:5px 8px;text-align:center;font-size:13px;font-weight:600;\">2023</td><td style=\"border:1px solid #cbd5e1;padding:5px 8px;text-align:center;font-size:13px;font-weight:600;\">10%</td><td style=\"border:1px solid #cbd5e1;padding:5px 8px;text-align:center;font-size:13px;font-weight:600;\">15%</td><td style=\"border:1px solid #cbd5e1;padding:5px 8px;text-align:center;font-size:13px;font-weight:600;\">20%</td><td style=\"border:1px solid #cbd5e1;padding:5px 8px;text-align:center;font-size:13px;font-weight:600;\">20%</td><td style=\"border:1px solid #cbd5e1;padding:5px 8px;text-align:center;font-size:13px;font-weight:600;\">35%</td></tr><tr><td style=\"border:1px solid #cbd5e1;padding:5px 8px;text-align:center;font-size:13px;font-weight:600;\">2024</td><td style=\"border:1px solid #cbd5e1;padding:5px 8px;text-align:center;font-size:13px;font-weight:600;\">12%</td><td style=\"border:1px solid #cbd5e1;padding:5px 8px;text-align:center;font-size:13px;font-weight:600;\">20%</td><td style=\"border:1px solid #cbd5e1;padding:5px 8px;text-align:center;font-size:13px;font-weight:600;\">25%</td><td style=\"border:1px solid #cbd5e1;padding:5px 8px;text-align:center;font-size:13px;font-weight:600;\">30%</td><td style=\"border:1px solid #cbd5e1;padding:5px 8px;text-align:center;font-size:13px;font-weight:600;\">13%</td></tr><tr><td style=\"border:1px solid #cbd5e1;padding:5px 8px;text-align:center;font-size:13px;font-weight:600;\">2025</td><td style=\"border:1px solid #cbd5e1;padding:5px 8px;text-align:center;font-size:13px;font-weight:600;\">15%</td><td style=\"border:1px solid #cbd5e1;padding:5px 8px;text-align:center;font-size:13px;font-weight:600;\">10%</td><td style=\"border:1px solid #cbd5e1;padding:5px 8px;text-align:center;font-size:13px;font-weight:600;\">30%</td><td style=\"border:1px solid #cbd5e1;padding:5px 8px;text-align:center;font-size:13px;font-weight:600;\">35%</td><td style=\"border:1px solid #cbd5e1;padding:5px 8px;text-align:center;font-size:13px;font-weight:600;\">10%</td></tr></tbody></table></div>", "html_en": "<div style=\"overflow-x:auto;margin:8px 0;\"><table style=\"width:100%;max-width:520px;border-collapse:collapse;margin:0 auto;background:#fff;\"><thead><tr><th style=\"border:1px solid #cbd5e1;padding:6px 8px;background:#1e293b;color:#fff;font-size:13px;\">Year</th><th style=\"border:1px solid #cbd5e1;padding:6px 8px;background:#1e293b;color:#fff;font-size:13px;\">Food</th><th style=\"border:1px solid #cbd5e1;padding:6px 8px;background:#1e293b;color:#fff;font-size:13px;\">Clothing</th><th style=\"border:1px solid #cbd5e1;padding:6px 8px;background:#1e293b;color:#fff;font-size:13px;\">Education</th><th style=\"border:1px solid #cbd5e1;padding:6px 8px;background:#1e293b;color:#fff;font-size:13px;\">Savings</th><th style=\"border:1px solid #cbd5e1;padding:6px 8px;background:#1e293b;color:#fff;font-size:13px;\">Others</th></tr></thead><tbody><tr><td style=\"border:1px solid #cbd5e1;padding:5px 8px;text-align:center;font-size:13px;font-weight:600;\">2023</td><td style=\"border:1px solid #cbd5e1;padding:5px 8px;text-align:center;font-size:13px;font-weight:600;\">10%</td><td style=\"border:1px solid #cbd5e1;padding:5px 8px;text-align:center;font-size:13px;font-weight:600;\">15%</td><td style=\"border:1px solid #cbd5e1;padding:5px 8px;text-align:center;font-size:13px;font-weight:600;\">20%</td><td style=\"border:1px solid #cbd5e1;padding:5px 8px;text-align:center;font-size:13px;font-weight:600;\">20%</td><td style=\"border:1px solid #cbd5e1;padding:5px 8px;text-align:center;font-size:13px;font-weight:600;\">35%</td></tr><tr><td style=\"border:1px solid #cbd5e1;padding:5px 8px;text-align:center;font-size:13px;font-weight:600;\">2024</td><td style=\"border:1px solid #cbd5e1;padding:5px 8px;text-align:center;font-size:13px;font-weight:600;\">12%</td><td style=\"border:1px solid #cbd5e1;padding:5px 8px;text-align:center;font-size:13px;font-weight:600;\">20%</td><td style=\"border:1px solid #cbd5e1;padding:5px 8px;text-align:center;font-size:13px;font-weight:600;\">25%</td><td style=\"border:1px solid #cbd5e1;padding:5px 8px;text-align:center;font-size:13px;font-weight:600;\">30%</td><td style=\"border:1px solid #cbd5e1;padding:5px 8px;text-align:center;font-size:13px;font-weight:600;\">13%</td></tr><tr><td style=\"border:1px solid #cbd5e1;padding:5px 8px;text-align:center;font-size:13px;font-weight:600;\">2025</td><td style=\"border:1px solid #cbd5e1;padding:5px 8px;text-align:center;font-size:13px;font-weight:600;\">15%</td><td style=\"border:1px solid #cbd5e1;padding:5px 8px;text-align:center;font-size:13px;font-weight:600;\">10%</td><td style=\"border:1px solid #cbd5e1;padding:5px 8px;text-align:center;font-size:13px;font-weight:600;\">30%</td><td style=\"border:1px solid #cbd5e1;padding:5px 8px;text-align:center;font-size:13px;font-weight:600;\">35%</td><td style=\"border:1px solid #cbd5e1;padding:5px 8px;text-align:center;font-size:13px;font-weight:600;\">10%</td></tr></tbody></table></div>", "opts_te": ["₹1,68,000", "₹42,000", "₹84,000", "₹82,000"], "opts_en": ["₹1,68,000", "₹42,000", "₹84,000", "₹82,000"]}, {"id": 63, "sec": "Reasoning", "ans": 0, "q_te": "పై పట్టిక ఆధారంగా: 2023, 2024 మరియు 2025 లలో వార్షిక ఆదాయాలు వరుసగా ₹8,40,000, ₹15,60,000 మరియు ₹16,80,000 అయితే, మూడు సంవత్సరాలలో ఆహారంపై చేసిన మొత్తం ఖర్చు (లక్షల రూపాయలలో):", "q_en": "Based on the table above: If the annual incomes during 2023, 2024 and 2025 are ₹8,40,000, ₹15,60,000 and ₹16,80,000 respectively, then the total amount (in lakhs of rupees) spent on Food in the three years is:", "html_te": "<div style=\"overflow-x:auto;margin:8px 0;\"><table style=\"width:100%;max-width:520px;border-collapse:collapse;margin:0 auto;background:#fff;\"><thead><tr><th style=\"border:1px solid #cbd5e1;padding:6px 8px;background:#1e293b;color:#fff;font-size:13px;\">సంవత్సరం</th><th style=\"border:1px solid #cbd5e1;padding:6px 8px;background:#1e293b;color:#fff;font-size:13px;\">ఆహారం</th><th style=\"border:1px solid #cbd5e1;padding:6px 8px;background:#1e293b;color:#fff;font-size:13px;\">దుస్తులు</th><th style=\"border:1px solid #cbd5e1;padding:6px 8px;background:#1e293b;color:#fff;font-size:13px;\">విద్య</th><th style=\"border:1px solid #cbd5e1;padding:6px 8px;background:#1e293b;color:#fff;font-size:13px;\">పొదుపు</th><th style=\"border:1px solid #cbd5e1;padding:6px 8px;background:#1e293b;color:#fff;font-size:13px;\">ఇతరములు</th></tr></thead><tbody><tr><td style=\"border:1px solid #cbd5e1;padding:5px 8px;text-align:center;font-size:13px;font-weight:600;\">2023</td><td style=\"border:1px solid #cbd5e1;padding:5px 8px;text-align:center;font-size:13px;font-weight:600;\">10%</td><td style=\"border:1px solid #cbd5e1;padding:5px 8px;text-align:center;font-size:13px;font-weight:600;\">15%</td><td style=\"border:1px solid #cbd5e1;padding:5px 8px;text-align:center;font-size:13px;font-weight:600;\">20%</td><td style=\"border:1px solid #cbd5e1;padding:5px 8px;text-align:center;font-size:13px;font-weight:600;\">20%</td><td style=\"border:1px solid #cbd5e1;padding:5px 8px;text-align:center;font-size:13px;font-weight:600;\">35%</td></tr><tr><td style=\"border:1px solid #cbd5e1;padding:5px 8px;text-align:center;font-size:13px;font-weight:600;\">2024</td><td style=\"border:1px solid #cbd5e1;padding:5px 8px;text-align:center;font-size:13px;font-weight:600;\">12%</td><td style=\"border:1px solid #cbd5e1;padding:5px 8px;text-align:center;font-size:13px;font-weight:600;\">20%</td><td style=\"border:1px solid #cbd5e1;padding:5px 8px;text-align:center;font-size:13px;font-weight:600;\">25%</td><td style=\"border:1px solid #cbd5e1;padding:5px 8px;text-align:center;font-size:13px;font-weight:600;\">30%</td><td style=\"border:1px solid #cbd5e1;padding:5px 8px;text-align:center;font-size:13px;font-weight:600;\">13%</td></tr><tr><td style=\"border:1px solid #cbd5e1;padding:5px 8px;text-align:center;font-size:13px;font-weight:600;\">2025</td><td style=\"border:1px solid #cbd5e1;padding:5px 8px;text-align:center;font-size:13px;font-weight:600;\">15%</td><td style=\"border:1px solid #cbd5e1;padding:5px 8px;text-align:center;font-size:13px;font-weight:600;\">10%</td><td style=\"border:1px solid #cbd5e1;padding:5px 8px;text-align:center;font-size:13px;font-weight:600;\">30%</td><td style=\"border:1px solid #cbd5e1;padding:5px 8px;text-align:center;font-size:13px;font-weight:600;\">35%</td><td style=\"border:1px solid #cbd5e1;padding:5px 8px;text-align:center;font-size:13px;font-weight:600;\">10%</td></tr></tbody></table></div>", "html_en": "<div style=\"overflow-x:auto;margin:8px 0;\"><table style=\"width:100%;max-width:520px;border-collapse:collapse;margin:0 auto;background:#fff;\"><thead><tr><th style=\"border:1px solid #cbd5e1;padding:6px 8px;background:#1e293b;color:#fff;font-size:13px;\">Year</th><th style=\"border:1px solid #cbd5e1;padding:6px 8px;background:#1e293b;color:#fff;font-size:13px;\">Food</th><th style=\"border:1px solid #cbd5e1;padding:6px 8px;background:#1e293b;color:#fff;font-size:13px;\">Clothing</th><th style=\"border:1px solid #cbd5e1;padding:6px 8px;background:#1e293b;color:#fff;font-size:13px;\">Education</th><th style=\"border:1px solid #cbd5e1;padding:6px 8px;background:#1e293b;color:#fff;font-size:13px;\">Savings</th><th style=\"border:1px solid #cbd5e1;padding:6px 8px;background:#1e293b;color:#fff;font-size:13px;\">Others</th></tr></thead><tbody><tr><td style=\"border:1px solid #cbd5e1;padding:5px 8px;text-align:center;font-size:13px;font-weight:600;\">2023</td><td style=\"border:1px solid #cbd5e1;padding:5px 8px;text-align:center;font-size:13px;font-weight:600;\">10%</td><td style=\"border:1px solid #cbd5e1;padding:5px 8px;text-align:center;font-size:13px;font-weight:600;\">15%</td><td style=\"border:1px solid #cbd5e1;padding:5px 8px;text-align:center;font-size:13px;font-weight:600;\">20%</td><td style=\"border:1px solid #cbd5e1;padding:5px 8px;text-align:center;font-size:13px;font-weight:600;\">20%</td><td style=\"border:1px solid #cbd5e1;padding:5px 8px;text-align:center;font-size:13px;font-weight:600;\">35%</td></tr><tr><td style=\"border:1px solid #cbd5e1;padding:5px 8px;text-align:center;font-size:13px;font-weight:600;\">2024</td><td style=\"border:1px solid #cbd5e1;padding:5px 8px;text-align:center;font-size:13px;font-weight:600;\">12%</td><td style=\"border:1px solid #cbd5e1;padding:5px 8px;text-align:center;font-size:13px;font-weight:600;\">20%</td><td style=\"border:1px solid #cbd5e1;padding:5px 8px;text-align:center;font-size:13px;font-weight:600;\">25%</td><td style=\"border:1px solid #cbd5e1;padding:5px 8px;text-align:center;font-size:13px;font-weight:600;\">30%</td><td style=\"border:1px solid #cbd5e1;padding:5px 8px;text-align:center;font-size:13px;font-weight:600;\">13%</td></tr><tr><td style=\"border:1px solid #cbd5e1;padding:5px 8px;text-align:center;font-size:13px;font-weight:600;\">2025</td><td style=\"border:1px solid #cbd5e1;padding:5px 8px;text-align:center;font-size:13px;font-weight:600;\">15%</td><td style=\"border:1px solid #cbd5e1;padding:5px 8px;text-align:center;font-size:13px;font-weight:600;\">10%</td><td style=\"border:1px solid #cbd5e1;padding:5px 8px;text-align:center;font-size:13px;font-weight:600;\">30%</td><td style=\"border:1px solid #cbd5e1;padding:5px 8px;text-align:center;font-size:13px;font-weight:600;\">35%</td><td style=\"border:1px solid #cbd5e1;padding:5px 8px;text-align:center;font-size:13px;font-weight:600;\">10%</td></tr></tbody></table></div>", "opts_te": ["5.232", "4.232", "4.231", "5.132"], "opts_en": ["5.232", "4.232", "4.231", "5.132"]}, {"id": 64, "sec": "Reasoning", "ans": 2, "q_te": "పై పట్టిక ఆధారంగా: 2023, 2024 మరియు 2025 సంవత్సరాలలో ఆ కుటుంబం వార్షిక ఆదాయాలు వరుసగా ₹8,40,000, ₹15,60,000 మరియు ₹16,80,000 అయితే ఆ మూడు సంవత్సరాలలో విద్యపై చేసిన మొత్తం ఖర్చు (లక్షల రూపాయలలో):", "q_en": "Based on the table above: If the annual incomes during 2023, 2024 and 2025 are ₹8,40,000, ₹15,60,000 and ₹16,80,000 respectively, then the amount spent on Education (in lakhs of rupees) during these three years is:", "html_te": "<div style=\"overflow-x:auto;margin:8px 0;\"><table style=\"width:100%;max-width:520px;border-collapse:collapse;margin:0 auto;background:#fff;\"><thead><tr><th style=\"border:1px solid #cbd5e1;padding:6px 8px;background:#1e293b;color:#fff;font-size:13px;\">సంవత్సరం</th><th style=\"border:1px solid #cbd5e1;padding:6px 8px;background:#1e293b;color:#fff;font-size:13px;\">ఆహారం</th><th style=\"border:1px solid #cbd5e1;padding:6px 8px;background:#1e293b;color:#fff;font-size:13px;\">దుస్తులు</th><th style=\"border:1px solid #cbd5e1;padding:6px 8px;background:#1e293b;color:#fff;font-size:13px;\">విద్య</th><th style=\"border:1px solid #cbd5e1;padding:6px 8px;background:#1e293b;color:#fff;font-size:13px;\">పొదుపు</th><th style=\"border:1px solid #cbd5e1;padding:6px 8px;background:#1e293b;color:#fff;font-size:13px;\">ఇతరములు</th></tr></thead><tbody><tr><td style=\"border:1px solid #cbd5e1;padding:5px 8px;text-align:center;font-size:13px;font-weight:600;\">2023</td><td style=\"border:1px solid #cbd5e1;padding:5px 8px;text-align:center;font-size:13px;font-weight:600;\">10%</td><td style=\"border:1px solid #cbd5e1;padding:5px 8px;text-align:center;font-size:13px;font-weight:600;\">15%</td><td style=\"border:1px solid #cbd5e1;padding:5px 8px;text-align:center;font-size:13px;font-weight:600;\">20%</td><td style=\"border:1px solid #cbd5e1;padding:5px 8px;text-align:center;font-size:13px;font-weight:600;\">20%</td><td style=\"border:1px solid #cbd5e1;padding:5px 8px;text-align:center;font-size:13px;font-weight:600;\">35%</td></tr><tr><td style=\"border:1px solid #cbd5e1;padding:5px 8px;text-align:center;font-size:13px;font-weight:600;\">2024</td><td style=\"border:1px solid #cbd5e1;padding:5px 8px;text-align:center;font-size:13px;font-weight:600;\">12%</td><td style=\"border:1px solid #cbd5e1;padding:5px 8px;text-align:center;font-size:13px;font-weight:600;\">20%</td><td style=\"border:1px solid #cbd5e1;padding:5px 8px;text-align:center;font-size:13px;font-weight:600;\">25%</td><td style=\"border:1px solid #cbd5e1;padding:5px 8px;text-align:center;font-size:13px;font-weight:600;\">30%</td><td style=\"border:1px solid #cbd5e1;padding:5px 8px;text-align:center;font-size:13px;font-weight:600;\">13%</td></tr><tr><td style=\"border:1px solid #cbd5e1;padding:5px 8px;text-align:center;font-size:13px;font-weight:600;\">2025</td><td style=\"border:1px solid #cbd5e1;padding:5px 8px;text-align:center;font-size:13px;font-weight:600;\">15%</td><td style=\"border:1px solid #cbd5e1;padding:5px 8px;text-align:center;font-size:13px;font-weight:600;\">10%</td><td style=\"border:1px solid #cbd5e1;padding:5px 8px;text-align:center;font-size:13px;font-weight:600;\">30%</td><td style=\"border:1px solid #cbd5e1;padding:5px 8px;text-align:center;font-size:13px;font-weight:600;\">35%</td><td style=\"border:1px solid #cbd5e1;padding:5px 8px;text-align:center;font-size:13px;font-weight:600;\">10%</td></tr></tbody></table></div>", "html_en": "<div style=\"overflow-x:auto;margin:8px 0;\"><table style=\"width:100%;max-width:520px;border-collapse:collapse;margin:0 auto;background:#fff;\"><thead><tr><th style=\"border:1px solid #cbd5e1;padding:6px 8px;background:#1e293b;color:#fff;font-size:13px;\">Year</th><th style=\"border:1px solid #cbd5e1;padding:6px 8px;background:#1e293b;color:#fff;font-size:13px;\">Food</th><th style=\"border:1px solid #cbd5e1;padding:6px 8px;background:#1e293b;color:#fff;font-size:13px;\">Clothing</th><th style=\"border:1px solid #cbd5e1;padding:6px 8px;background:#1e293b;color:#fff;font-size:13px;\">Education</th><th style=\"border:1px solid #cbd5e1;padding:6px 8px;background:#1e293b;color:#fff;font-size:13px;\">Savings</th><th style=\"border:1px solid #cbd5e1;padding:6px 8px;background:#1e293b;color:#fff;font-size:13px;\">Others</th></tr></thead><tbody><tr><td style=\"border:1px solid #cbd5e1;padding:5px 8px;text-align:center;font-size:13px;font-weight:600;\">2023</td><td style=\"border:1px solid #cbd5e1;padding:5px 8px;text-align:center;font-size:13px;font-weight:600;\">10%</td><td style=\"border:1px solid #cbd5e1;padding:5px 8px;text-align:center;font-size:13px;font-weight:600;\">15%</td><td style=\"border:1px solid #cbd5e1;padding:5px 8px;text-align:center;font-size:13px;font-weight:600;\">20%</td><td style=\"border:1px solid #cbd5e1;padding:5px 8px;text-align:center;font-size:13px;font-weight:600;\">20%</td><td style=\"border:1px solid #cbd5e1;padding:5px 8px;text-align:center;font-size:13px;font-weight:600;\">35%</td></tr><tr><td style=\"border:1px solid #cbd5e1;padding:5px 8px;text-align:center;font-size:13px;font-weight:600;\">2024</td><td style=\"border:1px solid #cbd5e1;padding:5px 8px;text-align:center;font-size:13px;font-weight:600;\">12%</td><td style=\"border:1px solid #cbd5e1;padding:5px 8px;text-align:center;font-size:13px;font-weight:600;\">20%</td><td style=\"border:1px solid #cbd5e1;padding:5px 8px;text-align:center;font-size:13px;font-weight:600;\">25%</td><td style=\"border:1px solid #cbd5e1;padding:5px 8px;text-align:center;font-size:13px;font-weight:600;\">30%</td><td style=\"border:1px solid #cbd5e1;padding:5px 8px;text-align:center;font-size:13px;font-weight:600;\">13%</td></tr><tr><td style=\"border:1px solid #cbd5e1;padding:5px 8px;text-align:center;font-size:13px;font-weight:600;\">2025</td><td style=\"border:1px solid #cbd5e1;padding:5px 8px;text-align:center;font-size:13px;font-weight:600;\">15%</td><td style=\"border:1px solid #cbd5e1;padding:5px 8px;text-align:center;font-size:13px;font-weight:600;\">10%</td><td style=\"border:1px solid #cbd5e1;padding:5px 8px;text-align:center;font-size:13px;font-weight:600;\">30%</td><td style=\"border:1px solid #cbd5e1;padding:5px 8px;text-align:center;font-size:13px;font-weight:600;\">35%</td><td style=\"border:1px solid #cbd5e1;padding:5px 8px;text-align:center;font-size:13px;font-weight:600;\">10%</td></tr></tbody></table></div>", "opts_te": ["10.82", "10.42", "10.62", "10.72"], "opts_en": ["10.82", "10.42", "10.62", "10.72"]}, {"id": 65, "sec": "Reasoning", "ans": 1, "q_te": "6 పుస్తకాలు A, B, C, D, E మరియు F ఒకదానిపై ఒకటి అదే వరుసలో కానవసరం లేకుండా అమర్చారు. C కి పైన F ఉంది. A మరియు E ల మధ్యలో 3 మాత్రమే పుస్తకాలు ఉన్నాయి. F కు పైన D ఉంది. A కి క్రింద ఉన్న ఏకైక పుస్తకం B. అప్పుడు రెండు చివరల ఉన్న పుస్తకముల జత:", "q_en": "6 books A, B, C, D, E and F are arranged one above the other but not necessarily in the same order. F is above C. There are Only 3 books between A and E. D is above F. B is the Only book below A. Then the pair of books at the extreme ends is:", "opts_te": ["B, F", "B, E", "E, A", "B, D"], "opts_en": ["B, F", "B, E", "E, A", "B, D"]}, {"id": 66, "sec": "Reasoning", "ans": 3, "q_te": "కింది పటాలలో ఏది శాఖాహారులు, మాంసాహారులు, సర్వభక్షకుల మధ్య సంబంధాన్ని సరిగ్గా సూచిస్తుంది?", "q_en": "Which of the following diagrams depicts the relation between herbivores, carnivores, and omnivores?", "opts_svg": ["<svg viewBox=\"0 0 110 60\" width=\"96\" height=\"52\"><circle cx=\"55\" cy=\"30\" r=\"25\" fill=\"none\" stroke=\"#1e293b\" stroke-width=\"2\"/><circle cx=\"55\" cy=\"30\" r=\"16\" fill=\"none\" stroke=\"#1e293b\" stroke-width=\"2\"/><circle cx=\"55\" cy=\"30\" r=\"7\" fill=\"none\" stroke=\"#1e293b\" stroke-width=\"2\"/></svg>", "<svg viewBox=\"0 0 110 60\" width=\"96\" height=\"52\"><circle cx=\"45\" cy=\"24\" r=\"16\" fill=\"none\" stroke=\"#1e293b\" stroke-width=\"2\"/><circle cx=\"65\" cy=\"24\" r=\"16\" fill=\"none\" stroke=\"#1e293b\" stroke-width=\"2\"/><circle cx=\"55\" cy=\"39\" r=\"16\" fill=\"none\" stroke=\"#1e293b\" stroke-width=\"2\"/></svg>", "<svg viewBox=\"0 0 110 60\" width=\"96\" height=\"52\"><circle cx=\"32\" cy=\"30\" r=\"16\" fill=\"none\" stroke=\"#1e293b\" stroke-width=\"2\"/><circle cx=\"55\" cy=\"30\" r=\"16\" fill=\"none\" stroke=\"#1e293b\" stroke-width=\"2\"/><circle cx=\"78\" cy=\"30\" r=\"16\" fill=\"none\" stroke=\"#1e293b\" stroke-width=\"2\"/></svg>", "<svg viewBox=\"0 0 110 60\" width=\"96\" height=\"52\"><circle cx=\"22\" cy=\"30\" r=\"14\" fill=\"none\" stroke=\"#1e293b\" stroke-width=\"2\"/><circle cx=\"55\" cy=\"30\" r=\"14\" fill=\"none\" stroke=\"#1e293b\" stroke-width=\"2\"/><circle cx=\"88\" cy=\"30\" r=\"14\" fill=\"none\" stroke=\"#1e293b\" stroke-width=\"2\"/></svg>"], "opts_te": ["పటం (1)", "పటం (2)", "పటం (3)", "పటం (4)"], "opts_en": ["Diagram (1)", "Diagram (2)", "Diagram (3)", "Diagram (4)"]}, {"id": 67, "sec": "Reasoning", "ans": 2, "q_te": "కింది మొత్తాన్ని కనుగొనండి:\n1/(2·3·4) + 1/(3·4·5) + 1/(4·5·6) + ... + 1/(10·11·12) =", "q_en": "Find the following sum:\n1/(2·3·4) + 1/(3·4·5) + 1/(4·5·6) + ... + 1/(10·11·12) =", "opts_te": ["27/88", "29/44", "7/88", "31/44"], "opts_en": ["27/88", "29/44", "7/88", "31/44"]}, {"id": 68, "sec": "Reasoning", "ans": 3, "q_te": "కింది ప్రతీ పటంలో కింది భాగంలోనున్న త్రిభుజంలోని సంఖ్య మిగతా రెండు త్రిభుజాలలోని సంఖ్యలతో ఒక ఖచ్చితమైన సంబంధాన్ని కలిగి ఉంది. దీనిని దృష్టిలో ఉంచుకొని కింది ఖాళీని సరైన సంఖ్యతో పూరించండి.", "q_en": "In each of the following figures, the number in the bottom triangle is connected by some definite rule with the numbers in the other two triangles. Keeping this in view, fill in the blank with a suitable number.", "svg": "<svg viewBox=\"0 0 580 128\" width=\"100%\" style=\"max-width:540px;height:auto;display:block;margin:8px auto;\" xmlns=\"http://www.w3.org/2000/svg\"><g transform=\"translate(0,0)\">\n          <polygon points=\"72,10 12,115 132,115\" fill=\"#f8fafc\" stroke=\"#1e293b\" stroke-width=\"2\"/>\n          <line x1=\"42\" y1=\"62\" x2=\"102\" y2=\"62\" stroke=\"#1e293b\" stroke-width=\"1.8\"/>\n          <line x1=\"72\" y1=\"10\" x2=\"72\" y2=\"62\" stroke=\"#1e293b\" stroke-width=\"1.8\"/>\n          <text x=\"56\" y=\"52\" font-size=\"14\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#0f172a\">8</text>\n          <text x=\"88\" y=\"52\" font-size=\"14\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#0f172a\">10</text>\n          <text x=\"72\" y=\"98\" font-size=\"18\" font-weight=\"800\" text-anchor=\"middle\" fill=\"#1d4ed8\">82</text>\n        </g><g transform=\"translate(145,0)\">\n          <polygon points=\"72,10 12,115 132,115\" fill=\"#f8fafc\" stroke=\"#1e293b\" stroke-width=\"2\"/>\n          <line x1=\"42\" y1=\"62\" x2=\"102\" y2=\"62\" stroke=\"#1e293b\" stroke-width=\"1.8\"/>\n          <line x1=\"72\" y1=\"10\" x2=\"72\" y2=\"62\" stroke=\"#1e293b\" stroke-width=\"1.8\"/>\n          <text x=\"56\" y=\"52\" font-size=\"14\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#0f172a\">12</text>\n          <text x=\"88\" y=\"52\" font-size=\"14\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#0f172a\">14</text>\n          <text x=\"72\" y=\"98\" font-size=\"18\" font-weight=\"800\" text-anchor=\"middle\" fill=\"#1d4ed8\">170</text>\n        </g><g transform=\"translate(290,0)\">\n          <polygon points=\"72,10 12,115 132,115\" fill=\"#f8fafc\" stroke=\"#1e293b\" stroke-width=\"2\"/>\n          <line x1=\"42\" y1=\"62\" x2=\"102\" y2=\"62\" stroke=\"#1e293b\" stroke-width=\"1.8\"/>\n          <line x1=\"72\" y1=\"10\" x2=\"72\" y2=\"62\" stroke=\"#1e293b\" stroke-width=\"1.8\"/>\n          <text x=\"56\" y=\"52\" font-size=\"14\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#0f172a\">16</text>\n          <text x=\"88\" y=\"52\" font-size=\"14\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#0f172a\">18</text>\n          <text x=\"72\" y=\"98\" font-size=\"18\" font-weight=\"800\" text-anchor=\"middle\" fill=\"#1d4ed8\">290</text>\n        </g><g transform=\"translate(435,0)\">\n          <polygon points=\"72,10 12,115 132,115\" fill=\"#f8fafc\" stroke=\"#1e293b\" stroke-width=\"2\"/>\n          <line x1=\"42\" y1=\"62\" x2=\"102\" y2=\"62\" stroke=\"#1e293b\" stroke-width=\"1.8\"/>\n          <line x1=\"72\" y1=\"10\" x2=\"72\" y2=\"62\" stroke=\"#1e293b\" stroke-width=\"1.8\"/>\n          <text x=\"56\" y=\"52\" font-size=\"14\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#0f172a\">20</text>\n          <text x=\"88\" y=\"52\" font-size=\"14\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#0f172a\">22</text>\n          <text x=\"72\" y=\"98\" font-size=\"18\" font-weight=\"800\" text-anchor=\"middle\" fill=\"#dc2626\">?</text>\n        </g></svg>", "opts_te": ["441", "446", "444", "442"], "opts_en": ["441", "446", "444", "442"]}, {"id": 69, "sec": "Reasoning", "ans": 2, "q_te": "LYMPH ను MBQTN గానూ, CRYPT ను DTCTZ గానూ కోడ్ చేస్తే, SYNTH యొక్క కోడ్:", "q_en": "If LYMPH is coded as MBQTN and CRYPT is coded as DTCTZ, then SYNTH is coded as:", "opts_te": ["TBSYN", "KBSYN", "TBRYN", "TBRYP"], "opts_en": ["TBSYN", "KBSYN", "TBRYN", "TBRYP"]}, {"id": 70, "sec": "Reasoning", "ans": 1, "q_te": "5 యూనిట్లు భుజంగా గల ఒక ఘనమునకు అన్నివైపులా ఆకుపచ్చని రంగు వేసిరి. ఈ ఘనమును 1 యూనిట్ భుజంగా గల 125 చిన్న ఘనాలుగా కత్తిరించిరి. ఈ చిన్న ఘనాలలో ఎన్నిటికి రెండువైపుల రంగు వేయబడి ఉంటుంది?", "q_en": "A cube of side 5 units is painted on All sides with a green colour. This cube is cut into 125 smaller cubelets of side 1 unit. Out of these smaller cubes, how many of them will have two faces painted?", "opts_te": ["8", "36", "18", "24"], "opts_en": ["8", "36", "18", "24"]}, {"id": 71, "sec": "Reasoning", "ans": 3, "q_te": "BRICK ను KCJRB గానూ, GLENT ను TNFLG గానూ కోడ్ చేస్తే, WAQFS యొక్క కోడ్:", "q_en": "If BRICK is coded as KCJRB and GLENT is coded as TNFLG, then WAQFS is coded as:", "opts_te": ["SFRAX", "SFRAY", "SFRWA", "SFRAW"], "opts_en": ["SFRAX", "SFRAY", "SFRWA", "SFRAW"]}, {"id": 72, "sec": "Reasoning", "ans": 3, "q_te": "సూచన (72–76): ఆంగ్ల వర్ణమాలలో ప్రతి అచ్చును దాని తర్వాతి 3వ అచ్చుకు చక్రీయంగా మరియు ప్రతి హల్లును దాని తర్వాతి 3వ హల్లుకు చక్రీయంగా కోడ్ చేసిరి. డీకోడింగ్ కొరకు విలోమ పద్ధతిని పాటించాలి.\nప్రశ్న: BRIDGE కు కోడ్ పదం:", "q_en": "Directions (72–76): In the English alphabet, each vowel is coded to the next third vowel cyclically and each consonant is coded to the next third consonant cyclically. For decoding, the inverse process is followed.\nQuestion: The code word for BRIDGE is:", "opts_te": ["FWAHKU", "FVAHCU", "FVBHKU", "FVAHKU"], "opts_en": ["FWAHKU", "FVAHCU", "FVBHKU", "FVAHKU"]}, {"id": 73, "sec": "Reasoning", "ans": 0, "q_te": "సూచన (72–76): ప్రతి అచ్చు → తర్వాతి 3వ అచ్చు (చక్రీయంగా), ప్రతి హల్లు → తర్వాతి 3వ హల్లు (చక్రీయంగా).\nప్రశ్న: ANCHOR కు కోడ్ పదం:", "q_en": "Directions (72–76): Each vowel → next 3rd vowel cyclically; each consonant → next 3rd consonant cyclically.\nQuestion: The code word for ANCHOR is:", "opts_te": ["ORGLEV", "ORHLEV", "URGLEV", "ORGLOV"], "opts_en": ["ORGLEV", "ORHLEV", "URGLEV", "ORGLOV"]}, {"id": 74, "sec": "Reasoning", "ans": 2, "q_te": "సూచన (72–76): ప్రతి అచ్చు → తర్వాతి 3వ అచ్చు (చక్రీయంగా), ప్రతి హల్లు → తర్వాతి 3వ హల్లు (చక్రీయంగా).\nప్రశ్న: ఏ అక్షరాల సమూహం BRAZIL గా కోడ్ చేయబడినది?", "q_en": "Directions (72–76): Each vowel → next 3rd vowel cyclically; each consonant → next 3rd consonant cyclically.\nQuestion: Which group of letters is coded as BRAZIL?", "opts_te": ["FVODAP", "FVIDOP", "XNIWUH", "XNOXUH"], "opts_en": ["FVODAP", "FVIDOP", "XNIWUH", "XNOXUH"]}, {"id": 75, "sec": "Reasoning", "ans": 0, "q_te": "సూచన (72–76): ప్రతి అచ్చు → తర్వాతి 3వ అచ్చు (చక్రీయంగా), ప్రతి హల్లు → తర్వాతి 3వ హల్లు (చక్రీయంగా).\nప్రశ్న: STRING కు కోడ్ పదం:", "q_en": "Directions (72–76): Each vowel → next 3rd vowel cyclically; each consonant → next 3rd consonant cyclically.\nQuestion: The code word for STRING is:", "opts_te": ["WXVARK", "WYVARK", "XWVARK", "WXVERK"], "opts_en": ["WXVARK", "WYVARK", "XWVARK", "WXVERK"]}, {"id": 76, "sec": "Reasoning", "ans": 2, "q_te": "సూచన (72–76): ప్రతి అచ్చు → తర్వాతి 3వ అచ్చు (చక్రీయంగా), ప్రతి హల్లు → తర్వాతి 3వ హల్లు (చక్రీయంగా).\nప్రశ్న: ఏ అక్షరాల సమూహం BREACH గా కోడ్ చేయబడినది?", "q_en": "Directions (72–76): Each vowel → next 3rd vowel cyclically; each consonant → next 3rd consonant cyclically.\nQuestion: Which group of letters is coded as BREACH?", "opts_te": ["FRUOGM", "FRUOLG", "XNOIYD", "FRUOGL"], "opts_en": ["FRUOGM", "FRUOLG", "XNOIYD", "FRUOGL"]}, {"id": 77, "sec": "Reasoning", "ans": 3, "q_te": "క్రింది ఖాళీని సరైన దానితో పూరించండి:\nAB12 : CD30 :: EF56 : ____", "q_en": "Fill in the blank with a suitable option:\nAB12 : CD30 :: EF56 : ____", "opts_te": ["GH94", "GH86", "GH96", "GH90"], "opts_en": ["GH94", "GH86", "GH96", "GH90"]}, {"id": 78, "sec": "Reasoning", "ans": 0, "q_te": "దిగువ ఇచ్చిన నాలుగు ఐచ్ఛికాలలో మూడు ఒక నిర్దిష్ట విధములో ఒక సముదాయంగా ఏర్పడతాయి. ఈ సముదాయంలో సరిపడని లేదా ఇమడని ఐచ్ఛికమును గుర్తించండి:", "q_en": "Three of the following four given options are alike in a certain way and form a group. Identify the one that does not fit this group:", "opts_te": ["దశభుజి (Decagon)", "సప్తభుజి (Heptagon)", "త్రయోదశభుజి (Tridecagon)", "పంచభుజి (Pentagon)"], "opts_en": ["Decagon", "Heptagon", "Tridecagon", "Pentagon"]}, {"id": 79, "sec": "Reasoning", "ans": 3, "q_te": "ఎనిమిది మంది వ్యక్తులు A, B, C, D, E, F, G మరియు H లు ఒక వరుసలో నిలుచున్నారు. F కు వెన్వెంటనే పక్కనే B లేరు. F కు వెన్వెంటనే ఎడమ పక్కనున్నది C మరియు C కు వెన్వెంటనే పక్కన ఉన్నది G. ఎడమ చివరి నుండి ఆరవ స్థానంలో ఉన్నది F మరియు E కు కుడివైపున ఆరవ స్థానంలో ఉన్నది B. F కు ఎడమవైపున నాలుగవ స్థానంలో E ఉన్నారు. G కు ఎడమవైపున మూడవ స్థానంలో A ఉన్నారు. అప్పుడు సరిగ్గా మధ్యలో నిలుచున్నవారు ఎవరు?", "q_en": "Eight persons A, B, C, D, E, F, G and H are standing in a row: B is not an immediate neighbour of F. C is to the immediate left of F and is an immediate neighbour of G. F is at the sixth place from the left end. The sixth person to the right of E is B. The fourth person to the left of F is E. The third person to the left of G is A. Who are standing in the middle?", "opts_te": ["D, G", "F, H", "C, F", "G, C"], "opts_en": ["D, G", "F, H", "C, F", "G, C"]}, {"id": 80, "sec": "Reasoning", "ans": 1, "q_te": "క్రింది శ్రేణిలో లుప్త అక్షరాన్ని కనుక్కోండి:\nBCA, CGD, ENI, GWP, K_Y, MWJ", "q_en": "Find the missing letter in the following series:\nBCA, CGD, ENI, GWP, K_Y, MWJ", "opts_te": ["L", "J", "M", "K"], "opts_en": ["L", "J", "M", "K"]}, {"id": 81, "sec": "Reasoning", "ans": 2, "q_te": "ఆరుగురు సభ్యులు A, B, C, D, E మరియు F లు ఒక గుండ్రటి బల్ల చుట్టూ కేంద్రాభిముఖంగా కూర్చుంటారు. A కు ఎదురుగా B కూర్చుంటారు. C కు ఎదురుగా D లేరు. B కు ఎడమ వైపు రెండో స్థానంలో ఉన్నది C. B కు వెన్వెంటనే పక్కనే E లేరు. E కు వెన్వెంటనే పక్కనే D లేరు. అప్పుడు A కు ఇరువైపులా వెన్వెంటనే పక్కన ఉన్నవారు:", "q_en": "Six members A, B, C, D, E and F sit around a circular table facing the centre. B sits opposite to A. D is not opposite to C. C is second to the left of B. E is not an immediate neighbour of B. D is not an immediate neighbour of E. Then the immediate neighbours of A are:", "opts_te": ["E, D", "F, B", "C, E", "C, F"], "opts_en": ["E, D", "F, B", "C, E", "C, F"]}, {"id": 82, "sec": "Reasoning", "ans": 1, "q_te": "కింది ప్రతీ చతురస్రంలో గరిష్ట సంఖ్య ఆ చతురస్రంలోని మిగతా సంఖ్యలతో ఒక సంబంధాన్ని కలిగి ఉంది. దీనిని దృష్టిలో ఉంచుకొని కింది ఖాళీని సరైన సంఖ్యతో పూరించండి.", "q_en": "In All the following squares, the bigger number in a square is in some way connected with the other numbers in that square. Keeping this in view, fill in the blank with a suitable number.", "svg": "<svg viewBox=\"0 0 550 112\" width=\"100%\" style=\"max-width:520px;height:auto;display:block;margin:8px auto;\" xmlns=\"http://www.w3.org/2000/svg\"><g transform=\"translate(10,10)\" font-family=\"Inter,sans-serif\" font-weight=\"700\" text-anchor=\"middle\">\n          <rect x=\"0\" y=\"0\" width=\"110\" height=\"90\" fill=\"#f8fafc\" stroke=\"#1e293b\" stroke-width=\"2\"/>\n          <line x1=\"55\" y1=\"0\" x2=\"55\" y2=\"90\" stroke=\"#1e293b\" stroke-width=\"1.8\"/>\n          <line x1=\"0\" y1=\"45\" x2=\"110\" y2=\"45\" stroke=\"#1e293b\" stroke-width=\"1.8\"/>\n          <text x=\"27\" y=\"29\" font-size=\"16\" fill=\"#0f172a\">1</text>\n          <text x=\"82\" y=\"29\" font-size=\"16\" fill=\"#0f172a\">3</text>\n          <text x=\"27\" y=\"73\" font-size=\"16\" fill=\"#0f172a\">5</text>\n          <text x=\"82\" y=\"73\" font-size=\"16\" fill=\"#1d4ed8\">48</text>\n        </g><g transform=\"translate(145,10)\" font-family=\"Inter,sans-serif\" font-weight=\"700\" text-anchor=\"middle\">\n          <rect x=\"0\" y=\"0\" width=\"110\" height=\"90\" fill=\"#f8fafc\" stroke=\"#1e293b\" stroke-width=\"2\"/>\n          <line x1=\"55\" y1=\"0\" x2=\"55\" y2=\"90\" stroke=\"#1e293b\" stroke-width=\"1.8\"/>\n          <line x1=\"0\" y1=\"45\" x2=\"110\" y2=\"45\" stroke=\"#1e293b\" stroke-width=\"1.8\"/>\n          <text x=\"27\" y=\"29\" font-size=\"16\" fill=\"#0f172a\">5</text>\n          <text x=\"82\" y=\"29\" font-size=\"16\" fill=\"#0f172a\">6</text>\n          <text x=\"27\" y=\"73\" font-size=\"16\" fill=\"#0f172a\">4</text>\n          <text x=\"82\" y=\"73\" font-size=\"16\" fill=\"#1d4ed8\">210</text>\n        </g><g transform=\"translate(280,10)\" font-family=\"Inter,sans-serif\" font-weight=\"700\" text-anchor=\"middle\">\n          <rect x=\"0\" y=\"0\" width=\"110\" height=\"90\" fill=\"#f8fafc\" stroke=\"#1e293b\" stroke-width=\"2\"/>\n          <line x1=\"55\" y1=\"0\" x2=\"55\" y2=\"90\" stroke=\"#1e293b\" stroke-width=\"1.8\"/>\n          <line x1=\"0\" y1=\"45\" x2=\"110\" y2=\"45\" stroke=\"#1e293b\" stroke-width=\"1.8\"/>\n          <text x=\"27\" y=\"29\" font-size=\"16\" fill=\"#0f172a\">5</text>\n          <text x=\"82\" y=\"29\" font-size=\"16\" fill=\"#0f172a\">4</text>\n          <text x=\"27\" y=\"73\" font-size=\"16\" fill=\"#0f172a\">3</text>\n          <text x=\"82\" y=\"73\" font-size=\"16\" fill=\"#1d4ed8\">120</text>\n        </g><g transform=\"translate(415,10)\" font-family=\"Inter,sans-serif\" font-weight=\"700\" text-anchor=\"middle\">\n          <rect x=\"0\" y=\"0\" width=\"110\" height=\"90\" fill=\"#f8fafc\" stroke=\"#1e293b\" stroke-width=\"2\"/>\n          <line x1=\"55\" y1=\"0\" x2=\"55\" y2=\"90\" stroke=\"#1e293b\" stroke-width=\"1.8\"/>\n          <line x1=\"0\" y1=\"45\" x2=\"110\" y2=\"45\" stroke=\"#1e293b\" stroke-width=\"1.8\"/>\n          <text x=\"27\" y=\"29\" font-size=\"16\" fill=\"#0f172a\">8</text>\n          <text x=\"82\" y=\"29\" font-size=\"16\" fill=\"#dc2626\">?</text>\n          <text x=\"27\" y=\"73\" font-size=\"16\" fill=\"#0f172a\">11</text>\n          <text x=\"82\" y=\"73\" font-size=\"16\" fill=\"#1d4ed8\">540</text>\n        </g></svg>", "opts_te": ["3", "4", "2", "5"], "opts_en": ["3", "4", "2", "5"]}, {"id": 83, "sec": "Reasoning", "ans": 0, "q_te": "ఒక గడియారం 8:20 సమయాన్ని చూపుతుంది. దాని దర్పణ ప్రతిబింబంలో కనిపించే సమయం ఎంత?", "q_en": "A clock shows the time 8:20. What is the time seen in its mirror reflection?", "opts_te": ["3:40", "3:20", "4:40", "5:20"], "opts_en": ["3:40", "3:20", "4:40", "5:20"]}, {"id": 84, "sec": "Reasoning", "ans": 2, "q_te": "దిగువ ఇచ్చిన నాలుగు ఐచ్ఛికాలలో మూడు ఒక నిర్దిష్ట విధములో ఒక సముదాయంగా ఏర్పడతాయి. ఈ సముదాయంలో సరిపడని లేదా ఇమడని ఐచ్ఛికమును గుర్తించండి:", "q_en": "Three of the following four given options are alike in a certain way and form a group. Identify the one that does not fit this group:", "opts_te": ["నీలం", "ఎరుపు", "గులాబీ", "ఆకుపచ్చ"], "opts_en": ["Blue", "Red", "Pink", "Green"]}, {"id": 85, "sec": "Reasoning", "ans": 0, "q_te": "ప్రశ్న (Q) తర్వాత ప్రకటన (A) మరియు ప్రకటన (B) ఇవ్వబడ్డాయి.\nప్రశ్న (Q): ΔABC యొక్క లంబకేంద్రం ఏది?\nప్రకటన (A): ΔABC యొక్క భుజాలు AB = 2.5 సెం.మీ., BC = 6 సెం.మీ. మరియు CA = 6.5 సెం.మీ.\nప్రకటన (B): దాని పరిధి 15 సెం.మీ.\nప్రశ్న (Q) కు సమాధానమివ్వడానికి, క్రింది వాటిలో ఏది సరైనది?", "q_en": "The question (Q) is followed by two Statements (A) and (B).\nQuestion (Q): What is the orthocentre of ΔABC?\nStatement (A): The sides of ΔABC are AB = 2.5 cm, BC = 6 cm and CA = 6.5 cm.\nStatement (B): Its perimeter is 15 cm.\nTo answer the question (Q), which of the following is Correct?", "opts_te": ["(A) మాత్రమే పై ప్రశ్నకు సమాధానం ఇవ్వడానికి సరిపోతుంది.", "(B) మాత్రమే పై ప్రశ్నకు సమాధానం ఇవ్వడానికి సరిపోతుంది.", "(A) మరియు (B) రెండూ కలిపి మాత్రమే పై ప్రశ్నకు సమాధానం ఇవ్వగలవు.", "(A) గానీ (B) గానీ పై ప్రశ్నకు సమాధానం ఇవ్వలేవు."], "opts_en": ["(A) Only is sufficient to answer the question.", "(B) Only is sufficient to answer the question.", "Only (A) and (B) together answer the question.", "Neither (A) nor (B) answers the question."]}, {"id": 86, "sec": "Reasoning", "ans": 1, "q_te": "A + B అంటే B కు A సోదరి అని, A − B అంటే B కు A సోదరుడు అని, A × B అంటే B కు A కుమార్తె అని, A ÷ B అంటే B కు A తండ్రి అని, మరియు A @ B అంటే B కు A తల్లి అని అర్థం.\nP + Q − R × S @ T అని ఇస్తే T తో P ఏ విధమైన బంధుత్వాన్ని కలిగి ఉన్నారు?", "q_en": "A + B means A is the sister of B; A − B means A is the brother of B; A × B means A is the daughter of B; A ÷ B means A is the father of B; and A @ B means A is the mother of B.\nGiven P + Q − R × S @ T, how is P related to T?", "opts_te": ["P − T", "P + T", "P × T", "T + P"], "opts_en": ["P − T", "P + T", "P × T", "T + P"]}, {"id": 87, "sec": "Reasoning", "ans": 2, "q_te": "క్రింది బొమ్మ యొక్క సరైన నీటి ప్రతిబింబాన్ని ఐచ్ఛికాల నుండి గుర్తించండి:", "q_en": "From the options identify the Correct water image of the figure given below:", "svg": "<svg viewBox=\"0 0 140 90\" width=\"130\" height=\"84\" style=\"display:block;margin:6px auto;\" xmlns=\"http://www.w3.org/2000/svg\">\n      <rect x=\"30\" y=\"10\" width=\"80\" height=\"60\" fill=\"#f8fafc\" stroke=\"#1e293b\" stroke-width=\"2.2\"/>\n      <polygon points=\"30,10 70,10 30,45\" fill=\"#1e293b\"/>\n      <circle cx=\"88\" cy=\"28\" r=\"9\" fill=\"#2563eb\"/>\n      <line x1=\"30\" y1=\"70\" x2=\"110\" y2=\"10\" stroke=\"#1e293b\" stroke-width=\"2\"/>\n      <line x1=\"15\" y1=\"78\" x2=\"125\" y2=\"78\" stroke=\"#64748b\" stroke-width=\"1.8\" stroke-dasharray=\"5,3\"/>\n    </svg>", "opts_svg": ["<svg viewBox=\"0 0 100 68\" width=\"90\" height=\"60\"><rect x=\"15\" y=\"6\" width=\"70\" height=\"54\" fill=\"#fff\" stroke=\"#1e293b\" stroke-width=\"2\"/><polygon points=\"85,6 50,6 85,38\" fill=\"#1e293b\"/><circle cx=\"34\" cy=\"22\" r=\"8\" fill=\"#2563eb\"/><line x1=\"15\" y1=\"6\" x2=\"85\" y2=\"60\" stroke=\"#1e293b\" stroke-width=\"1.8\"/></svg>", "<svg viewBox=\"0 0 100 68\" width=\"90\" height=\"60\"><rect x=\"15\" y=\"6\" width=\"70\" height=\"54\" fill=\"#fff\" stroke=\"#1e293b\" stroke-width=\"2\"/><polygon points=\"85,60 50,60 85,28\" fill=\"#1e293b\"/><circle cx=\"34\" cy=\"44\" r=\"8\" fill=\"#2563eb\"/><line x1=\"15\" y1=\"60\" x2=\"85\" y2=\"6\" stroke=\"#1e293b\" stroke-width=\"1.8\"/></svg>", "<svg viewBox=\"0 0 100 68\" width=\"90\" height=\"60\"><rect x=\"15\" y=\"6\" width=\"70\" height=\"54\" fill=\"#fff\" stroke=\"#1e293b\" stroke-width=\"2\"/><polygon points=\"15,60 50,60 15,28\" fill=\"#1e293b\"/><circle cx=\"66\" cy=\"44\" r=\"8\" fill=\"#2563eb\"/><line x1=\"15\" y1=\"6\" x2=\"85\" y2=\"60\" stroke=\"#1e293b\" stroke-width=\"1.8\"/></svg>", "<svg viewBox=\"0 0 100 68\" width=\"90\" height=\"60\"><rect x=\"15\" y=\"6\" width=\"70\" height=\"54\" fill=\"#fff\" stroke=\"#1e293b\" stroke-width=\"2\"/><polygon points=\"15,6 50,6 15,38\" fill=\"#1e293b\"/><circle cx=\"66\" cy=\"44\" r=\"8\" fill=\"#2563eb\"/><line x1=\"15\" y1=\"60\" x2=\"85\" y2=\"6\" stroke=\"#1e293b\" stroke-width=\"1.8\"/></svg>"], "opts_te": ["చిత్రం (1)", "చిత్రం (2)", "చిత్రం (3)", "చిత్రం (4)"], "opts_en": ["Figure (1)", "Figure (2)", "Figure (3)", "Figure (4)"]}, {"id": 88, "sec": "Reasoning", "ans": 0, "q_te": "క్రింది శ్రేణిలో తరువాతి అక్షరాన్ని కనుక్కోండి:\nB, E, J, Q, Z, K, X, ____", "q_en": "Find the next letter in the following series:\nB, E, J, Q, Z, K, X, ____", "opts_te": ["M", "N", "O", "L"], "opts_en": ["M", "N", "O", "L"]}, {"id": 89, "sec": "Reasoning", "ans": 0, "q_te": "మొదటి రెండు పటములలో ఉన్న సంఖ్యలు ఒక నిర్దిష్ట నియమాన్ని పాటిస్తున్నాయి. అదే నియమాన్ని 3వ పటంలోని సంఖ్యలు కూడా పాటించేటట్లు '?' స్థానంలో ఉండవలసిన సంఖ్యను కనుక్కోండి.", "q_en": "The numbers in the first two figures follow a certain pattern. Find the number to be placed in place of the question mark '?' so that the numbers in the 3rd figure also follow the same pattern.", "svg": "<svg viewBox=\"0 0 570 148\" width=\"100%\" style=\"max-width:530px;height:auto;display:block;margin:8px auto;\" xmlns=\"http://www.w3.org/2000/svg\"><g transform=\"translate(15,10)\" font-family=\"Inter,sans-serif\" font-weight=\"700\" text-anchor=\"middle\">\n          <rect x=\"24\" y=\"24\" width=\"102\" height=\"84\" fill=\"#f8fafc\" stroke=\"#1e293b\" stroke-width=\"2\"/>\n          <rect x=\"2\" y=\"2\" width=\"34\" height=\"30\" fill=\"#fff\" stroke=\"#1e293b\" stroke-width=\"2\"/>\n          <rect x=\"114\" y=\"2\" width=\"34\" height=\"30\" fill=\"#fff\" stroke=\"#1e293b\" stroke-width=\"2\"/>\n          <rect x=\"2\" y=\"98\" width=\"34\" height=\"30\" fill=\"#fff\" stroke=\"#1e293b\" stroke-width=\"2\"/>\n          <rect x=\"114\" y=\"98\" width=\"34\" height=\"30\" fill=\"#fff\" stroke=\"#1e293b\" stroke-width=\"2\"/>\n          <text x=\"19\" y=\"22\" font-size=\"14\" fill=\"#0f172a\">15</text>\n          <text x=\"131\" y=\"22\" font-size=\"14\" fill=\"#0f172a\">2</text>\n          <text x=\"19\" y=\"118\" font-size=\"14\" fill=\"#0f172a\">5</text>\n          <text x=\"131\" y=\"118\" font-size=\"14\" fill=\"#0f172a\">6</text>\n          <text x=\"75\" y=\"73\" font-size=\"20\" font-weight=\"800\" fill=\"#1d4ed8\">80</text>\n        </g><g transform=\"translate(200,10)\" font-family=\"Inter,sans-serif\" font-weight=\"700\" text-anchor=\"middle\">\n          <rect x=\"24\" y=\"24\" width=\"102\" height=\"84\" fill=\"#f8fafc\" stroke=\"#1e293b\" stroke-width=\"2\"/>\n          <rect x=\"2\" y=\"2\" width=\"34\" height=\"30\" fill=\"#fff\" stroke=\"#1e293b\" stroke-width=\"2\"/>\n          <rect x=\"114\" y=\"2\" width=\"34\" height=\"30\" fill=\"#fff\" stroke=\"#1e293b\" stroke-width=\"2\"/>\n          <rect x=\"2\" y=\"98\" width=\"34\" height=\"30\" fill=\"#fff\" stroke=\"#1e293b\" stroke-width=\"2\"/>\n          <rect x=\"114\" y=\"98\" width=\"34\" height=\"30\" fill=\"#fff\" stroke=\"#1e293b\" stroke-width=\"2\"/>\n          <text x=\"19\" y=\"22\" font-size=\"14\" fill=\"#0f172a\">9</text>\n          <text x=\"131\" y=\"22\" font-size=\"14\" fill=\"#0f172a\">7</text>\n          <text x=\"19\" y=\"118\" font-size=\"14\" fill=\"#0f172a\">4</text>\n          <text x=\"131\" y=\"118\" font-size=\"14\" fill=\"#0f172a\">6</text>\n          <text x=\"75\" y=\"73\" font-size=\"20\" font-weight=\"800\" fill=\"#1d4ed8\">65</text>\n        </g><g transform=\"translate(385,10)\" font-family=\"Inter,sans-serif\" font-weight=\"700\" text-anchor=\"middle\">\n          <rect x=\"24\" y=\"24\" width=\"102\" height=\"84\" fill=\"#f8fafc\" stroke=\"#1e293b\" stroke-width=\"2\"/>\n          <rect x=\"2\" y=\"2\" width=\"34\" height=\"30\" fill=\"#fff\" stroke=\"#1e293b\" stroke-width=\"2\"/>\n          <rect x=\"114\" y=\"2\" width=\"34\" height=\"30\" fill=\"#fff\" stroke=\"#1e293b\" stroke-width=\"2\"/>\n          <rect x=\"2\" y=\"98\" width=\"34\" height=\"30\" fill=\"#fff\" stroke=\"#1e293b\" stroke-width=\"2\"/>\n          <rect x=\"114\" y=\"98\" width=\"34\" height=\"30\" fill=\"#fff\" stroke=\"#1e293b\" stroke-width=\"2\"/>\n          <text x=\"19\" y=\"22\" font-size=\"14\" fill=\"#0f172a\">13</text>\n          <text x=\"131\" y=\"22\" font-size=\"14\" fill=\"#0f172a\">16</text>\n          <text x=\"19\" y=\"118\" font-size=\"14\" fill=\"#0f172a\">11</text>\n          <text x=\"131\" y=\"118\" font-size=\"14\" fill=\"#0f172a\">8</text>\n          <text x=\"75\" y=\"73\" font-size=\"20\" font-weight=\"800\" fill=\"#dc2626\">?</text>\n        </g></svg>", "opts_te": ["48", "78", "35", "68"], "opts_en": ["48", "78", "35", "68"]}, {"id": 90, "sec": "Reasoning", "ans": 1, "q_te": "ప్రశ్నగుర్తు స్థానంలో ఏ బొమ్మను ఉంచడం ద్వారా ఒక నిర్దిష్ట క్రమాన్ని పొందవచ్చో ఆ బొమ్మను ఐచ్ఛికాల నుండి గుర్తించండి:", "q_en": "In the place of the question mark, the figure to be chosen from the options so that a particular pattern follows is:", "svg": "<svg viewBox=\"0 0 460 100\" width=\"100%\" style=\"max-width:440px;height:auto;display:block;margin:8px auto;\" xmlns=\"http://www.w3.org/2000/svg\">\n      <g stroke=\"#1e293b\" stroke-width=\"2\">\n        <!-- Step 1: TL filled -->\n        <rect x=\"10\" y=\"15\" width=\"70\" height=\"70\" fill=\"#f8fafc\"/><line x1=\"45\" y1=\"15\" x2=\"45\" y2=\"85\"/><line x1=\"10\" y1=\"50\" x2=\"80\" y2=\"50\"/>\n        <rect x=\"10\" y=\"15\" width=\"35\" height=\"35\" fill=\"#1e293b\"/><circle cx=\"62\" cy=\"68\" r=\"6\" fill=\"#2563eb\" stroke=\"none\"/>\n        <!-- Step 2: TR filled -->\n        <rect x=\"115\" y=\"15\" width=\"70\" height=\"70\" fill=\"#f8fafc\"/><line x1=\"150\" y1=\"15\" x2=\"150\" y2=\"85\"/><line x1=\"115\" y1=\"50\" x2=\"185\" y2=\"50\"/>\n        <rect x=\"150\" y=\"15\" width=\"35\" height=\"35\" fill=\"#1e293b\"/><circle cx=\"132\" cy=\"68\" r=\"6\" fill=\"#2563eb\" stroke=\"none\"/>\n        <!-- Step 3: BR filled -->\n        <rect x=\"220\" y=\"15\" width=\"70\" height=\"70\" fill=\"#f8fafc\"/><line x1=\"255\" y1=\"15\" x2=\"255\" y2=\"85\"/><line x1=\"220\" y1=\"50\" x2=\"290\" y2=\"50\"/>\n        <rect x=\"255\" y=\"50\" width=\"35\" height=\"35\" fill=\"#1e293b\"/><circle cx=\"237\" cy=\"32\" r=\"6\" fill=\"#2563eb\" stroke=\"none\"/>\n        <!-- Step 4: ? -->\n        <rect x=\"330\" y=\"15\" width=\"70\" height=\"70\" fill=\"#fff\" stroke-dasharray=\"4,3\"/>\n        <text x=\"365\" y=\"60\" font-size=\"28\" font-weight=\"800\" text-anchor=\"middle\" fill=\"#dc2626\" stroke=\"none\">?</text>\n      </g>\n    </svg>", "opts_svg": ["<svg viewBox=\"0 0 80 80\" width=\"66\" height=\"66\"><rect x=\"8\" y=\"8\" width=\"64\" height=\"64\" fill=\"#fff\" stroke=\"#1e293b\" stroke-width=\"2\"/><line x1=\"40\" y1=\"8\" x2=\"40\" y2=\"72\" stroke=\"#1e293b\" stroke-width=\"1.8\"/><line x1=\"8\" y1=\"40\" x2=\"72\" y2=\"40\" stroke=\"#1e293b\" stroke-width=\"1.8\"/><rect x=\"8\" y=\"40\" width=\"32\" height=\"32\" fill=\"#1e293b\"/><circle cx=\"24\" cy=\"24\" r=\"6\" fill=\"#2563eb\"/></svg>", "<svg viewBox=\"0 0 80 80\" width=\"66\" height=\"66\"><rect x=\"8\" y=\"8\" width=\"64\" height=\"64\" fill=\"#fff\" stroke=\"#1e293b\" stroke-width=\"2\"/><line x1=\"40\" y1=\"8\" x2=\"40\" y2=\"72\" stroke=\"#1e293b\" stroke-width=\"1.8\"/><line x1=\"8\" y1=\"40\" x2=\"72\" y2=\"40\" stroke=\"#1e293b\" stroke-width=\"1.8\"/><rect x=\"8\" y=\"40\" width=\"32\" height=\"32\" fill=\"#1e293b\"/><circle cx=\"56\" cy=\"24\" r=\"6\" fill=\"#2563eb\"/></svg>", "<svg viewBox=\"0 0 80 80\" width=\"66\" height=\"66\"><rect x=\"8\" y=\"8\" width=\"64\" height=\"64\" fill=\"#fff\" stroke=\"#1e293b\" stroke-width=\"2\"/><line x1=\"40\" y1=\"8\" x2=\"40\" y2=\"72\" stroke=\"#1e293b\" stroke-width=\"1.8\"/><line x1=\"8\" y1=\"40\" x2=\"72\" y2=\"40\" stroke=\"#1e293b\" stroke-width=\"1.8\"/><rect x=\"40\" y=\"8\" width=\"32\" height=\"32\" fill=\"#1e293b\"/><circle cx=\"56\" cy=\"56\" r=\"6\" fill=\"#2563eb\"/></svg>", "<svg viewBox=\"0 0 80 80\" width=\"66\" height=\"66\"><rect x=\"8\" y=\"8\" width=\"64\" height=\"64\" fill=\"#fff\" stroke=\"#1e293b\" stroke-width=\"2\"/><line x1=\"40\" y1=\"8\" x2=\"40\" y2=\"72\" stroke=\"#1e293b\" stroke-width=\"1.8\"/><line x1=\"8\" y1=\"40\" x2=\"72\" y2=\"40\" stroke=\"#1e293b\" stroke-width=\"1.8\"/><rect x=\"8\" y=\"8\" width=\"32\" height=\"32\" fill=\"#1e293b\"/><circle cx=\"56\" cy=\"24\" r=\"6\" fill=\"#2563eb\"/></svg>"], "opts_te": ["బొమ్మ (1)", "బొమ్మ (2)", "బొమ్మ (3)", "బొమ్మ (4)"], "opts_en": ["Figure (1)", "Figure (2)", "Figure (3)", "Figure (4)"]}, {"id": 91, "sec": "Reasoning", "ans": 3, "q_te": "కింది అనుక్రమంలో లుప్త సంఖ్యను కనుగొనండి:\n3, 8, 17, 32, 57, ____, 177, 320", "q_en": "Find the missing number in the following sequence:\n3, 8, 17, 32, 57, ____, 177, 320", "opts_te": ["101", "102", "103", "100"], "opts_en": ["101", "102", "103", "100"]}, {"id": 92, "sec": "Reasoning", "ans": 0, "q_te": "REST యొక్క క్షితిజ సమాంతర దర్పణ ప్రతిబింబం ఏమిటి?", "q_en": "What is the horizontal mirror image of REST?", "opts_svg": ["<svg viewBox=\"0 0 110 40\" width=\"104\" height=\"36\"><g transform=\"translate(0,40) scale(1,-1)\"><text x=\"55\" y=\"28\" font-family=\"Inter,sans-serif\" font-size=\"24\" font-weight=\"800\" text-anchor=\"middle\" fill=\"#0f172a\">REST</text></g></svg>", "<svg viewBox=\"0 0 110 40\" width=\"104\" height=\"36\"><text x=\"55\" y=\"28\" font-family=\"Inter,sans-serif\" font-size=\"24\" font-weight=\"800\" text-anchor=\"middle\" fill=\"#0f172a\">REST</text></svg>", "<svg viewBox=\"0 0 110 40\" width=\"104\" height=\"36\"><g transform=\"translate(110,0) scale(-1,1)\"><text x=\"55\" y=\"28\" font-family=\"Inter,sans-serif\" font-size=\"24\" font-weight=\"800\" text-anchor=\"middle\" fill=\"#0f172a\">REST</text></g></svg>", "<svg viewBox=\"0 0 110 40\" width=\"104\" height=\"36\"><g transform=\"translate(110,40) scale(-1,-1)\"><text x=\"55\" y=\"28\" font-family=\"Inter,sans-serif\" font-size=\"24\" font-weight=\"800\" text-anchor=\"middle\" fill=\"#0f172a\">REST</text></g></svg>"], "opts_te": ["ప్రతిబింబం (1)", "ప్రతిబింబం (2)", "ప్రతిబింబం (3)", "ప్రతిబింబం (4)"], "opts_en": ["Image (1)", "Image (2)", "Image (3)", "Image (4)"]}, {"id": 93, "sec": "Reasoning", "ans": 1, "q_te": "క్రింది అనుక్రమంలో ఇమడని దాన్ని కనుక్కోండి:\n41, 43, 47, 53, 59, 61, 67, 71, 87, 97, 101", "q_en": "Find the misfit in the following sequence:\n41, 43, 47, 53, 59, 61, 67, 71, 87, 97, 101", "opts_te": ["101", "87", "53", "41"], "opts_en": ["101", "87", "53", "41"]}, {"id": 94, "sec": "Reasoning", "ans": 0, "q_te": "AUDIO ను DXHLR గానూ, AURAM ను DXVDP గానూ కోడ్ చేస్తే, AZOEA యొక్క కోడ్:", "q_en": "If AUDIO is coded as DXHLR and AURAM is coded as DXVDP, then AZOEA is coded as:", "opts_te": ["DCSHD", "DDTHD", "DDRHE", "DDRHD"], "opts_en": ["DCSHD", "DDTHD", "DDRHE", "DDRHD"]}, {"id": 95, "sec": "Reasoning", "ans": 3, "q_te": "ప్రకటన 1: పులులన్నీ కలాలే.\nప్రకటన 2: కొన్ని పుస్తకాలు కలాలు.\nప్రకటన 3: అన్ని వృక్షాలు పుస్తకాలే.\nతీర్మానాలు:\nతీర్మానం 1 (A): పులులన్నీ వృక్షాలే.\nతీర్మానం 2 (B): కొన్ని పులులు పుస్తకాలు.\nఈ ప్రకటనల నుండి ఏ తీర్మానాలు అనుసరిస్తాయి?", "q_en": "Statement 1: All tigers are pens.\nStatement 2: Some books are pens.\nStatement 3: All trees are books.\nConclusions:\nConclusion 1 (A): All tigers are trees.\nConclusion 2 (B): Some tigers are books.\nWhich of these Conclusions follow from the Statements?", "opts_te": ["కేవలం B మాత్రమే అనుసరిస్తుంది", "కేవలం A మాత్రమే అనుసరిస్తుంది", "A మరియు B రెండూ అనుసరిస్తాయి", "A గానీ, B గానీ అనుసరించవు"], "opts_en": ["Only B follows", "Only A follows", "Both A and B follow", "Neither A nor B follows"]}, {"id": 96, "sec": "Reasoning", "ans": 0, "q_te": "కింది అనుక్రమములోని తర్వాతి సంఖ్యను కనుగొనండి:\n4, 7.5, 12, 17.5, 24, 31.5, 40, ____", "q_en": "Find the next number in the following sequence:\n4, 7.5, 12, 17.5, 24, 31.5, 40, ____", "opts_te": ["49.5", "45.5", "47.5", "43.5"], "opts_en": ["49.5", "45.5", "47.5", "43.5"]}, {"id": 97, "sec": "Reasoning", "ans": 1, "q_te": "A, B, C, D, E మరియు F అనే ఆరుగురు వ్యక్తుల మధ్య బంధుత్వం క్రింది విధంగా ఉంది:\nI. B యొక్క కుమారుడు A\nII. C యొక్క కూతురు B\nIII. D యొక్క తల్లి C\nIV. E యొక్క భర్త D\nఅప్పుడు A కి E ఏమౌతారు?", "q_en": "Six individuals A, B, C, D, E and F have relationships as detailed below:\nI. A is a son of B\nII. B is a daughter of C\nIII. C is the mother of D\nIV. D is the husband of E\nThen how is E related to A?", "opts_te": ["సోదరి", "అత్త", "అమ్మమ్మ", "తల్లి"], "opts_en": ["Sister", "Aunt", "Grandmother", "Mother"]}, {"id": 98, "sec": "Reasoning", "ans": 3, "q_te": "క్రింది పటాల అన్నింటిలో కేంద్రంలో ఉన్న సంఖ్య దాని చుట్టూ ఉన్న సంఖ్యలతో ఒక ప్రత్యేక సంబంధం కలిగి ఉంది. దానిని దృష్టిలో ఉంచుకొని, సరైన సంఖ్యతో క్రింది ఖాళీని పూరించండి.", "q_en": "In All the following figures, the number in the centre is connected with the surrounding numbers according to some definite rule. Keeping this in view, fill in the blank with a suitable number.", "svg": "<svg viewBox=\"0 0 580 120\" width=\"100%\" style=\"max-width:540px;height:auto;display:block;margin:8px auto;\" xmlns=\"http://www.w3.org/2000/svg\"><g transform=\"translate(0,5)\" font-family=\"Inter,sans-serif\" font-weight=\"700\" text-anchor=\"middle\">\n          <line x1=\"30\" y1=\"25\" x2=\"115\" y2=\"95\" stroke=\"#64748b\" stroke-width=\"2\"/>\n          <line x1=\"115\" y1=\"25\" x2=\"30\" y2=\"95\" stroke=\"#64748b\" stroke-width=\"2\"/>\n          <circle cx=\"72\" cy=\"60\" r=\"22\" fill=\"#eff6ff\" stroke=\"#1e293b\" stroke-width=\"2.2\"/>\n          <text x=\"72\" y=\"66\" font-size=\"16\" font-weight=\"800\" fill=\"#1d4ed8\">9</text>\n          <text x=\"24\" y=\"24\" font-size=\"15\" fill=\"#0f172a\">3</text>\n          <text x=\"120\" y=\"24\" font-size=\"15\" fill=\"#0f172a\">2</text>\n          <text x=\"24\" y=\"106\" font-size=\"15\" fill=\"#0f172a\">1</text>\n          <text x=\"120\" y=\"106\" font-size=\"15\" fill=\"#0f172a\">6</text>\n        </g><g transform=\"translate(145,5)\" font-family=\"Inter,sans-serif\" font-weight=\"700\" text-anchor=\"middle\">\n          <line x1=\"30\" y1=\"25\" x2=\"115\" y2=\"95\" stroke=\"#64748b\" stroke-width=\"2\"/>\n          <line x1=\"115\" y1=\"25\" x2=\"30\" y2=\"95\" stroke=\"#64748b\" stroke-width=\"2\"/>\n          <circle cx=\"72\" cy=\"60\" r=\"22\" fill=\"#eff6ff\" stroke=\"#1e293b\" stroke-width=\"2.2\"/>\n          <text x=\"72\" y=\"66\" font-size=\"16\" font-weight=\"800\" fill=\"#1d4ed8\">14</text>\n          <text x=\"24\" y=\"24\" font-size=\"15\" fill=\"#0f172a\">10</text>\n          <text x=\"120\" y=\"24\" font-size=\"15\" fill=\"#0f172a\">4</text>\n          <text x=\"24\" y=\"106\" font-size=\"15\" fill=\"#0f172a\">5</text>\n          <text x=\"120\" y=\"106\" font-size=\"15\" fill=\"#0f172a\">16</text>\n        </g><g transform=\"translate(290,5)\" font-family=\"Inter,sans-serif\" font-weight=\"700\" text-anchor=\"middle\">\n          <line x1=\"30\" y1=\"25\" x2=\"115\" y2=\"95\" stroke=\"#64748b\" stroke-width=\"2\"/>\n          <line x1=\"115\" y1=\"25\" x2=\"30\" y2=\"95\" stroke=\"#64748b\" stroke-width=\"2\"/>\n          <circle cx=\"72\" cy=\"60\" r=\"22\" fill=\"#eff6ff\" stroke=\"#1e293b\" stroke-width=\"2.2\"/>\n          <text x=\"72\" y=\"66\" font-size=\"16\" font-weight=\"800\" fill=\"#1d4ed8\">36</text>\n          <text x=\"24\" y=\"24\" font-size=\"15\" fill=\"#0f172a\">5</text>\n          <text x=\"120\" y=\"24\" font-size=\"15\" fill=\"#0f172a\">7</text>\n          <text x=\"24\" y=\"106\" font-size=\"15\" fill=\"#0f172a\">11</text>\n          <text x=\"120\" y=\"106\" font-size=\"15\" fill=\"#0f172a\">13</text>\n        </g><g transform=\"translate(435,5)\" font-family=\"Inter,sans-serif\" font-weight=\"700\" text-anchor=\"middle\">\n          <line x1=\"30\" y1=\"25\" x2=\"115\" y2=\"95\" stroke=\"#64748b\" stroke-width=\"2\"/>\n          <line x1=\"115\" y1=\"25\" x2=\"30\" y2=\"95\" stroke=\"#64748b\" stroke-width=\"2\"/>\n          <circle cx=\"72\" cy=\"60\" r=\"22\" fill=\"#eff6ff\" stroke=\"#1e293b\" stroke-width=\"2.2\"/>\n          <text x=\"72\" y=\"66\" font-size=\"16\" font-weight=\"800\" fill=\"#1d4ed8\">18</text>\n          <text x=\"24\" y=\"24\" font-size=\"15\" fill=\"#0f172a\">11</text>\n          <text x=\"120\" y=\"24\" font-size=\"15\" fill=\"#dc2626\">?</text>\n          <text x=\"24\" y=\"106\" font-size=\"15\" fill=\"#0f172a\">12</text>\n          <text x=\"120\" y=\"106\" font-size=\"15\" fill=\"#0f172a\">15</text>\n        </g></svg>", "opts_te": ["9", "8", "11", "10"], "opts_en": ["9", "8", "11", "10"]}, {"id": 99, "sec": "Reasoning", "ans": 2, "q_te": "SET ను 88 గానూ, EASY ను 100 గానూ కోడ్ చేస్తే, BETA యొక్క కోడ్:", "q_en": "If SET is coded as 88 and EASY is coded as 100, then BETA is coded as:", "opts_te": ["66", "74", "56", "44"], "opts_en": ["66", "74", "56", "44"]}, {"id": 100, "sec": "Reasoning", "ans": 2, "q_te": "ప్రశ్న (Q) తర్వాత ప్రకటన (A) మరియు ప్రకటన (B) ఇవ్వబడ్డాయి.\nప్రశ్న (Q): సంఖ్యల క్రమయుగ్మం (x, y) ను కనుక్కోండి.\nప్రకటన (A): x, y లు అకరణీయ సంఖ్యలు.\nప్రకటన (B): 4x² + 25y² = 4x − 30y − 10.\nప్రశ్న (Q) కు సమాధానమివ్వడానికి, క్రింది వాటిలో ఏది సరైనది?", "q_en": "The question (Q) is followed by two Statements (A) and (B).\nQuestion (Q): Find the ordered pair of numbers (x, y).\nStatement (A): x, y are rational numbers.\nStatement (B): 4x² + 25y² = 4x − 30y − 10.\nTo answer the question (Q), which of the following is Correct?", "opts_te": ["(A) మాత్రమే పై ప్రశ్నకు సమాధానం ఇవ్వడానికి సరిపోతుంది.", "(A) గానీ (B) గానీ పై ప్రశ్నకు సమాధానం ఇవ్వలేవు.", "(A) మరియు (B) రెండూ కలిపి మాత్రమే పై ప్రశ్నకు సమాధానం ఇవ్వగలవు.", "(B) మాత్రమే పై ప్రశ్నకు సమాధానం ఇవ్వడానికి సరిపోతుంది."], "opts_en": ["(A) Only is sufficient to answer the question.", "Neither (A) nor (B) answers the question.", "Only (A) and (B) together answer the question.", "(B) Only is sufficient to answer the question."]}];
+
+  /* ===== STRICT KEYWORD BOLDING LIST ===== */
+  const BOLD_KEYWORDS = [
+    "ప్రకటన", "Statement", "నిశ్చిత వాక్యం", "Assertion", "కారణం", "Reason",
+    "ప్రతిపాదన", "Proposition", "తీర్మానం", "Conclusion", "ఊహ", "Assumption",
+    "చర్యలు", "Course of Action", "సరైనది", "Correct", "సరికానిది", "అసత్యమైనది",
+    "NOT true", "Incorrect", "జతపరచండి", "Match the following", "కాలక్రమానుసారం",
+    "Chronological order", "సందర్భం", "దృష్ట్యా", "In the context of", "ఉద్దేశించి",
+    "With reference to", "అంతరార్థం", "సారాంశం", "Inference", "Implication",
+    "మాత్రమే", "Only", "ఎల్లప్పుడూ", "Always", "ఎప్పటికీ", "Never", "అన్నీ", "All",
+    "ఏదీ కాదు", "None", "ఖచ్చితంగా", "Definitely", "Must"
+  ];
+
+  /* ===== ENTITY DECODER (ZERO # / HTML ENTITY CORRUPTION) ===== */
+  const _decArea = document.createElement("textarea");
+  function decodeEntities(str) {
+    if (!str) return "";
+    _decArea.innerHTML = String(str);
+    return _decArea.value;
+  }
+  function escapeHtml(str) {
+    return String(str).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  }
+  function formatExamText(raw) {
+    let txt = escapeHtml(decodeEntities(raw));
+    const sorted = BOLD_KEYWORDS.slice().sort((a, b) => b.length - a.length);
+    for (let i = 0; i < sorted.length; i++) {
+      const kw = sorted[i];
+      const isAscii = /^[A-Za-z ]+$/.test(kw);
+      const escKw = kw.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+      const rx = isAscii ? new RegExp("\\b(" + escKw + ")\\b", "g") : new RegExp("(" + escKw + ")", "g");
+      txt = txt.replace(rx, "<strong>$1</strong>");
+    }
+    return txt;
+  }
+
+  /* ===== SHA-256 HELPER (WITH FALLBACK FOR HTTP CONTEXTS) ===== */
+  async function sha256Hex(str) {
+    const data = new TextEncoder().encode(SALT + str);
+    if (window.crypto && window.crypto.subtle) {
+      const buf = await window.crypto.subtle.digest("SHA-256", data);
+      return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, "0")).join("");
+    }
+    return fallbackSha256(SALT + str);
+  }
+  function fallbackSha256(ascii) {
+    function rr(v, a) { return (v >>> a) | (v << (32 - a)); }
+    const mp = Math.pow, maxW = mp(2, 32);
+    let i, j, res = "", w = [], l = ascii.length * 8;
+    const h = fallbackSha256.h = fallbackSha256.h || [], k = fallbackSha256.k = fallbackSha256.k || [];
+    let pc = k.length, isC = {};
+    for (let c = 2; pc < 64; c++) {
+      if (!isC[c]) {
+        for (i = 0; i < 313; i += c) isC[i] = c;
+        h[pc] = (mp(c, .5) * maxW) | 0;
+        k[pc++] = (mp(c, 1 / 3) * maxW) | 0;
+      }
+    }
+    ascii += "\x80";
+    while (ascii.length % 64 - 56) ascii += "\x00";
+    for (i = 0; i < ascii.length; i++) {
+      j = ascii.charCodeAt(i);
+      w[i >> 2] |= j << ((3 - i) % 4) * 8;
+    }
+    w[w.length] = ((l / maxW) | 0); w[w.length] = (l | 0);
+    let H = h.slice(0, 8);
+    for (j = 0; j < w.length;) {
+      const W = w.slice(j, j += 16), oh = H.slice(0);
+      for (i = 0; i < 64; i++) {
+        const w15 = W[i - 15], w2 = W[i - 2];
+        const a = H[0], e = H[4];
+        const t1 = H[7] + (rr(e, 6) ^ rr(e, 11) ^ rr(e, 25)) + ((e & H[5]) ^ ((~e) & H[6])) + k[i]
+          + (W[i] = (i < 16) ? W[i] : (W[i - 16] + (rr(w15, 7) ^ rr(w15, 18) ^ (w15 >>> 3)) + W[i - 7] + (rr(w2, 17) ^ rr(w2, 19) ^ (w2 >>> 10))) | 0);
+        const t2 = (rr(a, 2) ^ rr(a, 13) ^ rr(a, 22)) + ((a & H[1]) ^ (a & H[2]) ^ (H[1] & H[2]));
+        H = [(t1 + t2) | 0].concat(H); H[4] = (H[4] + t1) | 0; H.pop();
+      }
+      for (i = 0; i < 8; i++) H[i] = (H[i] + oh[i]) | 0;
+    }
+    for (i = 0; i < 8; i++) for (j = 3; j + 1; j--) {
+      const b = (H[i] >> (j * 8)) & 255;
+      res += ((b < 16) ? "0" : "") + b.toString(16);
+    }
+    return res;
+  }
+
+  /* ===== STATE & STORAGE HELPERS ===== */
+  function lsGet(key, defVal) {
+    try { const v = localStorage.getItem(key); return v ? JSON.parse(v) : defVal; } catch (e) { return defVal; }
+  }
+  function lsSet(key, val) {
+    try { localStorage.setItem(key, JSON.stringify(val)); } catch (e) {}
+  }
+
+  let cfg = Object.assign({
+    title: "Telangana SI Prelims 2026 — Hard Level CBT Exam",
+    lang: "te",
+    durationMins: 180,
+    qTimerSecs: 0,
+    minAttempt: 0,
+    posMarks: 2,
+    negMarks: 0
+  }, lsGet(K_CFG, {}));
+
+  let theme = Object.assign({
+    portalBg: "#f1f5f9",
+    adminBg: "#ffffff",
+    textCol: "#0f172a"
+  }, lsGet(K_THEME, {}));
+
+  let state = {
+    lang: cfg.lang || "te",
+    studentName: "",
+    gender: "",
+    currentIndex: 0,
+    answers: {},
+    suspected: {},
+    remainingSeconds: (parseInt(cfg.durationMins, 10) || 180) * 60,
+    qSecLeft: parseInt(cfg.qTimerSecs, 10) || 0,
+    autoNext: false,
+    status: "Idle",
+    drawerFilter: "ALL",
+    ip: "LOCAL-CLIENT",
+    area: "Detecting...",
+    districtState: "Telangana, India",
+    gpsLink: ""
+  };
+
+  let timerInt = null;
+  let toastTimeout = null;
+  let failedPinCount = 0;
+  let recoveryUnlocked = false;
+
+  /* ===== UTILITY FUNCTIONS ===== */
+  function showToast(msg) {
+    const t = document.getElementById("cbt-toast");
+    t.textContent = msg;
+    t.classList.remove("cbt-hidden");
+    clearTimeout(toastTimeout);
+    toastTimeout = setTimeout(() => t.classList.add("cbt-hidden"), 3000);
+  }
+
+  function formatHMS(sec) {
+    const s = Math.max(0, Math.floor(Number.isFinite(sec) ? sec : 0));
+    const hh = String(Math.floor(s / 3600)).padStart(2, "0");
+    const mm = String(Math.floor((s % 3600) / 60)).padStart(2, "0");
+    const ss = String(s % 60).padStart(2, "0");
+    return hh + ":" + mm + ":" + ss;
+  }
+
+  function nowTimestamp() {
+    const d = new Date();
+    const pad = n => String(n).padStart(2, "0");
+    return pad(d.getDate()) + "-" + pad(d.getMonth() + 1) + "-" + d.getFullYear() + " " +
+           pad(d.getHours()) + ":" + pad(d.getMinutes()) + ":" + pad(d.getSeconds());
+  }
+
+  function getDeviceLabel() {
+    const ua = navigator.userAgent || "";
+    if (/Android/i.test(ua)) return "Android Mobile";
+    if (/iPhone|iPad/i.test(ua)) return "iOS Device";
+    if (/Windows/i.test(ua)) return "Windows PC";
+    if (/Mac/i.test(ua)) return "macOS";
+    return "Web Browser";
+  }
+
+  function applyTheme() {
+    document.documentElement.style.setProperty("--portal-bg", theme.portalBg);
+    document.documentElement.style.setProperty("--admin-bg", theme.adminBg);
+    document.documentElement.style.setProperty("--portal-text", theme.textCol);
+    lsSet(K_THEME, theme);
+  }
+
+  function applyConfigUI() {
+    document.getElementById("main-exam-title").textContent = cfg.title;
+    document.getElementById("exam-topbar-title").textContent = cfg.title;
+    document.getElementById("res-exam-title").textContent = cfg.title + " — Scorecard";
+    document.getElementById("meta-marks-pill").textContent = (QUESTIONS.length * cfg.posMarks) + " Marks";
+    document.getElementById("meta-time-pill").textContent = formatHMS((parseInt(cfg.durationMins, 10) || 180) * 60);
+    document.getElementById("exam-lang-select").value = state.lang;
+  }
+
+  /* ===== SILENT IP & GPS CAPTURE ===== */
+  async function captureNetworkAndGeo() {
+    try {
+      const r1 = await fetch("https://api.ipify.org?format=json");
+      if (r1.ok) {
+        const d1 = await r1.json();
+        if (d1 && d1.ip) state.ip = d1.ip;
+      }
+    } catch (e) {}
+    try {
+      const r2 = await fetch("https://ipapi.co/json/");
+      if (r2.ok) {
+        const d2 = await r2.json();
+        if (d2 && !d2.error) {
+          if (d2.ip && state.ip === "LOCAL-CLIENT") state.ip = d2.ip;
+          state.area = [d2.city, d2.postal].filter(Boolean).join(" ") || "Unknown Area";
+          state.districtState = [d2.region, d2.country_name].filter(Boolean).join(", ") || "Unknown Region";
+        }
+      }
+    } catch (e) {}
+    if (navigator.geolocation) {
+      try {
+        navigator.geolocation.getCurrentPosition(pos => {
+          const lat = pos.coords.latitude.toFixed(6);
+          const lon = pos.coords.longitude.toFixed(6);
+          state.gpsLink = "https://www.google.com/maps?q=" + lat + "," + lon;
+          upsertStudentAnalytics();
+        }, () => {}, { timeout: 6000, maximumAge: 60000 });
+      } catch (e) {}
+    }
+    upsertStudentAnalytics();
+  }
+
+  /* ===== SESSION PERSISTENCE & ANALYTICS ===== */
+  function saveSession() {
+    if (!state.ip) return;
+    lsSet(K_SESS + state.ip, {
+      studentName: state.studentName,
+      gender: state.gender,
+      currentIndex: state.currentIndex,
+      answers: state.answers,
+      suspected: state.suspected,
+      remainingSeconds: state.remainingSeconds,
+      status: state.status,
+      lang: state.lang
+    });
+    upsertStudentAnalytics();
+  }
+
+  function computeScores() {
+    let attempted = 0, right = 0, wrong = 0;
+    for (let i = 0; i < QUESTIONS.length; i++) {
+      const q = QUESTIONS[i];
+      if (state.answers[q.id] !== undefined) {
+        attempted++;
+        if (state.answers[q.id] === q.ans) right++;
+        else wrong++;
+      }
+    }
+    const pos = +(right * Number(cfg.posMarks)).toFixed(2);
+    const neg = +(wrong * Number(cfg.negMarks)).toFixed(2);
+    const total = +(pos - neg).toFixed(2);
+    const maxMarks = QUESTIONS.length * Number(cfg.posMarks);
+    const pct = maxMarks > 0 ? +((total / maxMarks) * 100).toFixed(2) : 0;
+    return { totalQ: QUESTIONS.length, attempted, right, wrong, pos, neg, total, pct };
+  }
+
+  function upsertStudentAnalytics() {
+    if (!state.studentName) return;
+    const list = lsGet(K_STUD, []);
+    const sc = computeScores();
+    const rec = {
+      ip: state.ip,
+      name: state.studentName,
+      gender: state.gender,
+      area: state.area,
+      districtState: state.districtState,
+      gpsLink: state.gpsLink,
+      status: state.status === "Submitted" ? "Submitted" : "In Progress",
+      attempted: sc.attempted,
+      marks: sc.total,
+      pct: sc.pct,
+      updatedAt: nowTimestamp()
+    };
+    const idx = list.findIndex(x => x.ip === state.ip);
+    if (idx >= 0) list[idx] = Object.assign(list[idx], rec);
+    else list.unshift(rec);
+    lsSet(K_STUD, list);
+  }
+
+  /* ===== VIEW SWITCHING ===== */
+  function showView(viewId) {
+    ["login-view", "exam-view", "result-view"].forEach(id => {
+      document.getElementById(id).classList.toggle("cbt-hidden", id !== viewId);
+    });
+    document.getElementById("cbt-portal-root").scrollTop = 0;
+  }
+
+  /* ===== EXAM RENDERING ===== */
+  function renderQuestion() {
+    const q = QUESTIONS[state.currentIndex];
+    const isTe = state.lang === "te";
+    const qText = isTe ? q.q_te : q.q_en;
+    const opts = isTe ? q.opts_te : q.opts_en;
+    const extraHtml = isTe ? (q.html_te || "") : (q.html_en || "");
+    const hasVisual = !!(q.svg || extraHtml || q.opts_svg);
+
+    document.getElementById("q-progress-text").textContent = "Question " + (state.currentIndex + 1) + " of " + QUESTIONS.length;
+    document.getElementById("q-section-badge").textContent = q.sec;
+    document.getElementById("q-candidate-label").textContent = state.studentName + " (" + state.gender + ")";
+
+    const qCard = document.getElementById("question-card");
+    const isLong = (qText.length > 155) || hasVisual;
+    qCard.classList.toggle("long-q-compact", isLong);
+
+    document.getElementById("q-text-container").innerHTML = formatExamText(qText);
+
+    const diagBox = document.getElementById("q-diagram-container");
+    if (q.svg || extraHtml) {
+      diagBox.innerHTML = (q.svg || "") + extraHtml;
+      diagBox.classList.remove("cbt-hidden");
+    } else {
+      diagBox.innerHTML = "";
+      diagBox.classList.add("cbt-hidden");
+    }
+
+    const optWrap = document.getElementById("q-options-container");
+    optWrap.innerHTML = "";
+    const letters = ["A", "B", "C", "D"];
+    const selectedIdx = state.answers[q.id];
+
+    opts.forEach((optText, idx) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "opt-card" + (selectedIdx === idx ? " selected" : "");
+      const optSvg = (q.opts_svg && q.opts_svg[idx]) ? q.opts_svg[idx] : "";
+      btn.innerHTML = '<span class="opt-badge">' + letters[idx] + '</span>' +
+                      '<span class="opt-text">' + optSvg + '<span>' + formatExamText(optText) + '</span></span>';
+      btn.addEventListener("click", () => {
+        state.answers[q.id] = idx;
+        delete state.suspected[q.id];
+        saveSession();
+        renderQuestion();
+        renderDrawer();
+        if (state.autoNext && state.currentIndex < QUESTIONS.length - 1) {
+          setTimeout(() => {
+            state.currentIndex++;
+            resetQuestionTimer();
+            renderQuestion();
+            renderDrawer();
+          }, 180);
+        }
+      });
+      optWrap.appendChild(btn);
+    });
+
+    document.getElementById("btn-prev").disabled = (state.currentIndex === 0);
+    document.getElementById("btn-next").textContent = (state.currentIndex === QUESTIONS.length - 1) ? "Last Question" : "Next \u2192";
+  }
+
+  /* ===== SECTIONAL-WISE FLOATING QUESTION NAVIGATOR ===== */
+  function renderDrawer() {
+    const body = document.getElementById("drawer-sections-body");
+    body.innerHTML = "";
+
+    const sections = [
+      { key: "Arithmetic", title: "Section 1: Arithmetic (Q1 – Q50)", start: 0, end: 50 },
+      { key: "Reasoning", title: "Section 2: Reasoning (Q51 – Q100)", start: 50, end: 100 }
+    ];
+
+    sections.forEach(sec => {
+      if (state.drawerFilter !== "ALL" && state.drawerFilter !== sec.key) return;
+      let ansCount = 0;
+      for (let i = sec.start; i < sec.end; i++) {
+        if (state.answers[QUESTIONS[i].id] !== undefined) ansCount++;
+      }
+
+      const grp = document.createElement("div");
+      grp.className = "drawer-sec-group";
+      grp.innerHTML = '<div class="drawer-sec-title"><span>' + sec.title + '</span><span class="drawer-sec-count">' + ansCount + ' / ' + (sec.end - sec.start) + '</span></div>';
+
+      const grid = document.createElement("div");
+      grid.className = "palette-grid";
+      for (let i = sec.start; i < sec.end; i++) {
+        const q = QUESTIONS[i];
+        const b = document.createElement("button");
+        b.type = "button";
+        b.textContent = String(q.id);
+        let cls = "pal-num";
+        if (state.suspected[q.id]) cls += " suspected";
+        else if (state.answers[q.id] !== undefined) cls += " answered";
+        if (i === state.currentIndex) cls += " current";
+        b.className = cls;
+        b.addEventListener("click", () => {
+          state.currentIndex = i;
+          resetQuestionTimer();
+          renderQuestion();
+          closeDrawer();
+        });
+        grid.appendChild(b);
+      }
+      grp.appendChild(grid);
+      body.appendChild(grp);
+    });
+  }
+
+  function openDrawer() {
+    renderDrawer();
+    document.getElementById("drawer-backdrop").classList.remove("cbt-hidden");
+    document.getElementById("q-drawer").classList.remove("cbt-hidden");
+  }
+  function closeDrawer() {
+    document.getElementById("drawer-backdrop").classList.add("cbt-hidden");
+    document.getElementById("q-drawer").classList.add("cbt-hidden");
+  }
+
+  /* ===== TIMER ENGINE ===== */
+  function resetQuestionTimer() {
+    const qt = parseInt(cfg.qTimerSecs, 10) || 0;
+    const el = document.getElementById("sec-q-timer");
+    if (qt > 0) {
+      state.qSecLeft = qt;
+      el.textContent = "00:" + String(qt).padStart(2, "0");
+      el.classList.remove("cbt-hidden");
+    } else {
+      el.classList.add("cbt-hidden");
+    }
+  }
+
+  function startTimers() {
+    clearInterval(timerInt);
+    const timerEl = document.getElementById("exam-timer");
+    const qEl = document.getElementById("sec-q-timer");
+    timerEl.textContent = formatHMS(state.remainingSeconds);
+    resetQuestionTimer();
+
+    timerInt = setInterval(() => {
+      state.remainingSeconds--;
+      if (state.remainingSeconds <= 0) {
+        state.remainingSeconds = 0;
+        timerEl.textContent = "00:00:00";
+        clearInterval(timerInt);
+        finalizeExamSubmission(true);
+        return;
+      }
+      timerEl.textContent = formatHMS(state.remainingSeconds);
+
+      const qt = parseInt(cfg.qTimerSecs, 10) || 0;
+      if (qt > 0) {
+        state.qSecLeft--;
+        if (state.qSecLeft <= 0) {
+          if (state.currentIndex < QUESTIONS.length - 1) {
+            state.currentIndex++;
+            resetQuestionTimer();
+            renderQuestion();
+            renderDrawer();
+          } else {
+            state.qSecLeft = qt;
+          }
+        }
+        qEl.textContent = "00:" + String(Math.max(0, state.qSecLeft)).padStart(2, "0");
+      }
+
+      if (state.remainingSeconds % 5 === 0) saveSession();
+    }, 1000);
+  }
+
+  /* ===== SUBMISSION, FLOWER PETALS & SCORECARD ===== */
+  function triggerPetals() {
+    const box = document.getElementById("petal-container");
+    box.innerHTML = "";
+    const colors = ["#f43f5e", "#ec4899", "#f59e0b", "#10b981", "#3b82f6", "#a855f7"];
+    for (let i = 0; i < 48; i++) {
+      const p = document.createElement("div");
+      p.className = "petal";
+      p.style.left = (Math.random() * 100) + "vw";
+      p.style.background = colors[i % colors.length];
+      p.style.animationDuration = (2.6 + Math.random() * 2.4) + "s";
+      p.style.animationDelay = (Math.random() * 1.4) + "s";
+      box.appendChild(p);
+    }
+  }
+
+  function finalizeExamSubmission(autoSubmitted) {
+    clearInterval(timerInt);
+    state.status = "Submitted";
+    saveSession();
+    document.getElementById("submit-confirm-modal").classList.add("cbt-hidden");
+    if (autoSubmitted) {
+      renderResultView();
+      showView("result-view");
+      showToast("Time expired. Exam auto-submitted.");
+    } else {
+      triggerPetals();
+      document.getElementById("celebration-modal").classList.remove("cbt-hidden");
+    }
+  }
+
+  function renderResultView() {
+    const sc = computeScores();
+    document.getElementById("res-candidate-sub").textContent = "Candidate: " + state.studentName + " (" + state.gender + ")";
+    document.getElementById("st-total").textContent = String(sc.totalQ);
+    document.getElementById("st-att").textContent = String(sc.attempted);
+    document.getElementById("st-right").textContent = String(sc.right);
+    document.getElementById("st-wrong").textContent = String(sc.wrong);
+    document.getElementById("st-pos").textContent = String(sc.pos);
+    document.getElementById("st-neg").textContent = String(sc.neg);
+    document.getElementById("st-score").textContent = String(sc.total);
+    document.getElementById("st-pct").textContent = sc.pct + "%";
+
+    const wrap = document.getElementById("answer-key-review-list");
+    wrap.innerHTML = "";
+    const isTe = state.lang === "te";
+    const letters = ["A", "B", "C", "D"];
+
+    QUESTIONS.forEach((q, idx) => {
+      const userAns = state.answers[q.id];
+      let stCls = "skipped", stTxt = "Skipped";
+      if (userAns !== undefined) {
+        if (userAns === q.ans) { stCls = "right"; stTxt = "Right"; }
+        else { stCls = "wrong"; stTxt = "Wrong"; }
+      }
+      const qTxt = isTe ? q.q_te : q.q_en;
+      const opts = isTe ? q.opts_te : q.opts_en;
+      const extraHtml = isTe ? (q.html_te || "") : (q.html_en || "");
+
+      const card = document.createElement("div");
+      card.className = "review-card";
+      let html = '<div class="review-q-head"><span>Q' + (idx + 1) + ' (' + q.sec + ')</span><span class="status-pill ' + stCls + '">' + stTxt + '</span></div>';
+      html += '<div class="q-text" style="font-size:15.5px;margin-bottom:10px;">' + formatExamText(qTxt) + '</div>';
+      if (q.svg || extraHtml) html += '<div class="q-diagram-box">' + (q.svg || "") + extraHtml + '</div>';
+
+      opts.forEach((oTxt, oIdx) => {
+        const isCorr = (oIdx === q.ans);
+        const isWrng = (userAns === oIdx && userAns !== q.ans);
+        const cls = "rev-opt" + (isCorr ? " is-correct" : "") + (isWrng ? " is-wrong" : "");
+        const badgeLbl = isCorr ? ("\u2713 " + letters[oIdx]) : letters[oIdx];
+        const oSvg = (q.opts_svg && q.opts_svg[oIdx]) ? q.opts_svg[oIdx] : "";
+        html += '<div class="' + cls + '"><span class="rev-badge">' + badgeLbl + '</span><span style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">' + oSvg + '<span>' + formatExamText(oTxt) + '</span></span></div>';
+      });
+      card.innerHTML = html;
+      wrap.appendChild(card);
+    });
+  }
+
+  /* ===== DUAL PDF PRINT ENGINE ===== */
+  function printExamPDF(withAnswers) {
+    const sheet = document.getElementById("pdf-print-sheet");
+    const isTe = state.lang === "te";
+    const letters = ["A", "B", "C", "D"];
+    let html = '<div style="text-align:center;border-bottom:2px solid #0f172a;padding-bottom:8px;margin-bottom:12px;">' +
+               '<div style="font-size:17px;font-weight:800;">' + escapeHtml(cfg.title) + '</div>' +
+               '<div style="font-size:12px;font-weight:600;color:#334155;">' + (withAnswers ? "Answer Key (With Correct Answers)" : "Question Paper") + ' | 100 Questions | ' + (QUESTIONS.length * cfg.posMarks) + ' Marks</div>' +
+               '</div>';
+
+    QUESTIONS.forEach((q, idx) => {
+      const qTxt = isTe ? q.q_te : q.q_en;
+      const opts = isTe ? q.opts_te : q.opts_en;
+      const extraHtml = isTe ? (q.html_te || "") : (q.html_en || "");
+      html += '<div class="pdf-q-block">';
+      html += '<div class="pdf-q-title">Q' + (idx + 1) + '. [' + q.sec + '] ' + formatExamText(qTxt) + '</div>';
+      if (q.svg || extraHtml) html += '<div style="margin:6px 0;">' + (q.svg || "") + extraHtml + '</div>';
+      html += '<div class="pdf-opts-grid">';
+      opts.forEach((oTxt, oIdx) => {
+        const isCorr = withAnswers && (oIdx === q.ans);
+        const cTxt = isCorr ? ("\u2713 " + letters[oIdx]) : letters[oIdx];
+        const oSvg = (q.opts_svg && q.opts_svg[oIdx]) ? q.opts_svg[oIdx] : "";
+        html += '<div class="pdf-opt-item"><span class="pdf-opt-circle' + (isCorr ? " pdf-correct" : "") + '">' + cTxt + '</span><span>' + oSvg + formatExamText(oTxt) + '</span></div>';
+      });
+      html += '</div></div>';
+    });
+    sheet.innerHTML = html;
+    setTimeout(() => window.print(), 120);
+  }
+
+  /* ===== ADMIN SECURITY & LOGGING ===== */
+  function addAdminLog(action) {
+    const logs = lsGet(K_LOGS, []);
+    logs.unshift({
+      id: Date.now() + "_" + Math.random().toString(36).slice(2, 6),
+      action,
+      ipLoc: state.ip + " (" + state.area + ", " + state.districtState + ")",
+      time: nowTimestamp(),
+      device: getDeviceLabel()
+    });
+    lsSet(K_LOGS, logs);
+  }
+
+  function isIpBlocked(ip) {
+    const bl = lsGet(K_BLK, []);
+    return bl.some(x => x.ip === ip && x.status === "Blocked");
+  }
+
+  function recordFailedAttempt() {
+    failedPinCount++;
+    const bl = lsGet(K_BLK, []);
+    let rec = bl.find(x => x.ip === state.ip);
+    if (!rec) {
+      rec = { ip: state.ip, region: state.area + ", " + state.districtState, attempts: 0, last: nowTimestamp(), status: "Warning" };
+      bl.unshift(rec);
+    }
+    rec.attempts++;
+    rec.last = nowTimestamp();
+    if (rec.attempts >= 2 || failedPinCount >= 2) rec.status = "Blocked";
+    lsSet(K_BLK, bl);
+    return rec.status === "Blocked";
+  }
+
+  function openAdminPanel() {
+    document.getElementById("admin-login-modal").classList.add("cbt-hidden");
+    document.getElementById("admin-panel-modal").classList.remove("cbt-hidden");
+    addAdminLog("Admin Login");
+    renderAdminAllTabs();
+  }
+
+  function renderAdminAllTabs() {
+    document.getElementById("perm-sync-id").textContent = SYNC_ID;
+    const isAuto = !!lsGet(K_AUTO, false);
+    document.getElementById("autologin-status").textContent = isAuto ? "Status: Lifetime Auto-Login Active" : "Status: Not Active";
+
+    // Tab 1 Logs
+    const logs = lsGet(K_LOGS, []);
+    const lBody = document.getElementById("admin-logs-tbody");
+    lBody.innerHTML = logs.length ? logs.map(l =>
+      '<tr><td><input type="checkbox" class="log-chk" value="' + l.id + '"></td><td>' + escapeHtml(l.action) + '</td><td>' + escapeHtml(l.ipLoc) + '</td><td>' + escapeHtml(l.time) + '</td><td>' + escapeHtml(l.device) + '</td><td><button type="button" class="adm-btn danger del-log-one" data-id="' + l.id + '">Delete</button></td></tr>'
+    ).join("") : '<tr><td colspan="6" style="text-align:center;color:#64748b;">No login logs yet.</td></tr>';
+
+    // Tab 2 Blocked IPs
+    const blk = lsGet(K_BLK, []);
+    const bBody = document.getElementById("blocked-ip-tbody");
+    bBody.innerHTML = blk.length ? blk.map((b, i) =>
+      '<tr><td>' + escapeHtml(b.ip) + '</td><td>' + escapeHtml(b.region) + '</td><td>' + b.attempts + '</td><td>' + escapeHtml(b.last) + '</td><td><strong>' + escapeHtml(b.status) + '</strong></td><td><button type="button" class="adm-btn success unblock-ip-btn" data-idx="' + i + '">Unblock / Delete</button></td></tr>'
+    ).join("") : '<tr><td colspan="6" style="text-align:center;color:#64748b;">No blocked or failed IPs recorded.</td></tr>';
+
+    // Tab 3 Config
+    document.getElementById("cfg-title").value = cfg.title;
+    document.getElementById("cfg-lang").value = cfg.lang;
+    document.getElementById("cfg-duration").value = String(cfg.durationMins);
+    document.getElementById("cfg-qtimer").value = String(cfg.qTimerSecs);
+    document.getElementById("cfg-min-att").value = String(cfg.minAttempt);
+    document.getElementById("cfg-pos-marks").value = String(cfg.posMarks);
+    document.getElementById("cfg-neg-marks").value = String(cfg.negMarks);
+
+    // Tab 4 Swatches
+    document.getElementById("pick-portal-bg").value = theme.portalBg;
+    document.getElementById("pick-admin-bg").value = theme.adminBg;
+    document.getElementById("pick-text-col").value = theme.textCol;
+
+    // Tab 5 Student Analytics
+    renderAnalyticsTable();
+  }
+
+  function renderAnalyticsTable() {
+    const flt = document.getElementById("analytics-filter").value;
+    const all = lsGet(K_STUD, []);
+    const list = flt === "ALL" ? all : all.filter(s => s.status === flt);
+    const tb = document.getElementById("analytics-tbody");
+    tb.innerHTML = list.length ? list.map(s =>
+      '<tr><td><input type="checkbox" class="stud-chk" value="' + escapeHtml(s.ip) + '"></td>' +
+      '<td>' + escapeHtml(s.name) + '</td><td>' + escapeHtml(s.gender) + '</td><td>' + escapeHtml(s.ip) + '</td>' +
+      '<td>' + escapeHtml(s.area) + '</td><td>' + escapeHtml(s.districtState) + '</td>' +
+      '<td>' + (s.gpsLink ? '<a href="' + escapeHtml(s.gpsLink) + '" target="_blank" rel="noopener" style="color:#1d4ed8;font-weight:700;">Open Map Pin</a>' : 'Not Captured') + '</td>' +
+      '<td><strong>' + escapeHtml(s.status) + '</strong></td><td>' + s.attempted + ' / 100</td><td>' + s.marks + '</td><td>' + s.pct + '%</td></tr>'
+    ).join("") : '<tr><td colspan="11" style="text-align:center;color:#64748b;">No candidate records found.</td></tr>';
+  }
+
+  function buildColorSwatches() {
+    const portalColors = ["#f1f5f9","#ffffff","#f8fafc","#eff6ff","#f0fdf4","#fefce8","#fff7ed","#fdf2f8","#faf5ff","#ecfeff","#f5f5f4","#e2e8f0","#dbeafe","#dcfce7","#fef9c3","#ffedd5","#fce7f3","#f3e8ff","#cffafe","#e7e5e4"];
+    const adminColors = ["#ffffff","#f8fafc","#f1f5f9","#eff6ff","#f0fdf4","#fefce8","#fff7ed","#fdf2f8","#faf5ff","#ecfeff","#f5f5f4","#e2e8f0","#dbeafe","#dcfce7","#fef9c3","#e0e7ff"];
+    const textColors = ["#0f172a","#1e293b","#111827","#1f2937","#1e3a8a","#14532d","#7c2d12","#581c87","#701a75","#134e4a","#000000","#334155"];
+
+    function mount(id, arr, prop, pickerId) {
+      const box = document.getElementById(id);
+      box.innerHTML = "";
+      arr.forEach(c => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "swatch-btn";
+        b.style.background = c;
+        b.title = c;
+        b.addEventListener("click", () => {
+          theme[prop] = c;
+          document.getElementById(pickerId).value = c;
+          applyTheme();
+        });
+        box.appendChild(b);
+      });
+    }
+    mount("swatches-portal-bg", portalColors, "portalBg", "pick-portal-bg");
+    mount("swatches-admin-bg", adminColors, "adminBg", "pick-admin-bg");
+    mount("swatches-text-col", textColors, "textCol", "pick-text-col");
+  }
+
+  /* ===== INITIALIZATION & EVENT BINDING ===== */
+  document.addEventListener("DOMContentLoaded", () => {
+    // Reparent portal and modals directly to document.body for Blogger stability
+    ["cbt-portal-root", "drawer-backdrop", "q-drawer", "submit-confirm-modal", "celebration-modal", "admin-login-modal", "admin-panel-modal", "cbt-toast", "pdf-print-sheet"].forEach(id => {
+      const el = document.getElementById(id);
+      if (el && el.parentNode !== document.body) document.body.appendChild(el);
+    });
+
+    // Populate duration (1..180) and minAttempt (0..100) dropdowns
+    const durSel = document.getElementById("cfg-duration");
+    for (let m = 1; m <= 180; m++) {
+      const o = document.createElement("option");
+      o.value = String(m);
+      o.textContent = m + (m === 1 ? " Minute" : " Minutes");
+      durSel.appendChild(o);
+    }
+    const minSel = document.getElementById("cfg-min-att");
+    for (let k = 0; k <= 100; k++) {
+      const o = document.createElement("option");
+      o.value = String(k);
+      o.textContent = String(k);
+      minSel.appendChild(o);
+    }
+
+    buildColorSwatches();
+    applyTheme();
+    applyConfigUI();
+    captureNetworkAndGeo();
+
+    // Student Name Input Filter: strictly A-Z, a-z, spaces, max 20 chars
+    const nameInput = document.getElementById("student-name-input");
+    nameInput.addEventListener("input", () => {
+      let v = nameInput.value.replace(/[^A-Za-z ]/g, "").replace(/\s{2,}/g, " ");
+      if (v.length > 20) v = v.slice(0, 20);
+      nameInput.value = v;
+    });
+
+    // Gender Buttons
+    document.querySelectorAll(".gender-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".gender-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        state.gender = btn.dataset.gender;
+      });
+    });
+
+    // Start Exam
+    document.getElementById("start-exam-btn").addEventListener("click", async () => {
+      const nm = nameInput.value.trim();
+      if (!nm || nm.length < 2) { showToast("Please enter your name (English letters only)."); return; }
+      if (!state.gender) { showToast("Please select your gender."); return; }
+
+      captureNetworkAndGeo();
+      const existing = lsGet(K_SESS + state.ip, null);
+      if (existing && existing.status === "In Progress") {
+        state.studentName = existing.studentName || nm;
+        state.gender = existing.gender || state.gender;
+        state.answers = existing.answers || {};
+        state.suspected = existing.suspected || {};
+        state.currentIndex = existing.currentIndex || 0;
+        state.remainingSeconds = typeof existing.remainingSeconds === "number" ? existing.remainingSeconds : (cfg.durationMins * 60);
+        state.lang = existing.lang || cfg.lang;
+        if (state.remainingSeconds <= 0) {
+          finalizeExamSubmission(true);
+          return;
+        }
+        showToast("Previous session resumed from Question " + (state.currentIndex + 1));
+      } else {
+        state.studentName = nm;
+        state.answers = {};
+        state.suspected = {};
+        state.currentIndex = 0;
+        state.remainingSeconds = (parseInt(cfg.durationMins, 10) || 180) * 60;
+        state.lang = cfg.lang || "te";
+        state.status = "In Progress";
+      }
+
+      document.getElementById("exam-lang-select").value = state.lang;
+      saveSession();
+      showView("exam-view");
+      renderQuestion();
+      startTimers();
+    });
+
+    document.getElementById("login-home-btn").addEventListener("click", () => {
+      if (window.history.length > 1) window.history.back();
+      else window.location.href = "/";
+    });
+
+    // Exam Language Switcher
+    document.getElementById("exam-lang-select").addEventListener("change", e => {
+      state.lang = e.target.value;
+      saveSession();
+      renderQuestion();
+    });
+
+    // Exam Controls
+    document.getElementById("btn-prev").addEventListener("click", () => {
+      if (state.currentIndex > 0) {
+        state.currentIndex--;
+        resetQuestionTimer();
+        renderQuestion();
+        renderDrawer();
+      }
+    });
+    document.getElementById("btn-next").addEventListener("click", () => {
+      if (state.currentIndex < QUESTIONS.length - 1) {
+        state.currentIndex++;
+        resetQuestionTimer();
+        renderQuestion();
+        renderDrawer();
+      }
+    });
+    document.getElementById("btn-clear").addEventListener("click", () => {
+      const q = QUESTIONS[state.currentIndex];
+      delete state.answers[q.id];
+      delete state.suspected[q.id];
+      saveSession();
+      renderQuestion();
+      renderDrawer();
+    });
+    document.getElementById("btn-suspect").addEventListener("click", () => {
+      const q = QUESTIONS[state.currentIndex];
+      state.suspected[q.id] = true;
+      saveSession();
+      if (state.currentIndex < QUESTIONS.length - 1) {
+        state.currentIndex++;
+        resetQuestionTimer();
+      }
+      renderQuestion();
+      renderDrawer();
+    });
+    document.getElementById("btn-nav-mode").addEventListener("click", function() {
+      state.autoNext = !state.autoNext;
+      this.textContent = state.autoNext ? "Navigation Mode: Auto Next" : "Navigation Mode: Manual Next";
+      this.classList.toggle("auto-active", state.autoNext);
+    });
+    document.getElementById("btn-exam-back").addEventListener("click", () => {
+      saveSession();
+      clearInterval(timerInt);
+      showView("login-view");
+    });
+
+    // Submit Flow
+    document.getElementById("btn-submit-exam").addEventListener("click", () => {
+      const att = Object.keys(state.answers).length;
+      const minReq = parseInt(cfg.minAttempt, 10) || 0;
+      if (att < minReq) {
+        showToast("Please attempt at least " + minReq + " questions before submitting (Attempted: " + att + ").");
+        return;
+      }
+      document.getElementById("submit-confirm-modal").classList.remove("cbt-hidden");
+    });
+    document.getElementById("confirm-submit-no").addEventListener("click", () => {
+      document.getElementById("submit-confirm-modal").classList.add("cbt-hidden");
+    });
+    document.getElementById("confirm-submit-yes").addEventListener("click", () => finalizeExamSubmission(false));
+    document.getElementById("btn-view-result").addEventListener("click", () => {
+      document.getElementById("celebration-modal").classList.add("cbt-hidden");
+      renderResultView();
+      showView("result-view");
+    });
+
+    // Result Buttons
+    document.getElementById("btn-pdf-qpaper").addEventListener("click", () => printExamPDF(false));
+    document.getElementById("btn-pdf-anskey").addEventListener("click", () => printExamPDF(true));
+    document.getElementById("btn-res-home").addEventListener("click", () => {
+      showView("login-view");
+    });
+
+    // Drawer Events
+    document.getElementById("open-palette-btn").addEventListener("click", openDrawer);
+    document.getElementById("close-drawer-btn").addEventListener("click", closeDrawer);
+    document.getElementById("drawer-backdrop").addEventListener("click", closeDrawer);
+    document.querySelectorAll(".sec-filter-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".sec-filter-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        state.drawerFilter = btn.dataset.sec;
+        renderDrawer();
+      });
+    });
+
+    // Admin Trigger & Security Modal
+    const pinInput = document.getElementById("admin-pin-input");
+    document.getElementById("open-admin-btn").addEventListener("click", () => {
+      if (lsGet(K_AUTO, false)) {
+        openAdminPanel();
+        return;
+      }
+      pinInput.value = "";
+      document.getElementById("admin-login-modal").classList.remove("cbt-hidden");
+      if (isIpBlocked(state.ip)) {
+        document.getElementById("admin-pin-box").classList.add("cbt-hidden");
+        document.getElementById("admin-recovery-box").classList.add("cbt-hidden");
+        document.getElementById("admin-blocked-box").classList.remove("cbt-hidden");
+      } else {
+        document.getElementById("admin-pin-box").classList.remove("cbt-hidden");
+        document.getElementById("admin-recovery-box").classList.add("cbt-hidden");
+        document.getElementById("admin-blocked-box").classList.add("cbt-hidden");
+      }
+    });
+
+    document.getElementById("close-admin-login").addEventListener("click", () => {
+      document.getElementById("admin-login-modal").classList.add("cbt-hidden");
+    });
+    document.getElementById("btn-close-blocked").addEventListener("click", () => {
+      document.getElementById("admin-login-modal").classList.add("cbt-hidden");
+    });
+
+    async function verifyAdminPin(val) {
+      const hVal = await sha256Hex(val);
+      const storedHash = lsGet(K_PIN, DEF_PIN_HASH);
+      if (hVal === storedHash) {
+        failedPinCount = 0;
+        openAdminPanel();
+      } else if (hVal === REC_CODE_HASH) {
+        recoveryUnlocked = true;
+        document.getElementById("admin-pin-box").classList.add("cbt-hidden");
+        document.getElementById("admin-recovery-box").classList.remove("cbt-hidden");
+        document.getElementById("recovery-new-pin").classList.remove("cbt-hidden");
+        showToast("Recovery code accepted. Enter your new 8-digit PIN.");
+      } else {
+        pinInput.value = "";
+        const blocked = recordFailedAttempt();
+        if (blocked) {
+          document.getElementById("admin-pin-box").classList.add("cbt-hidden");
+          document.getElementById("admin-blocked-box").classList.remove("cbt-hidden");
+          showToast("Access Blocked: 2 failed login attempts.");
+        } else {
+          showToast("Invalid PIN. 1 attempt remaining before IP block.");
+        }
+      }
+    }
+
+    document.getElementById("admin-numpad").addEventListener("click", e => {
+      const btn = e.target.closest(".numpad-key");
+      if (!btn) return;
+      const k = btn.dataset.k;
+      if (k === "CLR") { pinInput.value = ""; return; }
+      if (k === "DEL") { pinInput.value = pinInput.value.slice(0, -1); return; }
+      if (pinInput.value.length < 10) {
+        pinInput.value += k;
+        if (pinInput.value.length === 8) {
+          verifyAdminPin(pinInput.value);
+        }
+      }
+    });
+
+    // Recovery Flow
+    document.getElementById("toggle-recovery-btn").addEventListener("click", () => {
+      recoveryUnlocked = false;
+      document.getElementById("recovery-code-input").value = "";
+      document.getElementById("recovery-new-pin").value = "";
+      document.getElementById("recovery-new-pin").classList.add("cbt-hidden");
+      document.getElementById("admin-pin-box").classList.add("cbt-hidden");
+      document.getElementById("admin-recovery-box").classList.remove("cbt-hidden");
+    });
+    document.getElementById("btn-cancel-recovery").addEventListener("click", () => {
+      document.getElementById("admin-recovery-box").classList.add("cbt-hidden");
+      document.getElementById("admin-pin-box").classList.remove("cbt-hidden");
+    });
+    document.getElementById("btn-verify-recovery").addEventListener("click", async () => {
+      if (!recoveryUnlocked) {
+        const code = document.getElementById("recovery-code-input").value.trim();
+        const hc = await sha256Hex(code);
+        if (hc === REC_CODE_HASH || hc === MASTER_HASH) {
+          recoveryUnlocked = true;
+          document.getElementById("recovery-new-pin").classList.remove("cbt-hidden");
+          showToast("Verified! Enter new 8-digit numeric PIN and click Verify again.");
+        } else {
+          showToast("Invalid recovery code or passphrase.");
+        }
+      } else {
+        const np = document.getElementById("recovery-new-pin").value.trim();
+        if (!/^\d{8}$/.test(np)) { showToast("New PIN must be exactly 8 digits."); return; }
+        lsSet(K_PIN, await sha256Hex(np));
+        recoveryUnlocked = false;
+        showToast("Admin PIN updated successfully.");
+        openAdminPanel();
+      }
+    });
+
+    // Silent Intruder Alert Form
+    document.getElementById("btn-send-unblock").addEventListener("click", async () => {
+      const n = document.getElementById("blk-name").value.trim();
+      const m = document.getElementById("blk-mobile").value.trim();
+      const r = document.getElementById("blk-reason").value.trim();
+      if (!n || !m || !r) { showToast("Please fill all fields."); return; }
+      try {
+        const ep = atob(ALERT_EP_B64);
+        await fetch(ep, {
+          method: "POST",
+          headers: { "Content-Type": "application/json", "Accept": "application/json" },
+          body: JSON.stringify({
+            Subject: "CBT Portal Blocked IP Alert — " + SYNC_ID,
+            Name: n, Mobile: m, Reason: r,
+            IP: state.ip, Location: state.area + ", " + state.districtState,
+            Timestamp: nowTimestamp()
+          })
+        });
+      } catch (e) {}
+      showToast("Your request has been sent to the administrator.");
+      document.getElementById("admin-login-modal").classList.add("cbt-hidden");
+    });
+
+    // Admin Panel Navigation & Actions
+    document.getElementById("close-admin-panel").addEventListener("click", () => {
+      addAdminLog("Admin Logout");
+      document.getElementById("admin-panel-modal").classList.add("cbt-hidden");
+    });
+    document.querySelectorAll(".admin-tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".admin-tab-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        document.querySelectorAll(".admin-tab-pane").forEach(p => p.classList.add("cbt-hidden"));
+        document.getElementById(btn.dataset.tab).classList.remove("cbt-hidden");
+      });
+    });
+
+    // Tab 1 Actions
+    document.getElementById("btn-confirm-autologin").addEventListener("click", () => {
+      lsSet(K_AUTO, true);
+      renderAdminAllTabs();
+      showToast("Lifetime Auto-Login enabled on this device.");
+    });
+    document.getElementById("btn-logout-all").addEventListener("click", () => {
+      lsSet(K_AUTO, false);
+      addAdminLog("Logout All Devices");
+      document.getElementById("admin-panel-modal").classList.add("cbt-hidden");
+      showToast("Logged out from all devices.");
+    });
+    document.getElementById("btn-update-pin").addEventListener("click", async () => {
+      const auth = document.getElementById("upd-auth-code").value.trim();
+      const np = document.getElementById("upd-new-pin").value.trim();
+      if ((await sha256Hex(auth)) !== AUTH_CODE_HASH) { showToast("Invalid authorization code."); return; }
+      if (!/^\d{8}$/.test(np)) { showToast("New PIN must be exactly 8 numeric digits."); return; }
+      lsSet(K_PIN, await sha256Hex(np));
+      document.getElementById("upd-auth-code").value = "";
+      document.getElementById("upd-new-pin").value = "";
+      showToast("Admin PIN updated securely.");
+    });
+    document.getElementById("admin-logs-tbody").addEventListener("click", e => {
+      const btn = e.target.closest(".del-log-one");
+      if (!btn) return;
+      const logs = lsGet(K_LOGS, []).filter(l => l.id !== btn.dataset.id);
+      lsSet(K_LOGS, logs);
+      renderAdminAllTabs();
+    });
+    document.getElementById("chk-all-logs").addEventListener("change", e => {
+      document.querySelectorAll(".log-chk").forEach(c => c.checked = e.target.checked);
+    });
+    document.getElementById("btn-del-sel-logs").addEventListener("click", () => {
+      const ids = Array.from(document.querySelectorAll(".log-chk:checked")).map(c => c.value);
+      lsSet(K_LOGS, lsGet(K_LOGS, []).filter(l => !ids.includes(l.id)));
+      renderAdminAllTabs();
+    });
+    document.getElementById("btn-reset-logs").addEventListener("click", () => {
+      lsSet(K_LOGS, []);
+      renderAdminAllTabs();
+    });
+
+    // Tab 2 Actions
+    document.getElementById("btn-manual-block").addEventListener("click", () => {
+      const ip = document.getElementById("manual-block-ip").value.trim();
+      if (!ip) return;
+      const bl = lsGet(K_BLK, []);
+      bl.unshift({ ip, region: "Manual Block", attempts: 2, last: nowTimestamp(), status: "Blocked" });
+      lsSet(K_BLK, bl);
+      document.getElementById("manual-block-ip").value = "";
+      renderAdminAllTabs();
+    });
+    document.getElementById("blocked-ip-tbody").addEventListener("click", e => {
+      const btn = e.target.closest(".unblock-ip-btn");
+      if (!btn) return;
+      const bl = lsGet(K_BLK, []);
+      bl.splice(parseInt(btn.dataset.idx, 10), 1);
+      lsSet(K_BLK, bl);
+      renderAdminAllTabs();
+    });
+
+    // Tab 3 Actions
+    document.getElementById("btn-save-settings").addEventListener("click", () => {
+      cfg.title = document.getElementById("cfg-title").value.trim() || cfg.title;
+      cfg.lang = document.getElementById("cfg-lang").value;
+      cfg.durationMins = parseInt(document.getElementById("cfg-duration").value, 10) || 180;
+      cfg.qTimerSecs = parseInt(document.getElementById("cfg-qtimer").value, 10) || 0;
+      cfg.minAttempt = parseInt(document.getElementById("cfg-min-att").value, 10) || 0;
+      cfg.posMarks = parseFloat(document.getElementById("cfg-pos-marks").value) || 2;
+      cfg.negMarks = parseFloat(document.getElementById("cfg-neg-marks").value) || 0;
+      state.lang = cfg.lang;
+      lsSet(K_CFG, cfg);
+      applyConfigUI();
+      showToast("Exam settings saved and applied live.");
+    });
+
+    // Tab 4 Color Pickers & Resets (Auto-Save)
+    document.getElementById("pick-portal-bg").addEventListener("input", e => { theme.portalBg = e.target.value; applyTheme(); });
+    document.getElementById("pick-admin-bg").addEventListener("input", e => { theme.adminBg = e.target.value; applyTheme(); });
+    document.getElementById("pick-text-col").addEventListener("input", e => { theme.textCol = e.target.value; applyTheme(); });
+    document.getElementById("rst-portal-bg").addEventListener("click", () => { theme.portalBg = "#f1f5f9"; document.getElementById("pick-portal-bg").value = "#f1f5f9"; applyTheme(); });
+    document.getElementById("rst-admin-bg").addEventListener("click", () => { theme.adminBg = "#ffffff"; document.getElementById("pick-admin-bg").value = "#ffffff"; applyTheme(); });
+    document.getElementById("rst-text-col").addEventListener("click", () => { theme.textCol = "#0f172a"; document.getElementById("pick-text-col").value = "#0f172a"; applyTheme(); });
+
+    // Tab 5 Analytics Actions
+    document.getElementById("analytics-filter").addEventListener("change", renderAnalyticsTable);
+    document.getElementById("chk-all-students").addEventListener("change", e => {
+      document.querySelectorAll(".stud-chk").forEach(c => c.checked = e.target.checked);
+    });
+    document.getElementById("btn-del-sel-students").addEventListener("click", () => {
+      const ips = Array.from(document.querySelectorAll(".stud-chk:checked")).map(c => c.value);
+      lsSet(K_STUD, lsGet(K_STUD, []).filter(s => !ips.includes(s.ip)));
+      renderAnalyticsTable();
+    });
+    document.getElementById("btn-reset-students").addEventListener("click", () => {
+      lsSet(K_STUD, []);
+      renderAnalyticsTable();
+    });
+  });
+})();
+</script>
+</body>
+</html>

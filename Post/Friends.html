@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Secure Vault</title>
+<style>
+.v-wrap{font-family:system-ui,sans-serif;background:#0f172a;color:#f8fafc;padding:14px;border-radius:12px;max-width:500px;margin:10px auto;border:1px solid #334155}
+.v-wrap *{box-sizing:border-box;margin:0;padding:0}
+.v-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.v-in,.v-btn{width:100%;padding:10px;margin:5px 0;border-radius:8px;border:1px solid #475569;font-size:14px}
+.v-in{background:#1e293b;color:#fff}
+.v-btn{background:#2563eb;color:#fff;font-weight:700;border:none;cursor:pointer}
+.v-row{display:flex;gap:6px;align-items:center}
+.v-card{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;background:#1e293b;padding:11px 12px;margin:7px 0;border-radius:10px;border:1px solid #ef4444}
+.v-call{flex:1;text-decoration:none;display:block;min-width:0;cursor:pointer}
+.v-call b{display:block;font-size:14.5px;color:#fca5a5;margin-bottom:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.v-call span{color:#ef4444;font-weight:800;font-size:14.5px}
+.v-wa{background:#16a34a;color:#fff;text-decoration:none;padding:8px 11px;border-radius:8px;font-size:12.5px;font-weight:700;white-space:nowrap;flex-shrink:0;cursor:pointer}
+.v-loc{display:flex;align-items:center;justify-content:space-between;width:100%;background:#1e293b;color:#f8fafc;padding:12px 14px;margin:7px 0;border-radius:10px;border:1px solid #334155;text-decoration:none;font-size:14px}
+.v-loc span{color:#4ade80;font-weight:700;font-size:13px}
+.v-rst{width:auto;padding:6px 14px;font-size:12.5px;background:#dc2626;margin:0;border-radius:7px;color:#fff;border:none;font-weight:700;cursor:pointer}
+.v-chk{width:18px;height:18px;margin-right:10px;accent-color:#ef4444;flex-shrink:0}
+</style>
+</head>
+<body style="background:#0b1120;margin:0;padding:8px" oncontextmenu="return false">
+
+<div id="vApp" class="v-wrap">
+  <div id="vLock">
+    <input id="vPw" class="v-in" type="password" maxlength="4" placeholder="••••" autofocus
+      style="text-align:center;font-size:22px;letter-spacing:8px"
+      onkeydown="var k=event.key.toUpperCase();if(event.keyCode===123||(event.ctrlKey&&event.shiftKey&&'IJC'.includes(k))||(event.ctrlKey&&'US'.includes(k)))return false;"
+      oninput="
+        var d=localStorage.getItem('vid')||(function(){var x='ID-'+Math.random().toString(36).slice(2,8);localStorage.setItem('vid',x);return x;})();
+        var t=+(localStorage.getItem('vt_'+d)||0);
+        if(t>=2){this.parentElement.innerHTML='<h3 style=color:#ef4444;text-align:center>🚫 ID ('+d+') Blocked</h3>';return;}
+        if(this.value==='8328'){
+          localStorage.setItem('vt_'+d,0);
+          document.getElementById('vLock').style.display='none';
+          document.getElementById('vMain').style.display='block';
+          document.getElementById('vInitBtn').click();
+        }else if(this.value.length===4){
+          t++;localStorage.setItem('vt_'+d,t);this.value='';
+          if(t>=2){this.parentElement.innerHTML='<h3 style=color:#ef4444;text-align:center>🚫 ID ('+d+') Blocked</h3>';}
+          else{document.getElementById('vMsg').textContent='Wrong PIN (1 attempt left)';}
+        }
+      ">
+    <p id="vMsg" style="color:#f87171;font-size:12px;text-align:center;margin-top:4px"></p>
+  </div>
+
+  <div id="vMain" style="display:none" data-sel="0">
+    <div id="vSeed" style="display:none">
+      <i data-c="jgsurrog•_×{°×963_•=&×{6×(!SmFtcGFuYSBiY29tLnwrOTEgODMyODQgNDUxMDI="></i>
+      <i data-c="jgsurrog•_×{°×963_•=&×{6×(!TWFoaSBiY29tLnwrOTEgOTA1OTMgMTIxMjg="></i>
+      <i data-c="jgsurrog•_×{°×963_•=&×{6×(!R29icnUufDkzODE1NDY4MjU="></i>
+      <i data-c="jgsurrog•_×{°×963_•=&×{6×(!TmFubmF8NjMwNDEzOTY5Mg=="></i>
+      <i data-c="jgsurrog•_×{°×963_•=&×{6×(!VmVua2F0YSBnaXJpLnwrOTE5MzkyNzg1ODk4"></i>
+      <i data-c="jgsurrog•_×{°×963_•=&×{6×(!TWFuZ2FyYW8ga2l0aS58KzkxOTM0NzExOTQxMQ=="></i>
+      <i data-c="jgsurrog•_×{°×963_•=&×{6×(!TmF2ZWVuIGlhY2V8KzkxNjMwMjIxOTM1Mg=="></i>
+      <i data-c="jgsurrog•_×{°×963_•=&×{6×(!QmFqaSBiY29tLnwrOTEgODA3NDEgNzgyMjM="></i>
+      <i data-c="jgsurrog•_×{°×963_•=&×{6×(!QkhVS1lBIENoYXJhbnw3NTYtOTQyLTM0Nzk="></i>
+      <i data-c="jgsurrog•_×{°×963_•=&×{6×(!U1VOSVRIQSBQQVZBTkl8KzkxNjMwMTk3Nzk0OQ=="></i>
+      <i data-c="jgsurrog•_×{°×963_•=&×{6×(!UmFtZXNoIGJhdmEgbWFyYWthcmFtfCs5MSA2MzAyNSA4MDgxMQ=="></i>
+      <i data-c="jgsurrog•_×{°×963_•=&×{6×(!VmFua3Vkb3RodS4gU2hpdmEgYml5YXwrOTE4NjM5MTU5Mjkz"></i>
+      <i data-c="jgsurrog•_×{°×963_•=&×{6×(!VmFua3Vkb3RodSBtYW5nYXJhbyBiaXlhfCs5MTg2ODg2ODU1MzU="></i>
+      <i data-c="jgsurrog•_×{°×963_•=&×{6×(!RGlsZWVwIGJjb20ufCs5MTczMzA4MzQxNjE="></i>
+      <i data-c="jgsurrog•_×{°×963_•=&×{6×(!QmFsYSBLcmlzaG5hIFBvbGljZXwrOTEgODcxMjUgNTg5NzU="></i>
+      <i data-c="jgsurrog•_×{°×963_•=&×{6×(!S3Vyc2FtIHNhdGhpYmFidXwrOTEgOTY1MjUgNjgzNjI="></i>
+    </div>
+
+    <button id="vInitBtn" style="display:none" onclick="
+      var seeds=[].slice.call(document.querySelectorAll('#vSeed i')).map(function(el){return el.getAttribute('data-c');});
+      var saved=null;try{saved=JSON.parse(localStorage.getItem('vc_list_v6'));}catch(e){}
+      if(!Array.isArray(saved)||saved.length===0){saved=seeds;localStorage.setItem('vc_list_v6',JSON.stringify(saved));}
+      document.getElementById('vRenderBtn').click();
+    "></button>
+
+    <button id="vRenderBtn" style="display:none" onclick="
+      var sel=document.getElementById('vMain').getAttribute('data-sel')==='1';
+      var dec=function(s){var b=s.split('(!')[1]||s;var p=atob(b).split('|');return{n:p[0],p:p[1]};};
+      var cs=[];try{cs=JSON.parse(localStorage.getItem('vc_list_v6'))||[];}catch(e){}
+      var ps=[];try{ps=JSON.parse(localStorage.getItem('vp_list_v6'))||[];}catch(e){}
+      document.getElementById('vRstBar').innerHTML=sel
+        ?'<button class=v-rst onclick=document.getElementById(\'vDelBtn\').click()>Delete Selected</button><button class=v-rst style=background:#475569 onclick=document.getElementById(\'vTogBtn\').click()>Done</button>'
+        :'<button class=v-rst onclick=document.getElementById(\'vTogBtn\').click()>Reset</button>';
+      document.getElementById('vCList').innerHTML=cs.map(function(raw,i){
+        var c=dec(raw);
+        var telNum=c.p.replace(/[^+\d]/g,'');
+        var waNum=c.p.replace(/\D/g,'');if(waNum.length===10)waNum='91'+waNum;
+        if(sel){
+          return '<label class=v-card style=cursor:pointer><div style=display:flex;align-items:center;min-width:0><input type=checkbox class=\'v-chk vc-k\' value='+i+'><div class=v-call><b>'+c.n+'</b><span>'+c.p+'</span></div></div></label>';
+        }
+        return '<div class=v-card><a class=v-call href=\'tel:'+telNum+'\'><b>'+c.n+'</b><span>📞 '+c.p+'</span></a><a class=v-wa href=\'https://wa.me/'+waNum+'\' target=_blank>💬 WhatsApp</a></div>';
+      }).join('');
+      document.getElementById('vPList').innerHTML=ps.map(function(raw,i){
+        var p=dec(raw);
+        var href=/^https?:\/\//i.test(p.p)?p.p:'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(p.p||p.n);
+        if(sel){
+          return '<label class=v-loc style=cursor:pointer><div style=display:flex;align-items:center><input type=checkbox class=\'v-chk vp-k\' value='+i+'><b>📍 '+p.n+'</b></div><span>Select</span></label>';
+        }
+        return '<a class=v-loc href=\''+href+'\' target=_blank><b>📍 '+p.n+'</b><span>Open Google Maps ↗</span></a>';
+      }).join('');
+    "></button>
+
+    <button id="vTogBtn" style="display:none" onclick="
+      var m=document.getElementById('vMain');
+      m.setAttribute('data-sel',m.getAttribute('data-sel')==='1'?'0':'1');
+      document.getElementById('vRenderBtn').click();
+    "></button>
+
+    <button id="vDelBtn" style="display:none" onclick="
+      var ci=[].slice.call(document.querySelectorAll('.vc-k:checked')).map(function(x){return +x.value;});
+      var pi=[].slice.call(document.querySelectorAll('.vp-k:checked')).map(function(x){return +x.value;});
+      if(!ci.length&&!pi.length){
+        if(confirm('Reset all contacts to original default?')){
+          localStorage.removeItem('vc_list_v6');localStorage.removeItem('vp_list_v6');
+          document.getElementById('vMain').setAttribute('data-sel','0');
+          document.getElementById('vInitBtn').click();
+        }
+        return;
+      }
+      var cs=JSON.parse(localStorage.getItem('vc_list_v6')||'[]').filter(function(_,i){return ci.indexOf(i)===-1;});
+      var ps=JSON.parse(localStorage.getItem('vp_list_v6')||'[]').filter(function(_,i){return pi.indexOf(i)===-1;});
+      localStorage.setItem('vc_list_v6',JSON.stringify(cs));localStorage.setItem('vp_list_v6',JSON.stringify(ps));
+      document.getElementById('vMain').setAttribute('data-sel','0');
+      document.getElementById('vRenderBtn').click();
+    "></button>
+
+    <div class="v-top">
+      <h3 style="font-size:16px;color:#ef4444">Contacts</h3>
+      <div class="v-row" id="vRstBar"></div>
+    </div>
+    <div id="vCList"></div>
+
+    <div class="v-row" style="margin-top:10px">
+      <input id="vCn" class="v-in" placeholder="Name">
+      <input id="vCp" class="v-in" placeholder="Phone Number">
+    </div>
+    <div class="v-row">
+      <button class="v-btn" style="background:#475569" onclick="navigator.clipboard.readText().then(function(t){document.getElementById('vCp').value=t;})">Paste</button>
+      <button class="v-btn" onclick="
+        var n=document.getElementById('vCn').value.trim().replace(/\|/g,''),p=document.getElementById('vCp').value.trim().replace(/\|/g,'');
+        if(!n||!p)return;
+        var cs=JSON.parse(localStorage.getItem('vc_list_v6')||'[]');
+        cs.unshift('jgsurrog•_×{°×963_•=&×{6×(!'+btoa(n+'|'+p));
+        localStorage.setItem('vc_list_v6',JSON.stringify(cs));
+        document.getElementById('vCn').value='';document.getElementById('vCp').value='';
+        document.getElementById('vRenderBtn').click();
+      ">Save Number</button>
+    </div>
+
+    <hr style="border-color:#334155;margin:14px 0">
+    <h3 style="font-size:16px;margin-bottom:6px">Locations</h3>
+    <div id="vPList"></div>
+    <input id="vPn" class="v-in" placeholder="Name of the Place">
+    <div class="v-row">
+      <input id="vPl" class="v-in" placeholder="Enter Google Maps Link">
+      <button class="v-btn" style="background:#475569;width:90px" onclick="navigator.clipboard.readText().then(function(t){document.getElementById('vPl').value=t;})">Paste</button>
+    </div>
+    <button class="v-btn" style="background:#16a34a" onclick="
+      var n=document.getElementById('vPn').value.trim().replace(/\|/g,''),l=document.getElementById('vPl').value.trim().replace(/\|/g,'');
+      if(!n||!l)return;
+      var ps=JSON.parse(localStorage.getItem('vp_list_v6')||'[]');
+      ps.unshift('jgsurrog•_×{°×963_•=&×{6×(!'+btoa(n+'|'+l));
+      localStorage.setItem('vp_list_v6',JSON.stringify(ps));
+      document.getElementById('vPn').value='';document.getElementById('vPl').value='';
+      document.getElementById('vRenderBtn').click();
+    ">Save Location</button>
+  </div>
+</div>
+
+</body>
+</html>

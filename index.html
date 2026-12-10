@@ -167,22 +167,6 @@
             cursor: pointer;
         }
         .post-card:hover { transform: translateY(-3px); box-shadow: 0 8px 20px rgba(0,0,0,0.09); }
-        .card-top-row {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 8px;
-            margin-bottom: 10px;
-        }
-        .serial-pill {
-            background: var(--primary);
-            color: #fff;
-            font-size: 11px;
-            font-weight: 800;
-            padding: 3px 9px;
-            border-radius: 20px;
-            white-space: nowrap;
-        }
         .badge {
             display: inline-block;
             background: rgba(26, 75, 184, 0.12);
@@ -191,21 +175,13 @@
             font-weight: 700;
             padding: 4px 10px;
             border-radius: 5px;
+            margin-bottom: 10px;
             width: fit-content;
         }
         [data-theme="dark"] .badge { background: rgba(96, 165, 250, 0.2); color: #93c5fd; }
-        .post-title { font-size: 17.5px; font-weight: 700; margin-bottom: 10px; line-height: 1.4; }
-        .post-meta-time {
-            font-size: 11.5px;
-            color: var(--muted);
-            font-weight: 600;
-            margin-bottom: 12px;
-            display: flex;
-            align-items: center;
-            gap: 5px;
-        }
+        .post-title { font-size: 17.5px; font-weight: 700; margin-bottom: 14px; line-height: 1.4; }
         .post-footer {
-            display: flex; justify-content: space-between; align-items: center;
+            display: flex; justify-content: flex-end; align-items: center;
             border-top: 1px solid var(--border); padding-top: 12px;
         }
         .read-btn {
@@ -529,54 +505,52 @@ function triggerParentCleanPrint(title, rawHtml) {
 }
 
 /* ==========================================================================
-   2. BROWSER BACK BUTTON INTERCEPTOR (STAY IN WEBSITE / RETURN HOME)
+   2. BROWSER BACK BUTTON FIX (STAY IN WEBSITE & RETURN TO HOME)
    ========================================================================== */
-let isInternalViewOpen = false;
+let hasInternalHistory = false;
 
-function pushInternalViewState(viewName, extra = {}) {
+function pushInternalHistory(viewKey) {
     try {
-        history.pushState({ ssc247Internal: true, view: viewName, ...extra }, "", `#${viewName}`);
-        isInternalViewOpen = true;
+        history.pushState({ ssc247View: viewKey }, "", "#" + viewKey);
+        hasInternalHistory = true;
     } catch (e) {}
 }
 
 function goHomeSafely() {
-    if (isInternalViewOpen && history.state && history.state.ssc247Internal) {
+    if (hasInternalHistory && history.state && history.state.ssc247View) {
         history.back();
     } else {
-        redirectHome(false);
+        redirectHome();
     }
 }
 
-window.addEventListener("popstate", function (e) {
-    // Whenever user presses device/browser Back button from any post, exam, PDF, or slide
-    if (isInternalViewOpen || document.body.classList.contains("fullscreen-app-mode") || currentSlide !== "Home") {
-        redirectHome(false);
-        // Keep a clean Home state on stack so user stays inside SSC247.com
+window.addEventListener("popstate", function () {
+    if (hasInternalHistory || document.body.classList.contains("fullscreen-app-mode") || currentSlide !== "Home" || document.getElementById("adminPanelRoot")) {
+        hasInternalHistory = false;
+        redirectHome();
         try {
             history.replaceState({ ssc247Home: true }, "", window.location.pathname + window.location.search);
-        } catch (err) {}
+        } catch (e) {}
     }
 });
 
 /* ==========================================================================
-   3. DATE & TIME FORMATTER + AUTOMATIC SERIAL ORDER ENGINE
+   3. DATE/TIME HELPERS & SERIAL ORDERING
    ========================================================================== */
 function formatDateTime(ts) {
     const d = new Date(ts || Date.now());
-    if (isNaN(d.getTime())) return "Updated Recently";
-    const datePart = d.toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' });
-    const timePart = d.toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit', hour12: true });
-    return `${datePart} • ${timePart}`;
+    if (isNaN(d.getTime())) return "Auto Recorded";
+    return d.toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' }) +
+           " " + d.toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit', hour12: true });
 }
 
-function extractNumericTimestamp(item, fallbackIdx = 0) {
+function getItemTimestamp(item, fallbackIndex = 0) {
     if (item && typeof item.updatedAt === "number" && item.updatedAt > 0) return item.updatedAt;
     if (item && item.uid) {
         const m = String(item.uid).match(/(\d{13})/);
         if (m) return parseInt(m[1], 10);
     }
-    return 1700000000000 + (fallbackIdx * 60000);
+    return 1700000000000 + (fallbackIndex * 1000);
 }
 
 /* ==========================================================================
@@ -681,23 +655,13 @@ function mergePermanentState(saved) {
     if (!Array.isArray(merged.posts)) merged.posts = [];
     if (!merged.ghPostMeta || typeof merged.ghPostMeta !== "object") merged.ghPostMeta = {};
 
-    // Ensure every existing local post has a valid updatedAt timestamp
-    let changed = false;
+    // Auto-fill timestamps for any existing local posts/folders that don't have one yet
     merged.posts.forEach((p, idx) => {
-        if (!p.updatedAt) {
-            p.updatedAt = extractNumericTimestamp(p, idx);
-            changed = true;
-        }
+        if (!p.updatedAt) p.updatedAt = getItemTimestamp(p, idx);
     });
     merged.privateFolders.forEach((pf, idx) => {
-        if (!pf.updatedAt) {
-            pf.updatedAt = extractNumericTimestamp(pf, idx);
-            changed = true;
-        }
+        if (!pf.updatedAt) pf.updatedAt = getItemTimestamp(pf, idx);
     });
-    if (changed) {
-        try { localStorage.setItem(PERMANENT_VAULT_KEY, JSON.stringify(merged)); } catch (e) {}
-    }
     return merged;
 }
 
@@ -762,32 +726,8 @@ function clearActiveExamByIP() {
 }
 
 /* ==========================================================================
-   7. GITHUB /Post LIVE LOADER WITH AUTOMATIC COMMIT DATE & TIME FETCHER
+   7. GITHUB /Post LIVE LOADER & GLOBAL AUTO-SYNC (FAST SINGLE-CALL LOADER)
    ========================================================================== */
-async function fetchGitHubFileCommitTime(filePath) {
-    const cacheKey = "ssc247_gh_ts_" + filePath;
-    const cached = sessionStorage.getItem(cacheKey);
-    if (cached && !isNaN(Number(cached))) return Number(cached);
-
-    try {
-        const res = await fetch(`https://api.github.com/repos/Bdhasaradh/SSC247.COM/commits?path=${encodeURIComponent(filePath)}&per_page=1`);
-        if (res.ok) {
-            const commits = await res.json();
-            if (Array.isArray(commits) && commits.length > 0) {
-                const isoDate = commits[0]?.commit?.committer?.date || commits[0]?.commit?.author?.date;
-                if (isoDate) {
-                    const ts = new Date(isoDate).getTime();
-                    if (!isNaN(ts)) {
-                        sessionStorage.setItem(cacheKey, String(ts));
-                        return ts;
-                    }
-                }
-            }
-        }
-    } catch (e) {}
-    return null;
-}
-
 async function loadGitHubFolderPosts() {
     const dirs = ["Post", "post"];
     let collected = [];
@@ -797,41 +737,50 @@ async function loadGitHubFolderPosts() {
             if (!res.ok) continue;
             const items = await res.json();
             if (Array.isArray(items)) {
-                const validFiles = items.filter(item => item.type === "file" && /\.(html|htm|md)$/i.test(item.name));
+                let metaUpdated = false;
+                items.forEach((item, idx) => {
+                    if (item.type === "file" && /\.(html|htm|md)$/i.test(item.name)) {
+                        const cleanTitle = item.name.replace(/\.(html|htm|md)$/i, "").replace(/[-_]+/g, " ");
+                        const meta = (appState.ghPostMeta && appState.ghPostMeta[item.path]) || {};
+                        const assignedFolder = meta.folder || "Exams";
+                        const assignedType = meta.postType || (assignedFolder.toLowerCase().includes("pdf") ? "pdf" : "exam");
 
-                collected = await Promise.all(validFiles.map(async (item, idx) => {
-                    const cleanTitle = item.name.replace(/\.(html|htm|md)$/i, "").replace(/[-_]+/g, " ");
-                    const meta = (appState.ghPostMeta && appState.ghPostMeta[item.path]) || {};
-                    const assignedFolder = meta.folder || "Exams";
-                    const assignedType = meta.postType || (assignedFolder.toLowerCase().includes("pdf") ? "pdf" : "exam");
+                        let sections = Array.isArray(meta.sections) && meta.sections.length > 0
+                            ? meta.sections
+                            : (assignedType === "exam" ? ["Home", assignedFolder] : [assignedFolder]);
 
-                    let sections = Array.isArray(meta.sections) && meta.sections.length > 0
-                        ? meta.sections
-                        : (assignedType === "exam" ? ["Home", assignedFolder] : [assignedFolder]);
+                        // Record automatic timestamp if not yet recorded
+                        let ts = meta.updatedAt;
+                        if (!ts) {
+                            ts = Date.now() + idx;
+                            if (!appState.ghPostMeta) appState.ghPostMeta = {};
+                            appState.ghPostMeta[item.path] = { ...meta, updatedAt: ts };
+                            metaUpdated = true;
+                        }
 
-                    // Fetch exact GitHub commit date & time automatically
-                    const commitTs = await fetchGitHubFileCommitTime(item.path);
-                    const finalUpdatedAt = meta.updatedAt || commitTs || (1700000000000 + idx * 60000);
-
-                    return {
-                        uid: "GH-" + btoa(unescape(encodeURIComponent(item.path))).replace(/=/g, ""),
-                        path: item.path,
-                        title: meta.customTitle || (cleanTitle.charAt(0).toUpperCase() + cleanTitle.slice(1)),
-                        folder: assignedFolder,
-                        sections: sections,
-                        postType: assignedType,
-                        visibility: meta.visibility || "public",
-                        type: "github",
-                        downloadUrl: item.download_url,
-                        updatedAt: finalUpdatedAt
-                    };
-                }));
+                        collected.push({
+                            uid: "GH-" + btoa(unescape(encodeURIComponent(item.path))).replace(/=/g, ""),
+                            path: item.path,
+                            title: meta.customTitle || (cleanTitle.charAt(0).toUpperCase() + cleanTitle.slice(1)),
+                            folder: assignedFolder,
+                            sections: sections,
+                            postType: assignedType,
+                            visibility: meta.visibility || "public",
+                            type: "github",
+                            downloadUrl: item.download_url,
+                            updatedAt: ts
+                        });
+                    }
+                });
+                if (metaUpdated) {
+                    try { localStorage.setItem(PERMANENT_VAULT_KEY, JSON.stringify(appState)); } catch (e) {}
+                }
                 break;
             }
         } catch (e) {}
     }
 
-    // Sort GitHub posts chronologically (First updated first -> Latest updated next)
+    // Sort in Serial Order: First updated post first -> Next updated post next
     collected.sort((a, b) => (a.updatedAt || 0) - (b.updatedAt || 0));
     githubLivePosts = collected;
 
@@ -958,9 +907,9 @@ function selectSlide(name) {
     renderSlides();
 
     if (name !== "Home") {
-        pushInternalViewState("slide-" + encodeURIComponent(name));
+        pushInternalHistory("slide-" + encodeURIComponent(name));
     } else {
-        isInternalViewOpen = false;
+        hasInternalHistory = false;
     }
 
     const slideObj = appState.slides.find(s => s.name === name);
@@ -976,8 +925,8 @@ function selectSlide(name) {
     }
 }
 
-function redirectHome(syncHistory = false) {
-    isInternalViewOpen = false;
+function redirectHome() {
+    hasInternalHistory = false;
     setFullscreenMode(false);
     if (examTimerInterval) clearInterval(examTimerInterval);
     clearPdfFloatNav();
@@ -985,15 +934,10 @@ function redirectHome(syncHistory = false) {
     currentSlide = "Home";
     renderSlides();
     renderPosts();
-    if (syncHistory) {
-        try {
-            history.replaceState({ ssc247Home: true }, "", window.location.pathname + window.location.search);
-        } catch (e) {}
-    }
 }
 
 /* ==========================================================================
-   10. SERIAL ORDER (FIRST UPDATED FIRST) + AUTOMATIC DATE & TIME DISPLAY
+   10. STRICT SECTION-BASED POST FILTERING (SERIAL ORDER: FIRST UPDATED FIRST)
    ========================================================================== */
 function getPostSections(p) {
     if (Array.isArray(p.sections) && p.sections.length > 0) return p.sections;
@@ -1006,11 +950,9 @@ function renderPosts() {
     clearPdfFloatNav();
     const vp = document.getElementById("mainViewport");
 
-    // Combine GitHub & Local posts and sort in Serial Order (First updated first -> Latest updated next)
+    // Serial order: First updated post first -> Next updated post next
     const combinedPosts = [...githubLivePosts, ...appState.posts].sort((a, b) => {
-        const ta = extractNumericTimestamp(a, 0);
-        const tb = extractNumericTimestamp(b, 0);
-        return ta - tb;
+        return getItemTimestamp(a, 0) - getItemTimestamp(b, 0);
     });
 
     const visiblePosts = combinedPosts.filter(p => {
@@ -1019,34 +961,22 @@ function renderPosts() {
         return secs.includes(currentSlide.toLowerCase());
     });
 
-    const sortedPrivateFolders = [...(appState.privateFolders || [])]
-        .sort((a, b) => extractNumericTimestamp(a, 0) - extractNumericTimestamp(b, 0))
+    const pfCards = [...(appState.privateFolders || [])]
+        .sort((a, b) => getItemTimestamp(a, 0) - getItemTimestamp(b, 0))
         .filter(pf => {
             const linked = Array.isArray(pf.linkedSlides) && pf.linkedSlides.length > 0 ? pf.linkedSlides : ["Home"];
             return linked.map(s => s.toLowerCase()).includes(currentSlide.toLowerCase());
-        });
-
-    let serialCounter = 0;
-
-    const pfCards = sortedPrivateFolders.map(pf => {
-        serialCounter++;
-        const dtLabel = formatDateTime(pf.updatedAt);
-        return `
+        }).map(pf => `
         <article class="post-card" style="border-left:4px solid var(--accent);" onclick="promptPrivateFolder('${pf.uid}')">
             <div>
-                <div class="card-top-row">
-                    <span class="serial-pill">#${serialCounter}</span>
-                    <span class="badge">🔒 Private Folder</span>
-                </div>
+                <span class="badge">🔒 Private Folder</span>
                 <h2 class="post-title">${pf.publicTitle}</h2>
-                <div class="post-meta-time">🕒 Updated: ${dtLabel}</div>
             </div>
             <div class="post-footer">
-                <span style="font-size:11px;color:var(--muted);font-weight:600;">Serial #${serialCounter}</span>
                 <button class="read-btn" style="background:#d97706;">${pf.accessSig ? '🔑 Enter Password →' : '📂 Open Folder →'}</button>
             </div>
-        </article>`;
-    }).join('');
+        </article>
+    `).join('');
 
     if (visiblePosts.length === 0 && !pfCards) {
         vp.innerHTML = `<div class="viewer-box animate-in" style="text-align:center;padding:40px;"><p>No posts available in <b>${currentSlide}</b> yet.</p></div>`;
@@ -1054,27 +984,20 @@ function renderPosts() {
     }
 
     const postCards = visiblePosts.map(p => {
-        serialCounter++;
         const secs = getPostSections(p);
         const isPdf = p.postType === "pdf" || p.folder.toLowerCase().includes("pdf") || currentSlide.toLowerCase().includes("pdf");
         const isExam = !isPdf && ((p.postType === "exam") || (p.type === "exam") || p.folder.toLowerCase().includes("exam"));
         const btnText = isPdf ? "Open PDF →" : (isExam ? "Start Exam →" : "Open →");
         const btnClass = isPdf ? "read-btn pdf-btn" : (isExam ? "read-btn exam-btn" : "read-btn");
         const badgeLabel = currentSlide === "Home" ? (secs.find(s => s !== "Home") || "Home") : currentSlide;
-        const dtLabel = formatDateTime(extractNumericTimestamp(p, serialCounter));
 
         return `
         <article class="post-card" onclick="${p.type === 'github' ? `openGitHubPost('${p.uid}')` : `openPost('${p.uid}')`}">
             <div>
-                <div class="card-top-row">
-                    <span class="serial-pill">#${serialCounter}</span>
-                    <span class="badge">${badgeLabel}</span>
-                </div>
+                <span class="badge">${badgeLabel}</span>
                 <h2 class="post-title">${p.title}</h2>
-                <div class="post-meta-time">🕒 Updated: ${dtLabel}</div>
             </div>
             <div class="post-footer">
-                <span style="font-size:11px;color:var(--muted);font-weight:600;">Order #${serialCounter}</span>
                 <button class="${btnClass}">${btnText}</button>
             </div>
         </article>`;
@@ -1288,7 +1211,7 @@ async function openGitHubPost(uid) {
     const p = githubLivePosts.find(x => x.uid === uid);
     if (!p) return redirectHome();
 
-    pushInternalViewState("gh-post", { uid });
+    pushInternalHistory("gh-post");
 
     const isPdf = p.postType === "pdf" || p.folder.toLowerCase().includes("pdf") || currentSlide.toLowerCase().includes("pdf");
     clearPdfFloatNav();
@@ -1322,7 +1245,7 @@ function openPost(uid) {
     const p = appState.posts.find(x => x.uid === uid);
     if (!p) return redirectHome();
 
-    pushInternalViewState("post", { uid });
+    pushInternalHistory("post");
 
     const isPdf = p.postType === "pdf" || p.folder.toLowerCase().includes("pdf") || currentSlide.toLowerCase().includes("pdf");
     if (!isPdf && (p.postType === "exam" || p.type === "exam" || p.folder.toLowerCase().includes("exam"))) {
@@ -1334,26 +1257,21 @@ function openPost(uid) {
     if (isPdf) mountPdfNav(null);
     else clearPdfFloatNav();
 
-    const dtLabel = formatDateTime(p.updatedAt);
-
     document.getElementById("mainViewport").innerHTML = `
         <div class="viewer-box animate-in">
             <div class="no-print" style="display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;margin-bottom:16px;">
                 <button class="back-btn" onclick="goHomeSafely()">← Back to Home</button>
                 <button class="btn-green" onclick="triggerParentCleanPrint('${p.title.replace(/'/g, "\\'")}', document.getElementById('livePostContent').innerHTML)">⬇ Download PDF</button>
             </div>
-            <div class="no-print" style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;">
-                <span class="badge">${p.folder}</span>
-                <span style="font-size:12px;color:var(--muted);font-weight:600;">🕒 Updated: ${dtLabel}</span>
-            </div>
-            <h1 style="margin:8px 0 12px;">${p.title}</h1>
+            <span class="badge no-print">${p.folder}</span>
+            <h1 style="margin:6px 0 12px;">${p.title}</h1>
             <div id="livePostContent">${p.htmlContent}</div>
         </div>`;
     runEmbeddedScripts("livePostContent");
 }
 
 /* ==========================================================================
-   13. LOCAL EXAM ENGINE
+   13. LOCAL EXAM ENGINE (NO AUTO-DASHBOARD ON PAGE REFRESH)
    ========================================================================== */
 function openExamPortal(p) {
     clearPdfFloatNav();
@@ -1364,8 +1282,7 @@ function openExamPortal(p) {
         <div class="viewer-box animate-in" style="max-width:500px;margin:0 auto;">
             <button class="back-btn" style="margin-bottom:14px;" onclick="goHomeSafely()">← Back to Home</button>
             <span class="badge">${p.folder}</span>
-            <h2 style="margin:6px 0;">${p.title}</h2>
-            <p style="font-size:12px;color:var(--muted);margin-bottom:6px;">🕒 Updated: <b>${formatDateTime(p.updatedAt)}</b></p>
+            <h2 style="margin-bottom:6px;">${p.title}</h2>
             <p style="font-size:13px;color:var(--muted);margin-bottom:16px;">
                 Duration: <b>${p.durationMins || 15} Minutes</b>
             </p>
@@ -1441,7 +1358,7 @@ function renderLiveExamScreen(p, session) {
     const updateTick = () => {
         const rem = Math.max(0, Math.floor((session.endTime - Date.now()) / 1000));
         const mins = String(Math.floor(rem / 60)).padStart(2, '0');
-        const secs = String(rem % 60)).padStart(2, '0');
+        const secs = String(rem % 60).padStart(2, '0');
         const el = document.getElementById("examTimerDisplay");
         if (el) el.textContent = `⏱ ${mins}:${secs}`;
         if (rem <= 0) {
@@ -1508,13 +1425,13 @@ function downloadSubmittedExam(withGreenTick) {
 }
 
 /* ==========================================================================
-   14. PRIVATE FOLDER & FOOTER PAGES
+   14. PRIVATE FOLDER (SLIDE-LINKED + OPTIONAL PASSWORD) & FOOTER PAGES
    ========================================================================== */
 function promptPrivateFolder(uid) {
     const pf = appState.privateFolders.find(x => x.uid === uid);
     if (!pf) return;
     if (!pf.accessSig) {
-        pushInternalViewState("pf-" + uid);
+        pushInternalHistory("pf-" + uid);
         renderPrivateFolderContent(pf);
         return;
     }
@@ -1536,7 +1453,7 @@ function unlockPrivateFolder(uid) {
     const entered = document.getElementById("pfUnlockPass").value.trim();
     if (!pf || computeCipherSignature(entered) !== pf.accessSig) return alert("Wrong Password! Please try again.");
     document.getElementById("modalMount").innerHTML = "";
-    pushInternalViewState("pf-" + uid);
+    pushInternalHistory("pf-" + uid);
     renderPrivateFolderContent(pf);
 }
 
@@ -1548,10 +1465,7 @@ function renderPrivateFolderContent(pf) {
                 <button class="back-btn" onclick="goHomeSafely()">← Back to Home</button>
                 <button class="btn-green" onclick="triggerParentCleanPrint('${pf.publicTitle.replace(/'/g, "\\'")}', document.getElementById('livePfContent').innerHTML)">⬇ Download PDF</button>
             </div>
-            <div class="no-print" style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;">
-                <span class="badge">🔒 Private Folder</span>
-                <span style="font-size:12px;color:var(--muted);font-weight:600;">🕒 Updated: ${formatDateTime(pf.updatedAt)}</span>
-            </div>
+            <span class="badge no-print">🔒 Private Folder</span>
             <h2 style="margin:6px 0 12px;">${pf.publicTitle}</h2>
             <div id="livePfContent">${pf.htmlContent}</div>
         </div>`;
@@ -1569,7 +1483,7 @@ function openFooterPage(id) {
     clearPdfFloatNav();
     const fp = appState.footerPages.find(x => x.id === id);
     if (!fp) return;
-    pushInternalViewState("page-" + id);
+    pushInternalHistory("page-" + id);
     document.getElementById("mainViewport").innerHTML = `
         <div class="viewer-box animate-in">
             <button class="back-btn" style="margin-bottom:14px;" onclick="goHomeSafely()">← Back to Home</button>
@@ -1590,7 +1504,7 @@ function runEmbeddedScripts(containerId) {
 }
 
 /* ==========================================================================
-   15. ADMIN LOGIN, DEVICE TRACKING & MASTER DASHBOARD
+   15. ADMIN LOGIN, DEVICE TRACKING & MASTER DASHBOARD (WITH DATE & TIME)
    ========================================================================== */
 function recordAdminDeviceLogin(isConfirmedNow = false) {
     if (!Array.isArray(appState.adminLoginLogs)) appState.adminLoginLogs = [];
@@ -1614,7 +1528,7 @@ function recordAdminDeviceLogin(isConfirmedNow = false) {
 
 function initAdminAccess() {
     if (isAdminAuthenticated()) {
-        pushInternalViewState("admin");
+        pushInternalHistory("admin");
         renderAdminDashboard("ghPosts");
         return;
     }
@@ -1639,7 +1553,7 @@ function verifyAdminLogin() {
         recordAdminDeviceLogin(false);
         saveState(true);
         document.getElementById("modalMount").innerHTML = "";
-        pushInternalViewState("admin");
+        pushInternalHistory("admin");
         renderAdminDashboard("ghPosts");
     } else {
         appState.failedAttempts[currentVisitor.ip] = (appState.failedAttempts[currentVisitor.ip] || 0) + 1;
@@ -1697,6 +1611,7 @@ function renderAdminDashboard(tab) {
             <h4>📂 GitHub /Post Section & Visibility Organizer (Serial Order)</h4>
             <p style="font-size:12.5px;color:var(--muted);margin:6px 0 12px;">
                 Tick posts, select which sections (<b>Home, Exams, PDFs, etc.</b>) they should appear in, and click <b>Save Selected</b>.
+                (Posts appear in Serial Order: First updated first!)
             </p>
             <div style="background:var(--bg);padding:12px;border-radius:8px;margin-bottom:12px;border:1px solid var(--border);">
                 <div style="font-size:12px;font-weight:700;margin-bottom:6px;">Select Target Sections (Multi-Select):</div>
@@ -1739,7 +1654,7 @@ function renderAdminDashboard(tab) {
                     </tr>`).join('') : '<tr><td colspan="5" style="text-align:center;">No files found in GitHub /Post yet.</td></tr>'}
             </table></div>`;
     } else if (tab === "privateFolders") {
-        const sortedPfs = [...(appState.privateFolders || [])].sort((a, b) => extractNumericTimestamp(a, 0) - extractNumericTimestamp(b, 0));
+        const sortedPfs = [...(appState.privateFolders || [])].sort((a, b) => getItemTimestamp(a, 0) - getItemTimestamp(b, 0));
         content = `
             <h4>🔒 Create / Edit Private Folder (Slide Linked + Optional Password)</h4>
             <p style="font-size:12.5px;color:var(--muted);margin:6px 0 12px;">
@@ -1760,10 +1675,10 @@ function renderAdminDashboard(tab) {
             <button class="btn-primary" onclick="savePrivateFolder()">💾 Save Private Folder</button>
             <h4 style="margin-top:20px;">Saved Private Folders (Serial Order)</h4>
             <table>
-                <tr><th>#</th><th>Folder Title & Time</th><th>Linked Slides</th><th>Protection</th><th>Actions</th></tr>
+                <tr><th>#</th><th>Folder Title & Date/Time</th><th>Linked Slides</th><th>Protection</th><th>Actions</th></tr>
                 ${sortedPfs.length ? sortedPfs.map((pf, idx) => `
                     <tr>
-                        <td>${idx + 1}</td>
+                        <td><b>${idx + 1}</b></td>
                         <td>
                             <b>🔒 ${pf.publicTitle}</b>
                             <div style="font-size:11px;color:var(--muted);">🕒 ${formatDateTime(pf.updatedAt)}</div>
@@ -1777,11 +1692,11 @@ function renderAdminDashboard(tab) {
                     </tr>`).join('') : '<tr><td colspan="5" style="text-align:center;">No private folders created yet.</td></tr>'}
             </table>`;
     } else if (tab === "posts") {
-        const sortedLocalPosts = [...appState.posts].sort((a, b) => extractNumericTimestamp(a, 0) - extractNumericTimestamp(b, 0));
+        const sortedPosts = [...appState.posts].sort((a, b) => getItemTimestamp(a, 0) - getItemTimestamp(b, 0));
         content = `
             <h4>Create / Edit Permanent Local Post</h4>
             <p style="font-size:12px;color:var(--muted);margin-bottom:10px;">
-                Date & Time is recorded automatically when saved or updated. Posts appear in serial order (first updated first).
+                Date & Time is recorded automatically. Posts appear in Serial Order (first updated first).
             </p>
             <input type="hidden" id="editPostUid" value="">
             <input type="text" id="pTitle" class="input-ctrl" placeholder="Post Title">
@@ -1810,8 +1725,8 @@ function renderAdminDashboard(tab) {
             <h4 style="margin-top:20px;">Permanent Local Posts (Serial Order)</h4>
             <div style="overflow-x:auto;">
             <table>
-                <tr><th>#</th><th>Title & Auto Date/Time</th><th>Sections</th><th>Visibility</th><th>Actions</th></tr>
-                ${sortedLocalPosts.length ? sortedLocalPosts.map((p, idx) => {
+                <tr><th>#</th><th>Title & Auto Date/Time</th><th>Sections</th><th>Visibility (Click to Toggle)</th><th>Actions</th></tr>
+                ${sortedPosts.length ? sortedPosts.map((p, idx) => {
                     const isPub = (p.visibility || "public") === "public";
                     return `
                     <tr>
@@ -1945,7 +1860,7 @@ function renderAdminDashboard(tab) {
 }
 
 /* ==========================================================================
-   16. ADMIN CRUD HANDLERS (WITH AUTOMATIC TIMESTAMPS)
+   16. ADMIN CRUD HANDLERS (AUTOMATIC DATE & TIME RECORDING)
    ========================================================================== */
 function updateManualVisitorCount() {
     const val = parseInt(document.getElementById("manualVisitorInput").value, 10);
@@ -1982,13 +1897,12 @@ function applyBulkGitHubMapping() {
     if (!appState.ghPostMeta) appState.ghPostMeta = {};
     selected.forEach(path => {
         const existing = appState.ghPostMeta[path] || {};
-        const ghItem = githubLivePosts.find(g => g.path === path);
         appState.ghPostMeta[path] = {
             ...existing,
             folder: primaryFolder,
             sections: sections,
             postType: postType,
-            updatedAt: existing.updatedAt || (ghItem && ghItem.updatedAt) || Date.now()
+            updatedAt: existing.updatedAt || Date.now()
         };
     });
     saveState(true);
@@ -2075,22 +1989,15 @@ function publishPost() {
 
     if (uid) {
         const i = appState.posts.findIndex(p => p.uid === uid);
-        if (i !== -1) {
-            appState.posts[i] = {
-                ...appState.posts[i],
-                title, folder, sections, type, postType, visibility, durationMins, htmlContent,
-                updatedAt: nowTs
-            };
-        }
+        if (i !== -1) appState.posts[i] = { ...appState.posts[i], title, folder, sections, type, postType, visibility, durationMins, htmlContent, updatedAt: nowTs };
     } else {
         appState.posts.push({
             uid: "SSC-" + nowTs + "-" + Math.floor(100 + Math.random() * 900),
-            title, folder, sections, type, postType, visibility, durationMins, htmlContent,
-            updatedAt: nowTs
+            title, folder, sections, type, postType, visibility, durationMins, htmlContent, updatedAt: nowTs
         });
     }
     saveState(true);
-    alert("✅ Permanent Local Post Saved with Current Date & Time!");
+    alert("✅ Permanent Local Post Saved!");
     renderAdminDashboard("posts");
 }
 

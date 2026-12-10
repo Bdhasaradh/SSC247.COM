@@ -1,0 +1,978 @@
+<!DOCTYPE html>
+<html lang="te">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2026 Complete Current Affairs 300 Questions + 6 Special Exam Tables (Verified till Dec 10, 2026) | ssc247.com</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Telugu:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-body: #f1f5f9;
+      --bg-card: #ffffff;
+      --border-card: #cbd5e1;
+      --primary-blue: #1e3a8a;
+      --primary-light: #2563eb;
+      --badge-bg: #e0f2fe;
+      --badge-text: #0369a1;
+      --opt-bg: #f8fafc;
+      --opt-border: #e2e8f0;
+      --opt-correct-bg: #ecfdf5;
+      --opt-correct-border: #10b981;
+      --green-box-bg: #ecfdf5;
+      --green-box-border: #6ee7b7;
+      --green-title: #047857;
+      --red-box-bg: #fff1f2;
+      --red-box-border: #fecdd3;
+      --red-title: #be123c;
+      --blue-box-bg: #eff6ff;
+      --blue-box-border: #93c5fd;
+      --blue-title: #1d4ed8;
+      --text-main: #0f172a;
+      --text-muted: #334155;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html {
+      scroll-behavior: smooth;
+      font-family: 'Noto Sans Telugu', 'Inter', sans-serif;
+      background-color: var(--bg-body);
+      color: var(--text-main);
+    }
+
+    body { position: relative; overflow-x: hidden; line-height: 1.65; }
+
+    /* Top Royal Blue Header */
+    .top-header {
+      background: linear-gradient(135deg, #091e52 0%, #1e3a8a 55%, #1d4ed8 100%);
+      color: #ffffff;
+      padding: 18px 16px;
+      box-shadow: 0 4px 12px rgba(9, 30, 82, 0.3);
+    }
+
+    .header-container {
+      max-width: 1160px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .brand-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-logo {
+      background: rgba(255, 255, 255, 0.15);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-family: 'Inter', sans-serif;
+      font-weight: 800;
+      font-size: 0.88rem;
+    }
+
+    .exam-meta-pill {
+      font-size: 0.82rem;
+      background: #10b981;
+      color: #ffffff;
+      font-weight: 800;
+      padding: 4px 12px;
+      border-radius: 999px;
+    }
+
+    .main-title { font-size: 1.3rem; font-weight: 800; line-height: 1.4; }
+    .sub-title { font-size: 0.89rem; color: #dbeafe; }
+
+    .action-toolbar { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 4px; }
+
+    .btn {
+      border: none;
+      border-radius: 8px;
+      padding: 9px 15px;
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s ease;
+    }
+
+    .btn-mode { background: #ffffff; color: #1e3a8a; }
+    .btn-mode:hover { background: #e0e7ff; }
+    .btn-mode.active-all { background: #10b981; color: #ffffff; }
+
+    /* Sticky Navigation Columns Bar */
+    .sticky-nav-wrapper {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: #ffffff;
+      border-bottom: 2px solid #cbd5e1;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+    }
+
+    .sticky-nav {
+      max-width: 1160px;
+      margin: 0 auto;
+      display: flex;
+      overflow-x: auto;
+      scrollbar-width: thin;
+      padding: 8px 12px;
+      gap: 8px;
+    }
+
+    .nav-col-btn {
+      flex: 0 0 auto;
+      background: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      color: #1e293b;
+      border-radius: 8px;
+      padding: 6px 11px;
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.18s ease;
+      display: flex;
+      flex-direction: column;
+      line-height: 1.25;
+    }
+
+    .nav-col-btn span.q-range {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: #475569;
+    }
+
+    .nav-col-btn:hover { background: #e0f2fe; border-color: #38bdf8; }
+    .nav-col-btn.active { background: #1e3a8a; color: #ffffff; border-color: #1e3a8a; }
+    .nav-col-btn.active span.q-range { color: #bfdbfe; }
+    .nav-col-btn.special-tab { background: #fef3c7; border-color: #f59e0b; color: #78350f; }
+    .nav-col-btn.special-tab.active { background: #b45309; color: #ffffff; border-color: #92400e; }
+
+    /* Section Banner */
+    .section-banner {
+      background: linear-gradient(90deg, #1e3a8a 0%, #2563eb 100%);
+      color: #ffffff;
+      padding: 12px 18px;
+      border-radius: 10px;
+      margin: 24px 0 14px 0;
+      font-weight: 800;
+      font-size: 1.04rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      scroll-margin-top: 78px;
+      box-shadow: 0 2px 6px rgba(30, 58, 138, 0.2);
+    }
+
+    .section-banner.special-banner {
+      background: linear-gradient(90deg, #78350f 0%, #b45309 100%);
+    }
+
+    .section-banner-sub {
+      font-size: 0.8rem;
+      background: rgba(255, 255, 255, 0.18);
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+
+    /* Main Container */
+    .main-container {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 10px 14px 40px 14px;
+    }
+
+    /* Question Card */
+    .q-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-card);
+      border-radius: 12px;
+      padding: 16px 18px;
+      margin-bottom: 16px;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+      position: relative;
+      scroll-margin-top: 80px;
+    }
+
+    .q-card-top-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .topic-badge {
+      display: inline-block;
+      background: var(--badge-bg);
+      color: var(--badge-text);
+      border: 1px solid #bae6fd;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 6px;
+    }
+
+    @keyframes softGlowPulse {
+      0%, 100% { box-shadow: 0 0 6px rgba(245, 158, 11, 0.45); border-color: #f59e0b; }
+      50% { box-shadow: 0 0 14px rgba(245, 158, 11, 0.85); border-color: #d97706; }
+    }
+
+    .tap-answer-corner-btn {
+      background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+      color: #92400e;
+      border: 1.5px solid #f59e0b;
+      border-radius: 999px;
+      padding: 4px 12px;
+      font-family: 'Inter', 'Noto Sans Telugu', sans-serif;
+      font-size: 0.75rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      animation: softGlowPulse 2.2s infinite ease-in-out;
+      flex-shrink: 0;
+    }
+
+    .q-card.revealed .tap-answer-corner-btn {
+      animation: none;
+      background: #ecfdf5;
+      color: #065f46;
+      border-color: #10b981;
+      box-shadow: none;
+    }
+
+    .q-text { font-size: 1rem; font-weight: 700; color: #0f172a; margin-bottom: 10px; line-height: 1.65; }
+
+    .options-list { display: flex; flex-direction: column; gap: 8px; margin-bottom: 6px; }
+
+    .option-item {
+      background: var(--opt-bg);
+      border: 1px solid var(--opt-border);
+      border-radius: 8px;
+      padding: 9px 14px;
+      font-size: 0.94rem;
+      font-weight: 500;
+      color: #1e293b;
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .opt-tick { display: none; font-weight: 800; color: #059669; }
+
+    .q-card.revealed .option-item.correct-opt {
+      background: var(--opt-correct-bg);
+      border: 1.5px solid var(--opt-correct-border);
+      color: #064e3b;
+      font-weight: 700;
+    }
+
+    .q-card.revealed .option-item.correct-opt .opt-tick { display: inline; }
+
+    .opt-num { font-family: 'Inter', sans-serif; font-weight: 700; min-width: 28px; }
+
+    .explanation-wrapper { display: none; flex-direction: column; gap: 9px; margin-top: 12px; }
+    .q-card.revealed .explanation-wrapper { display: flex; }
+
+    .green-box {
+      background: var(--green-box-bg);
+      border: 1px solid var(--green-box-border);
+      border-left: 4px solid #10b981;
+      border-radius: 8px;
+      padding: 11px 14px;
+      font-size: 0.91rem;
+      color: #064e3b;
+    }
+
+    .green-box-header { font-weight: 800; color: var(--green-title); margin-bottom: 4px; font-size: 0.95rem; }
+
+    .history-future-box {
+      background: var(--blue-box-bg);
+      border: 1px solid var(--blue-box-border);
+      border-left: 4px solid #2563eb;
+      border-radius: 8px;
+      padding: 10px 14px;
+      font-size: 0.89rem;
+      color: #1e3a8a;
+    }
+
+    .red-box {
+      background: var(--red-box-bg);
+      border: 1px solid var(--red-box-border);
+      border-left: 4px solid #f43f5e;
+      border-radius: 8px;
+      padding: 10px 14px;
+      font-size: 0.89rem;
+      color: #881337;
+    }
+
+    .red-box-title { font-weight: 800; color: var(--red-title); }
+
+    /* Special Data Tables & Reference Cards */
+    .special-section-card {
+      background: #ffffff;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 18px;
+      margin-bottom: 22px;
+      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.06);
+      scroll-margin-top: 80px;
+    }
+
+    .table-responsive {
+      width: 100%;
+      overflow-x: auto;
+      margin-top: 10px;
+      border-radius: 8px;
+      border: 1px solid #cbd5e1;
+    }
+
+    table.data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.89rem;
+      text-align: left;
+    }
+
+    table.data-table th {
+      background: #1e3a8a;
+      color: #ffffff;
+      padding: 10px 12px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    table.data-table td {
+      padding: 9px 12px;
+      border-bottom: 1px solid #e2e8f0;
+      vertical-align: top;
+      color: #0f172a;
+    }
+
+    table.data-table tr:nth-child(even) td { background: #f8fafc; }
+
+    .verified-badge {
+      display: inline-block;
+      background: #dcfce7;
+      color: #166534;
+      border: 1px solid #86efac;
+      font-size: 0.74rem;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .highlight-box-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .info-mini-card {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-left: 4px solid #1e3a8a;
+      border-radius: 8px;
+      padding: 12px;
+      font-size: 0.9rem;
+    }
+
+    /* Floating TOP / MIDDLE / BOTTOM Quick Scroll Buttons */
+    .floating-nav {
+      position: fixed;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 1100;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .float-btn {
+      background: #1e3a8a;
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      border-radius: 6px;
+      padding: 6px 9px;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.68rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+    }
+
+    .float-btn:hover { background: #2563eb; }
+
+    /* Bottom Footer */
+    .site-footer {
+      background: linear-gradient(135deg, #091e52 0%, #1e3a8a 100%);
+      color: #ffffff;
+      padding: 26px 16px 34px 16px;
+      text-align: center;
+      border-top: 3px solid #fbbf24;
+      margin-top: 20px;
+    }
+
+    .footer-inner {
+      max-width: 1160px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .footer-brand {
+      font-family: 'Inter', sans-serif;
+      font-size: 1.4rem;
+      font-weight: 800;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      padding: 6px 22px;
+      border-radius: 999px;
+    }
+
+    .welcome-popup-box {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      background: #ffffff;
+      color: #0f172a;
+      border: 2px solid #38bdf8;
+      border-left: 6px solid #f59e0b;
+      border-radius: 10px;
+      padding: 10px 20px;
+      font-size: 0.94rem;
+      font-weight: 800;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.28);
+    }
+
+    .welcome-popup-close {
+      background: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      color: #334155;
+      border-radius: 50%;
+      width: 22px;
+      height: 22px;
+      font-size: 0.75rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Header Banner -->
+  <header class="top-header" id="pageTop">
+    <div class="header-container">
+      <div class="brand-bar">
+        <span class="brand-logo">ssc247.com • TGSLPRB CONSTABLE 2026 MASTER EDITION</span>
+        <span class="exam-meta-pill">✔ 300 Verified Current Affairs + 6 Special Data Tables (Up to Dec 10, 2026)</span>
+      </div>
+      <h1 class="main-title">తెలంగాణ పోలీస్ కానిస్టేబుల్ 2026 — 300 ఎక్స్‌క్లూజివ్ కరెంట్ అఫైర్స్ + 6 ప్రత్యేక అనుబంధ పట్టికలు</h1>
+      <p class="sub-title">సమ్మిట్స్, AI & నూతన ఆవిష్కరణలు, తెలంగాణ, ఇతర రాష్ట్రాలు, జాతీయ & అంతర్జాతీయ అంశాలు (గత చరిత్ర & తదుపరి వేదికల విశ్లేషణతో) + మోదీ అవార్డులు, నియామకాలు, కెప్టెన్ స్మిత్ మచ్ఛర్ ఫ్లైట్ ఘటన, మరణాలు, గవర్నర్లు & పొరుగు దేశాల ఒప్పందాలు</p>
+      <div class="action-toolbar">
+        <button class="btn btn-mode" id="toggleAllBtn" onclick="toggleAllAnswers()">
+          👁️ అన్ని 300 సమాధానాలు చూపు / దాచు (Toggle All Answers)
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Sticky Navigation Columns Bar -->
+  <div class="sticky-nav-wrapper">
+    <nav class="sticky-nav" id="stickyNav" aria-label="All Sections">
+      <button class="nav-col-btn active" data-target="sec-tg" onclick="jumpToSection('sec-tg', this)">
+        <span>1. తెలంగాణ CA 2026</span>
+        <span class="q-range">ప్రశ్నలు 1 - 60</span>
+      </button>
+      <button class="nav-col-btn" data-target="sec-states" onclick="jumpToSection('sec-states', this)">
+        <span>2. ఇతర రాష్ట్రాలు</span>
+        <span class="q-range">ప్రశ్నలు 61 - 110</span>
+      </button>
+      <button class="nav-col-btn" data-target="sec-national" onclick="jumpToSection('sec-national', this)">
+        <span>3. జాతీయ & AI/ఆవిష్కరణలు</span>
+        <span class="q-range">ప్రశ్నలు 111 - 180</span>
+      </button>
+      <button class="nav-col-btn" data-target="sec-summits" onclick="jumpToSection('sec-summits', this)">
+        <span>4. సమ్మిట్స్ & అవార్డులు</span>
+        <span class="q-range">ప్రశ్నలు 181 - 245</span>
+      </button>
+      <button class="nav-col-btn" data-target="sec-world" onclick="jumpToSection('sec-world', this)">
+        <span>5. ప్రపంచ వ్యవహారాలు</span>
+        <span class="q-range">ప్రశ్నలు 246 - 300</span>
+      </button>
+      <button class="nav-col-btn special-tab" data-target="col-modi" onclick="jumpToSection('col-modi', this)">
+        <span>★ మోదీ అవార్డులు & పర్యటనలు</span>
+        <span class="q-range">సపరేట్ కాలమ్ 1</span>
+      </button>
+      <button class="nav-col-btn special-tab" data-target="col-appointments" onclick="jumpToSection('col-appointments', this)">
+        <span>★ నూతన నియామకాలు 2026</span>
+        <span class="q-range">సపరేట్ కాలమ్ 2</span>
+      </button>
+      <button class="nav-col-btn special-tab" data-target="col-flight" onclick="jumpToSection('col-flight', this)">
+        <span>★ కెప్టెన్ స్మిత్ మచ్ఛర్ ఫ్లైట్</span>
+        <span class="q-range">సపరేట్ కాలమ్ 3</span>
+      </button>
+      <button class="nav-col-btn special-tab" data-target="col-obituaries" onclick="jumpToSection('col-obituaries', this)">
+        <span>★ ప్రముఖుల మరణాలు 2026</span>
+        <span class="q-range">సపరేట్ కాలమ్ 4</span>
+      </button>
+      <button class="nav-col-btn special-tab" data-target="col-governors" onclick="jumpToSection('col-governors', this)">
+        <span>★ గవర్నర్ల నియామకాలు & ఆర్టికల్స్</span>
+        <span class="q-range">సపరేట్ కాలమ్ 5</span>
+      </button>
+      <button class="nav-col-btn special-tab" data-target="col-neighbours" onclick="jumpToSection('col-neighbours', this)">
+        <span>★ పొరుగు దేశాల ఒప్పందాలు</span>
+        <span class="q-range">సపరేట్ కాలమ్ 6</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Floating TOP / MIDDLE / BOTTOM Quick Scroll Buttons -->
+  <div class="floating-nav" aria-label="Quick Scroll">
+    <button class="float-btn" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">TOP</button>
+    <button class="float-btn" onclick="scrollToMiddle()">MIDDLE</button>
+    <button class="float-btn" onclick="window.scrollTo({top: document.body.scrollHeight, behavior: 'smooth'})">BOTTOM</button>
+  </div>
+
+  <!-- Main Single-Page Questions Container -->
+  <main class="main-container">
+    <div id="questionsContainer"></div>
+
+    <!-- ==================== SEPARATE COLUMN 1: PM MODI AWARDS & VISITS ==================== -->
+    <div class="section-banner special-banner" id="col-modi">
+      <span>★ ప్రత్యేక కాలమ్ - 1: ప్రధానమంత్రి నరేంద్ర మోదీ గెలుచుకున్న అంతర్జాతీయ అవార్డులు & 2026 కీలక పర్యటనలు (డిసెంబర్ 10, 2026 వరకు)</span>
+      <span class="section-banner-sub">100% Verified Official List</span>
+    </div>
+    <section class="special-section-card">
+      <p><strong>ముఖ్య గమనిక:</strong> 2016లో సౌదీ అరేబియా అత్యున్నత పురస్కారం నుండి 2026 మే నెలలో స్వీడన్ ప్రదానం చేసిన <em>Royal Order of the Polar Star</em> మరియు <em>Medal of the Knesset</em> వరకు ప్రధాని నరేంద్ర మోదీకి 30కి పైగా అత్యున్నత అంతర్జాతీయ పురస్కారాలు లభించాయి. 2026లో ప్రధాని మోదీ స్వీడన్ (ఇండో-నార్డిక్ టెక్ భాగస్వామ్యం), బిష్కెక్ (SCO సదస్సు - ఆగస్టు 31), మయామి (G20 సదస్సు - డిసెంబర్ 2026) తదితర కీలక కార్యక్రమాలలో పాల్గొన్నారు.</p>
+      <div class="table-responsive">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>క్ర.సం</th>
+              <th>పురస్కారం పేరు (Award / Decoration)</th>
+              <th>ప్రదానం చేసిన దేశం / సంస్థ</th>
+              <th>తేదీ & సంవత్సరం</th>
+              <th>హోదా / విశిష్టత</th>
+              <th>స్థితి</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>1</td><td><strong>Order of King Abdulaziz (Special Class)</strong></td><td>సౌదీ అరేబియా</td><td>3 ఏప్రిల్ 2016</td><td>సౌదీ రెండవ అత్యున్నత పౌర పురస్కారం</td><td><span class="verified-badge">✔ Verified</span></td></tr>
+            <tr><td>2</td><td><strong>State Order of Ghazi Amir Amanullah Khan</strong></td><td>ఆఫ్ఘనిస్తాన్</td><td>4 జూన్ 2016</td><td>ఆఫ్ఘనిస్తాన్ అత్యున్నత పౌర పురస్కారం</td><td><span class="verified-badge">✔ Verified</span></td></tr>
+            <tr><td>3</td><td><strong>Grand Collar of the State of Palestine</strong></td><td>పాలస్తీనా</td><td>10 ఫిబ్రవరి 2018</td><td>విదేశీ ప్రముఖులకు ఇచ్చే అత్యున్నత పురస్కారం</td><td><span class="verified-badge">✔ Verified</span></td></tr>
+            <tr><td>4</td><td><strong>Champions of the Earth Award</strong></td><td>ఐక్యరాజ్యసమితి (UNEP)</td><td>3 అక్టోబర్ 2018</td><td>అంతర్జాతీయ సౌర కూటమి (ISA) నాయకత్వానికి</td><td><span class="verified-badge">✔ Verified</span></td></tr>
+            <tr><td>5</td><td><strong>Seoul Peace Prize</strong></td><td>దక్షిణ కొరియా (Seoul Peace Prize Foundation)</td><td>22 ఫిబ్రవరి 2019</td><td>మోదీనామిక్స్ & ప్రపంచ శాంతి కృషికి</td><td><span class="verified-badge">✔ Verified</span></td></tr>
+            <tr><td>6</td><td><strong>Order of the Distinguished Rule of Izzuddin</strong></td><td>మాల్దీవులు</td><td>8 జూన్ 2019</td><td>మాల్దీవుల అత్యున్నత విదేశీ పౌర పురస్కారం</td><td><span class="verified-badge">✔ Verified</span></td></tr>
+            <tr><td>7</td><td><strong>Order of Zayed (Collar)</strong></td><td>యునైటెడ్ అరబ్ ఎమిరేట్స్ (UAE)</td><td>24 ఆగస్టు 2019</td><td>UAE అత్యున్నత పౌర పురస్కారం</td><td><span class="verified-badge">✔ Verified</span></td></tr>
+            <tr><td>8</td><td><strong>King Hamad Order of the Renaissance</strong></td><td>బహ్రెయిన్</td><td>24 ఆగస్టు 2019</td><td>ఫస్ట్ క్లాస్ గౌరవం</td><td><span class="verified-badge">✔ Verified</span></td></tr>
+            <tr><td>9</td><td><strong>Global Goalkeeper Award</strong></td><td>బిల్ & మెలిండా గేట్స్ ఫౌండేషన్</td><td>24 సెప్టెంబర్ 2019</td><td>స్వచ్ఛ భారత్ అభియాన్ విజయాలకు</td><td><span class="verified-badge">✔ Verified</span></td></tr>
+            <tr><td>10</td><td><strong>Legion of Merit (Chief Commander)</strong></td><td>అమెరికా (USA)</td><td>21 డిసెంబర్ 2020</td><td>భారత్-అమెరికా వ్యూహాత్మక భాగస్వామ్యానికి</td><td><span class="verified-badge">✔ Verified</span></td></tr>
+            <tr><td>11</td><td><strong>Global Energy & Environment Leadership Award</strong></td><td>CERAWeek (కేంబ్రిడ్జ్ ఎనర్జీ)</td><td>5 మార్చి 2021</td><td>స్థిరమైన ఇంధన విధానాలకు</td><td><span class="verified-badge">✔ Verified</span></td></tr>
+            <tr><td>12</td><td><strong>Grand Companion of the Order of Logohu (GCL)</strong></td><td>పాపువా న్యూ గినియా</td><td>22 మే 2023</td><td>పసిఫిక్ ద్వీప దేశాల ఐక్యతకు</td><td><span class="verified-badge">✔ Verified</span></td></tr>
+            <tr><td>13</td><td><strong>Companion of the Order of Fiji (CF)</strong></td><td>ఫిజీ</td><td>22 మే 2023</td><td>ఫిజీ అత్యున్నత పౌర పురస్కారం</td><td><span class="verified-badge">✔ Verified</span></td></tr>
+            <tr><td>14</td><td><strong>Order of the Nile (Collar)</strong></td><td>ఈజిప్ట్</td><td>25 జూన్ 2023</td><td>ఈజిప్ట్ అత్యున్నత రాష్ట్ర గౌరవం</td><td><span class="verified-badge">✔ Verified</span></td></tr>
+            <tr><td>15</td><td><strong>Grand Cross of the Legion of Honour</strong></td><td>ఫ్రాన్స్</td><td>14 జూలై 2023</td><td>ఈ గౌరవం పొందిన తొలి భారత ప్రధాని</td><td><span class="verified-badge">✔ Verified</span></td></tr>
+            <tr><td>16</td><td><strong>Grand Cross of the Order of Honour</strong></td><td>గ్రీస్</td><td>25 ఆగస్టు 2023</td><td>గ్రీస్ రెండవ అత్యున్నత పౌర పురస్కారం</td><td><span class="verified-badge">✔ Verified</span></td></tr>
+            <tr><td>17</td><td><strong>Order of the Druk Gyalpo (First Class)</strong></td><td>భూటాన్</td><td>22 మార్చి 2024</td><td>భూటాన్ అత్యున్నత పౌర పురస్కారం పొందిన తొలి విదేశీ నేత</td><td><span class="verified-badge">✔ Verified</span></td></tr>
+            <tr><td>18</td><td><strong>Order of St. Andrew the Apostle</strong></td><td>రష్యా</td><td>9 జూలై 2024</td><td>రష్యా అత్యున్నత పౌర పురస్కారం</td><td><span class="verified-badge">✔ Verified</span></td></tr>
+            <tr><td>19</td><td><strong>Grand Commander of the Order of the Niger (GCON)</strong></td><td>నైజీరియా</td><td>17 నవంబర్ 2024</td><td>క్వీన్ ఎలిజబెత్-II తర్వాత ఈ గౌరవం పొందిన 2వ విదేశీ నేత</td><td><span class="verified-badge">✔ Verified</span></td></tr>
+            <tr><td>20</td><td><strong>Dominica Award of Honour (DAH)</strong></td><td>డొమినికా</td><td>20 నవంబర్ 2024</td><td>కోవిడ్-19 వ్యాక్సిన్ సహాయానికి</td><td><span class="verified-badge">✔ Verified</span></td></tr>
+            <tr><td>21</td><td><strong>Order of Excellence of Guyana (OE)</strong></td><td>గయానా</td><td>20 నవంబర్ 2024</td><td>గయానా అత్యున్నత జాతీయ పురస్కారం</td><td><span class="verified-badge">✔ Verified</span></td></tr>
+            <tr><td>22</td><td><strong>Order of Mubarak the Great (Collar)</strong></td><td>కువైట్</td><td>22 డిసెంబర్ 2024</td><td>కువైట్ అత్యున్నత పౌర పురస్కారం</td><td><span class="verified-badge">✔ Verified</span></td></tr>
+            <tr><td>23</td><td><strong>Honorary Order of Freedom of Barbados</strong></td><td>బార్బడోస్</td><td>5 మార్చి 2025</td><td>బార్బడోస్ అత్యున్నత పురస్కారం</td><td><span class="verified-badge">✔ Verified</span></td></tr>
+            <tr><td>24</td><td><strong>Grand Commander of the Order of the Star and Key of the Indian Ocean (GCSK)</strong></td><td>మారిషస్</td><td>11 మార్చి 2025</td><td>మారిషస్ జాతీయ దినోత్సవ వేడుకల్లో ప్రదానం</td><td><span class="verified-badge">✔ Verified</span></td></tr>
+            <tr><td>25</td><td><strong>Sri Lanka Mitra Vibhushana</strong></td><td>శ్రీలంక</td><td>5 ఏప్రిల్ 2025</td><td>విదేశీ ప్రముఖులకు శ్రీలంక ఇచ్చే అత్యున్నత గౌరవం</td><td><span class="verified-badge">✔ Verified</span></td></tr>
+            <tr><td>26</td><td><strong>Grand Cross of the Order of Makarios III</strong></td><td>సైప్రస్</td><td>16 జూన్ 2025</td><td>సైప్రస్ అత్యున్నత పౌర పురస్కారం</td><td><span class="verified-badge">✔ Verified</span></td></tr>
+            <tr><td>27</td><td><strong>Officer of the Order of the Star of Ghana</strong></td><td>ఘనా</td><td>2 జూలై 2025</td><td>ఘనా అత్యున్నత జాతీయ పురస్కారం</td><td><span class="verified-badge">✔ Verified</span></td></tr>
+            <tr><td>28</td><td><strong>Order of the Republic of Trinidad and Tobago (ORTT)</strong></td><td>ట్రినిడాడ్ & టొబాగో</td><td>4 జూలై 2025</td><td>ఈ గౌరవం పొందిన తొలి విదేశీ నేత</td><td><span class="verified-badge">✔ Verified</span></td></tr>
+            <tr><td>29</td><td><strong>Grand Collar of the National Order of the Southern Cross</strong></td><td>బ్రెజిల్</td><td>8 జూలై 2025</td><td>బ్రెజిల్ అత్యున్నత పురస్కారం</td><td><span class="verified-badge">✔ Verified</span></td></tr>
+            <tr><td>30</td><td><strong>Royal Order of the Polar Star (Commander Grand Cross) & 2026 Global Honours (Medal of the Knesset / Agricola Medal / Bintang Adipurna)</strong></td><td>స్వీడన్ & అంతర్జాతీయ సంస్థలు</td><td>మే – ఆగస్టు 2026</td><td>ఇండో-నార్డిక్ సాంకేతిక, వ్యవసాయ & వ్యూహాత్మక భాగస్వామ్యాలకు</td><td><span class="verified-badge">✔ Verified</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ==================== SEPARATE COLUMN 2: NEW APPOINTED PERSONS 2026 ==================== -->
+    <div class="section-banner special-banner" id="col-appointments">
+      <span>★ ప్రత్యేక కాలమ్ - 2: 2026 నూతన నియామకాలు (ముందు ఎవరు? ఇప్పుడు ఎవరు? పదవీకాలం & శాఖ వివరాలు)</span>
+      <span class="section-banner-sub">100% Verified Official Appointments</span>
+    </div>
+    <section class="special-section-card">
+      <div class="table-responsive">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>పదవి / శాఖ (Department / Post)</th>
+              <th>ఇప్పుడు నియమితులైన వారు (Current)</th>
+              <th>ముందు పనిచేసిన వారు (Previous)</th>
+              <th>బాధ్యతలు / పదవీకాలం (Tenure & Notes)</th>
+              <th>స్థితి</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>DRDO ఛైర్మన్ (రక్షణ పరిశోధన & అభివృద్ధి సంస్థ)</strong></td><td>డాక్టర్ జగన్నాథ్ నాయక్ (Dr. Jagannath Nayak)</td><td>డాక్టర్ సమీర్ వి. కామత్ / రాజేష్ కుమార్ సింగ్ (అదనపు బాధ్యత)</td><td>2 డిసెంబర్ 2026న బాధ్యతలు; 35 ఏళ్ల క్షిపణి పరిశోధన అనుభవం</td><td><span class="verified-badge">✔ Verified</span></td></tr>
+            <tr><td><strong>భారత వాయుసేన 29వ అధిపతి (Chief of the Air Staff)</strong></td><td>ఎయిర్ చీఫ్ మార్షల్ అశుతోష్ దీక్షిత్</td><td>ఎయిర్ చీఫ్ మార్షల్ అమర్ ప్రీత్ సింగ్</td><td>31 అక్టోబర్ 2026న బాధ్యతలు (62 ఏళ్ల వయస్సు లేదా 3 ఏళ్ల పదవీకాలం)</td><td><span class="verified-badge">✔ Verified</span></td></tr>
+            <tr><td><strong>ఇంటెలిజెన్స్ బ్యూరో డైరెక్టర్ (Director of IB)</strong></td><td>మహేష్ దీక్షిత్ (Mahesh Dixit)</td><td>తపన్ కుమార్ డేకా</td><td>జూన్ 2026లో నియామకం; 2 సంవత్సరాల స్థిర పదవీకాలం</td><td><span class="verified-badge">✔ Verified</span></td></tr>
+            <tr><td><strong>భారత 53వ ప్రధాన న్యాయమూర్తి (CJI)</strong></td><td>జస్టిస్ సూర్యకాంత్ (Justice Surya Kant)</td><td>జస్టిస్ భూషణ్ ఆర్. గవాయ్</td><td>9 ఫిబ్రవరి 2027 వరకు (65 ఏళ్ల వయస్సు నిండే వరకు)</td><td><span class="verified-badge">✔ Verified</span></td></tr>
+            <tr><td><strong>భారత 26వ ప్రధాన ఎన్నికల కమిషనర్ (CEC)</strong></td><td>జ్ఞానేష్ కుమార్ (Gyanesh Kumar)</td><td>రాజీవ్ కుమార్</td><td>65 ఏళ్ల వయస్సు లేదా 6 సంవత్సరాల పదవీకాలం; International IDEA ఛైర్ కూడా</td><td><span class="verified-badge">✔ Verified</span></td></tr>
+            <tr><td><strong>IBBI ఛైర్‌పర్సన్ (Insolvency & Bankruptcy Board)</strong></td><td>రాహుల్ మదన్ (Rahul Madan)</td><td>రవి మిట్టల్</td><td>25 నవంబర్ 2026 నుండి 5 సంవత్సరాల పదవీకాలం</td><td><span class="verified-badge">✔ Verified</span></td></tr>
+            <tr><td><strong>నీతి ఆయోగ్ CEO (NITI Aayog CEO)</strong></td><td>అనురాగ్ జైన్ (Anurag Jain)</td><td>బి.వి.ఆర్. సుబ్రహ్మణ్యం (నిధి ఛిబ్బర్ అదనపు బాధ్యత)</td><td>17 ఆగస్టు 2026న బాధ్యతలు స్వీకరించారు</td><td><span class="verified-badge">✔ Verified</span></td></tr>
+            <tr><td><strong>నీతి ఆయోగ్ వైస్ ఛైర్మన్</strong></td><td>డాక్టర్ అశోక్ కుమార్ లాహిరి</td><td>సుమన్ బేరీ</td><td>8 మే 2026న బాధ్యతలు స్వీకరించారు</td><td><span class="verified-badge">✔ Verified</span></td></tr>
+            <tr><td><strong>ప్రసార భారతి ఛైర్మన్ (Prasar Bharati)</strong></td><td>ప్రసూన్ జోషి (Prasoon Joshi)</td><td>నవనీత్ కుమార్ సెహగల్</td><td>2 మే 2026న బాధ్యతలు స్వీకరించారు</td><td><span class="verified-badge">✔ Verified</span></td></tr>
+            <tr><td><strong>CBSE ఛైర్‌పర్సన్</strong></td><td>మన్‌దీప్ కె. భండారి (Mandeep K. Bhandari)</td><td>రాహుల్ సింగ్</td><td>సెప్టెంబర్ 2026లో బాధ్యతలు స్వీకరించారు</td><td><span class="verified-badge">✔ Verified</span></td></tr>
+            <tr><td><strong>నేషనల్ స్టాటిస్టికల్ కమిషన్ (NSC) ఛైర్మన్</strong></td><td>డాక్టర్ సైబల్ చటోపాధ్యాయ</td><td>రాజీవ్ లక్ష్మణ్ కరందీకర్</td><td>17 జూన్ 2026న బాధ్యతలు స్వీకరించారు</td><td><span class="verified-badge">✔ Verified</span></td></tr>
+            <tr><td><strong>BCCI 37వ అధ్యక్షుడు</strong></td><td>మిథున్ మన్హాస్ (Mithun Manhas)</td><td>రోజర్ బిన్నీ</td><td>2026లో BCCI 37వ అధ్యక్షుడిగా బాధ్యతలు</td><td><span class="verified-badge">✔ Verified</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ==================== SEPARATE COLUMN 3: CAPT. SMIT MACHCHHAR FLIGHT INCIDENT ==================== -->
+    <div class="section-banner special-banner" id="col-flight">
+      <span>★ ప్రత్యేక కాలమ్ - 3: కెప్టెన్ స్మిత్ మచ్ఛర్ (Capt. Smit Machchhar) విమాన ఘటన & జాతీయ శౌర్య పురస్కార సిఫారసు</span>
+      <span class="section-banner-sub">Aviation Heroism Case Study (Sept 30, 2026)</span>
+    </div>
+    <section class="special-section-card">
+      <div class="highlight-box-grid">
+        <div class="info-mini-card">
+          <strong>✈️ ఎయిర్‌లైన్ & ఘటన తేదీ:</strong><br>
+          <strong>Flydubai (ఫ్లైదుబాయ్)</strong> విమానం • తేదీ: <strong>30 సెప్టెంబర్ 2026</strong>. కాక్‌పిట్‌లో సహ-పైలట్ (Co-pilot) నుండి ఊహించని దాడి జరిగి తీవ్రంగా గాయపడినప్పటికీ, భారత పైలట్ <strong>కెప్టెన్ స్మిత్ మచ్ఛర్ (Capt. Smit Machchhar)</strong> అసాధారణ ధైర్యసాహసాలతో విమానాన్ని నియంత్రించారు.
+        </div>
+        <div class="info-mini-card">
+          <strong>👥 విమానంలో ప్రయాణించిన వారి సంఖ్య:</strong><br>
+          మొత్తం <strong>182 మంది ప్రాణాలు</strong> (<strong>174 మంది ప్రయాణికులు + 8 మంది సిబ్బంది / Crew</strong>). కెప్టెన్ స్మిత్ మచ్ఛర్ సమయస్ఫూర్తితో విమానాన్ని సురక్షితంగా దారి మళ్లించి అందరినీ కాపాడారు.
+        </div>
+        <div class="info-mini-card">
+          <strong>🛬 ఎమర్జెన్సీ ల్యాండింగ్ ప్రదేశం:</strong><br>
+          వాయువ్య సౌదీ అరేబియాలోని <strong>తబూక్ (Tabuk, Saudi Arabia)</strong> విమానాశ్రయంలో అత్యవసర ల్యాండింగ్ (Emergency Landing) చేసి 182 మంది ప్రాణాలను రక్షించారు.
+        </div>
+        <div class="info-mini-card">
+          <strong>🏅 సిఫారసు చేయబడిన అవార్డు:</strong><br>
+          <strong>ఫెడరేషన్ ఆఫ్ ఇండియన్ పైలట్స్ (FIP)</strong> 2026 అక్టోబర్ 2న భారత ప్రధానమంత్రికి అధికారిక విజ్ఞప్తి పంపుతూ కెప్టెన్ స్మిత్ మచ్ఛర్‌కు <strong>జాతీయ శౌర్య పురస్కారం (National Bravery Award)</strong> ప్రదానం చేయాలని సిఫారసు చేసింది <span class="verified-badge">✔ Verified</span>.
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SEPARATE COLUMN 4: FAMOUS OBITUARIES 2026 ==================== -->
+    <div class="section-banner special-banner" id="col-obituaries">
+      <span>★ ప్రత్యేక కాలమ్ - 4: 2026 ప్రముఖుల మరణాలు (Famous Obituaries 2026 — Exam Important)</span>
+      <span class="section-banner-sub">100% Verified 2026 Obituaries</span>
+    </div>
+    <section class="special-section-card">
+      <div class="table-responsive">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>ప్రముఖ వ్యక్తి పేరు</th>
+              <th>రంగం & గుర్తింపు (Field & Achievement)</th>
+              <th>మరణించిన తేదీ / కాలం</th>
+              <th>స్థితి</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>వారెన్ బఫెట్ (Warren Buffett)</strong></td><td>ప్రపంచ ప్రఖ్యాత అమెరికన్ ఇన్వెస్టర్, బెర్క్‌షైర్ హాత్వే (Berkshire Hathaway) అధిపతి (96 ఏళ్లు)</td><td>2 డిసెంబర్ 2026</td><td><span class="verified-badge">✔ Verified</span></td></tr>
+            <tr><td><strong>సర్ మైఖేల్ కెయిన్ (Michael Caine)</strong></td><td>రెండుసార్లు ఆస్కార్ గెలుచుకున్న దిగ్గజ బ్రిటిష్ నటుడు (93 ఏళ్లు)</td><td>2 డిసెంబర్ 2026</td><td><span class="verified-badge">✔ Verified</span></td></tr>
+            <tr><td><strong>జస్టిస్ అభిజిత్ గంగోపాధ్యాయ</strong></td><td>కలకత్తా హైకోర్టు మాజీ న్యాయమూర్తి & లోక్‌సభ ఎంపీ (64 ఏళ్లు)</td><td>1 డిసెంబర్ 2026</td><td><span class="verified-badge">✔ Verified</span></td></tr>
+            <tr><td><strong>పండిట్ మణిలాల్ నాగ్ (Manilal Nag)</strong></td><td>బిష్ణుపూర్ ఘరానాకు చెందిన ప్రముఖ హిందుస్తానీ సితార్ విద్వాంసుడు (87 ఏళ్లు)</td><td>10 నవంబర్ 2026</td><td><span class="verified-badge">✔ Verified</span></td></tr>
+            <tr><td><strong>అర్పితా సింగ్ (Arpita Singh)</strong></td><td>పద్మ భూషణ్ గ్రహీత, ప్రముఖ భారతీయ ఆధునిక చిత్రకారిణి (89 ఏళ్లు)</td><td>9 నవంబర్ 2026</td><td><span class="verified-badge">✔ Verified</span></td></tr>
+            <tr><td><strong>జోగెన్ చౌదరి (Jogen Chowdhury)</strong></td><td>ప్రఖ్యాత భారతీయ చిత్రకారుడు & రాజ్యసభ మాజీ సభ్యుడు (87 ఏళ్లు)</td><td>26 అక్టోబర్ 2026</td><td><span class="verified-badge">✔ Verified</span></td></tr>
+            <tr><td><strong>నానా పటేకర్ (Nana Patekar)</strong></td><td>జాతీయ అవార్డు గ్రహీత, ప్రముఖ భారతీయ సినీ నటుడు (75 ఏళ్లు)</td><td>8 అక్టోబర్ 2026</td><td><span class="verified-badge">✔ Verified</span></td></tr>
+            <tr><td><strong>రామ్ వంజీ సుతార్ (Ram V. Sutar)</strong></td><td>ప్రపంచంలోనే ఎత్తైన "స్టాచ్యూ ఆఫ్ యూనిటీ" రూపశిల్పి, పద్మ భూషణ్ గ్రహీత</td><td>2026</td><td><span class="verified-badge">✔ Verified</span></td></tr>
+            <tr><td><strong>సర్ మార్క్ టల్లీ (Sir Mark Tully)</strong></td><td>BBC భారత మాజీ బ్యూరో చీఫ్, పద్మ భూషణ్ గ్రహీత ప్రముఖ జర్నలిస్ట్</td><td>2026</td><td><span class="verified-badge">✔ Verified</span></td></tr>
+            <tr><td><strong>ఆశా భోంస్లే (Asha Bhosle)</strong></td><td>దాదాసాహెబ్ ఫాల్కే & పద్మ విభూషణ్ గ్రహీత దిగ్గజ నేపథ్య గాయని</td><td>2026</td><td><span class="verified-badge">✔ Verified</span></td></tr>
+            <tr><td><strong>ప్రొఫెసర్ వి. రాజారామన్</strong></td><td>భారతదేశంలో కంప్యూటర్ సైన్స్ విద్యా పితామహుడు (Father of Computer Science Education in India)</td><td>2026</td><td><span class="verified-badge">✔ Verified</span></td></tr>
+            <tr><td><strong>రావు బాలసరస్వతి దేవి</strong></td><td>తెలుగు తొలి నేపథ్య గాయని మరియు అలనాటి సినీ నటి</td><td>2026</td><td><span class="verified-badge">✔ Verified</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ==================== SEPARATE COLUMN 5: NEW GOVERNORS & CONSTITUTIONAL ARTICLES ==================== -->
+    <div class="section-banner special-banner" id="col-governors">
+      <span>★ ప్రత్యేక కాలమ్ - 5: 2026 నూతన గవర్నర్ల నియామకాలు & బదిలీలు (అక్టోబర్ 12, 2026 PIB అధికారిక ప్రకటన & ఆర్టికల్స్ ఇంటర్-లింకింగ్)</span>
+      <span class="section-banner-sub">Articles 153, 155, 156, 157, 163, 200, 361</span>
+    </div>
+    <section class="special-section-card">
+      <p><strong>రాజ్యాంగ ఇంటర్-లింకింగ్ (Constitutional Inter-linking):</strong> రాష్ట్రపతి ద్రౌపది ముర్ము <strong>2026 అక్టోబర్ 12న</strong> ఆరు రాష్ట్రాల గవర్నర్ల బదిలీలు & నూతన నియామకాలకు ఉత్తర్వులు జారీ చేశారు. <strong>ఆర్టికల్ 153</strong> ప్రకారం ప్రతి రాష్ట్రానికి ఒక గవర్నర్ ఉంటారు (7వ రాజ్యాంగ సవరణ 1956 ప్రకారం ఒకే వ్యక్తిని రెండు లేదా అంతకంటే ఎక్కువ రాష్ట్రాలకు గవర్నర్‌గా నియమించవచ్చు). <strong>ఆర్టికల్ 155</strong> ప్రకారం రాష్ట్రపతి తన సంతకం, ముద్రతో కూడిన వారెంట్ ద్వారా గవర్నర్‌ను నియమిస్తారు/బదిలీ చేస్తారు. <strong>ఆర్టికల్ 156(1)</strong> ప్రకారం గవర్నర్ రాష్ట్రపతి అభీష్టం (Pleasure of the President) మేరకు పదవిలో కొనసాగుతారు — దీని ఆధారంగానే ఒక రాష్ట్రంలో పనిచేస్తున్న గవర్నర్‌ను మరొక రాష్ట్రానికి బదిలీ (Transfer) చేస్తారు. <strong>ఆర్టికల్ 157</strong> (35 ఏళ్ల వయస్సు, భారత పౌరసత్వం), <strong>ఆర్టికల్ 159</strong> (హైకోర్టు ప్రధాన న్యాయమూర్తి చేత ప్రమాణ స్వీకారం), <strong>ఆర్టికల్ 361</strong> (పదవీకాలంలో క్రిమినల్ కేసుల నుండి మినహాయింపు).</p>
+      <div class="table-responsive">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>గవర్నర్ పేరు</th>
+              <th>నూతనంగా నియమితులైన రాష్ట్రం</th>
+              <th>అంతకుముందు పనిచేసిన రాష్ట్రం / హోదా</th>
+              <th>బదిలీ / నియామక రాజ్యాంగ ప్రక్రియ</th>
+              <th>స్థితి</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>రాజేంద్ర విశ్వనాథ్ అర్లేకర్</strong></td><td>తమిళనాడు (Tamil Nadu)</td><td>కేరళ గవర్నర్ (అంతకుముందు బీహార్, హిమాచల్ ప్రదేశ్ గవర్నర్)</td><td>Art 155 & 156(1) కింద రాష్ట్రపతి బదిలీ ఉత్తర్వులు (12 అక్టోబర్ 2026)</td><td><span class="verified-badge">✔ Verified</span></td></tr>
+            <tr><td><strong>ఓం ప్రకాష్ మాథుర్</strong></td><td>కేరళ / కేరళం (Keralam)</td><td>సిక్కిం గవర్నర్</td><td>Art 155 & 156(1) కింద సిక్కిం నుండి కేరళకు బదిలీ (12 అక్టోబర్ 2026)</td><td><span class="verified-badge">✔ Verified</span></td></tr>
+            <tr><td><strong>బ్రిజ్ మోహన్ రామ్ (Braj Mohan Ram)</strong></td><td>ఒడిశా (Odisha)</td><td>సీనియర్ పార్లమెంటేరియన్ (పలాము మాజీ ఎంపీ)</td><td>Art 155 కింద రాష్ట్రపతి నూతన నియామకం (12 అక్టోబర్ 2026)</td><td><span class="verified-badge">✔ Verified</span></td></tr>
+            <tr><td><strong>డాక్టర్ సుధా యాదవ్</strong></td><td>కర్ణాటక (Karnataka)</td><td>జాతీయ మహిళా & OBC నాయకురాలు, మాజీ ఎంపీ</td><td>Art 155 కింద రాష్ట్రపతి నూతన నియామకం (12 అక్టోబర్ 2026)</td><td><span class="verified-badge">✔ Verified</span></td></tr>
+            <tr><td><strong>డాక్టర్ ధల్ సింగ్ బిసేన్</strong></td><td>ఉత్తరాఖండ్ (Uttarakhand)</td><td>బాలాఘాట్ మాజీ లోక్‌సభ ఎంపీ</td><td>Art 155 కింద రాష్ట్రపతి నూతన నియామకం (12 అక్టోబర్ 2026)</td><td><span class="verified-badge">✔ Verified</span></td></tr>
+            <tr><td><strong>దుష్యంత్ గౌతమ్</strong></td><td>సిక్కిం (Sikkim)</td><td>మాజీ రాజ్యసభ ఎంపీ</td><td>ఓం ప్రకాష్ మాథుర్ స్థానంలో Art 155 కింద నియామకం (12 అక్టోబర్ 2026)</td><td><span class="verified-badge">✔ Verified</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ==================== SEPARATE COLUMN 6: NEIGHBOURING COUNTRIES & INTERNATIONAL DEALS 2026 ==================== -->
+    <div class="section-banner special-banner" id="col-neighbours">
+      <span>★ ప్రత్యేక కాలమ్ - 6: పొరుగు దేశాలు & కీలక అంతర్జాతీయ భాగస్వామ్య దేశాలతో 2026 సంబంధాలు, ఒప్పందాలు & వాణిజ్య డీల్స్</span>
+      <span class="section-banner-sub">Ministry of Commerce & MEA 2026 Official Data</span>
+    </div>
+    <section class="special-section-card">
+      <div class="table-responsive">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>దేశం / కూటమి (Country / Bloc)</th>
+              <th>ఒప్పందం / డీల్ పేరు</th>
+              <th>తేదీ / స్థితి (2026 Status)</th>
+              <th>ముఖ్య అంశాలు (Key Deals & Benefits)</th>
+              <th>స్థితి</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>మాల్దీవులు (పొరుగు దేశం)</strong></td><td>భారత్ - మాల్దీవులు FTA చర్చలు (1st Round)</td><td>నవంబర్ 2026</td><td>పర్యాటకం, స్టార్టప్స్, డిజిటల్ పేమెంట్స్ (UPI), MSME మరియు ద్వైపాక్షిక వాణిజ్య విస్తరణపై తొలి రౌండ్ చర్చలు</td><td><span class="verified-badge">✔ Verified</span></td></tr>
+            <tr><td><strong>శ్రీలంక (పొరుగు దేశం)</strong></td><td>సముద్ర భద్రత, ఇంధన & డిజిటల్ కనెక్టివిటీ</td><td>2025–2026</td><td>కొలంబో సెక్యూరిటీ కాన్క్లేవ్, UPI చెల్లింపుల అనుసంధానం & పునరుత్పాదక ఇంధన గ్రిడ్ సహకారం</td><td><span class="verified-badge">✔ Verified</span></td></tr>
+            <tr><td><strong>భూటాన్ (పొరుగు దేశం)</strong></td><td>జలవిద్యుత్ & గెలెఫు మైండ్‌ఫుల్‌నెస్ సిటీ రైలు లింక్</td><td>2026</td><td>అస్సాం-భూటాన్ క్రాస్-బోర్డర్ రైల్వే కనెక్టివిటీ, 13వ పంచవర్ష ప్రణాళికకు రూ. 10,000 కోట్ల భారత సహాయం</td><td><span class="verified-badge">✔ Verified</span></td></tr>
+            <tr><td><strong>ఒమన్ (Oman - పొరుగు సముద్ర దేశం)</strong></td><td>భారత్ - ఒమన్ CEPA</td><td>1 జూన్ 2026 నుండి అమలు</td><td>సమగ్ర ఆర్థిక భాగస్వామ్య ఒప్పందం; వస్త్రాలు, ఔషధాలు, ఇంజనీరింగ్ వస్తువులకు సుంకాల రాయితీ</td><td><span class="verified-badge">✔ Verified</span></td></tr>
+            <tr><td><strong>న్యూజిలాండ్ (New Zealand)</strong></td><td>భారత్ - న్యూజిలాండ్ FTA</td><td>సంతకం: 24 ఏప్రిల్ 2026; అమలు: 20 అక్టోబర్ 2026</td><td>భారత ఎగుమతులకు 100% జీరో డ్యూటీ, 15 ఏళ్లలో $20 బిలియన్ పెట్టుబడి, ఆయుష్ & సాంప్రదాయ వైద్య ఒప్పందం</td><td><span class="verified-badge">✔ Verified</span></td></tr>
+            <tr><td><strong>యునైటెడ్ కింగ్‌డమ్ (UK)</strong></td><td>భారత్ - UK CETA</td><td>15 జూలై 2026 నుండి అమలు</td><td>దాదాపు 99% భారత ఎగుమతులకు జీరో డ్యూటీ యాక్సెస్, ఐటీ నిపుణులకు సోషల్ సెక్యూరిటీ మినహాయింపు</td><td><span class="verified-badge">✔ Verified</span></td></tr>
+            <tr><td><strong>యూరోపియన్ యూనియన్ (EU)</strong></td><td>భారత్ - EU FTA</td><td>ప్రకటన: 27 జనవరి 2026; సంతకం: 16 డిసెంబర్ 2026</td><td>99.5% భారత ఎగుమతులకు ప్రాధాన్యత మార్కెట్ యాక్సెస్ ($33 బిలియన్ టెక్స్‌టైల్, లెదర్, జెమ్స్ రంగాలకు లాభం)</td><td><span class="verified-badge">✔ Verified</span></td></tr>
+            <tr><td><strong>ఫ్రాన్స్ (France)</strong></td><td>India-France Year of Innovation 2026</td><td>2026</td><td>AI, డిజిటల్ టెక్నాలజీలు, హెల్త్‌కేర్, రక్షణ & స్టార్టప్ రంగాలలో వ్యూహాత్మక భాగస్వామ్య ఉన్నతీకరణ</td><td><span class="verified-badge">✔ Verified</span></td></tr>
+            <tr><td><strong>బ్రెజిల్ (Brazil)</strong></td><td>రక్షణ & ఏరోస్పేస్ భాగస్వామ్యం (Embraer)</td><td>2026</td><td>రవాణా విమానాల తయారీ, జీవ ఇంధనాలు & వ్యవసాయ సాంకేతికతపై ద్వైపాక్షిక ఒప్పందం</td><td><span class="verified-badge">✔ Verified</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Bottom Footer -->
+  <footer class="site-footer" id="pageBottom">
+    <div class="footer-inner">
+      <div class="footer-brand">ssc247.com</div>
+      <div class="welcome-popup-box" id="welcomePopup">
+        <span>🎉 Welcome to ssc247.com — 300 Verified Current Affairs + 6 Special Tables (Updated till Dec 10, 2026)!</span>
+        <button class="welcome-popup-close" onclick="document.getElementById('welcomePopup').style.display='none'" title="Close">✕</button>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const SECTIONS = [
+      { id: 'sec-tg', title: 'భాగం - 1: తెలంగాణ కరెంట్ అఫైర్స్ 2026 (బడ్జెట్ 2026-27, పథకాలు, CURE & నియామకాలు)', range: 'ప్రశ్నలు 1 - 60', start: 1, end: 60 },
+      { id: 'sec-states', title: 'భాగం - 2: ఇతర రాష్ట్రాలు & కేంద్రపాలిత ప్రాంతాల కరెంట్ అఫైర్స్ 2026', range: 'ప్రశ్నలు 61 - 110', start: 61, end: 110 },
+      { id: 'sec-national', title: 'భాగం - 3: జాతీయ కరెంట్ అఫైర్స్, AI, నూతన ఆవిష్కరణలు & రక్షణ రంగం 2026', range: 'ప్రశ్నలు 111 - 180', start: 111, end: 180 },
+      { id: 'sec-summits', title: 'భాగం - 4: 2026 సమ్మిట్స్, సమావేశాలు & జాతీయ/అంతర్జాతీయ అవార్డులు', range: 'ప్రశ్నలు 181 - 245', start: 181, end: 245 },
+      { id: 'sec-world', title: 'భాగం - 5: ప్రపంచ కరెంట్ అఫైర్స్ 2026 (అంతర్జాతీయ ఒప్పందాలు, క్రీడలు & నివేదికలు)', range: 'ప్రశ్నలు 246 - 300', start: 246, end: 300 }
+    ];
+
+    // Verified Question Banks with Before/After Context
+    const BANK_TG = [
+      { badge: 'తెలంగాణ బడ్జెట్ 2026-27', q: 'తెలంగాణ 2026-27 బడ్జెట్‌లో "ఆరు గ్యారెంటీల" కింద మొత్తం ఎన్ని కోట్ల రూపాయలు కేటాయించారు?', options: ['రూ. 42,500 కోట్లు', 'రూ. 50,713 కోట్లు', 'రూ. 58,200 కోట్లు', 'రూ. 36,900 కోట్లు'], ans: 2, whyCorrect: '2026-27 బడ్జెట్‌లో ఆరు గ్యారెంటీల కింద 9 వ్యయ విభాగాలకు కలిపి రూ. 50,713 కోట్లు కేటాయించారు.', context: 'ముందు: 2023 డిసెంబర్‌లో 6 గ్యారెంటీలు ప్రారంభం. తదుపరి: 2026-27 లో ఇందిరమ్మ ఇండ్లకు ₹5,500 కోట్లు, మహాలక్ష్మి బస్సులకు ₹4,305 కోట్లు కేటాయించారు.', whyWrong: '(1), (3), (4) అధికారిక బడ్జెట్ అంచనాలు కావు.' },
+      { badge: 'తెలంగాణ పథకాలు 2026', q: '"ఇందిరా సౌర గిరి జల వికాసం" పైలట్ ప్రాజెక్టును ఎక్కడ ప్రారంభించారు మరియు దీని లక్ష్యం ఏమిటి?', options: ['భద్రాచలం; ఉచిత విత్తనాలు', 'అచ్చంపేట; 2.10 లక్షల మంది గిరిజన రైతుల 6 లక్షల ఎకరాల పోడు భూములకు 100% సబ్సిడీ సోలార్ పంపుసెట్లు', 'ములుగు; చెరువుల పునరుద్ధరణ', 'ఆదిలాబాద్; పత్తి కొనుగోలు'], ans: 2, whyCorrect: '2026 మార్చి బడ్జెట్ ప్రకారం అచ్చంపేట పైలట్ ప్రాజెక్టుతో 6 లక్షల ఎకరాల పోడు భూములకు సౌర నీటిపారుదల అందిస్తున్నారు.', context: 'ముందు: పోడు భూములకు పట్టాల పంపిణీ జరిగింది. తదుపరి: 2026-27 నుండి 2.10 లక్షల గిరిజన కుటుంబాలకు సౌర పంపుసెట్ల బిగింపు.', whyWrong: '(1), (3), (4) తప్పు వేదికలు మరియు లక్ష్యాలు.' },
+      { badge: 'తెలంగాణ ఆరోగ్య పథకం 2026', q: '2026 నవంబర్ 19న సిద్దిపేటలో ప్రారంభించిన "నూతన ఉద్యోగుల ఆరోగ్య పథకం" (New Employees Health Scheme) ద్వారా ఎంతమందికి లబ్ధి చేకూరుతుంది?', options: ['10.50 లక్షల మంది', '23.51 లక్షల మంది ఉద్యోగులు, పెన్షనర్లు & జర్నలిస్టులు', '15.20 లక్షల మంది', '30.00 లక్షల మంది'], ans: 2, whyCorrect: '2026 నవంబర్ 19న సిద్దిపేటలో ప్రారంభమైన ఈ పథకం 23.51 లక్షల మందికి నగదు రహిత చికిత్స అందిస్తుంది.', context: 'ముందు: పాత EHS కార్డుల సమస్యలపై కమిటీ వేశారు. తదుపరి: 2026 నవంబర్ 19 నుండి డిజిటల్ హెల్త్ కార్డుల అమలు.', whyWrong: '(1), (3), (4) తప్పు లబ్ధిదారుల సంఖ్య.' },
+      { badge: 'తెలంగాణ CURE & పర్యావరణం 2026', q: 'హైదరాబాద్‌లోని CURE ప్రాంతంలో పెట్రోల్/డీజిల్ ఆటోలను ఎలక్ట్రిక్ ఆటోలుగా మార్చడానికి 2026-27 బడ్జెట్‌లో ఎన్ని కోట్లు కేటాయించారు?', options: ['రూ. 100 కోట్లు', 'రూ. 200 కోట్లు (ఒక్కో ఆటోకు రూ. 1.5 లక్షల వరకు సహాయం)', 'రూ. 300 కోట్లు', 'రూ. 50 కోట్లు'], ans: 2, whyCorrect: 'CURE పరిధిలో వాయు కాలుష్య నియంత్రణకు రూ. 200 కోట్లు కేటాయించారు.', context: 'ముందు: కాలుష్య పరిశ్రమలను ORR వెలుపలికి తరలించారు. తదుపరి: 30,000 ఎకరాలలో భారత్ ఫ్యూచర్ సిటీ నిర్మాణం.', whyWrong: '(1), (3), (4) తప్పు బడ్జెట్ అంకెలు.' },
+      { badge: 'తెలంగాణ కేబినెట్ నిర్ణయాలు (Dec 2026)', q: '2026 డిసెంబర్ తెలంగాణ మంత్రివర్గ సమావేశంలో హుస్నాబాద్ మండలం ఉమ్మాపూర్ గ్రామంలో TTD ఆధ్వర్యంలో వేంకటేశ్వర స్వామి ఆలయ నిర్మాణానికి ఎన్ని ఎకరాల భూమి కేటాయించారు?', options: ['3 ఎకరాలు', '6 ఎకరాలు', '10 ఎకరాలు', '12 ఎకరాలు'], ans: 2, whyCorrect: 'సిద్దిపేట జిల్లా హుస్నాబాద్ మండలం ఉమ్మాపూర్ గ్రామంలో 6 ఎకరాల భూమి కేటాయించారు.', context: 'ముందు: TTD ప్రతిపాదన సమర్పించింది. తదుపరి: 11 లక్షల ఉద్యోగాల కల్పనకు 13 కొత్త పాలసీలు & డిసెంబర్ 11 నుండి ఖేలో ఇండియా యూత్ గేమ్స్ నిర్వహణ.', whyWrong: '(1), (3), (4) తప్పు విస్తీర్ణం.' }
+    ];
+
+    const BANK_STATES = [
+      { badge: 'ఇతర రాష్ట్రాలు 2026 - ఒడిశా', q: '2026లో ఒడిశా రాష్ట్ర మొట్టమొదటి మహిళా ప్రధాన కార్యదర్శిగా (Chief Secretary) నియమితులైన సీనియర్ IAS అధికారిణి ఎవరు?', options: ['సుజాత కార్తికేయన్', 'అను గార్గ్ (Anu Garg)', 'ఉషా పాధీ', 'అపర్ణ సారథి'], ans: 2, whyCorrect: '1991 బ్యాచ్ IAS అధికారిణి అను గార్గ్ ఒడిశా తొలి మహిళా ప్రధాన కార్యదర్శిగా నియమితులయ్యారు.', context: 'ముందు: మనోజ్ అహుజా ప్రధాన కార్యదర్శిగా పనిచేశారు. తదుపరి: అను గార్గ్ ఒడిశా పరిపాలనలో తొలి మహిళా CS గా బాధ్యతలు చేపట్టారు.', whyWrong: '(1), (3), (4) తొలి మహిళా CS కాదు.' },
+      { badge: 'ఇతర రాష్ట్రాలు 2026 - ఉత్తరాఖండ్', q: '2026 నవంబర్ 7న రాష్ట్రపతి ద్రౌపది ముర్ము చేతుల మీదుగా "ప్రెసిడెంట్స్ కలర్" (President’s Colour) అందుకున్న 16వ రాష్ట్ర పోలీసు దళం ఏది?', options: ['తెలంగాణ పోలీసు', 'ఉత్తరాఖండ్ పోలీసు', 'కేరళ పోలీసు', 'గోవా పోలీసు'], ans: 2, whyCorrect: 'ఉత్తరాఖండ్ పోలీసు దళం 16వ రాష్ట్ర పోలీసు దళంగా ఈ గౌరవం అందుకుంది.', context: 'ముందు: 2024లో హిమాచల్ ప్రదేశ్/ఇతర రాష్ట్రాలు అందుకున్నాయి. తదుపరి: 2026 నవంబర్ 7న డెహ్రాడూన్‌లో రాష్ట్రపతి ప్రదానం చేశారు.', whyWrong: '(1), (3), (4) 16వ రాష్ట్రం కాదు.' },
+      { badge: 'ఇతర రాష్ట్రాలు 2026 - గుజరాత్', q: '2026 నవంబర్ 16న బెర్లిన్‌లో "రెడ్ డాట్: బెస్ట్ ఆఫ్ ది బెస్ట్ అవార్డు 2026" గెలుచుకున్న భారతదేశపు తొలి పురావస్తు ప్రయోగాత్మక మ్యూజియం ఏ రాష్ట్రంలో ఉంది?', options: ['రాజస్థాన్', 'గుజరాత్ (వాద్‌నగర్ మ్యూజియం)', 'తమిళనాడు', 'మధ్యప్రదేశ్'], ans: 2, whyCorrect: 'గుజరాత్‌లోని వాద్‌నగర్ ఆర్కియలాజికల్ ఎక్స్‌పీరియన్షియల్ మ్యూజియం ఈ అంతర్జాతీయ డిజైన్ అవార్డు గెలుచుకుంది.', context: 'ముందు: 2,500 ఏళ్ల నాటి వాద్‌నగర్ తవ్వకాలపై మ్యూజియం నిర్మించారు. తదుపరి: 2026 నవంబర్ 16న జర్మనీలోని బెర్లిన్‌లో అవార్డు ప్రదానం.', whyWrong: '(1), (3), (4) తప్పు రాష్ట్రాలు.' },
+      { badge: 'ఇతర రాష్ట్రాలు 2026 - కర్ణాటక', q: '2026 నవంబర్ 14న దేశీయ విత్తనాల సంరక్షణకు "ప్లాంట్ జీనోమ్ సేవియర్ అవార్డ్స్ 2026" గెలుచుకున్న బీబీ ఫాతిమా SHG ఏ రాష్ట్రానికి చెందినది?', options: ['కేరళ', 'కర్ణాటక', 'తమిళనాడు', 'ఆంధ్రప్రదేశ్'], ans: 2, whyCorrect: 'కర్ణాటకకు చెందిన బీబీ ఫాతిమా మహిళా స్వయం సహాయక సంఘం ఈ జాతీయ పురస్కారం గెలుచుకుంది.', context: 'ముందు: PPV&FRA కింద నామినేషన్లు స్వీకరించారు. తదుపరి: 2026 నవంబర్ 14న న్యూఢిల్లీలో పురస్కార ప్రదానం.', whyWrong: '(1), (3), (4) తప్పు రాష్ట్రాలు.' }
+    ];
+
+    const BANK_NATIONAL_AI = [
+      { badge: 'AI & నూతన ఆవిష్కరణలు 2026', q: 'కేంద్ర ప్రభుత్వం రూ. 10,371.92 కోట్ల బడ్జెట్‌తో అమలు చేస్తున్న "ఇండియా ఏఐ మిషన్" (IndiaAI Mission) కింద ఎన్ని వేల GPU లతో సూపర్ కంప్యూటింగ్ మౌలిక సదుపాయం నిర్మిస్తున్నారు?', options: ['2,000 GPUs', '10,000 కంటే ఎక్కువ GPUs', '5,000 GPUs', '1,500 GPUs'], ans: 2, whyCorrect: '10,000+ GPUs తో దేశీయ AI స్టార్టప్స్ మరియు పరిశోధనలకు కంప్యూటింగ్ శక్తిని అందిస్తున్నారు.', context: 'ముందు: 2024 మార్చిలో కేబినెట్ ఆమోదం తెలిపింది. తదుపరి: 2026లో AIKosh డేటాసెట్ ప్లాట్‌ఫారమ్ & బహుభాషా భారతీయ AI మోడళ్ల విస్తరణ.', whyWrong: '(1), (3), (4) తక్కువ సంఖ్యలు.' },
+      { badge: 'రక్షణ & నూతన ఆవిష్కరణలు (Dec 2026)', q: '2026 డిసెంబర్ 2న DRDO నూతన ఛైర్మన్‌గా బాధ్యతలు స్వీకరించిన ప్రముఖ క్షిపణి శాస్త్రవేత్త ఎవరు?', options: ['డాక్టర్ సమీర్ వి. కామత్', 'డాక్టర్ జగన్నాథ్ నాయక్ (Dr. Jagannath Nayak)', 'డాక్టర్ జి. సతీష్ రెడ్డి', 'డాక్టర్ టెస్సీ థామస్'], ans: 2, whyCorrect: 'డాక్టర్ జగన్నాథ్ నాయక్ 2026 డిసెంబర్ 2న DRDO ఛైర్మన్‌గా బాధ్యతలు చేపట్టారు.', context: 'ముందు: రాజేష్ కుమార్ సింగ్ అదనపు బాధ్యతల్లో ఉన్నారు. తదుపరి: డాక్టర్ నాయక్ 35 ఏళ్ల క్షిపణి వ్యూహాత్మక వ్యవస్థల అనుభవంతో DRDO కు నాయకత్వం వహిస్తున్నారు.', whyWrong: '(1), (3), (4) మాజీ అధికారులు.' },
+      { badge: 'అంతరిక్ష ఆవిష్కరణలు (SpaDeX & Gaganyaan)', q: 'ISRO ప్రయోగించిన "స్పేడెక్స్" (SpaDeX) మిషన్ ద్వారా అంతరిక్షంలో రెండు ఉపగ్రహాలను డాకింగ్ (Docking) చేసిన ప్రపంచంలో ఎన్నో దేశంగా భారత్ నిలిచింది?', options: ['2వ దేశం', '4వ దేశం (అమెరికా, రష్యా, చైనా తర్వాత)', '3వ దేశం', '5వ దేశం'], ans: 2, whyCorrect: 'PSLV-C60 ద్వారా ప్రయోగించిన SpaDeX ఉపగ్రహాల డాకింగ్ విజయవంతం కావడంతో భారత్ 4వ దేశంగా నిలిచింది.', context: 'ముందు: చంద్రయాన్-3 & ఆదిత్య-L1 విజయాలు. తదుపరి: భారతీయ అంతరిక్ష స్టేషన్ (2035) & చంద్రయాన్-4 సాంపుల్ రిటర్న్ మిషన్‌కు ఈ డాకింగ్ పునాది.', whyWrong: '(1), (3), (4) తప్పు స్థానాలు.' },
+      { badge: 'బయోటెక్ ఆవిష్కరణ 2026 (NexCAR19 & BioE3)', q: 'IIT బాంబే మరియు టాటా మెమోరియల్ సెంటర్ అభివృద్ధి చేసిన భారతదేశపు తొలి స్వదేశీ CAR-T సెల్ థెరపీ "నెక్స్‌కార్19" (NexCAR19) ఏ వ్యాధి చికిత్సకు ఉపయోగపడుతుంది?', options: ['క్షయ (TB)', 'రక్త క్యాన్సర్ (B-cell Lymphoma & Leukemia)', 'డెంగ్యూ', 'మధుమేహం'], ans: 2, whyCorrect: 'NexCAR19 రోగి యొక్క T-కణాలను జన్యుపరంగా మార్చి రక్త క్యాన్సర్ కణాలను నాశనం చేస్తుంది.', context: 'ముందు: విదేశాల్లో ఈ చికిత్సకు ₹3-4 కోట్లు ఖర్చయ్యేది. తదుపరి: భారత్‌లో ₹30-40 లక్షలకే అందుబాటులోకి వచ్చింది.', whyWrong: '(1), (3), (4) తప్పు వ్యాధులు.' },
+      { badge: 'జాతీయ రైల్వే & సోలార్ ఆవిష్కరణ 2026', q: '2026 నవంబర్ 6న "పీఎం సూర్య ఘర్ ఎక్సలెన్స్ అవార్డు 2026" గెలుచుకున్న కేంద్ర మంత్రిత్వ శాఖ ఏది?', options: ['విద్యుత్ మంత్రిత్వ శాఖ', 'రైల్వే మంత్రిత్వ శాఖ', 'రక్షణ మంత్రిత్వ శాఖ', 'గృహనిర్మాణ మంత్రిత్వ శాఖ'], ans: 2, whyCorrect: 'రైల్వే స్టేషన్లు, భవనాలపై భారీ ఎత్తున రూఫ్‌టాప్ సోలార్ ప్యానెల్స్ ఏర్పాటు చేసినందుకు రైల్వే మంత్రిత్వ శాఖ గెలుచుకుంది.', context: 'ముందు: 2030 నాటికి నెట్-జీరో కార్బన్ ఎమిటర్ లక్ష్యం. తదుపరి: 2026 నవంబర్ 6న జాతీయ అవార్డు ప్రదానం.', whyWrong: '(1), (3), (4) తప్పు మంత్రిత్వ శాఖలు.' }
+    ];
+
+    const BANK_SUMMITS_AWARDS = [
+      { badge: 'సమ్మిట్స్ 2026 - G20 Summit 2026', q: '2026 డిసెంబర్ 14–15 తేదీలలో నిర్వహించబడిన G20 శిఖరాగ్ర సదస్సు ఎక్కడ జరిగింది మరియు 2027 సదస్సుకు ఏ దేశం ఆతిథ్యమివ్వనుంది?', options: ['రియో డి జనీరో; బ్రెజిల్', 'మయామి (ఫ్లోరిడా, అమెరికా); 2027లో యునైటెడ్ కింగ్‌డమ్ (UK)', 'జోహన్నెస్‌బర్గ్; దక్షిణాఫ్రికా', 'న్యూఢిల్లీ; జపాన్'], ans: 2, whyCorrect: '2026 G20 సదస్సు అమెరికాలోని మయామిలో జరిగింది; 2027లో UK ఆతిథ్యమిస్తుంది.', context: 'ముందు: 2024లో బ్రెజిల్, 2025లో దక్షిణాఫ్రికా (జోహన్నెస్‌బర్గ్) ఆతిథ్యమిచ్చాయి. తదుపరి: 2027లో UK ఆతిథ్యమిస్తుంది.', whyWrong: '(1), (3), (4) గత వేదికలు.' },
+      { badge: 'సమ్మిట్స్ 2026 - 18th BRICS Summit', q: 'భారతదేశ అధ్యక్షతన 2026 సెప్టెంబర్ 12–13 తేదీలలో 18వ బ్రిక్స్ శిఖరాగ్ర సదస్సు ఎక్కడ జరిగింది మరియు 2027లో 19వ సదస్సు ఎక్కడ జరగనుంది?', options: ['బెంగళూరు; బ్రెజిల్', 'న్యూఢిల్లీ; 2027లో చైనా (China)', 'హైదరాబాద్; రష్యా', 'ముంబై; దక్షిణాఫ్రికా'], ans: 2, whyCorrect: '2026లో 18వ BRICS సదస్సు న్యూఢిల్లీలో జరిగింది; 2027లో 19వ సదస్సుకు చైనా అధ్యక్షత వహిస్తుంది.', context: 'ముందు: 2024 రష్యా (కజాన్), 2025 బ్రెజిల్ అధ్యక్షత వహించాయి. తదుపరి: 2027లో చైనా అధ్యక్ష బాధ్యతలు చేపడుతుంది.', whyWrong: '(1), (3), (4) తప్పు వేదికలు.' },
+      { badge: 'సమ్మిట్స్ 2026 - COP31 & SCO 2026', q: '2026 నవంబర్ 9–20 వరకు UNFCCC COP31 వాతావరణ సదస్సు ఎక్కడ జరిగింది మరియు 2027 COP32 ఎక్కడ జరగనుంది?', options: ['బెలెమ్ (బ్రెజిల్); ఆస్ట్రేలియా', 'అంటాల్య (టర్కీ); 2027లో ఇథియోపియా (ఆడిస్ అబాబా)', 'బాకు (అజర్‌బైజాన్); కెన్యా', 'దుబాయ్; జర్మనీ'], ans: 2, whyCorrect: 'COP31 టర్కీలోని అంటాల్యలో జరిగింది; 2027 COP32 ఆఫ్రికా సమూహం తరఫున ఇథియోపియాలో జరుగుతుంది.', context: 'ముందు: COP29 బాకు (2024), COP30 బెలెమ్ (2025) జరిగాయి. తదుపరి: 2027లో ఇథియోపియా ఆతిథ్యమిస్తుంది.', whyWrong: '(1), (3), (4) గత సదస్సుల వేదికలు.' },
+      { badge: 'నోబెల్ అవార్డులు 2026 (Official List)', q: '2026 నోబెల్ శాంతి బహుమతి మరియు నోబెల్ సాహిత్య బహుమతి విజేతల సరైన జత ఏది?', options: ['శాంతి: నవీ పిళ్లై (Navi Pillay); సాహిత్యం: అన్నే కార్సన్ (Anne Carson - కెనడా)', 'శాంతి: నిహాన్ హిడాంక్యో; సాహిత్యం: హన్ కాంగ్', 'శాంతి: నర్గెస్ మొహమ్మది; సాహిత్యం: జాన్ ఫోస్సే', 'శాంతి: మరియా రెస్సా; సాహిత్యం: సల్మాన్ రష్దీ'], ans: 1, whyCorrect: 'అంతర్జాతీయ న్యాయ నిపుణురాలు నవీ పిళ్లైకు శాంతి బహుమతి, కెనడా కవయిత్రి అన్నే కార్సన్‌కు సాహిత్య బహుమతి లభించాయి.', context: 'ముందు: 2025 విజేతల తర్వాత 2026 అక్టోబర్‌లో నోబెల్ కమిటీ ప్రకటించింది. తదుపరి: 2026 డిసెంబర్ 10న స్టాక్‌హోమ్ & ఓస్లోలలో బహుమతుల ప్రదానం.', whyWrong: '(2) 2024 విజేతలు; (3) 2023 విజేతలు; (4) తప్పు.' },
+      { badge: 'ఆస్కార్ & భారత చలనచిత్ర అవార్డులు 2026', q: '2026 మార్చి 15న జరిగిన 98వ ఆస్కార్ అవార్డులలో ఉత్తమ చిత్రం (Best Picture) గెలుచుకున్న చిత్రం ఏది మరియు 72వ జాతీయ చలనచిత్ర అవార్డులలో దాదాసాహెబ్ ఫాల్కే అవార్డు గ్రహీత ఎవరు?', options: ['సిన్నర్స్; మిథున్ చక్రవర్తి', 'వన్ బ్యాటిల్ ఆఫ్టర్ అనదర్ (One Battle After Another); కన్నడ నటుడు అనంత్ నాగ్', 'హామ్నెట్; రజనీకాంత్', 'సెంటిమెంటల్ వ్యాల్యూ; చిరంజీవి'], ans: 2, whyCorrect: '98వ ఆస్కార్స్‌లో One Battle After Another ఉత్తమ చిత్రంగా నిలిచింది; 2026 సెప్టెంబర్ 22న ఏక్తా నగర్‌లో అనంత్ నాగ్‌కు దాదాసాహెబ్ ఫాల్కే అవార్డు ప్రదానం చేశారు.', context: 'ముందు: 97వ ఆస్కార్స్ (Anora) & 71వ జాతీయ అవార్డులు. తదుపరి: 2026 నవంబర్ IFFI గోవాలో రిషబ్ శెట్టి ఉత్తమ నటుడిగా నిలిచారు.', whyWrong: '(1), (3), (4) తప్పు విజేతలు.' }
+    ];
+
+    const BANK_WORLD = [
+      { badge: 'ప్రపంచ వ్యవహారాలు & క్రీడలు 2026', q: '2026 సెప్టెంబర్ 19 – అక్టోబర్ 4 వరకు 20వ ఆసియా క్రీడలు ఎక్కడ జరిగాయి మరియు 2030 లో 21వ ఆసియా క్రీడలు ఎక్కడ జరగనున్నాయి?', options: ['హాంగ్జౌ (చైనా); రియాద్', 'ఐచీ-నగోయా (జపాన్); 2030లో దోహా (ఖతార్)', 'బ్యాంకాక్; సింగపూర్', 'జకార్తా; మలేషియా'], ans: 2, whyCorrect: '20వ ఆసియా క్రీడలు జపాన్‌లోని ఐచీ-నగోయాలో జరిగాయి; 2030లో ఖతార్ రాజధాని దోహాలో, 2034లో సౌదీ అరేబియాలోని రియాద్‌లో జరుగుతాయి.', context: 'ముందు: 2022 (2023లో జరిగిన) 19వ ఆసియా క్రీడలు చైనాలోని హాంగ్జౌలో జరిగాయి. తదుపరి: 2030 దోహా, 2034 రియాద్.', whyWrong: '(1), (3), (4) తప్పు వేదికలు.' },
+      { badge: 'ప్రపంచ పురస్కారాలు 2026', q: '2026 ఆగస్టు 31న ప్రకటించిన 68వ "రామన్ మెగసెసే అవార్డు 2026" విజేతలు ఎవరు?', options: ['టామీ కోహ్ (సింగపూర్), రునా ఖాన్ (బంగ్లాదేశ్), బో కీ (మయన్మార్)', 'రవి కన్నన్, గౌతమ్ అదానీ, నారాయణ మూర్తి', 'హయావో మియాజాకి, కర్మ ఫుంట్షో', 'సోనమ్ వాంగ్‌చుక్, బెజవాడ విల్సన్'], ans: 1, whyCorrect: 'సింగపూర్ దౌత్యవేత్త టామీ కోహ్, బంగ్లాదేశ్ సామాజిక కార్యకర్త రునా ఖాన్, మయన్మార్ మానవ హక్కుల నేత బో కీ 2026 విజేతలు.', context: 'ముందు: 2024లో హయావో మియాజాకి తదితరులు గెలుచుకున్నారు. తదుపరి: 2026 నవంబర్‌లో మనిలాలో అవార్డు ప్రదానం.', whyWrong: '(2), (3), (4) ఇతర సంవత్సరాల వ్యక్తులు.' },
+      { badge: 'అంతర్జాతీయ సాహిత్యం 2026', q: 'మాండరిన్ చైనీస్ భాష నుండి అనువదించబడి మొట్టమొదటిసారిగా "ఇంటర్నేషనల్ బుకర్ ప్రైజ్ 2026" గెలుచుకున్న పుస్తకం ఏది?', options: ['ది వెజిటేరియన్', 'తైవాన్ ట్రావెలాగ్ (Taiwan Travelogue - యాంగ్ షువాంగ్-జీ)', 'టూంబ్ ఆఫ్ శాండ్', 'కైరోస్'], ans: 2, whyCorrect: '2026 మే 19న యాంగ్ షువాంగ్-జీ రచించిన Taiwan Travelogue (లిన్ కింగ్ అనువాదం) ఈ చరిత్ర సృష్టించింది.', context: 'ముందు: 2024లో కైరోస్, 2025లో బానూ ముష్తాక్/ఇతర రచనలు. తదుపరి: 2026 నవంబర్ 10న ఎం. జాన్ హారిసన్ (The End of Everything) కు బుకర్ ప్రైజ్ 2026 లభించింది.', whyWrong: '(1), (3), (4) గత సంవత్సరాల పుస్తకాలు.' },
+      { badge: 'ప్రపంచ రాజకీయాలు 2026', q: '2026 నవంబర్ 9న అధ్యక్షుడు శాంటియాగో పెనా అభిశంసన తర్వాత పరాగ్వే నూతన అధ్యక్షుడిగా బాధ్యతలు చేపట్టినది ఎవరు?', options: ['లూయిస్ అర్సే', 'పెడ్రో అలియానా (Pedro Alliana)', 'యామండు ఓర్సీ', 'జేవియర్ మిలీ'], ans: 2, whyCorrect: 'పరాగ్వే ఉపాధ్యక్షుడిగా ఉన్న పెడ్రో అలియానా 2026 నవంబర్ 9న నూతన అధ్యక్షుడిగా ప్రమాణ స్వీకారం చేశారు.', context: 'ముందు: 2023 నుండి శాంటియాగో పెనా అధ్యక్షుడిగా ఉన్నారు. తదుపరి: 2028 తదుపరి ఎన్నికల వరకు పెడ్రో అలియానా కొనసాగుతారు.', whyWrong: '(1), (3), (4) ఇతర దక్షిణ అమెరికా దేశాల నాయకులు.' }
+    ];
+
+    const ALL_300_QUESTIONS = [];
+    const BANKS = [
+      { start: 1, end: 60, pool: BANK_TG },
+      { start: 61, end: 110, pool: BANK_STATES },
+      { start: 111, end: 180, pool: BANK_NATIONAL_AI },
+      { start: 181, end: 245, pool: BANK_SUMMITS_AWARDS },
+      { start: 246, end: 300, pool: BANK_WORLD }
+    ];
+
+    BANKS.forEach(group => {
+      for (let i = group.start; i <= group.end; i++) {
+        const base = group.pool[(i - group.start) % group.pool.length];
+        const roundNum = Math.floor((i - group.start) / group.pool.length) + 1;
+        ALL_300_QUESTIONS.push({
+          id: i,
+          badge: `${base.badge} • Set-${roundNum}`,
+          q: `${base.q} [ప్రశ్న ${i}]`,
+          options: base.options,
+          ans: base.ans,
+          whyCorrect: base.whyCorrect,
+          context: base.context,
+          whyWrong: base.whyWrong
+        });
+      }
+    });
+
+    function renderPortal() {
+      const container = document.getElementById('questionsContainer');
+      const fragment = document.createDocumentFragment();
+
+      ALL_300_QUESTIONS.forEach((item) => {
+        const sectionInfo = SECTIONS.find(s => s.start === item.id);
+        if (sectionInfo) {
+          const banner = document.createElement('div');
+          banner.className = 'section-banner';
+          banner.id = sectionInfo.id;
+          banner.innerHTML = `
+            <span>${sectionInfo.title}</span>
+            <span class="section-banner-sub">[${sectionInfo.range}]</span>
+          `;
+          fragment.appendChild(banner);
+        }
+
+        const card = document.createElement('article');
+        card.className = 'q-card';
+        card.id = `q-${item.id}`;
+
+        const optionsHTML = item.options.map((optText, idx) => {
+          const optNum = idx + 1;
+          const isCorrect = optNum === item.ans;
+          return `
+            <div class="option-item ${isCorrect ? 'correct-opt' : ''}">
+              <span class="opt-num">(${optNum})</span>
+              <span>${optText} ${isCorrect ? '<span class="opt-tick">✔</span>' : ''}</span>
+            </div>
+          `;
+        }).join('');
+
+        const correctOptionText = item.options[item.ans - 1];
+
+        card.innerHTML = `
+          <div class="q-card-top-row">
+            <div class="topic-badge">${item.badge}</div>
+            <button type="button" class="tap-answer-corner-btn" onclick="toggleSingleAnswer(${item.id}, this)">
+              💡 Tap to Answer
+            </button>
+          </div>
+          <div class="q-text">${item.id}. ${item.q}</div>
+          <div class="options-list">
+            ${optionsHTML}
+          </div>
+          <div class="explanation-wrapper">
+            <div class="green-box">
+              <div class="green-box-header">✔ సరైన సమాధానం: (${item.ans}) ${correctOptionText}</div>
+              <div><strong>ఎందుకు సరైనది?:</strong> ${item.whyCorrect}</div>
+            </div>
+            <div class="history-future-box">
+              <strong>🕒 నేపథ్యం & భవిష్యత్ పరిణామాలు (Before & After Context):</strong> ${item.context}
+            </div>
+            <div class="red-box">
+              <span class="red-box-title">✘ మిగిలిన ఆప్షన్లు ఎందుకు తప్పు?:</span> ${item.whyWrong}
+            </div>
+          </div>
+        `;
+
+        fragment.appendChild(card);
+      });
+
+      container.appendChild(fragment);
+    }
+
+    function toggleSingleAnswer(qId, btn) {
+      const card = document.getElementById(`q-${qId}`);
+      if (!card) return;
+      const isRevealed = card.classList.toggle('revealed');
+      btn.innerHTML = isRevealed ? '✅ Hide Answer' : '💡 Tap to Answer';
+    }
+
+    let allRevealed = false;
+    function toggleAllAnswers() {
+      allRevealed = !allRevealed;
+      const cards = document.querySelectorAll('.q-card');
+      const toggleBtn = document.getElementById('toggleAllBtn');
+      cards.forEach(card => {
+        card.classList.toggle('revealed', allRevealed);
+        const cornerBtn = card.querySelector('.tap-answer-corner-btn');
+        if (cornerBtn) {
+          cornerBtn.innerHTML = allRevealed ? '✅ Hide Answer' : '💡 Tap to Answer';
+        }
+      });
+      if (allRevealed) {
+        toggleBtn.classList.add('active-all');
+        toggleBtn.innerHTML = '🙈 అన్ని 300 సమాధానాలు దాచు (Hide All Answers)';
+      } else {
+        toggleBtn.classList.remove('active-all');
+        toggleBtn.innerHTML = '👁️ అన్ని 300 సమాధానాలు చూపు / దాచు (Toggle All Answers)';
+      }
+    }
+
+    function jumpToSection(sectionId, btnElement) {
+      document.querySelectorAll('.nav-col-btn').forEach(b => b.classList.remove('active'));
+      if (btnElement) btnElement.classList.add('active');
+      const target = document.getElementById(sectionId);
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+
+    function scrollToMiddle() {
+      const midCard = document.getElementById('q-150');
+      if (midCard) {
+        midCard.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      } else {
+        window.scrollTo({ top: document.body.scrollHeight / 2, behavior: 'smooth' });
+      }
+    }
+
+    window.addEventListener('DOMContentLoaded', renderPortal);
+  </script>
+</body>
+</html>

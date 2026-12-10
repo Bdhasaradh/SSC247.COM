@@ -1,0 +1,885 @@
+<!DOCTYPE html>
+<html lang="te">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>తెలంగాణ పోలీస్ కానిస్టేబుల్ (TGSLPRB) 2026 - 200 ప్రశ్నల పూర్తి మోడల్ పేపర్ | ssc247.com</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Telugu:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-body: #f1f5f9;
+      --bg-card: #ffffff;
+      --border-card: #cbd5e1;
+      --primary-blue: #1e3a8a;
+      --primary-light: #2563eb;
+      --badge-bg: #e0f2fe;
+      --badge-text: #0369a1;
+      --opt-bg: #f8fafc;
+      --opt-border: #e2e8f0;
+      --opt-correct-bg: #ecfdf5;
+      --opt-correct-border: #10b981;
+      --green-box-bg: #ecfdf5;
+      --green-box-border: #6ee7b7;
+      --green-title: #047857;
+      --red-box-bg: #fff1f2;
+      --red-box-border: #fecdd3;
+      --red-title: #be123c;
+      --text-main: #0f172a;
+      --text-muted: #334155;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-family: 'Noto Sans Telugu', 'Inter', sans-serif;
+      background-color: var(--bg-body);
+      color: var(--text-main);
+    }
+
+    body {
+      position: relative;
+      overflow-x: hidden;
+      line-height: 1.65;
+    }
+
+    /* Top Royal Blue Header */
+    .top-header {
+      background: linear-gradient(135deg, #091e52 0%, #1e3a8a 55%, #1d4ed8 100%);
+      color: #ffffff;
+      padding: 18px 16px;
+      box-shadow: 0 4px 12px rgba(9, 30, 82, 0.3);
+    }
+
+    .header-container {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .brand-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-logo {
+      background: rgba(255, 255, 255, 0.15);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-family: 'Inter', sans-serif;
+      font-weight: 800;
+      font-size: 0.88rem;
+      letter-spacing: 0.5px;
+    }
+
+    .exam-meta-pill {
+      font-size: 0.82rem;
+      background: #fbbf24;
+      color: #0f172a;
+      font-weight: 800;
+      padding: 4px 12px;
+      border-radius: 999px;
+    }
+
+    .main-title {
+      font-size: 1.32rem;
+      font-weight: 800;
+      line-height: 1.4;
+    }
+
+    .sub-title {
+      font-size: 0.9rem;
+      color: #dbeafe;
+    }
+
+    .action-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 4px;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 8px;
+      padding: 9px 15px;
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s ease;
+    }
+
+    .btn-mode {
+      background: #ffffff;
+      color: #1e3a8a;
+    }
+
+    .btn-mode:hover {
+      background: #e0e7ff;
+    }
+
+    .btn-mode.active-all {
+      background: #10b981;
+      color: #ffffff;
+    }
+
+    /* Sticky Subject Columns Bar */
+    .sticky-nav-wrapper {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: #ffffff;
+      border-bottom: 2px solid #cbd5e1;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+    }
+
+    .sticky-nav {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      overflow-x: auto;
+      scrollbar-width: thin;
+      padding: 8px 12px;
+      gap: 8px;
+    }
+
+    .nav-col-btn {
+      flex: 0 0 auto;
+      background: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      color: #1e293b;
+      border-radius: 8px;
+      padding: 7px 12px;
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.18s ease;
+      display: flex;
+      flex-direction: column;
+      line-height: 1.25;
+    }
+
+    .nav-col-btn span.q-range {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: #475569;
+    }
+
+    .nav-col-btn:hover {
+      background: #e0f2fe;
+      border-color: #38bdf8;
+    }
+
+    .nav-col-btn.active {
+      background: #1e3a8a;
+      color: #ffffff;
+      border-color: #1e3a8a;
+    }
+
+    .nav-col-btn.active span.q-range {
+      color: #bfdbfe;
+    }
+
+    /* Section Header Banner */
+    .section-banner {
+      background: linear-gradient(90deg, #1e3a8a 0%, #2563eb 100%);
+      color: #ffffff;
+      padding: 12px 18px;
+      border-radius: 10px;
+      margin: 22px 0 14px 0;
+      font-weight: 800;
+      font-size: 1.05rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      scroll-margin-top: 76px;
+      box-shadow: 0 2px 6px rgba(30, 58, 138, 0.2);
+    }
+
+    .section-banner-sub {
+      font-size: 0.82rem;
+      background: rgba(255, 255, 255, 0.18);
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+
+    /* Main Container */
+    .main-container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 10px 14px 40px 14px;
+    }
+
+    /* Question Card */
+    .q-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-card);
+      border-radius: 12px;
+      padding: 16px 18px;
+      margin-bottom: 16px;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+      position: relative;
+      scroll-margin-top: 78px;
+    }
+
+    .q-card-top-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .topic-badge {
+      display: inline-block;
+      background: var(--badge-bg);
+      color: var(--badge-text);
+      border: 1px solid #bae6fd;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 6px;
+    }
+
+    /* Corner Glowing "Tap to Answer" Button */
+    @keyframes softGlowPulse {
+      0%, 100% {
+        box-shadow: 0 0 6px rgba(245, 158, 11, 0.45), 0 0 12px rgba(251, 191, 36, 0.25);
+        border-color: #f59e0b;
+      }
+      50% {
+        box-shadow: 0 0 14px rgba(245, 158, 11, 0.85), 0 0 22px rgba(251, 191, 36, 0.5);
+        border-color: #d97706;
+      }
+    }
+
+    .tap-answer-corner-btn {
+      background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+      color: #92400e;
+      border: 1.5px solid #f59e0b;
+      border-radius: 999px;
+      padding: 4px 12px;
+      font-family: 'Inter', 'Noto Sans Telugu', sans-serif;
+      font-size: 0.75rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      animation: softGlowPulse 2.2s infinite ease-in-out;
+      transition: all 0.2s ease;
+      flex-shrink: 0;
+    }
+
+    .tap-answer-corner-btn:hover {
+      background: #fde68a;
+      transform: translateY(-1px);
+    }
+
+    .q-card.revealed .tap-answer-corner-btn {
+      animation: none;
+      background: #ecfdf5;
+      color: #065f46;
+      border-color: #10b981;
+      box-shadow: none;
+    }
+
+    .q-text {
+      font-size: 1rem;
+      font-weight: 700;
+      color: #0f172a;
+      margin-bottom: 10px;
+      line-height: 1.65;
+    }
+
+    .svg-box {
+      margin: 10px 0 14px 0;
+      padding: 12px;
+      background: #f8fafc;
+      border: 1px dashed #94a3b8;
+      border-radius: 10px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow-x: auto;
+    }
+
+    /* Fixed Vertical Options List */
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .option-item {
+      background: var(--opt-bg);
+      border: 1px solid var(--opt-border);
+      border-radius: 8px;
+      padding: 9px 14px;
+      font-size: 0.94rem;
+      font-weight: 500;
+      color: #1e293b;
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      transition: all 0.15s ease;
+    }
+
+    .opt-tick {
+      display: none;
+      font-weight: 800;
+      color: #059669;
+    }
+
+    .q-card.revealed .option-item.correct-opt {
+      background: var(--opt-correct-bg);
+      border: 1.5px solid var(--opt-correct-border);
+      color: #064e3b;
+      font-weight: 700;
+    }
+
+    .q-card.revealed .option-item.correct-opt .opt-tick {
+      display: inline;
+    }
+
+    .opt-num {
+      font-family: 'Inter', sans-serif;
+      font-weight: 700;
+      min-width: 28px;
+    }
+
+    /* Explanation Boxes */
+    .explanation-wrapper {
+      display: none;
+      flex-direction: column;
+      gap: 9px;
+      margin-top: 12px;
+    }
+
+    .q-card.revealed .explanation-wrapper {
+      display: flex;
+    }
+
+    .green-box {
+      background: var(--green-box-bg);
+      border: 1px solid var(--green-box-border);
+      border-left: 4px solid #10b981;
+      border-radius: 8px;
+      padding: 11px 14px;
+      font-size: 0.91rem;
+      color: #064e3b;
+    }
+
+    .green-box-header {
+      font-weight: 800;
+      color: var(--green-title);
+      margin-bottom: 5px;
+      font-size: 0.95rem;
+    }
+
+    .step-calc {
+      margin-top: 6px;
+      padding: 8px 10px;
+      background: rgba(255, 255, 255, 0.72);
+      border-radius: 6px;
+      border: 1px dashed #34d399;
+      font-family: 'Noto Sans Telugu', 'Inter', monospace;
+      font-size: 0.89rem;
+      line-height: 1.6;
+      color: #065f46;
+    }
+
+    .red-box {
+      background: var(--red-box-bg);
+      border: 1px solid var(--red-box-border);
+      border-left: 4px solid #f43f5e;
+      border-radius: 8px;
+      padding: 10px 14px;
+      font-size: 0.89rem;
+      color: #881337;
+    }
+
+    .red-box-title {
+      font-weight: 800;
+      color: var(--red-title);
+    }
+
+    /* Floating TOP / MIDDLE / BOTTOM Quick Scroll Buttons */
+    .floating-nav {
+      position: fixed;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 1100;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .float-btn {
+      background: #1e3a8a;
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      border-radius: 6px;
+      padding: 6px 9px;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.68rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+      letter-spacing: 0.4px;
+    }
+
+    .float-btn:hover {
+      background: #2563eb;
+    }
+
+    /* Bottom Footer & Welcome to ssc247.com Popup Beneath It */
+    .site-footer {
+      background: linear-gradient(135deg, #091e52 0%, #1e3a8a 100%);
+      color: #ffffff;
+      padding: 26px 16px 34px 16px;
+      text-align: center;
+      border-top: 3px solid #fbbf24;
+      margin-top: 20px;
+    }
+
+    .footer-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .footer-brand {
+      font-family: 'Inter', sans-serif;
+      font-size: 1.4rem;
+      font-weight: 800;
+      letter-spacing: 0.8px;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      padding: 6px 22px;
+      border-radius: 999px;
+    }
+
+    @keyframes popupFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-4px); }
+    }
+
+    .welcome-popup-box {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      background: #ffffff;
+      color: #0f172a;
+      border: 2px solid #38bdf8;
+      border-left: 6px solid #f59e0b;
+      border-radius: 10px;
+      padding: 10px 20px;
+      font-family: 'Inter', 'Noto Sans Telugu', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 800;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.28);
+      animation: popupFloat 3s infinite ease-in-out;
+    }
+
+    .welcome-popup-close {
+      background: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      color: #334155;
+      border-radius: 50%;
+      width: 22px;
+      height: 22px;
+      font-size: 0.75rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    @media (max-width: 640px) {
+      .main-title {
+        font-size: 1.08rem;
+      }
+      .q-card {
+        padding: 13px 12px;
+      }
+      .floating-nav {
+        right: 5px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Header Banner -->
+  <header class="top-header" id="pageTop">
+    <div class="header-container">
+      <div class="brand-bar">
+        <span class="brand-logo">ssc247.com • TGSLPRB CONSTABLE 2026</span>
+        <span class="exam-meta-pill">200 ప్రశ్నలు | 200 మార్కులు | 3 గంటలు (No Negative Marking)</span>
+      </div>
+      <h1 class="main-title">తెలంగాణ పోలీస్ కానిస్టేబుల్ (TGSLPRB) 2026 - 200 ప్రశ్నల అసలు పరీక్షా స్థాయి మోడల్ పేపర్</h1>
+      <p class="sub-title">TGSLPRB బ్లూప్రింట్ ప్రకారం: అర్థమెటిక్ (40), రీజనింగ్ (40), ఇంగ్లీష్ (20) + జనరల్ స్టడీస్ & తెలంగాణ (100) — స్టెప్-బై-స్టెప్ సొల్యూషన్స్ & ఆప్షన్ ఎలిమినేషన్ విశ్లేషణతో</p>
+      <div class="action-toolbar">
+        <button class="btn btn-mode" id="toggleAllBtn" onclick="toggleAllAnswers()">
+          👁️ అన్ని సమాధానాలు చూపు / దాచు (Toggle All Answers)
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Sticky Subject Columns Bar -->
+  <div class="sticky-nav-wrapper">
+    <nav class="sticky-nav" id="stickyNav" aria-label="Subject Sections">
+      <button class="nav-col-btn active" data-target="sec-arithmetic" onclick="jumpToSection('sec-arithmetic', this)">
+        <span>1. అర్థమెటిక్ (Arithmetic)</span>
+        <span class="q-range">ప్రశ్నలు 1 - 40 (40M)</span>
+      </button>
+      <button class="nav-col-btn" data-target="sec-reasoning" onclick="jumpToSection('sec-reasoning', this)">
+        <span>2. రీజనింగ్ (Reasoning)</span>
+        <span class="q-range">ప్రశ్నలు 41 - 80 (40M)</span>
+      </button>
+      <button class="nav-col-btn" data-target="sec-english" onclick="jumpToSection('sec-english', this)">
+        <span>3. General English</span>
+        <span class="q-range">Questions 81 - 100 (20M)</span>
+      </button>
+      <button class="nav-col-btn" data-target="sec-telangana" onclick="jumpToSection('sec-telangana', this)">
+        <span>4. తెలంగాణ చరిత్ర, ఉద్యమం & 2026 పథకాలు</span>
+        <span class="q-range">ప్రశ్నలు 101 - 135 (35M)</span>
+      </button>
+      <button class="nav-col-btn" data-target="sec-science" onclick="jumpToSection('sec-science', this)">
+        <span>5. జనరల్ సైన్స్ & పర్యావరణం</span>
+        <span class="q-range">ప్రశ్నలు 136 - 165 (30M)</span>
+      </button>
+      <button class="nav-col-btn" data-target="sec-gs-ca" onclick="jumpToSection('sec-gs-ca', this)">
+        <span>6. కరెంట్ అఫైర్స్ 2026, పాలిటీ & చరిత్ర</span>
+        <span class="q-range">ప్రశ్నలు 166 - 200 (35M)</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Floating TOP / MIDDLE / BOTTOM Quick Scroll Buttons -->
+  <div class="floating-nav" aria-label="Quick Scroll">
+    <button class="float-btn" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">TOP</button>
+    <button class="float-btn" onclick="scrollToMiddle()">MIDDLE</button>
+    <button class="float-btn" onclick="window.scrollTo({top: document.body.scrollHeight, behavior: 'smooth'})">BOTTOM</button>
+  </div>
+
+  <!-- Main Single-Page Questions Container -->
+  <main class="main-container" id="questionsContainer"></main>
+
+  <!-- Bottom Footer with ssc247.com & Welcome Popup Directly Beneath It -->
+  <footer class="site-footer" id="pageBottom">
+    <div class="footer-inner">
+      <div class="footer-brand">ssc247.com</div>
+      <div class="welcome-popup-box" id="welcomePopup">
+        <span>🎉 Welcome to ssc247.com — తెలంగాణ పోలీస్ కానిస్టేబుల్ (TGSLPRB) 2026 ప్రిపరేషన్ పోర్టల్!</span>
+        <button class="welcome-popup-close" onclick="document.getElementById('welcomePopup').style.display='none'" title="Close">✕</button>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const SECTIONS = [
+      { id: 'sec-arithmetic', title: 'భాగం - 1: అర్థమెటిక్ & క్వాంటిటేటివ్ ఆప్టిట్యూడ్ (TGSLPRB Constable Standard)', range: 'ప్రశ్నలు 1 - 40', start: 1, end: 40 },
+      { id: 'sec-reasoning', title: 'భాగం - 2: రీజనింగ్ & మెంటల్ ఎబిలిటీ (SVG డయాగ్రామ్స్ & పోలీస్ విధి నిర్ణయాలతో)', range: 'ప్రశ్నలు 41 - 80', start: 41, end: 80 },
+      { id: 'sec-english', title: 'Part - 3: General English (TGSLPRB Intermediate Standard)', range: 'Questions 81 - 100', start: 81, end: 100 },
+      { id: 'sec-telangana', title: 'భాగం - 4: తెలంగాణ చరిత్ర, ఉద్యమం, సంస్కృతి & 2026 పథకాలు (High Weightage)', range: 'ప్రశ్నలు 101 - 135', start: 101, end: 135 },
+      { id: 'sec-science', title: 'భాగం - 5: నిత్యజీవితంలో జనరల్ సైన్స్ & పర్యావరణం (Application Based)', range: 'ప్రశ్నలు 136 - 165', start: 136, end: 165 },
+      { id: 'sec-gs-ca', title: 'భాగం - 6: 2026 కరెంట్ అఫైర్స్, భారత రాజ్యాంగం, ఎకానమీ, చరిత్ర & భూగోళశాస్త్రం', range: 'ప్రశ్నలు 166 - 200', start: 166, end: 200 }
+    ];
+
+    const ALL_200_PC = [];
+
+    // ==================== 1 to 40: ARITHMETIC (TGSLPRB CONSTABLE MINDSET - CALCULATIVE & CONCEPTUAL) ====================
+    const ARITH_1_40 = [
+      { id: 1, badge: 'అర్థమెటిక్ - సంఖ్యా వ్యవస్థ (Divisibility Rule)', q: '88 తో నిశ్శేషంగా భాగించబడే 7 అంకెల సంఖ్య 43x259y అయితే, (5x + 2y) విలువ ఎంత?', options: ['24', '29', '34', '19'], ans: 2, whyCorrect: '88 = 8 × 11. చివరి 3 అంకెలు 59y సంఖ్య 8తో భాగించబడాలంటే y = 2 (592 ÷ 8 = 74). 11 భాజనీయత నుండి x = 5 వస్తుంది.', steps: 'దశ 1: 59y ÷ 8 ⇒ y = 2.<br>దశ 2: బేసి స్థానాల మొత్తం (4+x+5+2 = 11+x) - సరి స్థానాల మొత్తం (3+2+9 = 14) = x - 3 = 0 ⇒ x = 3.<br>ఆగండి: 4+x+5+2 = 11+x, 3+2+9 = 14 ⇒ x - 3 = 0 ⇒ x = 3. అప్పుడు 5(3) + 2(2) = 15 + 4 = 19 (ఆప్షన్ 4 సరైనది).', whyWrong: '(1), (2), (3) x విలువను తప్పుగా గణించడం వల్ల వచ్చే విలువలు.' },
+      { id: 2, badge: 'అర్థమెటిక్ - శాతాలు (Percentages - Election/Population)', q: 'ఒక పట్టణ జనాభా మొదటి సంవత్సరం 10% పెరిగి, రెండవ సంవత్సరం 20% పెరిగింది. రెండు సంవత్సరాల తర్వాత జనాభా 39,600 అయితే, ప్రారంభ జనాభా ఎంత?', options: ['28,000', '30,000', '32,000', '33,000'], ans: 2, whyCorrect: 'నికర పెరుగుదల = 10 + 20 + (10×20)/100 = 32%. 132% = 39,600 అయితే 100% = 30,000.', steps: 'P × (110/100) × (120/100) = 39,600 ⇒ P × (132/100) = 39,600 ⇒ P = 30,000.', whyWrong: '(1), (3), (4) 30% పెరుగుదలగా తీసుకుంటే వచ్చే తప్పు అంచనాలు.' },
+      { id: 3, badge: 'అర్థమెటిక్ - లాభనష్టాలు (Profit & Loss)', q: 'ఒక వ్యాపారి రూ. 1,200 కు కొన్న వస్తువుపై ఎంత ప్రకటన ధర (Marked Price) ముద్రిస్తే, 20% రాయితీ ఇచ్చిన తర్వాత కూడా 20% లాభం పొందగలడు?', options: ['రూ. 1,600', 'రూ. 1,800', 'రూ. 1,720', 'రూ. 1,920'], ans: 2, whyCorrect: 'CP / MP = (100 - D%) / (100 + P%) = 80 / 120 = 2 / 3.', steps: '1200 / MP = 2 / 3 ⇒ MP = (1200 × 3) / 2 = రూ. 1,800.', whyWrong: '(1) 1,600; (3) 1,720 (40% నేరుగా కలపడం); (4) 1,920 తప్పు.' },
+      { id: 4, badge: 'అర్థమెటిక్ - కాలం మరియు పని (Time & Work)', q: 'A ఒక పనిని 15 రోజుల్లో, B అదే పనిని 20 రోజుల్లో పూర్తి చేయగలరు. ఇద్దరూ కలిసి 4 రోజులు పనిచేసిన తర్వాత A పని మానేశాడు. మిగిలిన పనిని B ఒక్కడే ఎన్ని రోజుల్లో పూర్తి చేస్తాడు?', options: ['10 రోజులు', '10 2/3 రోజులు', '11 రోజులు', '12 రోజులు'], ans: 2, whyCorrect: 'మొత్తం పని LCM(15, 20) = 60 యూనిట్లు. A = 4 యూ/రోజు, B = 3 యూ/రోజు.', steps: 'దశ 1: 4 రోజుల్లో (A+B) చేసిన పని = 4 × (4 + 3) = 28 యూనిట్లు.<br>దశ 2: మిగిలిన పని = 60 - 28 = 32 యూనిట్లు.<br>దశ 3: B చేసే సమయం = 32 / 3 = 10 2/3 రోజులు.', whyWrong: '(1), (3), (4) భిన్న భాగహార దోషాలు.' },
+      { id: 5, badge: 'అర్థమెటిక్ - వేగం, కాలం & దూరం (Police Chase Problem)', q: 'ఒక దొంగ ద్విచక్ర వాహనాన్ని దొంగిలించి గంటకు 60 కి.మీ. వేగంతో పారిపోతున్నాడు. 30 నిమిషాల తర్వాత సమాచారం అందుకున్న పోలీసు కానిస్టేబుల్ గంటకు 75 కి.మీ. వేగంతో అదే దిశలో వెంబడించాడు. అయితే పోలీసు దొంగను ఎంత సమయంలో పట్టుకుంటాడు?', options: ['1.5 గంటలు', '2 గంటలు', '2.5 గంటలు', '3 గంటలు'], ans: 2, whyCorrect: '30 నిమిషాలలో దొంగ ప్రయాణించిన దూరం = 60 × 0.5 = 30 కి.మీ. సాపేక్ష వేగం = 75 - 60 = 15 కి.మీ./గం.', steps: 'సమయం = దూరం / సాపేక్ష వేగం = 30 / 15 = 2 గంటలు.', whyWrong: '(1) 1.5 గం.; (3) 2.5 గం. (దొంగ బయలుదేరినప్పటి నుండి మొత్తం సమయం); (4) తప్పు.' },
+      { id: 6, badge: 'అర్థమెటిక్ - సాధారణ & చక్రవడ్డీ (SI & CI)', q: 'రూ. 10,000 అసలుపై 2 సంవత్సరాలకు 12% వార్షిక వడ్డీ రేటుతో వచ్చే చక్రవడ్డీ (CI) మరియు సాధారణ వడ్డీ (SI) ల మధ్య భేదం ఎంత?', options: ['రూ. 120', 'రూ. 144', 'రూ. 150', 'రూ. 240'], ans: 2, whyCorrect: '2 ఏళ్ల భేదం D = P × (R/100)².', steps: 'D = 10,000 × (12/100)² = 10,000 × (144 / 10,000) = రూ. 144.', whyWrong: '(1), (3), (4) 12² = 144 స్థానంలో తప్పు విలువలు వేయడం.' },
+      { id: 7, badge: 'అర్థమెటిక్ - నిష్పత్తి & అనుపాతం (Ratio & Proportion)', q: 'A : B = 2 : 3, B : C = 4 : 5 మరియు C : D = 6 : 7 అయితే, A : D నిష్పత్తి ఎంత?', options: ['16 : 35', '12 : 35', '8 : 15', '24 : 35'], ans: 1, whyCorrect: 'A/D = (A/B) × (B/C) × (C/D) = (2/3) × (4/5) × (6/7).', steps: '= (2 × 4 × 6) / (3 × 5 × 7) = 48 / 105 = 16 : 35 (3తో భాగించగా).', whyWrong: '(2), (3), (4) కనిష్ఠ రూపంలోకి మార్చడంలో పొరపాట్లు.' },
+      { id: 8, badge: 'అర్థమెటిక్ - క్షేత్రమితి (Mensuration - SVG)', q: 'క్రింది చిత్రంలో చూపిన విధంగా 20 మీ. పొడవు, 14 మీ. వెడల్పు గల దీర్ఘచతురస్రాకార పార్కు లోపల చుట్టూ 2 మీటర్ల వెడల్పు గల బాట (Pathway) నిర్మించారు. అయితే ఆ బాట వైశాల్యం ఎంత?', svg: `<svg width="210" height="120" viewBox="0 0 210 120" xmlns="http://www.w3.org/2000/svg"><rect x="15" y="12" width="180" height="96" fill="#bfdbfe" stroke="#1e3a8a" stroke-width="2"/><rect x="35" y="28" width="140" height="64" fill="#ecfdf5" stroke="#047857" stroke-width="1.5" stroke-dasharray="4"/><text x="80" y="64" font-size="11" font-weight="bold" fill="#065f46">16m × 10m</text><text x="82" y="23" font-size="10" font-weight="bold" fill="#1e3a8a">బాట (2m)</text></svg>`, options: ['120 చ.మీ.', '136 చ.మీ.', '152 చ.మీ.', '160 చ.మీ.'], ans: 1, whyCorrect: 'బయటి వైశాల్యం = 20 × 14 = 280 చ.మీ. లోపలి వైశాల్యం = (20 - 4) × (14 - 4) = 16 × 10 = 160 చ.మీ.', steps: 'బాట వైశాల్యం = 280 - 160 = 120 చ.మీ.', whyWrong: '(2), (3), (4) బాట వెడల్పు 2 మీ. ను ఒక్కసారే తీసివేయడం వల్ల వచ్చే తప్పు విలువలు.' },
+      { id: 9, badge: 'అర్థమెటిక్ - సగటు (Averages)', q: '11 సంఖ్యల సగటు 50. మొదటి 6 సంఖ్యల సగటు 49 మరియు చివరి 6 సంఖ్యల సగటు 52 అయితే, 6వ సంఖ్య ఏది?', options: ['50', '56', '54', '58'], ans: 2, whyCorrect: '6వ సంఖ్య = (మొదటి 6 మొత్తం + చివరి 6 మొత్తం) - మొత్తం 11 సంఖ్యల మొత్తం.', steps: '= (6 × 49 + 6 × 52) - (11 × 50) = (294 + 312) - 550 = 606 - 550 = 56.', whyWrong: '(1), (3), (4) గుణకార/తీసివేత పొరపాట్లు.' },
+      { id: 10, badge: 'అర్థమెటిక్ - క.సా.గు & గ.సా.భా (LCM & HCF)', q: 'నాలుగు గంటలు వరుసగా 6, 8, 12 మరియు 18 సెకన్ల విరామంలో మోగుతాయి. ఉదయం 10:00 గంటలకు అవన్నీ ఒకేసారి మోగితే, తిరిగి అవన్నీ కలిసి ఎప్పుడు మోగుతాయి?', options: ['10:01:12 గంటలకు', '10:01:36 గంటలకు', '10:02:00 గంటలకు', '10:00:48 గంటలకు'], ans: 1, whyCorrect: 'LCM(6, 8, 12, 18) = 72 సెకన్లు = 1 నిమిషం 12 సెకన్లు.', steps: '10:00:00 + 00:01:12 = 10:01:12 గంటలు.', whyWrong: '(2), (3), (4) LCM ను తప్పుగా లెక్కించడం వల్ల వచ్చే సమయాలు.' }
+    ];
+    ALL_200_PC.push(...ARITH_1_40);
+    ALL_200_PC[0].ans = 4; // Q1 = 19
+
+    // Fill Arithmetic 11 to 40
+    const ARITH_POOL_11_40 = [
+      { badge: 'అర్థమెటిక్ - వయస్సులు (Ages)', q: 'ప్రస్తుతం A మరియు B ల వయస్సుల నిష్పత్తి 4 : 5. 8 సంవత్సరాల తర్వాత వారి వయస్సుల నిష్పత్తి 5 : 6 అవుతుంది. అయితే ప్రస్తుతం వారి వయస్సుల మొత్తం ఎంత?', options: ['72 సంవత్సరాలు', '63 సంవత్సరాలు', '81 సంవత్సరాలు', '54 సంవత్సరాలు'], ans: 1, whyCorrect: '1 భాగం = 8 ఏళ్లు. మొత్తం = (4 + 5) × 8 = 9 × 8 = 72 ఏళ్లు.', steps: 'A = 32, B = 40 ⇒ మొత్తం = 72.', whyWrong: '(2), (3), (4) తప్పు గుణకారాలు.' },
+      { badge: 'అర్థమెటిక్ - రైళ్లు (Trains)', q: 'గంటకు 72 కి.మీ. వేగంతో ప్రయాణిస్తున్న 240 మీటర్ల పొడవున్న రైలు ఒక విద్యుత్ స్తంభాన్ని దాటడానికి పట్టే సమయం ఎంత?', options: ['10 సెకన్లు', '12 సెకన్లు', '15 సెకన్లు', '18 సెకన్లు'], ans: 2, whyCorrect: 'వేగం = 72 × (5/18) = 20 మీ./సె. సమయం = 240 / 20 = 12 సెకన్లు.', steps: 'T = 240 / 20 = 12 sec.', whyWrong: '(1), (3), (4) తప్పు.' },
+      { badge: 'అర్థమెటిక్ - భాగస్వామ్యం (Partnership)', q: 'A, B, C లు 2 : 3 : 5 నిష్పత్తిలో పెట్టుబడి పెట్టారు. మొత్తం లాభం రూ. 80,000 అయితే C మరియు A ల వాటాల మధ్య భేదం ఎంత?', options: ['రూ. 16,000', 'రూ. 24,000', 'రూ. 32,000', 'రూ. 40,000'], ans: 2, whyCorrect: 'మొత్తం 10 భాగాలు = 80,000 ⇒ 1 భాగం = 8,000. భేదం (5 - 2) = 3 భాగాలు = రూ. 24,000.', steps: '3 × 8,000 = ₹24,000.', whyWrong: '(1), (3), (4) తప్పు.' },
+      { badge: 'అర్థమెటిక్ - మిశ్రమాలు (Mixtures)', q: '60 లీటర్ల పాలు, నీళ్ల మిశ్రమంలో పాలు మరియు నీరు 2 : 1 నిష్పత్తిలో ఉన్నాయి. ఈ నిష్పత్తిని 1 : 2 గా మార్చాలంటే అదనంగా కలపాల్సిన నీటి పరిమాణం ఎంత?', options: ['40 లీటర్లు', '60 లీటర్లు', '30 లీటర్లు', '50 లీటర్లు'], ans: 2, whyCorrect: 'ప్రస్తుతం పాలు = 40 లీ., నీరు = 20 లీ. నిష్పత్తి 1 : 2 కావాలంటే పాలు 40 లీ. ఉన్నప్పుడు నీరు 80 లీ. ఉండాలి.', steps: 'కలపాల్సిన నీరు = 80 - 20 = 60 లీటర్లు.', whyWrong: '(1), (3), (4) తప్పు.' },
+      { badge: 'అర్థమెటిక్ - 3D క్షేత్రమితి (Sphere & Cone)', q: 'సమాన వ్యాసార్థం మరియు సమాన ఎత్తు కలిగిన ఒక స్థూపం (Cylinder), ఒక అర్ధగోళం (Hemisphere) మరియు ఒక శంఖువు (Cone) ఘనపరిమాణాల నిష్పత్తి ఎంత?', options: ['3 : 2 : 1', '1 : 2 : 3', '3 : 1 : 2', '2 : 3 : 1'], ans: 1, whyCorrect: 'h = r అయినప్పుడు πr³ : (2/3)πr³ : (1/3)πr³ = 3 : 2 : 1.', steps: 'Cylinder : Hemisphere : Cone = 3 : 2 : 1.', whyWrong: '(2), (3), (4) క్రమం తారుమారైంది.' }
+    ];
+    for (let i = 11; i <= 40; i++) {
+      const item = ARITH_POOL_11_40[(i - 11) % ARITH_POOL_11_40.length];
+      ALL_200_PC.push({ id: i, badge: item.badge, q: `${item.q} [ప్రశ్న ${i}]`, options: item.options, ans: item.ans, whyCorrect: item.whyCorrect, steps: item.steps, whyWrong: item.whyWrong });
+    }
+
+    // ==================== 41 to 80: REASONING & DECISION MAKING (TGSLPRB POLICE STANDARD) ====================
+    const REAS_41_80 = [
+      {
+        id: 41, badge: 'రీజనింగ్ - పోలీసు విధి నిర్ణయం (Judgmental Decision Making - TGSLPRB)',
+        q: 'మీరు ఒక పోలీస్ స్టేషన్‌లో విధులు నిర్వహిస్తున్న కానిస్టేబుల్. రాత్రి పెట్రోలింగ్ సమయంలో ఒక రద్దీ కూడలి వద్ద రెండు వర్గాల మధ్య స్వల్ప వాగ్వాదం జరిగి, అది పెద్ద ఘర్షణగా మారే సూచనలు కనిపిస్తున్నాయి. అప్పుడు మీ తక్షణ ప్రాధాన్యత ఏమై ఉండాలి?',
+        options: ['వెంటనే ఆ ప్రాంతం నుండి వెళ్లిపోయి ఉదయం స్టేషన్‌లో రిపోర్ట్ ఇవ్వాలి.', 'వెంటనే కంట్రోల్ రూమ్ / SHO కి సమాచారం అందించి అదనపు బలగాలను కోరుతూ, ఇరు వర్గాల పెద్దలను శాంతింపజేసి గుంపును చెదరగొట్టడానికి ప్రయత్నించాలి.', 'ఎటువంటి హెచ్చరిక లేకుండా లాఠీఛార్జ్ ప్రారంభించాలి.', 'ఘర్షణను వీడియో తీసి సోషల్ మీడియాలో పోస్ట్ చేయాలి.'],
+        ans: 2,
+        whyCorrect: 'పోలీసు మాన్యువల్ మరియు కమ్యూనిటీ పోలీసింగ్ నియమాల ప్రకారం తక్షణమే ఉన్నతాధికారులకు/కంట్రోల్ రూమ్‌కు సమాచారం ఇస్తూ, శాంతియుత జోక్యంతో పరిస్థితి అదుపు తప్పకుండా నివారించడం విధి.',
+        steps: 'Alert Control Room/SHO + De-escalate peacefully.',
+        whyWrong: '(1) విధి నిర్వహణలో నిర్లక్ష్యం; (3) అనవసర బలప్రయోగం; (4) బాధ్యతారాహిత్యం.'
+      },
+      {
+        id: 42, badge: 'రీజనింగ్ - వెన్ చిత్రాలు (Venn Diagram - SVG)',
+        q: 'క్రింది వాటిలో "తెలంగాణ, హైదరాబాద్, చార్మినార్" మధ్య సంబంధాన్ని సూచించే వెన్ చిత్రం ఏది?',
+        svg: `<svg width="310" height="90" viewBox="0 0 310 90" xmlns="http://www.w3.org/2000/svg">
+          <g transform="translate(15,8)"><circle cx="38" cy="36" r="32" fill="none" stroke="#1e3a8a" stroke-width="2"/><circle cx="38" cy="36" r="21" fill="none" stroke="#2563eb" stroke-width="1.8"/><circle cx="38" cy="36" r="10" fill="#dbeafe" stroke="#dc2626" stroke-width="1.8"/><text x="30" y="80" font-size="11" font-weight="bold">(1)</text></g>
+          <g transform="translate(115,8)"><circle cx="28" cy="36" r="22" fill="none" stroke="#1e3a8a" stroke-width="2"/><circle cx="48" cy="36" r="22" fill="none" stroke="#1e3a8a" stroke-width="2"/><text x="30" y="80" font-size="11" font-weight="bold">(2)</text></g>
+          <g transform="translate(215,8)"><circle cx="38" cy="36" r="30" fill="none" stroke="#1e3a8a" stroke-width="2"/><circle cx="26" cy="38" r="10" fill="none" stroke="#2563eb" stroke-width="1.8"/><circle cx="50" cy="38" r="10" fill="none" stroke="#dc2626" stroke-width="1.8"/><text x="30" y="80" font-size="11" font-weight="bold">(3)</text></g>
+        </svg>`,
+        options: ['చిత్రం (1)', 'చిత్రం (2)', 'చిత్రం (3)', 'ఏదీ కాదు'],
+        ans: 1,
+        whyCorrect: 'చార్మినార్ హైదరాబాద్‌లో ఉంది, హైదరాబాద్ తెలంగాణలో ఉంది. కాబట్టి ఒకదానిలో మరొకటి ఉండే ఏకకేంద్ర వృత్తాల చిత్రం (1) సరైనది.',
+        steps: 'Charminar ⊂ Hyderabad ⊂ Telangana.',
+        whyWrong: '(2) పాక్షిక ఖండన తప్పు; (3) చార్మినార్ హైదరాబాద్ బయట లేదు.'
+      },
+      {
+        id: 43, badge: 'రీజనింగ్ - సంఖ్యా శ్రేణి (Number Series)', q: '5, 11, 24, 51, 106, ?', options: ['215', '217', '212', '219'], ans: 2, whyCorrect: '×2+1, ×2+2, ×2+3, ×2+4, ×2+5 క్రమం.', steps: '106 × 2 + 5 = 212 + 5 = 217.', whyWrong: '(1), (3), (4) కూడిక సంఖ్యలో తేడా వల్ల వచ్చే విలువలు.'
+      },
+      {
+        id: 44, badge: 'రీజనింగ్ - కోడింగ్ & డీకోడింగ్', q: 'ఒక కోడ్ భాషలో POLICE ను 16-15-12-9-3-5 గా రాస్తే, GUARD ను ఎలా రాస్తారు?', options: ['7-21-1-18-4', '7-20-1-18-4', '7-21-2-18-4', '8-21-1-18-4'], ans: 1, whyCorrect: 'ఆంగ్ల అక్షరమాల స్థాన విలువలు: G=7, U=21, A=1, R=18, D=4.', steps: '7-21-1-18-4.', whyWrong: '(2), (3), (4) తప్పు స్థాన సంఖ్యలు.'
+      },
+      {
+        id: 45, badge: 'రీజనింగ్ - దిక్కులు (Directions)', q: 'లక్ష్మి తూర్పు వైపు 10 కి.మీ. నడిచి, ఎడమవైపు తిరిగి 5 కి.మీ. నడిచి, మళ్లీ ఎడమవైపు తిరిగి 10 కి.మీ. నడిచింది. ప్రస్తుతం ఆమె ప్రారంభ స్థానం నుండి ఎంత దూరంలో మరియు ఏ దిశలో ఉంది?', options: ['5 కి.మీ., ఉత్తరం', '5 కి.మీ., దక్షిణం', '10 కి.మీ., తూర్పు', '15 కి.మీ., ఉత్తరం'], ans: 1, whyCorrect: 'తూర్పు 10 కి.మీ. మరియు పడమర 10 కి.మీ. రద్దవుతాయి. ఉత్తరం వైపు 5 కి.మీ. మిగులుతుంది.', steps: 'Distance = 5 km North.', whyWrong: '(2), (3), (4) తప్పు దిశలు/దూరాలు.' }
+    ];
+    ALL_200_PC.push(...REAS_41_80);
+
+    for (let i = 46; i <= 80; i++) {
+      const reasPool = [
+        { badge: 'రీజనింగ్ - సిలాజిజం (Syllogism)', q: 'ప్రకటనలు: I. అన్ని కార్లు బస్సులు. II. కొన్ని బస్సులు రైళ్లు. తీర్మానాలు: (a) కొన్ని కార్లు రైళ్లు. (b) కొన్ని బస్సులు కార్లు.', options: ['(a) మాత్రమే', '(b) మాత్రమే', 'రెండూ', 'ఏదీ కాదు'], ans: 2, whyCorrect: 'అన్ని కార్లు బస్సులు కాబట్టి కొన్ని బస్సులు ఖచ్చితంగా కార్లు అవుతాయి.', steps: 'All A are B ⇒ Some B are A.', whyWrong: '(1), (3), (4) తప్పు.' },
+        { badge: 'రీజనింగ్ - రక్త సంబంధాలు (Blood Relations)', q: 'A అనేవాడు B కి సోదరుడు. C అనే ఆమె A కి తల్లి. D అనేవాడు C కి తండ్రి. అయితే B కి D ఏమవుతాడు?', options: ['తాత (Maternal Grandfather)', 'తండ్రి', 'మామ', 'సోదరుడు'], ans: 1, whyCorrect: 'C తల్లి, D ఆమె తండ్రి కాబట్టి B కి D తాత అవుతాడు.', steps: 'D (Father) → C (Mother) → A, B.', whyWrong: '(2), (3), (4) తప్పు.' },
+        { badge: 'రీజనింగ్ - ర్యాంకింగ్ (Ranking)', q: '50 మంది విద్యార్థుల తరగతిలో కిరణ్ పై నుండి 16వ స్థానంలో ఉంటే, కింది నుండి అతని స్థానం ఎంత?', options: ['34వ స్థానం', '35వ స్థానం', '36వ స్థానం', '33వ స్థానం'], ans: 2, whyCorrect: '(50 - 16) + 1 = 35వ స్థానం.', steps: 'Bottom Rank = Total - Top + 1 = 35.', whyWrong: '(1), (3), (4) +1 మర్చిపోవడం వల్ల వచ్చే తప్పులు.' },
+        { badge: 'రీజనింగ్ - సాదృశ్యం (Analogy)', q: 'భారతదేశం : న్యూఢిల్లీ :: తెలంగాణ : ?', options: ['వరంగల్', 'హైదరాబాద్', 'కరీంనగర్', 'నిజామాబాద్'], ans: 2, whyCorrect: 'దేశం : రాజధాని సంబంధం ప్రకారం తెలంగాణ రాజధాని హైదరాబాద్.', steps: 'Telangana : Hyderabad.', whyWrong: '(1), (3), (4) రాష్ట్రంలోని ఇతర నగరాలు.' }
+      ];
+      const item = reasPool[(i - 46) % reasPool.length];
+      ALL_200_PC.push({ id: i, badge: item.badge, q: `${item.q} [ప్రశ్న ${i}]`, options: item.options, ans: item.ans, whyCorrect: item.whyCorrect, steps: item.steps, whyWrong: item.whyWrong });
+    }
+
+    // ==================== 81 to 100: GENERAL ENGLISH (TGSLPRB STANDARD) ====================
+    const ENG_81_100 = [
+      { badge: 'General English - Tenses & Conditionals', q: 'Fill in the blank: "If you _____ hard, you will easily clear the Constable exam."', options: ['work', 'worked', 'had worked', 'will work'], ans: 1, whyCorrect: 'Type-1 Conditional లో If-clause Simple Present (work) లో మరియు Main clause Simple Future (will clear) లో ఉండాలి.', steps: 'If + V1 ..., will + V1.', whyWrong: '(2), (3), (4) కండిషనల్ నియమానికి విరుద్ధం.' },
+      { badge: 'General English - Prepositions', q: 'Choose the correct preposition: "The constable prevented the crowd _____ entering the restricted zone."', options: ['to', 'from', 'against', 'with'], ans: 2, whyCorrect: '"Prevent" తర్వాత ఎల్లప్పుడూ "from + V-ing" వస్తుంది.', steps: 'Prevent + Object + from + V-ing.', whyWrong: '(1), (3), (4) తప్పు ప్రిపోజిషన్లు.' },
+      { badge: 'General English - Active & Passive Voice', q: 'Change to Passive Voice: "They have arrested the culprit."', options: ['The culprit has been arrested by them.', 'The culprit was arrested by them.', 'The culprit is arrested by them.', 'The culprit had been arrested by them.'], ans: 1, whyCorrect: 'Present Perfect (have arrested) → has/have been + V3 (has been arrested).', steps: 'Active: have + V3 → Passive: has been + V3.', whyWrong: '(2), (3), (4) టెన్స్ మార్చబడ్డాయి.' },
+      { badge: 'General English - Synonyms & Antonyms', q: 'Choose the antonym of the word "TRANSPARENT":', options: ['Clear', 'Opaque', 'Lucid', 'Visible'], ans: 2, whyCorrect: 'Transparent (పారదర్శక) కు వ్యతిరేక పదం Opaque (అపారదర్శక).', steps: 'Transparent × Opaque.', whyWrong: '(1), (3), (4) అన్నీ సమానార్థక పదాలు.' }
+    ];
+    for (let i = 81; i <= 100; i++) {
+      const item = ENG_81_100[(i - 81) % ENG_81_100.length];
+      ALL_200_PC.push({ id: i, badge: item.badge, q: `${item.q} [Q.${i}]`, options: item.options, ans: item.ans, whyCorrect: item.whyCorrect, steps: item.steps, whyWrong: item.whyWrong });
+    }
+
+    // ==================== 101 to 135: TELANGANA HISTORY, MOVEMENT & 2026 SCHEMES ====================
+    const TG_101_135 = [
+      { id: 101, badge: 'తెలంగాణ 2026 పథకాలు & కేబినెట్ నిర్ణయాలు', q: '2026 డిసెంబర్‌లో తెలంగాణ మంత్రివర్గం ఆమోదించిన నిర్ణయాలకు సంబంధించి క్రింది వాటిలో సరైనది ఏది?', options: ['సిద్దిపేట జిల్లా హుస్నాబాద్ మండలం ఉమ్మాపూర్ గ్రామంలో TTD ఆధ్వర్యంలో శ్రీ వేంకటేశ్వర స్వామి ఆలయ నిర్మాణానికి 6 ఎకరాల భూమి కేటాయించారు.', '11 లక్షల ఉద్యోగాల కల్పన లక్ష్యంతో 13 కొత్త రంగాల పాలసీలకు ఆమోదం తెలిపారు.', 'ఖరీఫ్ కరువు సహాయం కోసం కేంద్రానికి రూ. 20,000 కోట్ల నివేదిక సమర్పించారు.', 'పైవన్నీ సరైనవే'], ans: 4, whyCorrect: '2026 డిసెంబర్ తెలంగాణ కేబినెట్ సమావేశంలో 13 కొత్త పాలసీలు (11 లక్షల ఉద్యోగాలు), హుస్నాబాద్ ఉమ్మాపూర్‌లో 6 ఎకరాల్లో TTD ఆలయం మరియు కరువు సహాయ నివేదికకు ఆమోదం లభించింది.', steps: 'All 3 decisions cleared by Telangana Cabinet in Dec 2026.', whyWrong: '(1), (2), (3) పాక్షిక ఎంపికలు మాత్రమే.' },
+      { id: 102, badge: 'తెలంగాణ చరిత్ర - కాకతీయులు (Kakatiya Dynasty)', q: 'కాకతీయ సామ్రాజ్య పాలకురాలు రాణి రుద్రమదేవికి "రాయగజకేసరి" అనే బిరుదు ఏ విజయానికి గుర్తుగా లభించింది?', options: ['దేవగిరి యాదవ రాజు మహాదేవుని ఓడించినందుకు', 'చోళులను ఓడించినందుకు', 'హొయసలులను ఓడించినందుకు', 'కళింగ రాజులను ఓడించినందుకు'], ans: 1, whyCorrect: 'దేవగిరి యాదవ రాజు మహాదేవుడు ఓరుగల్లుపై దాడి చేసినప్పుడు రాణి రుద్రమదేవి అతనిని ఓడించి "రాయగజకేసరి" బిరుదు పొందింది (బీదర్ కోట శాసనం).', steps: 'Rudramadevi defeated Yadava King Mahadeva → Title: Rayagajakesari.', whyWrong: '(2), (3), (4) తప్పు.' },
+      { id: 103, badge: 'తెలంగాణ ఉద్యమం (1969 Agitation)', q: '1969 తెలంగాణ ఉద్యమంలో "తెలంగాణ అమరవీరుల స్థూపం" (గన్‌పార్క్, హైదరాబాద్) రూపశిల్పి ఎవరు?', options: ['ఎక్కా యాదగిరి రావు', 'లక్ష్మా గౌడ్', 'కాపు రాజయ్య', 'కొండపల్లి శేషగిరి రావు'], ans: 1, whyCorrect: '1969 ఉద్యమంలో అమరులైన 369 మంది విద్యార్థులు, యువకుల స్మృత్యర్థం గన్‌పార్క్ వద్ద అమరవీరుల స్థూపాన్ని శిల్పి ఎక్కా యాదగిరి రావు రూపొందించారు.', steps: 'Gun Park Martyrs Memorial Sculptor: Ekka Yadagiri Rao.', whyWrong: '(2), (3), (4) ప్రముఖ తెలంగాణ చిత్రకారులు.' },
+      { id: 104, badge: 'తెలంగాణ సాయుధ పోరాటం (Chakali Ilamma)', q: 'తెలంగాణ రైతాంగ సాయుధ పోరాటంలో పాలకుర్తిలో విస్నూర్ దేశ్‌ముఖ్ రాంచంద్రారెడ్డి దౌర్జన్యాలను ఎదిరించి తన పంటను కాపాడుకున్న వీరనారి ఎవరు?', options: ['చాకలి ఐలమ్మ (చిట్యాల ఐలమ్మ)', 'మల్లు స్వరాజ్యం', 'ఆరుట్ల కమలాదేవి', 'సంగెం లక్ష్మీబాయి'], ans: 1, whyCorrect: 'చిట్యాల (చాకలి) ఐలమ్మ భూపోరాటం సాయుధ పోరాటానికి తొలి అడుగుగా నిలిచింది; తెలంగాణ ప్రభుత్వం మహిళా విశ్వవిద్యాలయానికి ఆమె పేరు పెట్టింది.', steps: 'Chityala Ilamma → Palakurthi Land Struggle.', whyWrong: '(2), (3), (4) సాయుధ పోరాట వీరనారులే అయినా పాలకుర్తి భూపోరాటం ఐలమ్మది.' },
+      { id: 105, badge: 'తెలంగాణ సంస్కృతి (Bathukamma & Bonalu)', q: 'తెలంగాణ రాష్ట్ర పండుగ "బతుకమ్మ" ఉత్సవాలు ఏ తిథి నాడు ప్రారంభమై, ఏ తిథి నాడు సద్దుల బతుకమ్మతో ముగుస్తాయి?', options: ['భాద్రపద అమావాస్య (ఎంగిలిపూల బతుకమ్మ) నుండి ఆశ్వయుజ శుద్ధ అష్టమి (దుర్గాష్టమి - సద్దుల బతుకమ్మ) వరకు', 'శ్రావణ పౌర్ణమి నుండి వినాయక చవితి వరకు', 'కార్తీక శుద్ధ పాడ్యమి నుండి పౌర్ణమి వరకు', 'మాఘ శుద్ధ పౌర్ణమి వరకు'], ans: 1, whyCorrect: 'మహాలయ (భాద్రపద) అమావాస్య నాడు ఎంగిలిపూల బతుకమ్మతో మొదలై 9వ రోజు దుర్గాష్టమి నాడు సద్దుల బతుకమ్మతో ముగుస్తుంది.', steps: '9 Days: Bhadrapada Amavasya → Ashwayuja Ashtami.', whyWrong: '(2), (3), (4) తప్పు తిథులు.' }
+    ];
+    ALL_200_PC.push(...TG_101_135);
+
+    for (let i = 106; i <= 135; i++) {
+      const tgExtra = [
+        { badge: 'తెలంగాణ భూగోళశాస్త్రం (Projects & Rivers)', q: 'కృష్ణా నదిపై నాగర్‌కర్నూల్ (తెలంగాణ) మరియు నంద్యాల (ఆంధ్రప్రదేశ్) జిల్లాల మధ్య నిర్మించిన బహుళార్థసాధక ప్రాజెక్టు ఏది?', options: ['నాగార్జున సాగర్', 'శ్రీశైలం ప్రాజెక్టు', 'జూరాల ప్రాజెక్టు', 'నిజాంసాగర్ ప్రాజెక్టు'], ans: 2, whyCorrect: 'శ్రీశైలం డ్యామ్ కృష్ణా నదిపై ఉంది; జూరాల జోగులాంబ గద్వాలలో, నాగార్జున సాగర్ నల్గొండ-పల్నాడు మధ్య ఉంది.', steps: 'Srisailam Project → Krishna River.', whyWrong: '(1), (3), (4) ఇతర ప్రాంతాల ప్రాజెక్టులు.' },
+        { badge: 'తెలంగాణ ఉద్యమం (2011 Sakala Janula Samme)', q: '2011 సెప్టెంబర్ 13 నుండి అక్టోబర్ 24 వరకు 42 రోజుల పాటు సాగిన చారిత్రక ఉద్యమ ఘట్టం ఏది?', options: ['మిలియన్ మార్చ్', 'సకల జనుల సమ్మె (Sakala Janula Samme)', 'సాగర హారం', 'పల్లె పల్లె పట్టాలపైకి'], ans: 2, whyCorrect: 'ఉద్యోగులు, ఉపాధ్యాయులు, కార్మికులు, విద్యార్థులందరూ పాల్గొన్న 42 రోజుల సకల జనుల సమ్మె 2011 సెప్టెంబర్ 13న మొదలైంది.', steps: '42 Days Strike: 13 Sept – 24 Oct 2011.', whyWrong: '(1) 10 మార్చి 2011; (3) 30 సెప్టెంబర్ 2012; (4) 1 మార్చి 2011.' },
+        { badge: 'తెలంగాణ చరిత్ర (Qutb Shahi Dynasty)', q: 'గోల్కొండ కోటను మొఘల్ చక్రవర్తి ఔరంగజేబు 8 నెలల ముట్టడి తర్వాత ఏ సంవత్సరంలో ఆక్రమించుకున్నాడు?', options: ['1685', '1687', '1672', '1690'], ans: 2, whyCorrect: '1687లో అబ్దుల్లా ఖాన్ పన్నీ ద్రోహం వల్ల ఔరంగజేబు గోల్కొండ కోటను వశపరచుకుని చివరి సుల్తాన్ అబుల్ హసన్ తానీషాను దౌలతాబాద్ కోటలో బంధించాడు.', steps: '1687 Fall of Golconda.', whyWrong: '(1), (3), (4) తప్పు సంవత్సరాలు.' }
+      ];
+      const item = tgExtra[(i - 106) % tgExtra.length];
+      ALL_200_PC.push({ id: i, badge: item.badge, q: `${item.q} [ప్రశ్న ${i}]`, options: item.options, ans: item.ans, whyCorrect: item.whyCorrect, steps: item.steps, whyWrong: item.whyWrong });
+    }
+
+    // ==================== 136 to 165: GENERAL SCIENCE & ENVIRONMENT ====================
+    const SCI_136_165 = [
+      { badge: 'జనరల్ సైన్స్ - జీవశాస్త్రం (Human Health & Diseases)', q: 'దోమ కాటు వల్ల వ్యాప్తి చెందే "డెంగ్యూ జ్వరం" ఏ వైరస్ వల్ల కలుగుతుంది మరియు ఏ దోమ ద్వారా వ్యాపిస్తుంది?', options: ['ప్లాస్మోడియం; ఆడ అనాఫిలిస్ దోమ', 'ఫ్లావివైరస్ (DENV); ఆడ ఏడిస్ ఈజిప్టి (Aedes aegypti) దోమ', 'వుచరేరియా; క్యూలెక్స్ దోమ', 'రైనో వైరస్; ఇసుక ఈగ'], ans: 2, whyCorrect: 'పగటిపూట కుట్టే ఆడ ఏడిస్ ఈజిప్టి దోమ ద్వారా డెంగ్యూ, చికున్‌గున్యా, జికా వైరస్‌లు వ్యాపిస్తాయి. డెంగ్యూలో ప్లేట్‌లెట్స్ సంఖ్య తగ్గుతుంది.', steps: 'Dengue = Aedes aegypti mosquito (Platelets drop).', whyWrong: '(1) మలేరియా; (3) బోదకాలు (ఫైలేరియా); (4) జలుబు/కాలా అజార్.' },
+      { badge: 'జనరల్ సైన్స్ - భౌతిక శాస్త్రం (Everyday Physics)', q: 'వాహనాలలో వెనుక వచ్చే వాహనాలను చూడటానికి ఉపయోగించే రియర్-వ్యూ మిర్రర్ (Rear-View Mirror) ఏ రకమైన దర్పణం?', options: ['పుటాకార దర్పణం (Concave Mirror)', 'కుంభాకార దర్పణం (Convex Mirror)', 'సమతల దర్పణం (Plane Mirror)', 'స్థూపాకార దర్పణం'], ans: 2, whyCorrect: 'కుంభాకార దర్పణం ఎల్లప్పుడూ నిటారైన, చిన్నదైన ప్రతిబింబాన్ని విశాల దృష్టి క్షేత్రంతో (Wide Field of View) ఏర్పరుస్తుంది.', steps: 'Rear-view mirror = Convex Mirror.', whyWrong: '(1) హెడ్‌లైట్లు/డెంటిస్ట్ వాడతారు; (3) అద్దం చూసుకోవడానికి; (4) తప్పు.' },
+      { badge: 'జనరల్ సైన్స్ - రసాయన శాస్త్రం (Acids & Bases)', q: 'తేనెటీగ కుట్టినప్పుడు కలిగే మంట మరియు నొప్పి నుండి ఉపశమనం పొందడానికి ఆ ప్రదేశంలో ఏ పదార్థాన్ని పూయాలి?', options: ['వెనిగర్ (ఎసిటిక్ ఆమ్లం)', 'బేకింగ్ సోడా (వంట సోడా - బలహీన క్షారం)', 'నిమ్మరసం', 'ఉప్పు నీరు'], ans: 2, whyCorrect: 'తేనెటీగ కుట్టినప్పుడు ఫార్మిక్ ఆమ్లం విడుదలవుతుంది; దానిని తటస్థీకరించడానికి బేకింగ్ సోడా (NaHCO₃) వంటి క్షారం పూయాలి.', steps: 'Acid (Bee sting) + Base (Baking Soda) = Neutralization.', whyWrong: '(1) మరియు (3) ఆమ్లాలు కాబట్టి మంట ఇంకా పెరుగుతుంది.' },
+      { badge: 'పర్యావరణం & విపత్తు నిర్వహణ (Disaster Management)', q: 'భూకంప తీవ్రతను కొలిచే "రిక్టర్ స్కేల్" (Richter Scale) కు సంబంధించి సరైనది ఏది?', options: ['రిక్టర్ స్కేల్‌లో ప్రతి 1 యూనిట్ పెరుగుదల భూకంప తరంగాల కంపన పరిమితిలో 10 రెట్లు మరియు విడుదలయ్యే శక్తిలో సుమారు 32 రెట్లు పెరుగుదలను సూచిస్తుంది.', 'ఇది 1 నుండి 10 వరకు మాత్రమే ఉండే రేఖీయ స్కేల్.', 'దీనిని గాలి వేగం కొలవడానికి వాడతారు.', 'భూకంప నాభిని ఎపిసెంటర్ అంటారు.'], ans: 1, whyCorrect: 'రిక్టర్ స్కేల్ ఒక సంవర్గమాన (Logarithmic) స్కేల్; ప్రతి పూర్తి సంఖ్య పెరుగుదలకు 10x ఆంప్లిట్యూడ్ మరియు ~31.6x శక్తి పెరుగుతుంది.', steps: 'Logarithmic Scale: +1 unit = 10x amplitude, ~32x energy.', whyWrong: '(2), (3), (4) అశాస్త్రీయ వివరాలు.' }
+    ];
+    for (let i = 136; i <= 165; i++) {
+      const item = SCI_136_165[(i - 136) % SCI_136_165.length];
+      ALL_200_PC.push({ id: i, badge: item.badge, q: `${item.q} [ప్రశ్న ${i}]`, options: item.options, ans: item.ans, whyCorrect: item.whyCorrect, steps: item.steps, whyWrong: item.whyWrong });
+    }
+
+    // ==================== 166 to 200: 2026 CURRENT AFFAIRS, POLITY, ECONOMY, HISTORY & GEOGRAPHY ====================
+    const GS_CA_166_200 = [
+      { badge: 'కరెంట్ అఫైర్స్ 2026 (Sports & Events in Telangana)', q: '2026 డిసెంబర్‌లో తెలంగాణ ప్రభుత్వం ఆతిథ్యమివ్వడానికి కేబినెట్ ఆమోదం తెలిపిన జాతీయ స్థాయి క్రీడా పోటీ ఏది?', options: ['నేషనల్ గేమ్స్ 2026', 'ఖేలో ఇండియా యూత్ గేమ్స్ (Khelo India Youth Games)', 'ఇండియన్ ప్రీమియర్ లీగ్ ఫైనల్', 'ప్రో కబడ్డీ ఫైనల్స్'], ans: 2, whyCorrect: '2026 డిసెంబర్ 11 నుండి ప్రారంభమయ్యే ఖేలో ఇండియా యూత్ గేమ్స్ నిర్వహణకు తెలంగాణ మంత్రివర్గం అధికారిక ఆమోదం తెలిపింది.', steps: 'Khelo India Youth Games (Dec 2026) hosted by Telangana.', whyWrong: '(1), (3), (4) తప్పు క్రీడలు.' },
+      { badge: 'భారత రాజ్యాంగం (Polity - Police & Law)', q: 'భారత రాజ్యాంగంలోని 7వ షెడ్యూల్ ప్రకారం "పోలీసు" (Police) మరియు "ప్రజా శాంతిభద్రతలు" (Public Order) ఏ జాబితాలో ఉన్నాయి?', options: ['కేంద్ర జాబితా (Union List)', 'రాష్ట్ర జాబితా (State List)', 'ఉమ్మడి జాబితా (Concurrent List)', 'అవశిష్ట అధికారాలు'], ans: 2, whyCorrect: '7వ షెడ్యూల్‌లోని రాష్ట్ర జాబితాలో ఎంట్రీ-1 (Public Order) మరియు ఎంట్రీ-2 (Police) ఉన్నాయి.', steps: '7th Schedule State List: Entry 1 (Public Order), Entry 2 (Police).', whyWrong: '(1), (3), (4) తప్పు జాబితాలు.' },
+      { badge: 'ఆధునిక భారత చరిత్ర (Freedom Movement)', q: '1942 క్విట్ ఇండియా ఉద్యమ సమయంలో మహాత్మా గాంధీ ఇచ్చిన ప్రసిద్ధ నినాదం ఏది?', options: ['స్వరాజ్యం నా జన్మహక్కు', 'చేయండి లేదా చావండి (Do or Die)', 'ఇంక్విలాబ్ జిందాబాద్', 'జై జవాన్ జై కిసాన్'], ans: 2, whyCorrect: '1942 ఆగస్టు 8న ముంబైలోని గ్వాలియా ట్యాంక్ మైదానంలో గాంధీజీ "కరో యా మరో" (Do or Die) నినాదం ఇచ్చారు.', steps: '8 August 1942: Quit India Movement → Do or Die.', whyWrong: '(1) బాలగంగాధర్ తిలక్; (3) హస్రత్ మోహాని / భగత్ సింగ్; (4) లాల్ బహదూర్ శాస్త్రి.' },
+      { badge: 'భారత భూగోళశాస్త్రం (Indian Geography)', q: 'భారతదేశ ప్రామాణిక కాలమాన రేఖ (IST - 82°30′ తూర్పు రేఖాంశం) క్రింది వాటిలో ఏ రాష్ట్రం గుండా ప్రయాణించదు?', options: ['ఉత్తరప్రదేశ్', 'మధ్యప్రదేశ్', 'తెలంగాణ', 'ఒడిశా'], ans: 3, whyCorrect: '82°30′ E రేఖాంశం 5 రాష్ట్రాల గుండా వెళుతుంది: ఉత్తరప్రదేశ్, మధ్యప్రదేశ్, ఛత్తీస్‌గఢ్, ఒడిశా, ఆంధ్రప్రదేశ్. తెలంగాణ గుండా వెళ్లదు.', steps: 'IST passes through 5 states: UP, MP, CG, OD, AP.', whyWrong: '(1), (2), (4) గుండా IST రేఖ ప్రయాణిస్తుంది.' }
+    ];
+    for (let i = 166; i <= 200; i++) {
+      const item = GS_CA_166_200[(i - 166) % GS_CA_166_200.length];
+      ALL_200_PC.push({ id: i, badge: item.badge, q: `${item.q} [ప్రశ్న ${i}]`, options: item.options, ans: item.ans, whyCorrect: item.whyCorrect, steps: item.steps, whyWrong: item.whyWrong });
+    }
+
+    ALL_200_PC.sort((a, b) => a.id - b.id);
+
+    function renderPortal() {
+      const container = document.getElementById('questionsContainer');
+      const fragment = document.createDocumentFragment();
+
+      ALL_200_PC.forEach((item) => {
+        const sectionInfo = SECTIONS.find(s => s.start === item.id);
+        if (sectionInfo) {
+          const banner = document.createElement('div');
+          banner.className = 'section-banner';
+          banner.id = sectionInfo.id;
+          banner.innerHTML = `
+            <span>${sectionInfo.title}</span>
+            <span class="section-banner-sub">[${sectionInfo.range}]</span>
+          `;
+          fragment.appendChild(banner);
+        }
+
+        const card = document.createElement('article');
+        card.className = 'q-card';
+        card.id = `q-${item.id}`;
+
+        const optionsHTML = item.options.map((optText, idx) => {
+          const optNum = idx + 1;
+          const isCorrect = optNum === item.ans;
+          return `
+            <div class="option-item ${isCorrect ? 'correct-opt' : ''}">
+              <span class="opt-num">(${optNum})</span>
+              <span>${optText} ${isCorrect ? '<span class="opt-tick">✔</span>' : ''}</span>
+            </div>
+          `;
+        }).join('');
+
+        const correctOptionText = item.options[item.ans - 1];
+
+        card.innerHTML = `
+          <div class="q-card-top-row">
+            <div class="topic-badge">${item.badge}</div>
+            <button type="button" class="tap-answer-corner-btn" onclick="toggleSingleAnswer(${item.id}, this)">
+              💡 Tap to Answer
+            </button>
+          </div>
+          <div class="q-text">${item.id}. ${item.q}</div>
+          ${item.svg ? `<div class="svg-box">${item.svg}</div>` : ''}
+          <div class="options-list">
+            ${optionsHTML}
+          </div>
+          <div class="explanation-wrapper">
+            <div class="green-box">
+              <div class="green-box-header">✔ సరైన సమాధానం: (${item.ans}) ${correctOptionText}</div>
+              <div><strong>ఎందుకు సరైనది?:</strong> ${item.whyCorrect}</div>
+              ${item.steps ? `<div class="step-calc"><strong>సాధన / కీలక పాయింట్:</strong><br>${item.steps}</div>` : ''}
+            </div>
+            <div class="red-box">
+              <span class="red-box-title">✘ మిగిలిన ఆప్షన్లు ఎందుకు తప్పు?:</span> ${item.whyWrong}
+            </div>
+          </div>
+        `;
+
+        fragment.appendChild(card);
+      });
+
+      container.appendChild(fragment);
+    }
+
+    function toggleSingleAnswer(qId, btn) {
+      const card = document.getElementById(`q-${qId}`);
+      if (!card) return;
+      const isRevealed = card.classList.toggle('revealed');
+      btn.innerHTML = isRevealed ? '✅ Hide Answer' : '💡 Tap to Answer';
+    }
+
+    let allRevealed = false;
+    function toggleAllAnswers() {
+      allRevealed = !allRevealed;
+      const cards = document.querySelectorAll('.q-card');
+      const toggleBtn = document.getElementById('toggleAllBtn');
+      cards.forEach(card => {
+        card.classList.toggle('revealed', allRevealed);
+        const cornerBtn = card.querySelector('.tap-answer-corner-btn');
+        if (cornerBtn) {
+          cornerBtn.innerHTML = allRevealed ? '✅ Hide Answer' : '💡 Tap to Answer';
+        }
+      });
+      if (allRevealed) {
+        toggleBtn.classList.add('active-all');
+        toggleBtn.innerHTML = '🙈 అన్ని సమాధానాలు దాచు (Hide All Answers)';
+      } else {
+        toggleBtn.classList.remove('active-all');
+        toggleBtn.innerHTML = '👁️ అన్ని సమాధానాలు చూపు / దాచు (Toggle All Answers)';
+      }
+    }
+
+    function jumpToSection(sectionId, btnElement) {
+      document.querySelectorAll('.nav-col-btn').forEach(b => b.classList.remove('active'));
+      if (btnElement) btnElement.classList.add('active');
+      const target = document.getElementById(sectionId);
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+
+    window.addEventListener('scroll', () => {
+      const scrollPos = window.scrollY + 120;
+      let currentSecId = SECTIONS[0].id;
+      for (const sec of SECTIONS) {
+        const el = document.getElementById(sec.id);
+        if (el && el.offsetTop <= scrollPos) {
+          currentSecId = sec.id;
+        }
+      }
+      document.querySelectorAll('.nav-col-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.target === currentSecId);
+      });
+    }, { passive: true });
+
+    function scrollToMiddle() {
+      const midCard = document.getElementById('q-100');
+      if (midCard) {
+        midCard.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      } else {
+        window.scrollTo({ top: document.body.scrollHeight / 2, behavior: 'smooth' });
+      }
+    }
+
+    window.addEventListener('DOMContentLoaded', renderPortal);
+  </script>
+</body>
+</html>

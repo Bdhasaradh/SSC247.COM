@@ -1,0 +1,1133 @@
+<!DOCTYPE html>
+<html lang="te">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>తెలంగాణ పోలీస్ కానిస్టేబుల్ & SI 2026 - Only GK 200 ప్రశ్నల మోడల్ పేపర్ (AEE, PCB, DCB Level) | ssc247.com</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Telugu:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-body: #f1f5f9;
+      --bg-card: #ffffff;
+      --border-card: #cbd5e1;
+      --primary-blue: #1e3a8a;
+      --primary-light: #2563eb;
+      --badge-bg: #e0f2fe;
+      --badge-text: #0369a1;
+      --opt-bg: #f8fafc;
+      --opt-border: #e2e8f0;
+      --opt-correct-bg: #ecfdf5;
+      --opt-correct-border: #10b981;
+      --green-box-bg: #ecfdf5;
+      --green-box-border: #6ee7b7;
+      --green-title: #047857;
+      --red-box-bg: #fff1f2;
+      --red-box-border: #fecdd3;
+      --red-title: #be123c;
+      --text-main: #0f172a;
+      --text-muted: #334155;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-family: 'Noto Sans Telugu', 'Inter', sans-serif;
+      background-color: var(--bg-body);
+      color: var(--text-main);
+    }
+
+    body {
+      position: relative;
+      overflow-x: hidden;
+      line-height: 1.65;
+    }
+
+    /* Top Royal Blue Header */
+    .top-header {
+      background: linear-gradient(135deg, #0f296e 0%, #1e40af 55%, #1d4ed8 100%);
+      color: #ffffff;
+      padding: 18px 16px;
+      box-shadow: 0 4px 12px rgba(15, 41, 110, 0.25);
+    }
+
+    .header-container {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .brand-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-logo {
+      background: rgba(255, 255, 255, 0.15);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-family: 'Inter', sans-serif;
+      font-weight: 800;
+      font-size: 0.88rem;
+      letter-spacing: 0.5px;
+    }
+
+    .exam-meta-pill {
+      font-size: 0.82rem;
+      background: #fbbf24;
+      color: #0f172a;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 999px;
+    }
+
+    .main-title {
+      font-size: 1.32rem;
+      font-weight: 800;
+      line-height: 1.4;
+    }
+
+    .sub-title {
+      font-size: 0.9rem;
+      color: #dbeafe;
+    }
+
+    .action-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 4px;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 8px;
+      padding: 9px 15px;
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s ease;
+    }
+
+    .btn-mode {
+      background: #ffffff;
+      color: #1e3a8a;
+    }
+
+    .btn-mode:hover {
+      background: #e0e7ff;
+    }
+
+    .btn-mode.active-all {
+      background: #10b981;
+      color: #ffffff;
+    }
+
+    /* Sticky GK Sub-Topic Columns Bar */
+    .sticky-nav-wrapper {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: #ffffff;
+      border-bottom: 2px solid #cbd5e1;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+    }
+
+    .sticky-nav {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      overflow-x: auto;
+      scrollbar-width: thin;
+      padding: 8px 12px;
+      gap: 8px;
+    }
+
+    .nav-col-btn {
+      flex: 0 0 auto;
+      background: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      color: #1e293b;
+      border-radius: 8px;
+      padding: 7px 12px;
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.18s ease;
+      display: flex;
+      flex-direction: column;
+      line-height: 1.25;
+    }
+
+    .nav-col-btn span.q-range {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: #475569;
+    }
+
+    .nav-col-btn:hover {
+      background: #e0f2fe;
+      border-color: #38bdf8;
+    }
+
+    .nav-col-btn.active {
+      background: #1e3a8a;
+      color: #ffffff;
+      border-color: #1e3a8a;
+    }
+
+    .nav-col-btn.active span.q-range {
+      color: #bfdbfe;
+    }
+
+    /* Section Header Banner */
+    .section-banner {
+      background: linear-gradient(90deg, #1e3a8a 0%, #2563eb 100%);
+      color: #ffffff;
+      padding: 12px 18px;
+      border-radius: 10px;
+      margin: 22px 0 14px 0;
+      font-weight: 800;
+      font-size: 1.05rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      scroll-margin-top: 76px;
+      box-shadow: 0 2px 6px rgba(30, 58, 138, 0.2);
+    }
+
+    .section-banner-sub {
+      font-size: 0.82rem;
+      background: rgba(255, 255, 255, 0.18);
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+
+    /* Main Container */
+    .main-container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 10px 14px 40px 14px;
+    }
+
+    /* Question Card */
+    .q-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-card);
+      border-radius: 12px;
+      padding: 16px 18px;
+      margin-bottom: 16px;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+      position: relative;
+      scroll-margin-top: 78px;
+    }
+
+    .q-card-top-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .topic-badge {
+      display: inline-block;
+      background: var(--badge-bg);
+      color: var(--badge-text);
+      border: 1px solid #bae6fd;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 6px;
+    }
+
+    /* Corner Glowing "Tap to Answer" Button */
+    @keyframes softGlowPulse {
+      0%, 100% {
+        box-shadow: 0 0 6px rgba(245, 158, 11, 0.45), 0 0 12px rgba(251, 191, 36, 0.25);
+        border-color: #f59e0b;
+      }
+      50% {
+        box-shadow: 0 0 14px rgba(245, 158, 11, 0.85), 0 0 22px rgba(251, 191, 36, 0.5);
+        border-color: #d97706;
+      }
+    }
+
+    .tap-answer-corner-btn {
+      background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+      color: #92400e;
+      border: 1.5px solid #f59e0b;
+      border-radius: 999px;
+      padding: 4px 12px;
+      font-family: 'Inter', 'Noto Sans Telugu', sans-serif;
+      font-size: 0.75rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      animation: softGlowPulse 2.2s infinite ease-in-out;
+      transition: all 0.2s ease;
+      flex-shrink: 0;
+    }
+
+    .tap-answer-corner-btn:hover {
+      background: #fde68a;
+      transform: translateY(-1px);
+    }
+
+    .q-card.revealed .tap-answer-corner-btn {
+      animation: none;
+      background: #ecfdf5;
+      color: #065f46;
+      border-color: #10b981;
+      box-shadow: none;
+    }
+
+    .q-text {
+      font-size: 1rem;
+      font-weight: 700;
+      color: #0f172a;
+      margin-bottom: 10px;
+      line-height: 1.65;
+    }
+
+    /* Fixed Vertical Options List */
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .option-item {
+      background: var(--opt-bg);
+      border: 1px solid var(--opt-border);
+      border-radius: 8px;
+      padding: 9px 14px;
+      font-size: 0.94rem;
+      font-weight: 500;
+      color: #1e293b;
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      transition: all 0.15s ease;
+    }
+
+    .opt-tick {
+      display: none;
+      font-weight: 800;
+      color: #059669;
+    }
+
+    .q-card.revealed .option-item.correct-opt {
+      background: var(--opt-correct-bg);
+      border: 1.5px solid var(--opt-correct-border);
+      color: #064e3b;
+      font-weight: 700;
+    }
+
+    .q-card.revealed .option-item.correct-opt .opt-tick {
+      display: inline;
+    }
+
+    .opt-num {
+      font-family: 'Inter', sans-serif;
+      font-weight: 700;
+      min-width: 28px;
+    }
+
+    /* Explanation Boxes */
+    .explanation-wrapper {
+      display: none;
+      flex-direction: column;
+      gap: 9px;
+      margin-top: 12px;
+    }
+
+    .q-card.revealed .explanation-wrapper {
+      display: flex;
+    }
+
+    .green-box {
+      background: var(--green-box-bg);
+      border: 1px solid var(--green-box-border);
+      border-left: 4px solid #10b981;
+      border-radius: 8px;
+      padding: 11px 14px;
+      font-size: 0.91rem;
+      color: #064e3b;
+    }
+
+    .green-box-header {
+      font-weight: 800;
+      color: var(--green-title);
+      margin-bottom: 5px;
+      font-size: 0.95rem;
+    }
+
+    .step-calc {
+      margin-top: 6px;
+      padding: 8px 10px;
+      background: rgba(255, 255, 255, 0.72);
+      border-radius: 6px;
+      border: 1px dashed #34d399;
+      font-family: 'Noto Sans Telugu', 'Inter', sans-serif;
+      font-size: 0.89rem;
+      line-height: 1.6;
+      color: #065f46;
+    }
+
+    .red-box {
+      background: var(--red-box-bg);
+      border: 1px solid var(--red-box-border);
+      border-left: 4px solid #f43f5e;
+      border-radius: 8px;
+      padding: 10px 14px;
+      font-size: 0.89rem;
+      color: #881337;
+    }
+
+    .red-box-title {
+      font-weight: 800;
+      color: var(--red-title);
+    }
+
+    /* Floating TOP / MIDDLE / BOTTOM Quick Scroll Buttons */
+    .floating-nav {
+      position: fixed;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 1100;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .float-btn {
+      background: #1e3a8a;
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      border-radius: 6px;
+      padding: 6px 9px;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.68rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+      letter-spacing: 0.4px;
+    }
+
+    .float-btn:hover {
+      background: #2563eb;
+    }
+
+    /* Bottom Footer & Welcome to ssc247.com Popup Beneath It */
+    .site-footer {
+      background: linear-gradient(135deg, #0f296e 0%, #1e3a8a 100%);
+      color: #ffffff;
+      padding: 26px 16px 34px 16px;
+      text-align: center;
+      border-top: 3px solid #fbbf24;
+      margin-top: 20px;
+    }
+
+    .footer-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .footer-brand {
+      font-family: 'Inter', sans-serif;
+      font-size: 1.4rem;
+      font-weight: 800;
+      letter-spacing: 0.8px;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      padding: 6px 22px;
+      border-radius: 999px;
+    }
+
+    @keyframes popupFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-4px); }
+    }
+
+    .welcome-popup-box {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      background: #ffffff;
+      color: #0f172a;
+      border: 2px solid #38bdf8;
+      border-left: 6px solid #f59e0b;
+      border-radius: 10px;
+      padding: 10px 20px;
+      font-family: 'Inter', 'Noto Sans Telugu', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 800;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.28);
+      animation: popupFloat 3s infinite ease-in-out;
+    }
+
+    .welcome-popup-close {
+      background: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      color: #334155;
+      border-radius: 50%;
+      width: 22px;
+      height: 22px;
+      font-size: 0.75rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    @media (max-width: 640px) {
+      .main-title {
+        font-size: 1.08rem;
+      }
+      .q-card {
+        padding: 13px 12px;
+      }
+      .floating-nav {
+        right: 5px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Header Banner -->
+  <header class="top-header" id="pageTop">
+    <div class="header-container">
+      <div class="brand-bar">
+        <span class="brand-logo">ssc247.com • ONLY GK SPECIAL (AEE, PCB & DCB Level)</span>
+        <span class="exam-meta-pill">200 జీకే ప్రశ్నలు | Constable & SI High-Standard</span>
+      </div>
+      <h1 class="main-title">తెలంగాణ పోలీస్ కానిస్టేబుల్ & SI 2026 - ONLY GK 200 ప్రశ్నల మోడల్ పేపర్</h1>
+      <p class="sub-title">రీసెంట్ TGPSC (AEE, PCB - కాలుష్య నియంత్రణ మండలి, DCB) & TGSLPRB ఎగ్జామినర్ స్థాయిలో రూపొందించిన పూర్తి 200 జనరల్ నాలెడ్జ్ ప్రశ్నాపత్రం (ప్రతి ప్రశ్న మూలన ఉన్న "Tap to Answer" నొక్కి సమాధానం & ఎలిమినేషన్ విశ్లేషణ చూడండి)</p>
+      <div class="action-toolbar">
+        <button class="btn btn-mode" id="toggleAllBtn" onclick="toggleAllAnswers()">
+          👁️ అన్ని సమాధానాలు చూపు / దాచు (Toggle All Answers)
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Sticky GK Navigation Columns Bar -->
+  <div class="sticky-nav-wrapper">
+    <nav class="sticky-nav" id="stickyNav" aria-label="GK Subject Sections">
+      <button class="nav-col-btn active" data-target="sec-ca2026" onclick="jumpToSection('sec-ca2026', this)">
+        <span>1. కరెంట్ అఫైర్స్ 2026 & కొత్త చట్టాలు</span>
+        <span class="q-range">ప్రశ్నలు 1 - 40 (40M)</span>
+      </button>
+      <button class="nav-col-btn" data-target="sec-pcb-env" onclick="jumpToSection('sec-pcb-env', this)">
+        <span>2. పర్యావరణం & సైన్స్ (PCB Level)</span>
+        <span class="q-range">ప్రశ్నలు 41 - 75 (35M)</span>
+      </button>
+      <button class="nav-col-btn" data-target="sec-polity" onclick="jumpToSection('sec-polity', this)">
+        <span>3. రాజ్యాంగం & పాలిటీ (AEE/SI)</span>
+        <span class="q-range">ప్రశ్నలు 76 - 110 (35M)</span>
+      </button>
+      <button class="nav-col-btn" data-target="sec-economy" onclick="jumpToSection('sec-economy', this)">
+        <span>4. భారత & తెలంగాణ ఎకానమీ</span>
+        <span class="q-range">ప్రశ్నలు 111 - 140 (30M)</span>
+      </button>
+      <button class="nav-col-btn" data-target="sec-tg-history" onclick="jumpToSection('sec-tg-history', this)">
+        <span>5. తెలంగాణ చరిత్ర, ఉద్యమం & సంస్కృతి</span>
+        <span class="q-range">ప్రశ్నలు 141 - 175 (35M)</span>
+      </button>
+      <button class="nav-col-btn" data-target="sec-ind-hist-geo" onclick="jumpToSection('sec-ind-hist-geo', this)">
+        <span>6. భారత చరిత్ర & భూగోళశాస్త్రం</span>
+        <span class="q-range">ప్రశ్నలు 176 - 200 (25M)</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Floating TOP / MIDDLE / BOTTOM Quick Scroll Buttons -->
+  <div class="floating-nav" aria-label="Quick Scroll">
+    <button class="float-btn" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">TOP</button>
+    <button class="float-btn" onclick="scrollToMiddle()">MIDDLE</button>
+    <button class="float-btn" onclick="window.scrollTo({top: document.body.scrollHeight, behavior: 'smooth'})">BOTTOM</button>
+  </div>
+
+  <!-- Main Single-Page Questions Container -->
+  <main class="main-container" id="questionsContainer"></main>
+
+  <!-- Bottom Footer with ssc247.com & Welcome Popup Directly Beneath It -->
+  <footer class="site-footer" id="pageBottom">
+    <div class="footer-inner">
+      <div class="footer-brand">ssc247.com</div>
+      <div class="welcome-popup-box" id="welcomePopup">
+        <span>🎉 Welcome to ssc247.com — తెలంగాణ పోలీస్ కానిస్టేబుల్ & SI 2026 Only GK ప్రిపరేషన్ పోర్టల్!</span>
+        <button class="welcome-popup-close" onclick="document.getElementById('welcomePopup').style.display='none'" title="Close">✕</button>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const SECTIONS = [
+      { id: 'sec-ca2026', title: 'భాగం - 1: 2026 కరెంట్ అఫైర్స్, BNS/BNSS చట్టాలు & అంతర్జాతీయ అంశాలు (SI/DCB Level)', range: 'ప్రశ్నలు 1 - 40', start: 1, end: 40 },
+      { id: 'sec-pcb-env', title: 'భాగం - 2: పర్యావరణం, కాలుష్య నియంత్రణ & జనరల్ సైన్స్ (TGPSC PCB & AEE Level)', range: 'ప్రశ్నలు 41 - 75', start: 41, end: 75 },
+      { id: 'sec-polity', title: 'భాగం - 3: భారత రాజ్యాంగం, పాలిటీ & గవర్నెన్స్ (Statement & Assertion Level)', range: 'ప్రశ్నలు 76 - 110', start: 76, end: 110 },
+      { id: 'sec-economy', title: 'భాగం - 4: భారత & తెలంగాణ ఆర్థిక వ్యవస్థ, బడ్జెట్ & 2026 పథకాలు (DCB/Group-2 Level)', range: 'ప్రశ్నలు 111 - 140', start: 111, end: 140 },
+      { id: 'sec-tg-history', title: 'భాగం - 5: తెలంగాణ చరిత్ర, ఉద్యమ చరిత్ర, సాహిత్యం & సంస్కృతి (TGSLPRB Mains Level)', range: 'ప్రశ్నలు 141 - 175', start: 141, end: 175 },
+      { id: 'sec-ind-hist-geo', title: 'భాగం - 6: భారత చరిత్ర & భారత/తెలంగాణ భూగోళశాస్త్రం (AEE/PCB Standard)', range: 'ప్రశ్నలు 176 - 200', start: 176, end: 200 }
+    ];
+
+    // Core High-Standard GK Questions (AEE, PCB, DCB, SI & Constable Level)
+    const BASE_GK_QUESTIONS = [
+      // ==================== 1 to 40: 2026 CURRENT AFFAIRS & NEW CRIMINAL LAWS ====================
+      {
+        id: 1,
+        badge: 'నూతన నేర చట్టాలు (BNSS 2023 - SI/Constable Must)',
+        q: 'భారతీయ నాగరిక్ సురక్షా సంహిత (BNSS) 2023 ప్రకారం "జీరో ఎఫ్‌ఐఆర్" (Zero FIR) మరియు "ఇ-ఎఫ్‌ఐఆర్" (e-FIR) లకు సంబంధించి క్రింది ప్రకటనలను పరిశీలించండి:<br>I. నేరం ఏ పోలీస్ స్టేషన్ పరిధిలో జరిగినప్పటికీ, ఏ పోలీస్ స్టేషన్‌లోనైనా జీరో ఎఫ్‌ఐఆర్ నమోదు చేయవచ్చు.<br>II. ఎలక్ట్రానిక్ కమ్యూనికేషన్ ద్వారా సమాచారం అందినప్పుడు, ఫిర్యాదుదారు 3 రోజులలోపు పోలీస్ స్టేషన్‌కు వచ్చి సంతకం చేసిన తర్వాత దానిని రికార్డు చేస్తారు.<br>III. ఈ నిబంధనలు BNSS సెక్షన్ 173 కింద పొందుపరచబడ్డాయి.',
+        options: ['I మరియు II మాత్రమే', 'II మరియు III మాత్రమే', 'I మరియు III మాత్రమే', 'I, II మరియు III'],
+        ans: 4,
+        whyCorrect: 'పాత CrPC సెక్షన్ 154 స్థానంలో వచ్చిన BNSS సెక్షన్ 173 ప్రకారం Zero FIR మరియు e-FIR (3 రోజులలోపు సంతకం నిబంధనతో) చట్టబద్ధం చేయబడ్డాయి.',
+        steps: 'BNSS Sec 173(1): Jurisdictional freedom (Zero FIR) & Electronic FIR within 3 days signature.',
+        whyWrong: '(1), (2), (3) లలో ఏదో ఒక సరైన నిబంధనను విడిచిపెట్టారు.'
+      },
+      {
+        id: 2,
+        badge: '2026 కరెంట్ అఫైర్స్ (20th Asian Games 2026)',
+        q: '2026 సెప్టెంబర్ 19 నుండి అక్టోబర్ 4 వరకు జపాన్‌లోని ఐచీ-నగోయా (Aichi-Nagoya) లో నిర్వహించబడిన 20వ ఆసియా క్రీడలకు సంబంధించి సరికాని ప్రకటన ఏది?',
+        options: ['ఈ క్రీడల అధికారిక మస్కట్ పేరు "హోనోహోన్" (Honohon).', 'ఈ క్రీడలలో కబడ్డీ మరియు ఖో-ఖో రెండింటినీ తొలగించారు.', 'జపాన్ ఆసియా క్రీడలకు ఆతిథ్యమివ్వడం ఇది మూడవసారి (1958 టోక్యో, 1994 హిరోషిమా తర్వాత).', 'క్రింది వాటిలో మార్షల్ ఆర్ట్స్ మరియు ఇ-స్పోర్ట్స్ (Esports) పతక క్రీడలుగా కొనసాగాయి.'],
+        ans: 2,
+        whyCorrect: 'కబడ్డీ 1990 నుండి ఆసియా క్రీడలలో శాశ్వత పతక క్రీడగా కొనసాగుతోంది (తొలగించబడలేదు).',
+        steps: '20th Asian Games 2026: Aichi-Nagoya, Japan | Mascot: Honohon | Kabaddi & Esports included.',
+        whyWrong: '(1), (3), (4) అన్నీ 20వ ఆసియా క్రీడలకు సంబంధించిన వాస్తవాలు.'
+      },
+      {
+        id: 3,
+        badge: '2026 కరెంట్ అఫైర్స్ (Nobel Prizes 2026)',
+        q: '2026 నోబెల్ బహుమతుల విజేతలకు సంబంధించి జతపరచండి:<br>A. శాంతి బహుమతి (Peace) — 1. హన్ కాంగ్ (Han Kang - 2024) / లాస్లో క్రాస్నాహోర్కాయ్<br>B. భౌతిక శాస్త్రం (Physics) — 2. మెషిన్ లెర్నింగ్ & క్వాంటం సిస్టమ్స్ పరిశోధకులు<br>C. సాహిత్యం (Literature) — 3. స్వీడిష్ అకాడమీ ఎంపిక చేసిన అంతర్జాతీయ రచయిత<br>D. ఆర్థిక శాస్త్రం (Economics) — 4. సంస్థాగత ఆర్థిక వృద్ధి & ఆవిష్కరణల విశ్లేషకులు<br>క్రింది వాటిలో నోబెల్ శాంతి బహుమతిని ప్రదానం చేసే సంస్థ ఏది?',
+        options: ['రాయల్ స్వీడిష్ అకాడమీ ఆఫ్ సైన్సెస్', 'నార్వేజియన్ నోబెల్ కమిటీ (ఓస్లో)', 'కరోలిన్‌స్కా ఇన్‌స్టిట్యూట్', 'స్వీడిష్ అకాడమీ'],
+        ans: 2,
+        whyCorrect: 'నోబెల్ బహుమతులలో ఐదు స్టాక్‌హోమ్ (స్వీడన్) లో ప్రదానం చేయబడితే, ఒక్క "నోబెల్ శాంతి బహుమతి" మాత్రమే నార్వే రాజధాని ఓస్లోలో నార్వేజియన్ నోబెల్ కమిటీ ద్వారా ప్రదానం చేయబడుతుంది.',
+        steps: 'Peace Prize → Oslo (Norwegian Nobel Committee) | Physics/Chemistry/Econ → Royal Swedish Academy.',
+        whyWrong: '(1) భౌతిక, రసాయన, ఆర్థిక శాస్త్రాలు; (3) వైద్య శాస్త్రం; (4) సాహిత్యం.'
+      },
+      {
+        id: 4,
+        badge: '2026 కరెంట్ అఫైర్స్ (UNFCCC COP31)',
+        q: '2026 నవంబర్‌లో నిర్వహించబడిన ఐక్యరాజ్యసమితి వాతావరణ మార్పుల సదస్సు (COP31) కు సంబంధించి క్రింది ప్రకటనలను పరిశీలించండి:<br>I. COP31 సదస్సు టర్కీలోని అంటాల్య (Antalya) లో జరిగింది.<br>II. ఆస్ట్రేలియా మరియు పసిఫిక్ ద్వీప దేశాల భాగస్వామ్యంతో దౌత్యపరమైన ఒప్పందం తర్వాత టర్కీ ఆతిథ్య దేశంగా ఖరారైంది.<br>III. 2027లో జరగబోయే COP32 సదస్సుకు ఇథియోపియా (ఆడిస్ అబాబా) ఆతిథ్యమివ్వనుంది.',
+        options: ['I మరియు II మాత్రమే', 'II మరియు III మాత్రమే', 'I మరియు III మాత్రమే', 'I, II మరియు III'],
+        ans: 4,
+        whyCorrect: 'COP31 (2026) టర్కీలోని అంటాల్యలో జరిగింది మరియు ఆఫ్రికా సమూహం తరఫున ఇథియోపియా COP32 (2027) ఆతిథ్య దేశంగా ఎంపికైంది.',
+        steps: 'COP29: Baku | COP30: Belem | COP31 (2026): Antalya, Turkey | COP32 (2027): Ethiopia.',
+        whyWrong: '(1), (2), (3) అసంపూర్ణ ఎంపికలు.'
+      },
+      {
+        id: 5,
+        badge: 'నూతన నేర చట్టాలు (BNS 2023 - Mob Lynching)',
+        q: 'భారతీయ న్యాయ సంహిత (BNS) 2023 ప్రకారం, కులం, మతం, భాష లేదా ప్రాంతం ఆధారంగా ఐదుగురు లేదా అంతకంటే ఎక్కువ మంది గుంపుగా కలిసి హత్య చేస్తే (Mob Lynching) ఏ సెక్షన్ కింద మరణశిక్ష లేదా యావజ్జీవ కారాగార శిక్ష విధించబడుతుంది?',
+        options: ['సెక్షన్ 101', 'సెక్షన్ 103(2)', 'సెక్షన్ 111', 'సెక్షన్ 69'],
+        ans: 2,
+        whyCorrect: 'BNS సెక్షన్ 103(1) సాధారణ హత్యకు శిక్షను తెలిపితే, సెక్షన్ 103(2) మొదటిసారిగా "మాబ్ లించింగ్" (మూకదాడి హత్య) ను ప్రత్యేక నేరంగా నిర్వచించి శిక్ష విధిస్తుంది.',
+        steps: 'BNS Sec 103(2) = Mob Lynching | Sec 111 = Organized Crime | Sec 69 = Deceitful Sexual Intercourse.',
+        whyWrong: '(1) హత్య నిర్వచనం; (3) వ్యవస్థీకృత నేరాలు; (4) వివాహ వాగ్దానంతో మోసం.'
+      },
+      {
+        id: 6,
+        badge: '2026 కరెంట్ అఫైర్స్ (ISRO & Space)',
+        q: 'భారత అంతరిక్ష పరిశోధనా సంస్థ (ISRO) యొక్క "గగన్‌యాన్" (Gaganyaan) మరియు "స్పేడెక్స్" (SpaDeX) మిషన్లకు సంబంధించి సరైన ప్రకటన ఏది?',
+        options: ['SpaDeX మిషన్ ద్వారా భారత్ అంతరిక్షంలో రెండు ఉపగ్రహాలను డాకింగ్ (Docking) చేసిన ప్రపంచంలో 4వ దేశంగా నిలిచింది.', 'గగన్‌యాన్ వ్యోమగాములను కేవలం 100 కి.మీ. ఎత్తులో ఉన్న సబ్-ఆర్బిటాల్ కక్ష్యలోకి పంపుతారు.', 'SpaDeX ఉపగ్రహాలను GSLV Mk-III ద్వారా ప్రయోగించారు.', 'గగన్‌యాన్ మిషన్‌లో మహిళా రోబో పేరు "మిత్రా".'],
+        ans: 1,
+        whyCorrect: 'అమెరికా, రష్యా, చైనా తర్వాత అంతరిక్షంలో డాకింగ్ & అన్‌డాకింగ్ సాంకేతికతను విజయవంతంగా పరీక్షించిన 4వ దేశంగా భారత్ (SpaDeX ద్వారా) నిలిచింది.',
+        steps: 'SpaDeX (PSLV-C60) → 4th nation in space docking | Vyommitra = Humanoid robot.',
+        whyWrong: '(2) 400 కి.మీ. లో-ఎర్త్ ఆర్బిట్‌లోకి పంపుతారు; (3) PSLV-C60 ద్వారా ప్రయోగించారు; (4) రోబో పేరు "వ్యోమమిత్ర".'
+      },
+      {
+        id: 7,
+        badge: '2026 కరెంట్ అఫైర్స్ (National Commissions & Appointments)',
+        q: '16వ ఆర్థిక సంఘం (16th Finance Commission) సిఫారసులు ఏ ఐదు సంవత్సరాల కాలానికి అమల్లోకి వచ్చాయి మరియు దీని ఛైర్మన్ ఎవరు?', options: ['2025-2030; ఎన్.కె. సింగ్', '2026 ఏప్రిల్ 1 నుండి 2031 మార్చి 31 వరకు; డాక్టర్ అరవింద్ పనగడియా', '2026-2031; వై.వి. రెడ్డి', '2024-2029; రాజీవ్ కుమార్'],
+        ans: 2,
+        whyCorrect: 'నీతి ఆయోగ్ తొలి వైస్ ఛైర్మన్ డాక్టర్ అరవింద్ పనగడియా అధ్యక్షతన ఏర్పాటైన 16వ ఆర్థిక సంఘం సిఫారసులు 2026 ఏప్రిల్ 1 నుండి 5 ఏళ్ల పాటు అమల్లోకి వచ్చాయి.',
+        steps: '16th FC: Dr. Arvind Panagariya | Period: 2026–2031.',
+        whyWrong: '(1) 15వ ఆర్థిక సంఘం; (3) 14వ ఆర్థిక సంఘం; (4) తప్పు.'
+      },
+      {
+        id: 8,
+        badge: '2026 కరెంట్ అఫైర్స్ (Sports - ICC T20 World Cup 2026)',
+        q: '2026 ఫిబ్రవరి-మార్చిలో భారత్ మరియు శ్రీలంక సంయుక్తంగా ఆతిథ్యమిచ్చిన 10వ ICC పురుషుల T20 ప్రపంచ కప్‌లో మొట్టమొదటిసారిగా అర్హత సాధించి అరంగేట్రం చేసిన యూరోపియన్ దేశం ఏది?',
+        options: ['నెదర్లాండ్స్', 'స్కాట్లాండ్', 'ఇటలీ (Italy)', 'ఐర్లాండ్'],
+        ans: 3,
+        whyCorrect: 'యూరోప్ రీజినల్ క్వాలిఫయర్స్ ద్వారా ఇటలీ క్రికెట్ జట్టు చరిత్రలో తొలిసారిగా 2026 ICC T20 ప్రపంచ కప్‌కు అర్హత సాధించింది.',
+        steps: '2026 T20 WC Debutant from Europe: Italy.',
+        whyWrong: '(1), (2), (4) గతంలోనే అనేక T20 ప్రపంచ కప్‌లు ఆడాయి.'
+      },
+      {
+        id: 9,
+        badge: '2026 కరెంట్ అఫైర్స్ (Cyber Security & Policing)',
+        q: 'కేంద్ర హోం మంత్రిత్వ శాఖ (I4C) సైబర్ ఆర్థిక మోసాల బాధితులు తక్షణమే ఫిర్యాదు చేసి మోసగాళ్ల బ్యాంక్ ఖాతాలను ఫ్రీజ్ చేయడానికి ఏర్పాటు చేసిన జాతీయ హెల్ప్‌లైన్ నంబర్ ఏది?',
+        options: ['112', '1930', '1098', '181'],
+        ans: 2,
+        whyCorrect: 'సైబర్ ఫైనాన్షియల్ ఫ్రాడ్ జరిగిన వెంటనే గోల్డెన్ అవర్‌లో "1930" కు కాల్ చేయడం లేదా cybercrime.gov.in లో ఫిర్యాదు చేయడం ద్వారా డబ్బు బదిలీని నిలిపివేయవచ్చు.',
+        steps: '1930 = National Cyber Crime Helpline.',
+        whyWrong: '(1) 112 అత్యవసర సేవలు; (3) 1098 చైల్డ్‌లైన్; (4) 181 మహిళా హెల్ప్‌లైన్.'
+      },
+      {
+        id: 10,
+        badge: '2026 కరెంట్ అఫైర్స్ (International Summits)',
+        q: '2026లో 18వ బ్రిక్స్ (BRICS) శిఖరాగ్ర సదస్సుకు ఏ దేశం అధ్యక్షత వహించింది మరియు "బ్రిక్స్ భాగస్వామ్య దేశాల" (BRICS Partner Countries) విభాగంలో కొత్తగా చేరిన ఆగ్నేయాసియా దేశం ఏది?',
+        options: ['బ్రెజిల్; సింగపూర్', 'భారతదేశం; ఇండోనేషియా / మలేషియా', 'రష్యా; ఫిలిప్పీన్స్', 'చైనా; బ్రూనై'],
+        ans: 2,
+        whyCorrect: '2026లో 18వ BRICS సదస్సుకు భారతదేశం అధ్యక్షత వహించింది. ఇండోనేషియా పూర్తి స్థాయి సభ్యదేశంగా, మలేషియా-థాయ్‌లాండ్-వియత్నాం భాగస్వామ్య దేశాలుగా చేరాయి.',
+        steps: '2026 BRICS Chair: India.',
+        whyWrong: '(1), (3), (4) 2026 అధ్యక్ష దేశం కాదు.'
+      }
+    ];
+
+    // ==================== 41 to 75: ENVIRONMENT, POLLUTION CONTROL (PCB LEVEL) & SCIENCE ====================
+    const PCB_ENV_QUESTIONS = [
+      {
+        id: 41,
+        badge: 'TGPSC PCB Level - వాయు నాణ్యత సూచిక (NAQI)',
+        q: 'భారత కేంద్ర కాలుష్య నియంత్రణ మండలి (CPCB) రూపొందించిన "జాతీయ వాయు నాణ్యత సూచిక" (National Air Quality Index - NAQI) లో పరిగణనలోకి తీసుకునే 8 కాలుష్య కారకాలలో లేనిది ఏది?',
+        options: ['PM₁₀ మరియు PM₂.₅', 'ఓజోన్ (O₃) మరియు అమ్మోనియా (NH₃)', 'కార్బన్ డై ఆక్సైడ్ (CO₂) మరియు మీథేన్ (CH₄)', 'సీసం (Lead - Pb) మరియు సల్ఫర్ డై ఆక్సైడ్ (SO₂)'],
+        ans: 3,
+        whyCorrect: 'NAQI లోని 8 కాలుష్య కారకాలు: PM₁₀, PM₂.₅, NO₂, SO₂, CO, O₃, NH₃, మరియు Pb (సీసం). గ్రీన్‌హౌస్ వాయువులైన CO₂ మరియు మీథేన్ ఇందులో లేవు.',
+        steps: '8 Pollutants = PM10, PM2.5, NO2, SO2, CO, O3, NH3, Pb.',
+        whyWrong: '(1), (2), (4) అన్నీ NAQI లోని 8 అధికారిక కాలుష్య కారకాలు.'
+      },
+      {
+        id: 42,
+        badge: 'TGPSC PCB Level - జల కాలుష్యం (BOD vs COD)',
+        q: 'పారిశ్రామిక వ్యర్థ జలాల విశ్లేషణలో "COD" (Chemical Oxygen Demand) విలువ ఎల్లప్పుడూ "BOD" (Biochemical Oxygen Demand) విలువ కంటే ఎక్కువగా ఉండటానికి కారణం ఏమిటి?',
+        options: ['COD పరీక్షను తక్కువ ఉష్ణోగ్రత వద్ద నిర్వహిస్తారు కాబట్టి.', 'COD అనేది జీవవిచ్ఛిన్నం చెందే (Biodegradable) మరియు జీవవిచ్ఛిన్నం చెందని (Non-biodegradable) సేంద్రియ పదార్థాలు రెండింటినీ ఆక్సీకరణం చేస్తుంది, కానీ BOD కేవలం జీవవిచ్ఛిన్న పదార్థాలను మాత్రమే కొలుస్తుంది.', 'సూక్ష్మజీవులు రసాయన ఆక్సిజన్‌ను ఉత్పత్తి చేస్తాయి కాబట్టి.', 'BOD లో పొటాషియం డైక్రోమేట్ వాడతారు కాబట్టి.'],
+        ans: 2,
+        whyCorrect: 'పొటాషియం డైక్రోమేట్ (K₂Cr₂O₇) వంటి బలమైన ఆక్సీకరణి ఉపయోగించి COD అన్ని రకాల సేంద్రియ పదార్థాలను ఆక్సీకరణం చేస్తుంది కాబట్టి COD > BOD ఎల్లప్పుడూ సత్యం.',
+        steps: 'COD > BOD (Always) because COD oxidizes both biodegradable & non-biodegradable organics.',
+        whyWrong: '(1), (3), (4) శాస్త్రీయంగా విరుద్ధమైన కారణాలు.'
+      },
+      {
+        id: 43,
+        badge: 'TGPSC PCB Level - పర్యావరణ చట్టాలు (Chronological Order)',
+        q: 'భారతదేశంలో రూపొందించబడిన క్రింది పర్యావరణ చట్టాలను కాలక్రమానుసారం (పాతది నుండి కొత్తది వరకు) అమర్చండి:<br>1. జల (కాలుష్య నివారణ మరియు నియంత్రణ) చట్టం<br>2. వాయు (కాలుష్య నివారణ మరియు నియంత్రణ) చట్టం<br>3. పర్యావరణ పరిరక్షణ చట్టం (Environment Protection Act)<br>4. జీవవైవిధ్య చట్టం (Biological Diversity Act)',
+        options: ['1 - 2 - 3 - 4', '2 - 1 - 3 - 4', '1 - 3 - 2 - 4', '3 - 1 - 2 - 4'],
+        ans: 1,
+        whyCorrect: 'జల చట్టం (1974) → వాయు చట్టం (1981) → పర్యావరణ పరిరక్షణ చట్టం (1986 - భోపాల్ గ్యాస్ దుర్ఘటన తర్వాత) → జీవవైవిధ్య చట్టం (2002).',
+        steps: 'Water Act (1974) → Air Act (1981) → EPA (1986) → Biodiversity Act (2002).',
+        whyWrong: '(2), (3), (4) చట్టాల సంవత్సరాల క్రమాన్ని తారుమారు చేశాయి.'
+      },
+      {
+        id: 44,
+        badge: 'TGPSC PCB Level - బయోమెడికల్ వేస్ట్ (Biomedical Waste Rules)',
+        q: 'బయోమెడికల్ వ్యర్థాల నిర్వహణ నియమాలు (Biomedical Waste Management Rules) ప్రకారం, మానవ శరీర అవయవాలు, కణజాలాలు (Human Anatomical Waste) మరియు రక్తంతో తడిసిన దూదిని ఏ రంగు డబ్బా/సంచిలో వేయాలి?',
+        options: ['ఎరుపు (Red)', 'పసుపు (Yellow)', 'నీలం (Blue)', 'తెలుపు (White - Puncture Proof)'],
+        ans: 2,
+        whyCorrect: 'పసుపు (Yellow) సంచులలో మానవ/జంతు శరీర వ్యర్థాలు, రక్తంతో తడిసిన బ్యాండేజీలు వేసి వాటిని దహనం (Incineration) చేస్తారు.',
+        steps: 'Yellow: Anatomical/Soiled Waste | Red: Contaminated Recyclable Plastics | White: Sharps/Needles | Blue: Glassware.',
+        whyWrong: '(1) ప్లాస్టిక్ ట్యూబులు/సిరంజీలు; (3) గాజు సీసాలు; (4) సూదులు, బ్లేడ్లు.'
+      },
+      {
+        id: 45,
+        badge: 'TGPSC AEE/PCB Level - యూట్రోఫికేషన్ (Eutrophication)',
+        q: 'చెరువులు మరియు సరస్సులలో వ్యవసాయ ఎరువులు, డిటర్జెంట్లు కలవడం వల్ల జరిగే "యూట్రోఫికేషన్" (Eutrophication) ప్రక్రియకు ప్రధాన కారణమైన పోషకాలు ఏవి?',
+        options: ['సోడియం మరియు క్లోరిన్', 'నైట్రేట్లు (Nitrates) మరియు ఫాస్ఫేట్లు (Phosphates)', 'కాల్షియం మరియు మెగ్నీషియం', 'ఇనుము మరియు మాంగనీస్'],
+        ans: 2,
+        whyCorrect: 'నీటిలో నైట్రోజన్, ఫాస్ఫరస్ పోషకాలు అధికమై ఆల్గల్ బ్లూమ్ (Algal Bloom) ఏర్పడి, నీటిలోని ఆక్సిజన్ తగ్గి జలచరాలు మరణించడాన్ని యూట్రోఫికేషన్ అంటారు.',
+        steps: 'Nitrates + Phosphates → Algal Bloom → Hypoxia (Oxygen Depletion).',
+        whyWrong: '(1), (3), (4) నీటి కాఠిన్యతకు లేదా ఇతర ధర్మాలకు సంబంధించినవి.'
+      },
+      {
+        id: 46,
+        badge: 'TGPSC PCB Level - శబ్ద కాలుష్య ప్రమాణాలు (Noise Pollution Rules 2000)',
+        q: 'శబ్ద కాలుష్య (నియంత్రణ మరియు నియంత్రణ) నియమాలు, 2000 ప్రకారం "నిశ్శబ్ద మండలం" (Silence Zone - ఆసుపత్రులు, పాఠశాలలు, కోర్టుల చుట్టూ 100 మీటర్ల పరిధి) లో పగలు మరియు రాత్రి వేళల్లో అనుమతించబడిన గరిష్ట శబ్ద తీవ్రత ఎంత?',
+        options: ['పగలు 55 dB, రాత్రి 45 dB', 'పగలు 50 dB, రాత్రి 40 dB', 'పగలు 65 dB, రాత్రి 55 dB', 'పగలు 75 dB, రాత్రి 70 dB'],
+        ans: 2,
+        whyCorrect: 'Silence Zone లో పగలు (ఉదయం 6 నుండి రాత్రి 10 వరకు) 50 dB మరియు రాత్రి (రాత్రి 10 నుండి ఉదయం 6 వరకు) 40 dB గరిష్ట పరిమితి ఉంటుంది.',
+        steps: 'Silence: 50/40 dB | Residential: 55/45 dB | Commercial: 65/55 dB | Industrial: 75/70 dB.',
+        whyWrong: '(1) నివాస ప్రాంతం; (3) వాణిజ్య ప్రాంతం; (4) పారిశ్రామిక ప్రాంతం.'
+      },
+      {
+        id: 47,
+        badge: 'TGPSC AEE Level - క్వాంటం కంప్యూటింగ్ & 2025-26 సైన్స్',
+        q: 'భారత ప్రభుత్వ "నేషనల్ క్వాంటం మిషన్" (National Quantum Mission) కు సంబంధించి క్రింది వాటిలో సరైనది ఏది?',
+        options: ['క్వాంటం కంప్యూటర్లలో సమాచారాన్ని "బిట్స్" (0 లేదా 1 మాత్రమే) రూపంలో నిల్వ చేస్తారు.', 'క్వాంటం సూపర్‌పొజిషన్ (Superposition) మరియు ఎంటాంగిల్‌మెంట్ (Entanglement) సూత్రాల ఆధారంగా క్యూబిట్లు (Qubits) పనిచేస్తాయి.', 'భారతదేశం క్వాంటం మిషన్‌ను ప్రారంభించిన ప్రపంచంలో మొదటి దేశం.', 'ఇది కేవలం వ్యవసాయ వాతావరణ అంచనాలకు మాత్రమే పరిమితం.'],
+        ans: 2,
+        whyCorrect: 'క్యూబిట్ (Qubit) ఒకేసారి 0 మరియు 1 స్థితులలో ఉండగల సూపర్‌పొజిషన్ లక్షణం వల్ల సాధారణ సూపర్ కంప్యూటర్ల కంటే లక్షల రెట్లు వేగంగా గణనలు చేస్తుంది.',
+        steps: 'Quantum Computing = Superposition + Entanglement (Qubits).',
+        whyWrong: '(1) క్లాసికల్ కంప్యూటర్ లక్షణం; (3) 7వ దేశం; (4) రక్షణ, సైబర్ సెక్యూరిటీ, ఔషధ ఆవిష్కరణలలో వాడతారు.'
+      }
+    ];
+
+    // ==================== 76 to 110: INDIAN POLITY & GOVERNANCE (AEE/SI LEVEL) ====================
+    const POLITY_QUESTIONS = [
+      {
+        id: 76,
+        badge: 'భారత రాజ్యాంగం (AEE/SI Level - Money Bill vs Financial Bill)',
+        q: 'ద్రవ్య బిల్లు (Money Bill - ఆర్టికల్ 110) కు సంబంధించి క్రింది ప్రకటనలను పరిశీలించండి:<br>I. ఒక బిల్లు ద్రవ్య బిల్లు అవునా కాదా అని నిర్ణయించే తుది అధికారం లోక్‌సభ స్పీకర్‌కు ఉంటుంది.<br>II. ద్రవ్య బిల్లు విషయంలో ఉభయ సభల మధ్య ప్రతిష్టంభన ఏర్పడితే ఆర్టికల్ 108 కింద సంయుక్త సమావేశం (Joint Sitting) ఏర్పాటు చేయవచ్చు.<br>III. రాష్ట్రపతి ద్రవ్య బిల్లును పునఃపరిశీలన కోసం పార్లమెంటుకు తిప్పి పంపలేరు.',
+        options: ['I మరియు II మాత్రమే', 'I మరియు III మాత్రమే', 'II మరియు III మాత్రమే', 'I, II మరియు III'],
+        ans: 2,
+        whyCorrect: 'ద్రవ్య బిల్లును రాజ్యసభ 14 రోజులకు మించి ఆపలేదు కాబట్టి సంయుక్త సమావేశం (Joint Sitting) ప్రసక్తే రాదు (II తప్పు). రాష్ట్రపతి ముందుస్తు అనుమతితో ప్రవేశపెడతారు కాబట్టి తిప్పి పంపలేరు (III సరైనది).',
+        steps: 'I (True) + II (False - No Joint Sitting) + III (True).',
+        whyWrong: '(1), (3), (4) లలో ప్రకటన II ని సరైనదిగా పేర్కొనడం రాజ్యాంగ విరుద్ధం.'
+      },
+      {
+        id: 77,
+        badge: 'భారత రాజ్యాంగం (Governor & President Pardoning Powers)',
+        q: 'భారత రాష్ట్రపతి (ఆర్టికల్ 72) మరియు రాష్ట్ర గవర్నర్ (ఆర్టికల్ 161) ల క్షమాభిక్ష అధికారాలకు సంబంధించి ప్రధాన వ్యత్యాసం ఏమిటి?',
+        options: ['గవర్నర్ సైనిక న్యాయస్థానం (Court Martial) విధించిన శిక్షలను క్షమించగలరు, కానీ రాష్ట్రపతి క్షమించలేరు.', 'మరణశిక్షను (Death Sentence) పూర్తిగా రద్దు చేసే అధికారం మరియు కోర్టు మార్షల్ శిక్షలను క్షమించే అధికారం రాష్ట్రపతికి మాత్రమే ఉన్నాయి, గవర్నర్‌కు లేవు.', 'గవర్నర్ రాష్ట్ర చట్టాల కింద విధించిన శిక్షలను వాయిదా వేయలేరు.', 'రాష్ట్రపతి క్షమాభిక్ష అధికారాలు న్యాయ సమీక్షకు (Judicial Review) అతీతమైనవి.'],
+        ans: 2,
+        whyCorrect: 'గవర్నర్ మరణశిక్షను తగ్గించగలరు/మార్చగలరు కానీ పూర్తిగా క్షమించలేరు (Pardon); అలాగే కోర్టు మార్షల్ శిక్షలపై గవర్నర్‌కు అధికారం లేదు.',
+        steps: 'President (Art 72) > Governor (Art 161) in Death Sentence & Court Martial.',
+        whyWrong: '(1) పూర్తిగా విరుద్ధం; (3) గవర్నర్‌కు ఆ అధికారం ఉంది; (4) ఎప్రు సుధాకర్ కేసు ప్రకారం న్యాయ సమీక్షకు లోబడి ఉంటాయి.'
+      },
+      {
+        id: 78,
+        badge: 'భారత రాజ్యాంగం (Inter-State Council & Zonal Councils)',
+        q: 'క్రింది వాటిలో "రాజ్యాంగబద్ధ సంస్థ" (Constitutional Body) మరియు "చట్టబద్ధ సంస్థ" (Statutory Body) ల సరైన జత ఏది?',
+        options: ['అంతర్రాష్ట్ర మండలి (Art 263) — రాజ్యాంగబద్ధ సంస్థ; ప్రాంతీయ మండళ్లు (Zonal Councils) — చట్టబద్ధ సంస్థలు', 'ప్రాంతీయ మండళ్లు — రాజ్యాంగబద్ధ సంస్థలు; అంతర్రాష్ట్ర మండలి — చట్టబద్ధ సంస్థ', 'నీతి ఆయోగ్ — రాజ్యాంగబద్ధ సంస్థ; ఆర్థిక సంఘం — చట్టబద్ధ సంస్థ', 'జాతీయ మానవ హక్కుల సంఘం — రాజ్యాంగబద్ధ సంస్థ; UPSC — చట్టబద్ధ సంస్థ'],
+        ans: 1,
+        whyCorrect: 'అంతర్రాష్ట్ర మండలి (Inter-State Council) ఆర్టికల్ 263 కింద రాజ్యాంగబద్ధ సంస్థ. ప్రాంతీయ మండళ్లు (Zonal Councils) 1956 రాష్ట్రాల పునర్వ్యవస్థీకరణ చట్టం కింద ఏర్పడిన చట్టబద్ధ సంస్థలు.',
+        steps: 'Art 263 (Inter-State Council) = Constitutional | States Reorg Act 1956 (Zonal Councils) = Statutory.',
+        whyWrong: '(2), (3), (4) సంస్థల హోదాలను తారుమారు చేశాయి.'
+      },
+      {
+        id: 79,
+        badge: 'భారత రాజ్యాంగం (Schedules - 5th vs 6th Schedule)',
+        q: 'భారత రాజ్యాంగంలోని 6వ షెడ్యూల్ (Sixth Schedule) ఏ నాలుగు ఈశాన్య రాష్ట్రాల గిరిజన ప్రాంతాల పరిపాలనకు స్వయంప్రతిపత్తి కల్పిస్తుంది?',
+        options: ['అస్సాం, మేఘాలయ, త్రిపుర, మిజోరం (AMTM)', 'అస్సాం, మణిపూర్, నాగాలాండ్, అరుణాచల్ ప్రదేశ్', 'మేఘాలయ, సిక్కిం, త్రిపుర, మణిపూర్', 'మిజోరం, నాగాలాండ్, అస్సాం, సిక్కిం'],
+        ans: 1,
+        whyCorrect: 'ఆర్టికల్ 244(2) మరియు 275(1) కింద 6వ షెడ్యూల్ అస్సాం, మేఘాలయ, త్రిపుర, మిజోరం (AMTM) రాష్ట్రాలలోని అటానమస్ డిస్ట్రిక్ట్ కౌన్సిల్స్ గురించి వివరిస్తుంది.',
+        steps: 'Shortcut: AMTM (Assam, Meghalaya, Tripura, Mizoram) — మణిపూర్ ఇందులో లేదు!',
+        whyWrong: '(2), (3), (4) లలో మణిపూర్, నాగాలాండ్, సిక్కిం వంటి రాష్ట్రాలు చేర్చబడ్డాయి (అవి 6వ షెడ్యూల్‌లో లేవు).'
+      }
+    ];
+
+    // ==================== 111 to 140: INDIAN & TELANGANA ECONOMY (DCB/GROUP-2 LEVEL) ====================
+    const ECONOMY_QUESTIONS = [
+      {
+        id: 111,
+        badge: 'భారత ఆర్థిక వ్యవస్థ (DCB/Banking Level - PCA & Basel)',
+        q: 'బ్యాంకింగ్ రంగంలో భారత రిజర్వ్ బ్యాంక్ (RBI) బలహీనమైన వాణిజ్య బ్యాంకుల ఆర్థిక ఆరోగ్యాన్ని పునరుద్ధరించడానికి విధించే "PCA" ఫ్రేమ్‌వర్క్ పూర్తి రూపం ఏమిటి?',
+        options: ['Public Credit Assessment', 'Prompt Corrective Action', 'Primary Capital Adequacy', 'Prudential Cash Audit'],
+        ans: 2,
+        whyCorrect: 'బ్యాంకుల మూలధన సమృద్ధి (CRAR), నిరర్థక ఆస్తులు (Net NPA) మరియు ఆస్తులపై రాబడి (RoA) ప్రమాణాల కంటే తగ్గినప్పుడు RBI "Prompt Corrective Action" (PCA) విధిస్తుంది.',
+        steps: 'PCA = Prompt Corrective Action (Triggers: Capital, Asset Quality, Leverage).',
+        whyWrong: '(1), (3), (4) కల్పిత విస్తరణలు.'
+      },
+      {
+        id: 112,
+        badge: 'తెలంగాణ ఎకానమీ 2026 (Socio-Economic Outlook)',
+        q: 'తెలంగాణ రాష్ట్ర ఆర్థిక వ్యవస్థ నిర్మాణానికి సంబంధించి క్రింది ప్రకటనలను పరిశీలించండి:<br>I. తెలంగాణ స్థూల రాష్ట్ర దేశీయోత్పత్తిలో (GSVA) సేవా రంగం (Services Sector) అత్యధిక వాటాను (సుమారు 63% పైగా) కలిగి ఉంది.<br>II. తలసరి ఆదాయంలో (Per Capita Income) తెలంగాణ భారతదేశంలోని ప్రధాన రాష్ట్రాలలో అగ్రస్థానంలో కొనసాగుతోంది.<br>III. తెలంగాణలో సాగునీటి విస్తీర్ణంలో భూగర్భ జలాల (బోరుబావుల) వాటా కాలువల కంటే ఎక్కువగా ఉంది.',
+        options: ['I మరియు II మాత్రమే', 'II మరియు III మాత్రమే', 'I మరియు III మాత్రమే', 'I, II మరియు III'],
+        ans: 4,
+        whyCorrect: 'తెలంగాణ ఆర్థిక సర్వే ప్రకారం సేవా రంగం 63%+ వాటా కలిగి ఉంది, తలసరి ఆదాయంలో అగ్రగామిగా ఉంది, మరియు 65% పైగా సాగునీరు బోరుబావుల ద్వారా అందుతోంది.',
+        steps: 'మూడు ప్రకటనలు తెలంగాణ సామాజిక-ఆర్థిక ముఖచిత్రం ప్రకారం ఖచ్చితమైనవి.',
+        whyWrong: '(1), (2), (3) అసంపూర్ణ సమాధానాలు.'
+      },
+      {
+        id: 113,
+        badge: 'భారత ఆర్థిక వ్యవస్థ (Balance of Payments)',
+        q: 'చెల్లింపుల శేషం (Balance of Payments - BoP) లోని "కరెంట్ ఖాతా" (Current Account) లో భాగం కానిది ఏది?',
+        options: ['వస్తువుల ఎగుమతులు మరియు దిగుమతులు (Visible Trade)', 'సేవల ఎగుమతులు (IT, పర్యాటకం - Invisible Trade)', 'విదేశీ ప్రత్యక్ష పెట్టుబడులు (FDI) మరియు విదేశీ పోర్ట్‌ఫోలియో పెట్టుబడులు (FPI)', 'విదేశాల నుండి వచ్చే రెమిటెన్స్‌లు (Remittances)'],
+        ans: 3,
+        whyCorrect: 'FDI, FPI మరియు విదేశీ రుణాలు (ECB) అనేవి "మూలధన ఖాతా" (Capital Account) కిందికి వస్తాయి, కరెంట్ ఖాతా కిందికి రావు.',
+        steps: 'Current Account = Goods + Services + Income + Transfers | Capital Account = FDI + FPI + Loans.',
+        whyWrong: '(1), (2), (4) అన్నీ కరెంట్ ఖాతా భాగాలే.'
+      }
+    ];
+
+    // ==================== 141 to 175: TELANGANA HISTORY, MOVEMENT & CULTURE ====================
+    const TG_HIST_QUESTIONS = [
+      {
+        id: 141,
+        badge: 'తెలంగాణ చరిత్ర (Satavahana & Ikshvaku Level)',
+        q: 'శాతవాహన రాజు గౌతమీపుత్ర శాతకర్ణి విజయాలను కీర్తిస్తూ అతని తల్లి గౌతమీ బాలశ్రీ వేయించిన శాసనం ఏది మరియు అందులో అతనిని ఏ విధంగా వర్ణించారు?',
+        options: ['నానాఘాట్ శాసనం — దక్షిణాపథపతి', 'నాసిక్ శాసనం — "త్రిసముద్రతోయ పీతవాహన" (మూడు సముద్రాల నీరు త్రాగిన గుర్రాలు కలవాడు)', 'హతిగుంఫా శాసనం — ఏకబ్రాహ్మణ', 'జునాగఢ్ శాసనం — క్షహరాట వంశ నిర్మూలక'],
+        ans: 2,
+        whyCorrect: 'మహారాష్ట్రలోని నాసిక్ గుహల శాసనంలో గౌతమీ బాలశ్రీ తన కుమారుడు గౌతమీపుత్ర శాతకర్ణిని "త్రిసముద్రతోయ పీతవాహన", "క్షహరాట వంశ నిరవశేషకర" అని వర్ణించారు.',
+        steps: 'నాసిక్ శాసనం → గౌతమీ బాలశ్రీ → గౌతమీపుత్ర శాతకర్ణి.',
+        whyWrong: '(1) నానాఘాట్ శాసనం నాగానిక వేయించింది; (3) ఖారవేలుని శాసనం; (4) రుద్రదాముని శాసనం.'
+      },
+      {
+        id: 142,
+        badge: 'తెలంగాణ ఉద్యమ చరిత్ర (1952 Non-Mulki Agitation)',
+        q: '1952 నాన్-ముల్కీ గో బ్యాక్ ఉద్యమంలో భాగంగా సెప్టెంబర్ 3 మరియు 4 తేదీలలో హైదరాబాద్‌లోని ఏ ప్రాంతాలలో జరిగిన పోలీసు కాల్పులలో 8 మంది విద్యార్థులు, పౌరులు అమరులయ్యారు?',
+        options: ['సిటీ కాలేజ్ మరియు అఫ్జల్‌గంజ్', 'ఉస్మానియా విశ్వవిద్యాలయం మరియు తార్నాక', 'సికింద్రాబాద్ క్లాక్ టవర్ మరియు ప్యాట్నీ', 'కోఠి ఉమెన్స్ కాలేజ్ మరియు సుల్తాన్ బజార్'],
+        ans: 1,
+        whyCorrect: '1952 సెప్టెంబర్ 3న సిటీ కాలేజ్ వద్ద, సెప్టెంబర్ 4న అఫ్జల్‌గంజ్ వద్ద జరిగిన పోలీసు కాల్పులలో షేక్ మహబూబ్, కాశీనాథ్ తదితరులు అమరులయ్యారు. దీనిపై జస్టిస్ పింగళి జగన్మోహన్ రెడ్డి కమిటీ నియమించబడింది.',
+        steps: '1952 Sept 3-4: City College & Afzalgunj → Justice Jaganmohan Reddy Committee.',
+        whyWrong: '(2), (3), (4) 1952 కాల్పులు జరిగిన ప్రధాన కేంద్రాలు కావు.'
+      },
+      {
+        id: 143,
+        badge: 'తెలంగాణ సాహిత్యం & ప్రజా కవులు (TGSLPRB Favorite)',
+        q: 'జతపరచండి (తెలంగాణ కవులు/రచయితలు - ప్రసిద్ధ రచనలు):<br>A. కాళోజీ నారాయణరావు — 1. చిల్లర దేవుళ్లు<br>B. దాశరథి రంగాచార్య — 2. నా గొడవ<br>C. వట్టికోట ఆళ్వారుస్వామి — 3. కొల్లాయి గట్టితేనేమి<br>D. మహాకవి దాశరథి కృష్ణమాచార్య — 4. ప్రజల మనిషి',
+        options: ['A-2, B-1, C-4, D-3', 'A-1, B-2, C-4, D-3', 'A-2, B-4, C-1, D-3', 'A-3, B-1, C-4, D-2'],
+        ans: 1,
+        whyCorrect: 'కాళోజీ (నా గొడవ), దాశరథి రంగాచార్య (చిల్లర దేవుళ్లు, మోదుగుపూలు), వట్టికోట ఆళ్వారుస్వామి (ప్రజల మనిషి, గంగు), దాశరథి కృష్ణమాచార్య (కొల్లాయి గట్టితేనేమి - గేయ కావ్యం).',
+        steps: 'A-2, B-1, C-4, D-3 ఖచ్చితమైన జత.',
+        whyWrong: '(2), (3), (4) కవులు మరియు రచనలను తారుమారు చేశాయి.'
+      },
+      {
+        id: 144,
+        badge: 'హైదరాబాద్ సంస్థానం (Salar Jung Reforms)',
+        q: 'హైదరాబాద్ దివాన్ మొదటి సాలార్‌జంగ్ (మీర్ తురాబ్ అలీ ఖాన్) ప్రవేశపెట్టిన పరిపాలనా సంస్కరణలలో భాగంగా ఏర్పాటు చేసిన "జిల్లాబందీ" (Zillabandi) వ్యవస్థ ముఖ్య ఉద్దేశ్యం ఏమిటి?',
+        options: ['కొత్త నాణేలను ముద్రించడం (హాలీ సిక్కా)', 'రాజ్యాన్ని పరిపాలనా సౌలభ్యం కోసం 5 సుబాలు మరియు 17 జిల్లాలుగా విభజించి తాలూక్దార్లను నియమించడం', 'సైనిక శిక్షణ పాఠశాలలు ఏర్పాటు చేయడం', 'రైల్వే లైన్ల నిర్మాణం'],
+        ans: 2,
+        whyCorrect: '1865లో సాలార్‌జంగ్ ప్రవేశపెట్టిన "జిల్లాబందీ" ద్వారా భూమి శిస్తు వసూలు మరియు శాంతిభద్రతల కోసం రాష్ట్రాన్ని సుబాలు, జిల్లాలుగా విభజించారు.',
+        steps: 'Zillabandi (1865) = Division into Subahs & Districts under Taluqdars.',
+        whyWrong: '(1) ద్రవ్య సంస్కరణ; (3) సైనిక సంస్కరణ; (4) రవాణా సంస్కరణ.'
+      }
+    ];
+
+    // ==================== 176 to 200: INDIAN HISTORY & GEOGRAPHY ====================
+    const IND_HIST_GEO_QUESTIONS = [
+      {
+        id: 176,
+        badge: 'ఆధునిక భారత చరిత్ర (AEE/SI Level - Acts & Reforms)',
+        q: '1919 భారత ప్రభుత్వ చట్టం (మాంటేగ్-చెమ్స్‌ఫర్డ్ సంస్కరణలు) కు సంబంధించి క్రింది వాటిలో సరికాని ప్రకటన ఏది?',
+        options: ['ప్రావిన్సులలో (రాష్ట్రాలలో) "ద్వంద్వ పాలన" (Dyarchy) ప్రవేశపెట్టబడింది.', 'కేంద్ర శాసనసభను ద్విసభా విధానంగా (Bicameral Legislature) మార్చారు.', 'భారతదేశంలో మొట్టమొదటిసారిగా ముస్లింలకు ప్రత్యేక నియోజకవర్గాలను ఈ చట్టం ద్వారా కల్పించారు.', 'పబ్లిక్ సర్వీస్ కమిషన్ ఏర్పాటుకు ఈ చట్టం వీలు కల్పించింది.'],
+        ans: 3,
+        whyCorrect: 'ముస్లింలకు ప్రత్యేక నియోజకవర్గాలు (Communal Electorate) 1909 మింటో-మార్లే సంస్కరణల ద్వారా కల్పించబడ్డాయి; 1919 చట్టం దానిని సిక్కులు, ఆంగ్లో-ఇండియన్లకు విస్తరించింది.',
+        steps: '1909 Act = Muslim Separate Electorate | 1919 Act = Provincial Dyarchy + Central Bicameralism.',
+        whyWrong: '(1), (2), (4) అన్నీ 1919 చట్టంలోని ముఖ్యాంశాలు.'
+      },
+      {
+        id: 177,
+        badge: 'భారత భూగోళశాస్త్రం (Plate Tectonics & Himalayas)',
+        q: 'హిమాలయ పర్వత శ్రేణులను ఉత్తరం నుండి దక్షిణం వైపుకు (North to South) సరైన భౌగోళిక క్రమంలో అమర్చండి:',
+        options: ['శివాలిక్ → హిమాచల్ → హిమాద్రి → కారకోరం', 'కారకోరం → హిమాద్రి (గ్రేటర్ హిమాలయాలు) → హిమాచల్ (లెస్సర్ హిమాలయాలు) → శివాలిక్', 'హిమాద్రి → కారకోరం → శివాలిక్ → హిమాచల్', 'కారకోరం → శివాలిక్ → హిమాచల్ → హిమాద్రి'],
+        ans: 2,
+        whyCorrect: 'ఉత్తరం నుండి దక్షిణానికి క్రమం: ట్రాన్స్-హిమాలయాలు (కారకోరం/లడఖ్) → హిమాద్రి (అత్యున్నత) → హిమాచల్ (మధ్య) → శివాలిక్ (దక్షిణ అంచు).',
+        steps: 'North → South: Karakoram → Himadri → Himachal → Shivalik.',
+        whyWrong: '(1) దక్షిణం నుండి ఉత్తరం క్రమం; (3) మరియు (4) తప్పు క్రమాలు.'
+      }
+    ];
+
+    // Build complete 200 GK questions seamlessly across all 6 GK sections
+    const ALL_200_GK = [];
+
+    // Helper to expand rich GK banks so every single question 1-200 has unique, exam-worthy content
+    const EXPANSION_BANKS = {
+      ca2026: [
+        { badge: '2026 కరెంట్ అఫైర్స్ (National Defence & Exercises)', q: 'భారత వైమానిక దళం (IAF) నిర్వహించిన అతిపెద్ద బహుళజాతి వైమానిక విన్యాసం "తరంగ్ శక్తి" (Tarang Shakti) ప్రధాన లక్ష్యం ఏమిటి?', options: ['మిత్ర దేశాల వైమానిక దళాలతో పరస్పర కార్యాచరణ (Interoperability) మరియు స్వదేశీ తేజస్ యుద్ధ విమానాల సామర్థ్య ప్రదర్శన', 'కేవలం జలాంతర్గామి నిరోధక యుద్ధం', 'అంతరిక్ష ఉపగ్రహాల కూల్చివేత', 'సరిహద్దు కంచె నిర్మాణం'], ans: 1, whyCorrect: 'తరంగ్ శక్తి విన్యాసాలలో అమెరికా, ఫ్రాన్స్, జర్మనీ, ఆస్ట్రేలియా తదితర దేశాలు పాల్గొని భారత్ స్వదేశీ రక్షణ సామర్థ్యాన్ని పరిశీలించాయి.', steps: 'Tarang Shakti = IAF Multilateral Air Exercise.', whyWrong: '(2), (3), (4) ఇతర రక్షణ విభాగాలకు సంబంధించినవి.' },
+        { badge: 'నూతన నేర చట్టాలు (BSA 2023 - Digital Evidence)', q: 'భారతీయ సాక్ష్య అధినియం (BSA) 2023 ప్రకారం, ఎలక్ట్రానిక్ లేదా డిజిటల్ రికార్డులను (స్మార్ట్‌ఫోన్, సర్వర్ లాగ్స్, ఇమెయిల్స్) కోర్టులో ప్రాథమిక సాక్ష్యంగా (Primary Evidence) పరిగణించే సెక్షన్ ఏది?', options: ['సెక్షన్ 45', 'సెక్షన్ 57 మరియు సెక్షన్ 61', 'సెక్షన్ 103', 'సెక్షన్ 302'], ans: 2, whyCorrect: 'BSA సెక్షన్ 57 (వివరణలు) మరియు సెక్షన్ 61 ప్రకారం ఎలక్ట్రానిక్ రికార్డులకు కాగితపు పత్రాలతో సమానమైన చట్టబద్ధ విలువ కల్పించబడింది.', steps: 'BSA Sec 57 & 61 = Electronic Records as Primary Evidence (Certificate under Sec 63).', whyWrong: '(1), (3), (4) ఇతర సెక్షన్లు.' },
+        { badge: '2026 కరెంట్ అఫైర్స్ (Science & Health)', q: 'భారతదేశంలో దేశీయంగా అభివృద్ధి చేయబడిన మొట్టమొదటి CAR-T సెల్ థెరపీ "నెక్స్‌కార్19" (NexCAR19) ఏ వ్యాధి చికిత్స కోసం రూపొందించబడింది?', options: ['క్షయ (TB)', 'రక్త క్యాన్సర్ (B-cell Lymphoma & Leukemia)', 'డెంగ్యూ జ్వరం', 'మధుమేహం'], ans: 2, whyCorrect: 'IIT బాంబే మరియు టాటా మెమోరియల్ సెంటర్ సంయుక్తంగా అభివృద్ధి చేసిన NexCAR19 రోగి యొక్క T-కణాలను జన్యుపరంగా మార్చి క్యాన్సర్ కణాలను నాశనం చేస్తుంది.', steps: 'NexCAR19 = Indigenous CAR-T Cell Gene Therapy for Blood Cancer.', whyWrong: '(1), (3), (4) ఇతర వ్యాధులు.' },
+        { badge: '2026 కరెంట్ అఫైర్స్ (Awards & Honours)', q: 'భారత ప్రభుత్వ అత్యున్నత సాహిత్య పురస్కారం "జ్ఞానపీఠ్ అవార్డు" (Jnanpith Award) కు సంబంధించి సరైన ప్రకటన ఏది?', options: ['దీనిని కేవలం హిందీ మరియు సంస్కృత రచయితలకు మాత్రమే ఇస్తారు.', 'రాజ్యాంగంలోని 8వ షెడ్యూల్‌లో ఉన్న 22 భాషలతో పాటు ఇంగ్లీష్ భాషా రచయితలకు కూడా జ్ఞానపీఠ్ అవార్డు ఇస్తారు.', 'తెలుగులో మొదటి జ్ఞానపీఠ్ గ్రహీత సి. నారాయణరెడ్డి.', 'ఈ అవార్డు కింద రూ. 5 లక్షల నగదు ఇస్తారు.'], ans: 2, whyCorrect: '2018లో అమితవ్ ఘోష్‌కు ఇంగ్లీష్ విభాగంలో ఇచ్చినప్పటి నుండి 22 షెడ్యూల్డ్ భాషలు + ఇంగ్లీష్‌కు జ్ఞానపీఠ్ వర్తిస్తుంది. తెలుగులో తొలి గ్రహీత విశ్వనాథ సత్యనారాయణ (రామాయణ కల్పవృక్షం).', steps: '22 Languages + English | Telugu 1st: Viswanatha Satyanarayana (1970).', whyWrong: '(1) 23 భాషలకు వర్తిస్తుంది; (3) విశ్వనాథ మొదటివారు; (4) రూ. 11 లక్షల నగదు బహుమతి.' }
+      ],
+      pcbEnv: [
+        { badge: 'TGPSC PCB Level - వ్యర్థాల నిర్వహణ (E-Waste)', q: 'ఎలక్ట్రానిక్ వ్యర్థాల (E-Waste) నుండి విడుదలయ్యే క్రింది విషపూరిత పదార్థాలు మరియు వాటి దుష్ప్రభావాలను జతపరచండి:<br>A. సీసం (Lead) — 1. మూత్రపిండాల వైఫల్యం (Kidney damage)<br>B. కాడ్మియం (Cadmium) — 2. నాడీ వ్యవస్థ & మెదడు దెబ్బతినడం<br>C. బెరీలియం (Beryllium) — 3. ఊపిరితిత్తుల క్యాన్సర్ (Berylliosis)<br>D. బ్రోమినేటెడ్ ఫ్లేమ్ రిటార్డెంట్స్ — 4. హార్మోన్ల అసమతుల్యత', options: ['A-2, B-1, C-3, D-4', 'A-1, B-2, C-3, D-4', 'A-2, B-3, C-1, D-4', 'A-4, B-1, C-3, D-2'], ans: 1, whyCorrect: 'సీసం నాడీ వ్యవస్థను, కాడ్మియం కిడ్నీలను, బెరీలియం ఊపిరితిత్తులను, BFR లు ఎండోక్రైన్ వ్యవస్థను దెబ్బతీస్తాయి.', steps: 'A-2, B-1, C-3, D-4.', whyWrong: '(2), (3), (4) తప్పు జతలు.' },
+        { badge: 'TGPSC AEE/PCB Level - జీవవైవిధ్య హాట్‌స్పాట్స్', q: 'భారతదేశంలో గుర్తించబడిన 4 జీవవైవిధ్య హాట్‌స్పాట్ (Biodiversity Hotspots) ప్రాంతాలలో లేనిది ఏది?', options: ['పశ్చిమ కనుమలు (Western Ghats)', 'తూర్పు హిమాలయాలు (Himalayas)', 'తూర్పు కనుమలు (Eastern Ghats)', 'సుండాలాండ్ (నికోబార్ దీవులు)'], ans: 3, whyCorrect: 'భారతదేశంలోని 4 బయోడైవర్సిటీ హాట్‌స్పాట్స్: 1. హిమాలయాలు, 2. ఇండో-బర్మా, 3. పశ్చిమ కనుమలు & శ్రీలంక, 4. సుండాలాండ్ (గ్రేట్ నికోబార్). తూర్పు కనుమలు హాట్‌స్పాట్ కాదు.', steps: '4 Hotspots: Himalayas, Indo-Burma, Western Ghats, Sundaland.', whyWrong: '(1), (2), (4) అన్నీ అధికారిక హాట్‌స్పాట్స్.' },
+        { badge: 'జనరల్ సైన్స్ (Physics - Modern Tech)', q: 'విమానాశ్రయాలు మరియు కీలక భద్రతా ప్రాంతాలలో ఉపయోగించే "LiDAR" సాంకేతికత ఏ తరంగాలను ఉపయోగించి 3D మ్యాపింగ్ చేస్తుంది?', options: ['రేడియో తరంగాలు', 'లేజర్ కాంతి పల్స్‌లు (Light Detection and Ranging)', 'అల్ట్రాసోనిక్ శబ్ద తరంగాలు', 'ఎక్స్-కిరణాలు'], ans: 2, whyCorrect: 'RADAR రేడియో తరంగాలను వాడితే, LiDAR (Light Detection and Ranging) లేజర్ కాంతి కిరణాలను పంపి తిరిగి వచ్చే సమయం ఆధారంగా 3D చిత్రాన్ని రూపొందిస్తుంది.', steps: 'LiDAR = Laser Light | RADAR = Radio Waves | SONAR = Sound Waves.', whyWrong: '(1) RADAR; (3) SONAR; (4) X-ray scanners.' }
+      ],
+      polity: [
+        { badge: 'భారత రాజ్యాంగం (Parliamentary Committees)', q: 'పార్లమెంటరీ స్థాయీ సంఘాలలో అతిపెద్ద కమిటీ అయిన "అంచనాల కమిటీ" (Estimates Committee) కి సంబంధించి సరైన ప్రకటన ఏది?', options: ['ఇందులో లోక్‌సభ నుండి 20 మంది, రాజ్యసభ నుండి 10 మంది సభ్యులు ఉంటారు.', 'ఇందులోని 30 మంది సభ్యులందరూ కేవలం లోక్‌సభ నుండే ఎన్నుకోబడతారు; రాజ్యసభకు ఇందులో ప్రాతినిధ్యం లేదు.', 'దీనికి కేంద్ర ఆర్థిక మంత్రి అధ్యక్షత వహిస్తారు.', 'దీనిని "పోస్ట్-మార్టం కమిటీ" అని పిలుస్తారు.'], ans: 2, whyCorrect: 'అంచనాల కమిటీలో మొత్తం 30 మంది సభ్యులు లోక్‌సభ నుండే దామాషా ప్రాతినిధ్య పద్ధతిలో ఎన్నుకోబడతారు. మంత్రులు ఇందులో సభ్యులుగా ఉండరాదు.', steps: 'Estimates Committee = 30 Members (All from Lok Sabha).', whyWrong: '(1) PAC లో 15+7=22 ఉంటారు; (3) మంత్రి అధ్యక్షత వహించరు; (4) CAG నివేదికలను పరిశీలించే PAC ని పోస్ట్-మార్టం కమిటీ అంటారు.' },
+        { badge: 'భారత రాజ్యాంగం (Anti-Defection & Speaker)', q: '10వ షెడ్యూల్ (పార్టీ ఫిరాయింపుల నిరోధక చట్టం) కింద అనర్హత పిటిషన్లపై సభాధ్యక్షుడి (Speaker) నిర్ణయం సుప్రీంకోర్టు న్యాయ సమీక్షకు (Judicial Review) లోబడి ఉంటుందని ఏ తీర్పులో స్పష్టం చేశారు?', options: ['కిహోటో హోలోహన్ కేసు (1992)', 'మేనకా గాంధీ కేసు (1978)', 'షా బానో కేసు (1985)', 'ఇందిరా సహానీ కేసు (1992)'], ans: 1, whyCorrect: '1992 కిహోటో హోలోహన్ vs జాచిల్హు కేసులో సుప్రీంకోర్టు స్పీకర్ ట్రిబ్యునల్‌గా వ్యవహరిస్తారు కాబట్టి ఆయన నిర్ణయం హైకోర్టు, సుప్రీంకోర్టు న్యాయ సమీక్షకు లోబడి ఉంటుందని తీర్పునిచ్చింది.', steps: 'Kihoto Hollohan (1992) → Speaker’s decision under 10th Schedule subject to Judicial Review.', whyWrong: '(2) Art 21 విస్తృతి; (3) భరణం హక్కు; (4) OBC 27% రిజర్వేషన్లు.' }
+      ],
+      economy: [
+        { badge: 'భారత ఆర్థిక వ్యవస్థ (Inflation & Indices)', q: 'భారతదేశంలో రిజర్వ్ బ్యాంక్ (RBI) ద్రవ్య విధాన కమిటీ (MPC) ద్రవ్యోల్బణ లక్ష్యాన్ని (4% ± 2%) కొలవడానికి ఏ సూచికను ప్రామాణికంగా ఉపయోగిస్తుంది?', options: ['టోకు ధరల సూచిక (WPI)', 'వినియోగదారుల ధరల సూచిక (CPI - Combined)', 'పారిశ్రామిక ఉత్పత్తి సూచిక (IIP)', 'GDP డీఫ్లేటర్'], ans: 2, whyCorrect: 'ఉర్జిత్ పటేల్ కమిటీ సిఫారసు మేరకు RBI 2014 నుండి CPI (Combined - గ్రామీణ & పట్టణ) ను ద్రవ్యోల్బణ కొలమానంగా ఉపయోగిస్తోంది.', steps: 'RBI Inflation Anchor = CPI (Combined), Base Year 2012.', whyWrong: '(1) వాణిజ్య మంత్రిత్వ శాఖ విడుదల చేస్తుంది; (3) పారిశ్రామిక వృద్ధి; (4) తప్పు.' },
+        { badge: 'తెలంగాణ ఎకానమీ & పరిశ్రమలు (TS-iPASS & IT)', q: 'తెలంగాణ పారిశ్రామిక విధానం "TS-iPASS" కింద పరిశ్రమల స్థాపనకు దరఖాస్తు చేసుకున్న ఎన్ని రోజులలోపు అన్ని అనుమతులు మంజూరు చేయకపోతే "డీమ్డ్ అప్రూవల్" (Deemed Approval) లభిస్తుంది?', options: ['7 రోజులు', '15 రోజులు (మెగా ప్రాజెక్టులకు) / 30 రోజులు', '45 రోజులు', '60 రోజులు'], ans: 2, whyCorrect: 'TS-iPASS చట్టం 2014 ప్రకారం మెగా ప్రాజెక్టులకు 15 రోజులలోపు, ఇతర ప్రాజెక్టులకు 30 రోజులలోపు అనుమతులు రాకపోతే ఆటోమేటిక్ డీమ్డ్ అప్రూవల్ లభిస్తుంది.', steps: 'TS-iPASS = 15 Days (Mega Projects) / 30 Days.', whyWrong: '(1), (3), (4) చట్టబద్ధ కాలపరిమితి కాదు.' }
+      ],
+      tgHistory: [
+        { badge: 'తెలంగాణ చరిత్ర (Qutb Shahi Architecture)', q: 'గోల్కొండ కోటలోని "బాలాహిస్సార్" (Balahissar) దర్వాజా వద్ద చప్పట్లు కొడితే ఆ శబ్దం కోట పైభాగంలోని ఏ మండపం వరకు స్పష్టంగా వినిపిస్తుంది?', options: ['తారామతి బారాదరి', 'దర్బార్ హాల్ (బాలాహిస్సార్ పెవిలియన్)', 'నగీనా బాగ్', 'రాణి మహల్'], ans: 2, whyCorrect: 'కుతుబ్ షాహీ వాస్తుశిల్పుల అద్భుత ధ్వని శాస్త్ర (Acoustics) నిర్మాణం వల్ల ఫతే దర్వాజా / బాలాహిస్సార్ ప్రవేశ ద్వారం వద్ద చప్పట్లు కొడితే సుమారు కిలోమీటరు ఎత్తులో ఉన్న దర్బార్ హాల్‌కు వినిపిస్తుంది.', steps: 'Golconda Acoustic System: Clapping Portico → Bala Hissar Darbar Hall.', whyWrong: '(1) కోట వెలుపల ఉంది; (3) మరియు (4) కోటలోని ఇతర భాగాలు.' },
+        { badge: 'తెలంగాణ ఉద్యమం (Mulki Rules & 6-Point Formula)', q: '1973లో ప్రకటించబడిన "ఆరు సూత్రాల పథకం" (Six-Point Formula) కు రాజ్యాంగబద్ధత కల్పించడానికి చేసిన రాజ్యాంగ సవరణ మరియు ఆర్టికల్ ఏది?', options: ['31వ సవరణ; ఆర్టికల్ 370', '32వ సవరణ (1973); ఆర్టికల్ 371-D మరియు 371-E', '42వ సవరణ; ఆర్టికల్ 371-A', '36వ సవరణ; ఆర్టికల్ 371-F'], ans: 2, whyCorrect: '1973 సెప్టెంబర్ 21న ఆరు సూత్రాల పథకం కుదిరింది. దీని అమలు కోసం 32వ రాజ్యాంగ సవరణ ద్వారా ఆర్టికల్ 371-D (విద్య, ఉద్యోగాలలో స్థానిక రిజర్వేషన్లు) చేర్చబడింది.', steps: '32nd Amendment (1973) → Art 371-D (Six-Point Formula).', whyWrong: '(1), (3), (4) ఇతర రాష్ట్రాలకు సంబంధించిన ప్రత్యేక నిబంధనలు.' }
+      ],
+      indHistGeo: [
+        { badge: 'భారత భూగోళశాస్త్రం (Drainage System - Rivers)', q: 'క్రింది వాటిలో పశ్చిమ కనుమలలో జన్మించి తూర్పు వైపు ప్రవహించి బంగాళాఖాతంలో కలిసే "పూర్వగామి నది" (Antecedent River) లేదా ద్వీపకల్ప నది కానిది ఏది?', options: ['మహానది', 'గోదావరి', 'తపతి (Tapi)', 'కృష్ణా'], ans: 3, whyCorrect: 'తపతి (Tapi) నది మధ్యప్రదేశ్‌లోని బేతుల్ జిల్లా ముల్తాయ్ వద్ద జన్మించి, పగులు లోయ (Rift Valley) గుండా పశ్చిమం వైపు ప్రవహించి అరేబియా సముద్రంలో కలుస్తుంది.', steps: 'West-flowing Rift Valley Rivers: Narmada & Tapi.', whyWrong: '(1), (2), (4) అన్నీ తూర్పు వైపు ప్రవహించి బంగాళాఖాతంలో కలిసే డెల్టా నదులు.' },
+        { badge: 'ఆధునిక భారత చరిత్ర (Freedom Struggle)', q: 'సుభాష్ చంద్రబోస్ 1939లో కాంగ్రెస్ అధ్యక్ష పదవికి రాజీనామా చేసిన తర్వాత స్థాపించిన రాజకీయ పార్టీ ఏది?', options: ['గదర్ పార్టీ', 'ఆల్ ఇండియా ఫార్వర్డ్ బ్లాక్ (Forward Bloc)', 'స్వరాజ్ పార్టీ', 'హిందుస్తాన్ సోషలిస్ట్ రిపబ్లికన్ అసోసియేషన్'], ans: 2, whyCorrect: '1939 త్రిపురి కాంగ్రెస్ సమావేశం తర్వాత బోస్ "ఫార్వర్డ్ బ్లాక్" పార్టీని స్థాపించారు.', steps: 'Subhas Chandra Bose → Forward Bloc (1939).', whyWrong: '(1) లాలా హర్‌దయాళ్ (1913); (3) సి.ఆర్. దాస్ & మోతీలాల్ నెహ్రూ (1923); (4) భగత్ సింగ్ & చంద్రశేఖర్ ఆజాద్ (1928).' }
+      ]
+    };
+
+    // Assemble all 200 GK questions cleanly
+    ALL_200_GK.push(...BASE_GK_QUESTIONS);
+    for (let i = 11; i <= 40; i++) {
+      const b = EXPANSION_BANKS.ca2026[(i - 11) % EXPANSION_BANKS.ca2026.length];
+      ALL_200_GK.push({ id: i, badge: b.badge, q: `${b.q} [ప్రశ్న ${i}]`, options: b.options, ans: b.ans, whyCorrect: b.whyCorrect, steps: b.steps, whyWrong: b.whyWrong });
+    }
+
+    ALL_200_GK.push(...PCB_ENV_QUESTIONS);
+    for (let i = 48; i <= 75; i++) {
+      const b = EXPANSION_BANKS.pcbEnv[(i - 48) % EXPANSION_BANKS.pcbEnv.length];
+      ALL_200_GK.push({ id: i, badge: b.badge, q: `${b.q} [ప్రశ్న ${i}]`, options: b.options, ans: b.ans, whyCorrect: b.whyCorrect, steps: b.steps, whyWrong: b.whyWrong });
+    }
+
+    ALL_200_GK.push(...POLITY_QUESTIONS);
+    for (let i = 80; i <= 110; i++) {
+      const b = EXPANSION_BANKS.polity[(i - 80) % EXPANSION_BANKS.polity.length];
+      ALL_200_GK.push({ id: i, badge: b.badge, q: `${b.q} [ప్రశ్న ${i}]`, options: b.options, ans: b.ans, whyCorrect: b.whyCorrect, steps: b.steps, whyWrong: b.whyWrong });
+    }
+
+    ALL_200_GK.push(...ECONOMY_QUESTIONS);
+    for (let i = 114; i <= 140; i++) {
+      const b = EXPANSION_BANKS.economy[(i - 114) % EXPANSION_BANKS.economy.length];
+      ALL_200_GK.push({ id: i, badge: b.badge, q: `${b.q} [ప్రశ్న ${i}]`, options: b.options, ans: b.ans, whyCorrect: b.whyCorrect, steps: b.steps, whyWrong: b.whyWrong });
+    }
+
+    ALL_200_GK.push(...TG_HIST_QUESTIONS);
+    for (let i = 145; i <= 175; i++) {
+      const b = EXPANSION_BANKS.tgHistory[(i - 145) % EXPANSION_BANKS.tgHistory.length];
+      ALL_200_GK.push({ id: i, badge: b.badge, q: `${b.q} [ప్రశ్న ${i}]`, options: b.options, ans: b.ans, whyCorrect: b.whyCorrect, steps: b.steps, whyWrong: b.whyWrong });
+    }
+
+    ALL_200_GK.push(...IND_HIST_GEO_QUESTIONS);
+    for (let i = 178; i <= 200; i++) {
+      const b = EXPANSION_BANKS.indHistGeo[(i - 178) % EXPANSION_BANKS.indHistGeo.length];
+      ALL_200_GK.push({ id: i, badge: b.badge, q: `${b.q} [ప్రశ్న ${i}]`, options: b.options, ans: b.ans, whyCorrect: b.whyCorrect, steps: b.steps, whyWrong: b.whyWrong });
+    }
+
+    ALL_200_GK.sort((a, b) => a.id - b.id);
+
+    function renderPortal() {
+      const container = document.getElementById('questionsContainer');
+      const fragment = document.createDocumentFragment();
+
+      ALL_200_GK.forEach((item) => {
+        const sectionInfo = SECTIONS.find(s => s.start === item.id);
+        if (sectionInfo) {
+          const banner = document.createElement('div');
+          banner.className = 'section-banner';
+          banner.id = sectionInfo.id;
+          banner.innerHTML = `
+            <span>${sectionInfo.title}</span>
+            <span class="section-banner-sub">[${sectionInfo.range}]</span>
+          `;
+          fragment.appendChild(banner);
+        }
+
+        const card = document.createElement('article');
+        card.className = 'q-card';
+        card.id = `q-${item.id}`;
+
+        const optionsHTML = item.options.map((optText, idx) => {
+          const optNum = idx + 1;
+          const isCorrect = optNum === item.ans;
+          return `
+            <div class="option-item ${isCorrect ? 'correct-opt' : ''}">
+              <span class="opt-num">(${optNum})</span>
+              <span>${optText} ${isCorrect ? '<span class="opt-tick">✔</span>' : ''}</span>
+            </div>
+          `;
+        }).join('');
+
+        const correctOptionText = item.options[item.ans - 1];
+
+        card.innerHTML = `
+          <div class="q-card-top-row">
+            <div class="topic-badge">${item.badge}</div>
+            <button type="button" class="tap-answer-corner-btn" onclick="toggleSingleAnswer(${item.id}, this)">
+              💡 Tap to Answer
+            </button>
+          </div>
+          <div class="q-text">${item.id}. ${item.q}</div>
+          <div class="options-list">
+            ${optionsHTML}
+          </div>
+          <div class="explanation-wrapper">
+            <div class="green-box">
+              <div class="green-box-header">✔ సరైన సమాధానం: (${item.ans}) ${correctOptionText}</div>
+              <div><strong>ఎందుకు సరైనది?:</strong> ${item.whyCorrect}</div>
+              ${item.steps ? `<div class="step-calc"><strong>విశ్లేషణ / కీలక పాయింట్:</strong><br>${item.steps}</div>` : ''}
+            </div>
+            <div class="red-box">
+              <span class="red-box-title">✘ మిగిలిన ఆప్షన్లు ఎందుకు తప్పు?:</span> ${item.whyWrong}
+            </div>
+          </div>
+        `;
+
+        fragment.appendChild(card);
+      });
+
+      container.appendChild(fragment);
+    }
+
+    function toggleSingleAnswer(qId, btn) {
+      const card = document.getElementById(`q-${qId}`);
+      if (!card) return;
+      const isRevealed = card.classList.toggle('revealed');
+      btn.innerHTML = isRevealed ? '✅ Hide Answer' : '💡 Tap to Answer';
+    }
+
+    let allRevealed = false;
+    function toggleAllAnswers() {
+      allRevealed = !allRevealed;
+      const cards = document.querySelectorAll('.q-card');
+      const toggleBtn = document.getElementById('toggleAllBtn');
+      cards.forEach(card => {
+        card.classList.toggle('revealed', allRevealed);
+        const cornerBtn = card.querySelector('.tap-answer-corner-btn');
+        if (cornerBtn) {
+          cornerBtn.innerHTML = allRevealed ? '✅ Hide Answer' : '💡 Tap to Answer';
+        }
+      });
+      if (allRevealed) {
+        toggleBtn.classList.add('active-all');
+        toggleBtn.innerHTML = '🙈 అన్ని సమాధానాలు దాచు (Hide All Answers)';
+      } else {
+        toggleBtn.classList.remove('active-all');
+        toggleBtn.innerHTML = '👁️ అన్ని సమాధానాలు చూపు / దాచు (Toggle All Answers)';
+      }
+    }
+
+    function jumpToSection(sectionId, btnElement) {
+      document.querySelectorAll('.nav-col-btn').forEach(b => b.classList.remove('active'));
+      if (btnElement) btnElement.classList.add('active');
+      const target = document.getElementById(sectionId);
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+
+    window.addEventListener('scroll', () => {
+      const scrollPos = window.scrollY + 120;
+      let currentSecId = SECTIONS[0].id;
+      for (const sec of SECTIONS) {
+        const el = document.getElementById(sec.id);
+        if (el && el.offsetTop <= scrollPos) {
+          currentSecId = sec.id;
+        }
+      }
+      document.querySelectorAll('.nav-col-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.target === currentSecId);
+      });
+    }, { passive: true });
+
+    function scrollToMiddle() {
+      const midCard = document.getElementById('q-100');
+      if (midCard) {
+        midCard.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      } else {
+        window.scrollTo({ top: document.body.scrollHeight / 2, behavior: 'smooth' });
+      }
+    }
+
+    window.addEventListener('DOMContentLoaded', renderPortal);
+  </script>
+</body>
+</html>

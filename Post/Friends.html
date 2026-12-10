@@ -26,7 +26,7 @@
 <body style="background:#0b1120;margin:0;padding:8px" oncontextmenu="vTriggerBlock('Right-Click Disabled');return false;">
 
 <div id="vApp" class="v-wrap">
-  <!-- LOCK & BLOCK SCREEN -->
+  <!-- LOCK & OUTER SCREEN -->
   <div id="vLock">
     <div id="vLockBox">
       <input id="vPw" class="v-in" type="password" maxlength="4" placeholder="••••" autofocus
@@ -48,6 +48,36 @@
           }
         ">
       <p id="vMsg" style="color:#f87171;font-size:12px;text-align:center;margin-top:4px"></p>
+
+      <!-- OUTER / PUBLIC LOCATIONS SECTION (BELOW PASSWORD) -->
+      <div style="margin-top:14px;border-top:1px solid #334155;padding-top:12px">
+        <!-- HIDDEN PASSWORD INPUT TO VIEW OUTER LOCATIONS -->
+        <div id="vOutLocLock" style="display:flex;align-items:center;justify-content:space-between;gap:8px;background:#1e293b;padding:8px 10px;border-radius:9px;border:1px solid #334155">
+          <span style="font-size:12.5px;color:#94a3b8">📍 Locations Access:</span>
+          <input id="vOutLocPw" class="v-in" type="password" maxlength="4" placeholder="••••"
+            style="width:110px;margin:0;padding:6px;text-align:center;font-size:16px;letter-spacing:5px"
+            oninput="
+              if(this.value==='8328'){
+                this.value='';
+                document.getElementById('vOutLocLock').style.display='none';
+                document.getElementById('vOutLocBox').style.display='block';
+                vRenderOuterLocs();
+              }
+            ">
+        </div>
+
+        <!-- OUTER LOCATIONS LIST (SHOWN IF ADMIN ENABLED OR 8328 ENTERED) -->
+        <div id="vOutLocBox" style="display:none;margin-top:8px">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
+            <h4 style="font-size:14px;color:#4ade80">📍 Saved Locations</h4>
+            <button id="vOutHideBtn" class="v-rst" style="background:#475569;padding:3px 8px;font-size:11px" onclick="
+              document.getElementById('vOutLocBox').style.display='none';
+              document.getElementById('vOutLocLock').style.display='flex';
+            ">Hide</button>
+          </div>
+          <div id="vOutPList"></div>
+        </div>
+      </div>
     </div>
 
     <!-- RECOVERY BOX WHEN BLOCKED -->
@@ -77,12 +107,12 @@
     </div>
   </div>
 
-  <!-- MAIN VAULT -->
+  <!-- MAIN ADMIN VAULT -->
   <div id="vMain" style="display:none" data-sel="0">
     
     <!-- AUTO-LOGIN CONFIRMATION BAR -->
-    <div id="vAutoBar" class="v-box" style="display:flex;justify-content:space-between;align-items:center;gap:8px">
-      <div style="font-size:12.5px;color:#cbd5e1" id="vAutoTxt">Confirm Auto-Login for this ID?</div>
+    <div id="vAutoBar" class="v-box" style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px">
+      <div style="font-size:12px;color:#cbd5e1" id="vAutoTxt">Confirm Auto-Login?</div>
       <button id="vAutoBtn" class="v-rst" style="background:#2563eb" onclick="
         var cur=localStorage.getItem('v_autologin')==='1';
         if(!cur){
@@ -94,6 +124,20 @@
         }
         document.getElementById('vSyncSetBtn').click();
       ">Confirm</button>
+    </div>
+
+    <!-- ADMIN TOGGLE FOR OUTER/PUBLIC LOCATIONS -->
+    <div class="v-box" style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+      <div style="font-size:12px;color:#cbd5e1" id="vPubLocTxt">Outer Locations: Hidden (PIN 8328)</div>
+      <button id="vPubLocBtn" class="v-rst" style="background:#475569" onclick="
+        var cur=localStorage.getItem('v_pub_loc')==='1';
+        if(!cur){
+          localStorage.setItem('v_pub_loc','1');
+        }else{
+          localStorage.removeItem('v_pub_loc');
+        }
+        document.getElementById('vSyncSetBtn').click();
+      ">Show Outside</button>
     </div>
 
     <!-- SECRET PASSWORD UPDATE PANEL -->
@@ -129,24 +173,24 @@
       <p id="vPwdMsg" style="font-size:12px;margin-top:4px;text-align:center"></p>
     </div>
 
-    <!-- CUSTOM CIPHER DATA (NO BASE64) -->
+    <!-- CUSTOM CIPHER DATA (ZERO BASE64 - SOURCE CODE ONLY) -->
     <div id="vSeed" style="display:none">
-      <i data-c="zjgayeyyr65e6w735=&#_•5{÷#•{×0630'}`÷06370₹_•÷8§q!#19_4b•24+39$3e_33+24*75~11$6d-7e•50!2f=3f~57&6c=7a%3b$74*7d!7a=68*61^66^6f!76_67!64*6b~66"></i>
-      <i data-c="zjgayeyyr65e6w735=&#_•5{÷#•{×0630'}`÷06370₹_•÷8§q!#1e_24+2d$3a_75+24*39~11$6d-7e•50!2f=3f~57&6c=7d%3b$74*7c!75=6d*61^61^61!76_64!64*67~6e"></i>
-      <i data-c="zjgayeyyr65e6w735=&#_•5{÷#•{×0630'}`÷06370₹_•÷8§q!#14_2a+27$21_20+68*39~6c$6c-7f•51!2a=3a~55&6b=78%3b$74*72"></i>
-      <i data-c="zjgayeyyr65e6w735=&#_•5{÷#•{×0630'}`÷06370₹_•÷8§q!#1d_24+2b$3d_34+68*73~6a$6f-7f•58!28=36~51&67=71%39"></i>
-      <i data-c="zjgayeyyr65e6w735=&#_•5{÷#•{×0630'}`÷06370₹_•÷8§q!#05_20+2b$38_34+32*24~79$38-22•1b!2c=61~1f&6b=79%3a$75*76!75=62*6f^68^61!7c_6c"></i>
-      <i data-c="zjgayeyyr65e6w735=&#_•5{÷#•{×0630'}`÷06370₹_•÷8§q!#1e_24+2b$34_34+34*24~36$7f-20•00!31=36~1f&6b=79%3a$75*70!73=6d*66^69^67!74_64"></i>
-      <i data-c="zjgayeyyr65e6w735=&#_•5{÷#•{×0630'}`÷06370₹_•÷8§q!#1d_24+33$36_30+28*75~30$3e-28•0c!69=64~60&6e=78%30$75*76!75=6b*66^69^63!70_67"></i>
-      <i data-c="zjgayeyyr65e6w735=&#_•5{÷#•{×0630'}`÷06370₹_•÷8§q!#11_24+2f$3a_75+24*39~36$32-65•12!6e=64~68&6f=79%39$70*7e!77=6c*67^65^65!76_66"></i>
-      <i data-c="zjgayeyyr65e6w735=&#_•5{÷#•{×0630'}`÷06370₹_•÷8§q!#11_0d+10$18_0c+07*75~1a$37-2a•1b!24=31~1f&68=7d%3d$2b*7f!71=68*7a^64^63!72_6c"></i>
-      <i data-c="zjgayeyyr65e6w735=&#_•5{÷#•{×0630'}`÷06370₹_•÷8§q!#00_10+0b$1a_01+0e*1b~79$0f-0a•1f!04=11~0a&23=63%32$77*70!77=6b*6e^60^6e!7c_6c"></i>
-      <i data-c="zjgayeyyr65e6w735=&#_•5{÷#•{×0630'}`÷06370₹_•÷8§q!#01_24+28$36_26+2e*75~3b$3e-3d•08!65=32~58&6d=72%38$73*7b!71=68*67^77^6f!75_6d!64*64~64"></i>
-      <i data-c="zjgayeyyr65e6w735=&#_•5{÷#•{×0630'}`÷06370₹_•÷8§q!#05_24+2b$38_20+22*3a~2c$37-3e•47!65=0c~51&66=76%3a$26*74!7c=63*66^69^67!74_64!64*67~66"></i>
-      <i data-c="zjgayeyyr65e6w735=&#_•5{÷#•{×0630'}`÷06370₹_•÷8§q!#05_24+2b$38_20+22*3a~2c$37-3e•49!28=3e~57&68=71%39$70*7e!77=6c*67^65^65!76_66!64*67~66"></i>
-      <i data-c="zjgayeyyr65e6w735=&#_•5{÷#•{×0630'}`÷06370₹_•÷8§q!#17_2c+29$36_30+36*75~3b$3c-24•04!6b=23~62&66=79%3c$75*75!75=62*64^63^61!73_64"></i>
-      <i data-c="zjgayeyyr65e6w735=&#_•5{÷#•{×0630'}`÷06370₹_•÷8§q!#11_24+29$32_75+0d*27~30$2c-23•07!24=7f~69&60=74%3a$75*7e!71=6d*66^69^67!74_64!62*60~60"></i>
-      <i data-c="zjgayeyyr65e6w735=&#_•5{÷#•{×0630'}`÷06370₹_•÷8§q!#18_30+37$20_34+2b*75~2a$3e-3f•01!2c=3d~58&6d=72%38$73*7b!71=68*67^77^6f!75_6d!64*64~64"></i>
+      <i data-c="zjgayeyyr65e6w735=&#_•5{÷#•{×0630'}`÷06370₹_•÷8§q!#11_24+2b$36_34+34*75~3a$7f-22•06!2a=38~75&6b=79%3a$75*76!75=62*6f^68^61!7c_6c"></i>
+      <i data-c="zjgayeyyr65e6w735=&#_•5{÷#•{×0630'}`÷06370₹_•÷8§q!#16_24+2e$3a_75+37*36~3b$31-6f•19!6e=7c~62&6b=78%30$75*70!73=6d*66^69^67!74_64"></i>
+      <i data-c="zjgayeyyr65e6w735=&#_•5{÷#•{×0630'}`÷06370₹_•÷8§q!#1c_2a+24$21_20+7b*29~6d$6f-79•54!20=31~57&6c=7a%3b$74*7d"></i>
+      <i data-c="zjgayeyyr65e6w735=&#_•5{÷#•{×0630'}`÷06370₹_•÷8§q!#15_24+28$3d_34+7b*63~67$6c-7f•51!2a=3a~55&6b=78%3b$74*72"></i>
+      <i data-c="zjgayeyyr65e6w735=&#_•5{÷#•{×0630'}`÷06370₹_•÷8§q!#0d_20+28$38_34+21*34~74$3b-22•1b!2c=61~1f&6b=79%3a$75*76!75=62*6f^68^61!7c_6c"></i>
+      <i data-c="zjgayeyyr65e6w735=&#_•5{÷#•{×0630'}`÷06370₹_•÷8§q!#16_24+28$34_34+27*34~3b$7f-2a•06!2a=38~1f&6b=79%3a$75*70!73=6d*66^69^67!74_64"></i>
+      <i data-c="zjgayeyyr65e6w735=&#_•5{÷#•{×0630'}`÷06370₹_•÷8§q!#15_24+30$36_30+3b*65~3d$3d-28•0c!69=64~60&6e=78%30$75*76!75=6b*66^69^63!70_67"></i>
+      <i data-c="zjgayeyyr65e6w735=&#_•5{÷#•{×0630'}`÷06370₹_•÷8§q!#19_24+2c$3a_75+37*29~3b$31-65•12!6e=64~68&6f=79%39$70*7e!77=6c*67^65^65!76_66"></i>
+      <i data-c="zjgayeyyr65e6w735=&#_•5{÷#•{×0630'}`÷06370₹_•÷8§q!#19_0d+13$18_0c+14*65~17$34-2a•1b!24=31~1f&68=7d%3d$2b*7f!71=68*7a^64^63!72_6c"></i>
+      <i data-c="zjgayeyyr65e6w735=&#_•5{÷#•{×0630'}`÷06370₹_•÷8§q!#08_10+08$1a_01+1d*0b~74$0c-0a•1f!04=11~0a&23=63%32$77*70!77=6b*6e^60^6e!7c_6c"></i>
+      <i data-c="zjgayeyyr65e6w735=&#_•5{÷#•{×0630'}`÷06370₹_•÷8§q!#09_24+2b$36_26+3d*65~36$3d-3d•08!65=32~58&6d=72%38$73*7b!71=68*67^77^6f!75_6d!64*64~64"></i>
+      <i data-c="zjgayeyyr65e6w735=&#_•5{÷#•{×0630'}`÷06370₹_•÷8§q!#0d_24+28$38_20+31*2a~21$34-3e•47!65=0c~51&66=76%3a$26*74!7c=63*66^69^67!74_64!64*67~66"></i>
+      <i data-c="zjgayeyyr65e6w735=&#_•5{÷#•{×0630'}`÷06370₹_•÷8§q!#0d_24+28$38_20+31*2a~21$34-3e•49!28=3e~57&68=71%39$70*7e!77=6c*67^65^65!76_66!64*67~66"></i>
+      <i data-c="zjgayeyyr65e6w735=&#_•5{÷#•{×0630'}`÷06370₹_•÷8§q!#1f_2c+2a$36_30+25*65~36$3f-24•04!6b=23~62&66=79%3c$75*75!75=62*64^63^61!73_64"></i>
+      <i data-c="zjgayeyyr65e6w735=&#_•5{÷#•{×0630'}`÷06370₹_•÷8§q!#19_24+2a$32_75+1e*37~3d$2f-23•07!24=7f~69&60=74%3a$75*7e!71=6d*66^69^67!74_64!62*60~60"></i>
+      <i data-c="zjgayeyyr65e6w735=&#_•5{÷#•{×0630'}`÷06370₹_•÷8§q!#10_30+34$20_34+38*65~27$3d-3f•01!2c=3d~58&6d=72%38$73*7b!71=68*67^77^6f!75_6d!64*64~64"></i>
     </div>
 
     <button id="vSyncSetBtn" style="display:none" onclick="
@@ -158,20 +202,28 @@
       var btn=document.getElementById('vAutoBtn');
       btn.textContent=isAuto?'Turn Off':'Confirm';
       btn.style.background=isAuto?'#475569':'#16a34a';
+
+      var isPub=localStorage.getItem('v_pub_loc')==='1';
+      document.getElementById('vPubLocTxt').innerHTML=isPub
+        ?'🌍 Outer Locations: <b>Visible to Users</b>'
+        :'🔒 Outer Locations: <b>Hidden (PIN 8328)</b>';
+      var pbtn=document.getElementById('vPubLocBtn');
+      pbtn.textContent=isPub?'Hide Outside':'Show Outside';
+      pbtn.style.background=isPub?'#16a34a':'#475569';
     "></button>
 
     <button id="vInitBtn" style="display:none" onclick="
       var seeds=[].slice.call(document.querySelectorAll('#vSeed i')).map(function(el){return el.getAttribute('data-c');});
-      var saved=null;try{saved=JSON.parse(localStorage.getItem('vc_list_v7'));}catch(e){}
-      if(!Array.isArray(saved)||saved.length===0){saved=seeds;localStorage.setItem('vc_list_v7',JSON.stringify(saved));}
+      var saved=null;try{saved=JSON.parse(localStorage.getItem('vc_list_v8'));}catch(e){}
+      if(!Array.isArray(saved)||saved.length===0){saved=seeds;localStorage.setItem('vc_list_v8',JSON.stringify(saved));}
       document.getElementById('vSyncSetBtn').click();
       document.getElementById('vRenderBtn').click();
     "></button>
 
     <button id="vRenderBtn" style="display:none" onclick="
       var sel=document.getElementById('vMain').getAttribute('data-sel')==='1';
-      var cs=[];try{cs=JSON.parse(localStorage.getItem('vc_list_v7'))||[];}catch(e){}
-      var ps=[];try{ps=JSON.parse(localStorage.getItem('vp_list_v7'))||[];}catch(e){}
+      var cs=[];try{cs=JSON.parse(localStorage.getItem('vc_list_v8'))||[];}catch(e){}
+      var ps=[];try{ps=JSON.parse(localStorage.getItem('vp_list_v8'))||[];}catch(e){}
       document.getElementById('vRstBar').innerHTML=sel
         ?'<button class=v-rst onclick=document.getElementById(\'vDelBtn\').click()>Delete Selected</button><button class=v-rst style=background:#475569 onclick=document.getElementById(\'vTogBtn\').click()>Done</button>'
         :'<button class=v-rst style=background:#0284c7 onclick=var p=document.getElementById(\'vPwdPanel\');p.style.display=p.style.display===\'none\'?\'block\':\'none\'>🔑 PIN</button><button class=v-rst onclick=document.getElementById(\'vTogBtn\').click()>Reset</button>';
@@ -205,15 +257,15 @@
       var pi=[].slice.call(document.querySelectorAll('.vp-k:checked')).map(function(x){return +x.value;});
       if(!ci.length&&!pi.length){
         if(confirm('Reset all contacts to original default?')){
-          localStorage.removeItem('vc_list_v7');localStorage.removeItem('vp_list_v7');
+          localStorage.removeItem('vc_list_v8');localStorage.removeItem('vp_list_v8');
           document.getElementById('vMain').setAttribute('data-sel','0');
           document.getElementById('vInitBtn').click();
         }
         return;
       }
-      var cs=JSON.parse(localStorage.getItem('vc_list_v7')||'[]').filter(function(_,i){return ci.indexOf(i)===-1;});
-      var ps=JSON.parse(localStorage.getItem('vp_list_v7')||'[]').filter(function(_,i){return pi.indexOf(i)===-1;});
-      localStorage.setItem('vc_list_v7',JSON.stringify(cs));localStorage.setItem('vp_list_v7',JSON.stringify(ps));
+      var cs=JSON.parse(localStorage.getItem('vc_list_v8')||'[]').filter(function(_,i){return ci.indexOf(i)===-1;});
+      var ps=JSON.parse(localStorage.getItem('vp_list_v8')||'[]').filter(function(_,i){return pi.indexOf(i)===-1;});
+      localStorage.setItem('vc_list_v8',JSON.stringify(cs));localStorage.setItem('vp_list_v8',JSON.stringify(ps));
       document.getElementById('vMain').setAttribute('data-sel','0');
       document.getElementById('vRenderBtn').click();
     "></button>
@@ -233,9 +285,9 @@
       <button class="v-btn" onclick="
         var n=document.getElementById('vCn').value.trim().replace(/\|/g,''),p=document.getElementById('vCp').value.trim().replace(/\|/g,'');
         if(!n||!p)return;
-        var cs=JSON.parse(localStorage.getItem('vc_list_v7')||'[]');
+        var cs=JSON.parse(localStorage.getItem('vc_list_v8')||'[]');
         cs.unshift(vEnc(n+'|'+p));
-        localStorage.setItem('vc_list_v7',JSON.stringify(cs));
+        localStorage.setItem('vc_list_v8',JSON.stringify(cs));
         document.getElementById('vCn').value='';document.getElementById('vCp').value='';
         document.getElementById('vRenderBtn').click();
       ">Save Number</button>
@@ -252,9 +304,9 @@
     <button class="v-btn" style="background:#16a34a" onclick="
       var n=document.getElementById('vPn').value.trim().replace(/\|/g,''),l=document.getElementById('vPl').value.trim().replace(/\|/g,'');
       if(!n||!l)return;
-      var ps=JSON.parse(localStorage.getItem('vp_list_v7')||'[]');
+      var ps=JSON.parse(localStorage.getItem('vp_list_v8')||'[]');
       ps.unshift(vEnc(n+'|'+l));
-      localStorage.setItem('vp_list_v7',JSON.stringify(ps));
+      localStorage.setItem('vp_list_v8',JSON.stringify(ps));
       document.getElementById('vPn').value='';document.getElementById('vPl').value='';
       document.getElementById('vRenderBtn').click();
     ">Save Location</button>
@@ -262,7 +314,7 @@
 </div>
 
 <script>
-// CUSTOM CIPHER ENGINE (Matches your exact symbol style - Zero Base64)
+// CUSTOM CIPHER ENGINE (Stored in cipher in HTML, decrypted cleanly in UI)
 var V_PRE = "zjgayeyyr65e6w735=&#_•5{÷#•{×0630'}`÷06370₹_•÷8§q!#";
 var V_SYM = ["_","+","$","_","+","*","~","$","-","•","!","=","~","&","=","%","$","*","!","=","*","^","^","!","_","!","*","~"];
 var V_KEY = [91,69,70,83,95,85,89,85,91,78,101,71,85,115,67,90,101,85,80,79,85,84,82,81,84,85,83,84];
@@ -289,6 +341,20 @@ function vDec(raw){
     var p = str.split('|');
     return {n: p[0] || '', p: p[1] || ''};
   }catch(e){return {n:'Error',p:''};}
+}
+
+function vRenderOuterLocs(){
+  var ps=[];try{ps=JSON.parse(localStorage.getItem('vp_list_v8'))||[];}catch(e){}
+  var box=document.getElementById('vOutPList');
+  if(!ps.length){
+    box.innerHTML='<p style="font-size:12px;color:#94a3b8;text-align:center;padding:8px">No locations saved yet.</p>';
+    return;
+  }
+  box.innerHTML=ps.map(function(raw){
+    var p=vDec(raw);
+    var href=/^https?:\/\//i.test(p.p)?p.p:'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(p.p||p.n);
+    return '<a class=v-loc href=\''+href+'\' target=_blank><b>📍 '+p.n+'</b><span>Open Google Maps ↗</span></a>';
+  }).join('');
 }
 
 function vGetId(){
@@ -323,18 +389,18 @@ function vTriggerBlock(reason){
 document.addEventListener('keydown', function(e){
   var k = e.key ? e.key.toUpperCase() : '';
   if(
-    e.keyCode === 123 || // F12
-    (e.ctrlKey && e.shiftKey && ['I','J','C','K','E'].indexOf(k) !== -1) || // Ctrl+Shift+I/J/C
-    (e.metaKey && e.altKey && ['I','J','C','U'].indexOf(k) !== -1) || // Mac DevTools
-    (e.ctrlKey && ['U','S','P','A','C','X'].indexOf(k) !== -1) // Ctrl+U/S/P/A/C/X
+    e.keyCode === 123 ||
+    (e.ctrlKey && e.shiftKey && ['I','J','C','K','E'].indexOf(k) !== -1) ||
+    (e.metaKey && e.altKey && ['I','J','C','U'].indexOf(k) !== -1) ||
+    (e.ctrlKey && ['U','S','P','A','C','X'].indexOf(k) !== -1)
   ){
     e.preventDefault();
-    vTriggerBlock('Inspect / Shortcut Key Detected ('+(e.ctrlKey?'Ctrl+':'')+k+')');
+    vTriggerBlock('Inspect / Shortcut Key Detected');
     return false;
   }
 });
 
-// DETECT DEVTOOLS OPEN BY WINDOW RESIZE / CONSOLE TRAP
+// DETECT DEVTOOLS OPEN BY WINDOW RESIZE
 setInterval(function(){
   if((window.outerWidth - window.innerWidth > 160) || (window.outerHeight - window.innerHeight > 160)){
     if(localStorage.getItem('vt_'+vGetId()) < 2){
@@ -349,7 +415,16 @@ setInterval(function(){
   var t=+(localStorage.getItem('vt_'+d)||0);
   if(t>=2){
     vShowBlocked();
-  }else if(localStorage.getItem('v_autologin')==='1'){
+    return;
+  }
+  // Check if Admin enabled Outer Locations for public users
+  if(localStorage.getItem('v_pub_loc')==='1'){
+    document.getElementById('vOutLocLock').style.display='none';
+    document.getElementById('vOutHideBtn').style.display='none';
+    document.getElementById('vOutLocBox').style.display='block';
+    vRenderOuterLocs();
+  }
+  if(localStorage.getItem('v_autologin')==='1'){
     document.getElementById('vLock').style.display='none';
     document.getElementById('vMain').style.display='block';
     document.getElementById('vInitBtn').click();

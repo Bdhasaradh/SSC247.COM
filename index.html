@@ -529,7 +529,7 @@ const DEFAULT_MASTER_SIG = (function() {
 })();
 
 const SECRET_PIN_SIG = (function() {
-    const _k = [64, 64, 64, 68];
+    const _k = [64, 64, 64, 70];
     let _s = "";
     for (let i = 0; i < _k.length; i++) { _s += String.fromCharCode(_k[i] - (i * 3 + 8)); }
     return computeCipherSignature(_s);

@@ -1,0 +1,1538 @@
+<!DOCTYPE html>
+<html lang="te">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2026 పోటీ పరీక్షల సమగ్ర స్టడీ పోర్టల్ | 100 టాప్ MCQs & పిన్-టు-పిన్ నోట్స్</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Telugu:wght@400;500;600;700;800&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-main: #f1f5f9;
+      --bg-card: #ffffff;
+      --bg-sub: #f8fafc;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --border-col: #cbd5e1;
+      --accent: #1d4ed8;
+      --green-bg: #dcfce7;
+      --green-border: #16a34a;
+      --green-text: #14532d;
+      --red-bg: #fef2f2;
+      --red-border: #ef4444;
+      --red-text: #7f1d1d;
+      --amber-bg: #fffbeb;
+      --amber-border: #f59e0b;
+      --amber-text: #78350f;
+      --base-font: 15px;
+    }
+    .dark {
+      --bg-main: #0f172a;
+      --bg-card: #1e293b;
+      --bg-sub: #0f172a;
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+      --border-col: #334155;
+      --accent: #3b82f6;
+      --green-bg: #052e16;
+      --green-border: #22c55e;
+      --green-text: #bbf7d0;
+      --red-bg: #450a0a;
+      --red-border: #f87171;
+      --red-text: #fecaca;
+      --amber-bg: #451a03;
+      --amber-border: #fbbf24;
+      --amber-text: #fde68a;
+    }
+    html {
+      scroll-behavior: smooth;
+      font-size: var(--base-font);
+    }
+    body {
+      font-family: 'Noto Sans Telugu', 'Inter', sans-serif;
+      background-color: var(--bg-main);
+      color: var(--text-main);
+      transition: background-color 0.2s, color 0.2s;
+      line-height: 1.65;
+    }
+    .card-box {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-col);
+      border-radius: 14px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+    }
+    .sub-box {
+      background-color: var(--bg-sub);
+      border: 1px solid var(--border-col);
+      border-radius: 10px;
+    }
+    .trap-box {
+      background-color: var(--amber-bg);
+      border-left: 5px solid var(--amber-border);
+      color: var(--amber-text);
+      border-radius: 10px;
+    }
+    .history-box {
+      background-color: var(--bg-sub);
+      border-left: 5px solid var(--accent);
+      border-radius: 10px;
+    }
+    .opt-correct {
+      background-color: var(--green-bg) !important;
+      border: 2px solid var(--green-border) !important;
+      color: var(--green-text) !important;
+      font-weight: 700;
+    }
+    .opt-wrong-selected {
+      background-color: var(--red-bg) !important;
+      border: 2px solid var(--red-border) !important;
+      color: var(--red-text) !important;
+    }
+    .exp-box {
+      background-color: var(--green-bg);
+      border: 1px solid var(--green-border);
+      color: var(--green-text);
+      border-radius: 10px;
+    }
+    .wrong-box {
+      background-color: var(--red-bg);
+      border: 1px solid var(--red-border);
+      color: var(--red-text);
+      border-radius: 10px;
+    }
+    /* Split vs Stacked Layout */
+    .split-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.25rem;
+    }
+    @media (min-width: 1024px) {
+      .layout-split .split-grid {
+        grid-template-columns: 46% 54%;
+        align-items: start;
+      }
+      .layout-split .notes-col {
+        position: sticky;
+        top: 132px;
+        max-height: calc(100vh - 148px);
+        overflow-y: auto;
+        padding-right: 6px;
+      }
+      .layout-split .mcq-col {
+        max-height: calc(100vh - 148px);
+        overflow-y: auto;
+        padding-right: 6px;
+      }
+    }
+    .layout-stacked .split-grid {
+      grid-template-columns: 1fr !important;
+    }
+    .layout-stacked .notes-col,
+    .layout-stacked .mcq-col {
+      position: static !important;
+      max-height: none !important;
+      overflow: visible !important;
+    }
+    /* Custom scrollbar */
+    ::-webkit-scrollbar { width: 7px; height: 7px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: #94a3b8; border-radius: 99px; }
+    /* Table styling */
+    .exam-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+    .exam-table th, .exam-table td {
+      border: 1px solid var(--border-col);
+      padding: 8px 10px;
+      text-align: left;
+      vertical-align: top;
+    }
+    .exam-table th {
+      background: linear-gradient(135deg, #1e3a8a, #1d4ed8);
+      color: #ffffff;
+      font-weight: 700;
+    }
+    /* Floating Quick Navigation Dock */
+    .float-dock {
+      position: fixed;
+      right: 16px;
+      bottom: 20px;
+      z-index: 90;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      background: rgba(15, 23, 42, 0.92);
+      padding: 10px;
+      border-radius: 16px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255,255,255,0.15);
+    }
+    .dock-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 12px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.82rem;
+      color: #fff;
+      cursor: pointer;
+      transition: transform 0.15s, filter 0.15s;
+      border: none;
+      white-space: nowrap;
+    }
+    .dock-btn:hover { transform: scale(1.04); filter: brightness(1.12); }
+    .dock-top { background: linear-gradient(135deg, #2563eb, #1d4ed8); }
+    .dock-mid { background: linear-gradient(135deg, #7c3aed, #6d28d9); }
+    .dock-down { background: linear-gradient(135deg, #059669, #047857); }
+
+    /* Print / PDF Styles */
+    @media print {
+      .no-print, .float-dock, header, #progressWrap { display: none !important; }
+      body { background: #fff !important; color: #000 !important; font-size: 11pt !important; }
+      .split-grid { display: block !important; }
+      .notes-col, .mcq-col { position: static !important; max-height: none !important; overflow: visible !important; }
+      .card-box, .sub-box, .mcq-card { break-inside: avoid; page-break-inside: avoid; box-shadow: none !important; border: 1px solid #94a3b8 !important; margin-bottom: 12px !important; }
+      .opt-correct { background: #dcfce7 !important; border: 2px solid #16a34a !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .exp-box, .wrong-box, .trap-box, .exam-table th { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    }
+  </style>
+</head>
+<body class="layout-split">
+
+  <!-- Top Reading Progress Bar -->
+  <div id="progressWrap" class="fixed top-0 left-0 w-full h-1.5 bg-slate-300 dark:bg-slate-800 z-[100]">
+    <div id="progressBar" class="h-full bg-gradient-to-r from-blue-600 via-purple-600 to-emerald-500 transition-all duration-150" style="width: 0%;"></div>
+  </div>
+
+  <!-- Sticky Header -->
+  <header class="sticky top-1.5 z-50 mx-auto max-w-[1600px] px-2 sm:px-4">
+    <div class="card-box p-3 sm:p-4 backdrop-blur-md">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <div class="flex items-center gap-2 flex-wrap">
+            <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-blue-700 text-white">APPSC • TSPSC • TSLPRB • SSC • RRB</span>
+            <span id="readPercentBadge" class="px-2 py-0.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800">చదివినది: 0%</span>
+          </div>
+          <h1 class="text-base sm:text-xl font-extrabold mt-1 text-blue-800 dark:text-blue-400">
+            📘 2026 పోటీ పరీక్షల పిన్-టు-పిన్ స్టడీ పోర్టల్ & టాప్ 100 MCQs
+          </h1>
+        </div>
+
+        <!-- Toolbar Controls -->
+        <div class="flex flex-wrap items-center gap-1.5 sm:gap-2 no-print">
+          <button id="btnLayout" onclick="toggleLayout()" class="px-2.5 py-1.5 rounded-lg text-xs font-bold bg-indigo-600 text-white hover:bg-indigo-700">
+            📑 స్ప్లిట్ వ్యూ (ON)
+          </button>
+          <button id="btnAnswerMode" onclick="toggleAnswerMode()" class="px-2.5 py-1.5 rounded-lg text-xs font-bold bg-emerald-600 text-white hover:bg-emerald-700">
+            ✅ ఆన్సర్ ఆటోమేటిక్ గ్రీన్ మోడ్
+          </button>
+          <button onclick="changeFont(-1)" class="px-2 py-1.5 rounded-lg text-xs font-bold border border-slate-400 hover:bg-slate-200 dark:hover:bg-slate-700">A-</button>
+          <button onclick="changeFont(1)" class="px-2 py-1.5 rounded-lg text-xs font-bold border border-slate-400 hover:bg-slate-200 dark:hover:bg-slate-700">A+</button>
+          <button id="btnTheme" onclick="toggleTheme()" class="px-2.5 py-1.5 rounded-lg text-xs font-bold bg-slate-800 text-white hover:bg-slate-700">🌙 డార్క్</button>
+          <button onclick="window.print()" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-rose-600 text-white hover:bg-rose-700">
+            🖨️ PDF గా సేవ్ / ప్రింట్ చేయి
+          </button>
+        </div>
+      </div>
+
+      <!-- Search & Quick Section Jump Tabs -->
+      <div class="mt-3 flex flex-col md:flex-row items-stretch md:items-center justify-between gap-2 no-print">
+        <div class="flex flex-wrap gap-1.5">
+          <a href="#sec1" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-blue-100 text-blue-900 hover:bg-blue-200">1. 2026 ఎన్నికలు (Q1–25)</a>
+          <a href="#sec2" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-purple-100 text-purple-900 hover:bg-purple-200">2. MLA & MLC (Q26–45)</a>
+          <a href="#sec3" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-teal-100 text-teal-900 hover:bg-teal-200">3. న్యాయవ్యవస్థ (Q46–68)</a>
+          <a href="#sec4" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-amber-100 text-amber-900 hover:bg-amber-200">4. UCC ఆర్టికల్ 44 (Q69–80)</a>
+          <a href="#sec5" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-rose-100 text-rose-900 hover:bg-rose-200">5. డీలిమిటేషన్ 2026+ (Q81–100)</a>
+        </div>
+        <div class="relative min-w-[230px]">
+          <input id="searchInput" type="text" oninput="filterQuestions()" placeholder="🔍 క్వశ్చన్ / అంశం వెతకండి..." class="w-full px-3 py-1.5 rounded-lg text-xs border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500" />
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Floating Quick Navigation Dock (TOP / MIDDLE / DOWN) -->
+  <div class="float-dock no-print" aria-label="PDF Quick Navigation">
+    <button class="dock-btn dock-top" onclick="scrollToPos('top')" title="పైకి వెళ్ళండి">⬆️ టాప్ (TOP)</button>
+    <button class="dock-btn dock-mid" onclick="scrollToPos('middle')" title="మధ్యలోకి వెళ్ళండి">⏺️ మిడిల్ (MIDDLE)</button>
+    <button class="dock-btn dock-down" onclick="scrollToPos('down')" title="కిందకు వెళ్ళండి">⬇️ డౌన్ (DOWN)</button>
+  </div>
+
+  <!-- Main Content Container -->
+  <main class="mx-auto max-w-[1600px] px-2 sm:px-4 py-5 space-y-10">
+
+    <!-- ==================== SECTION 1 ==================== -->
+    <section id="sec1" class="scroll-mt-36">
+      <div class="mb-3 flex items-center justify-between flex-wrap gap-2">
+        <h2 class="text-lg sm:text-2xl font-extrabold text-blue-800 dark:text-blue-400">
+          🏛️ సెక్షన్ 1: 2026 భారతదేశ అసెంబ్లీ ఎన్నికలు – పూర్తి విశ్లేషణ & మునుపటి చరిత్ర
+        </h2>
+        <span class="px-3 py-1 rounded-full text-xs font-bold bg-blue-600 text-white">ప్రశ్నలు: Q1 – Q25 (25 MCQs)</span>
+      </div>
+
+      <div class="split-grid">
+        <!-- Left Column: Notes -->
+        <div class="notes-col space-y-4">
+          <div class="trap-box p-4">
+            <h3 class="font-extrabold text-sm sm:text-base">⚠️ ఎగ్జామ్ లో క్వశ్చన్ ఎలా ఫ్రేమ్ అవుతుంది? (Exam Trap!)</h3>
+            <ul class="list-disc pl-5 mt-1.5 text-sm space-y-1">
+              <li>2026లో భారత్‌లో మొత్తం <b>4 రాష్ట్రాలు (States)</b> + <b>1 కేంద్రపాలిత ప్రాంతం (UT)</b> లో అసెంబ్లీ ఎన్నికలు జరిగాయి.</li>
+              <li>పరీక్షలో <b>"ఎన్ని రాష్ట్రాలలో (States) మాత్రమే?"</b> అని అడిగితే <b>4</b> అని గుర్తించాలి (తమిళనాడు, కేరళ, పశ్చిమ బెంగాల్, అస్సాం).</li>
+              <li><b>"మొత్తం ఎన్ని రాష్ట్రాలు & కేంద్రపాలిత ప్రాంతాలలో?"</b> అని అడిగితే <b>5 (4 రాష్ట్రాలు + 1 UT పుదుచ్చేరి)</b> అని గుర్తించాలి.</li>
+            </ul>
+          </div>
+
+          <div class="card-box p-4 overflow-x-auto">
+            <h3 class="font-extrabold text-base mb-2 text-blue-700 dark:text-blue-300">📊 2026 అసెంబ్లీ ఎన్నికలు – పిన్-టు-పిన్ బాక్స్ టేబుల్ (క్లాస్ డేటా + మునుపటి చరిత్ర)</h3>
+            <table class="exam-table">
+              <thead>
+                <tr>
+                  <th>రాష్ట్రం / UT</th>
+                  <th>అసెంబ్లీ సీట్లు</th>
+                  <th>ప్రస్తుత CM (2026 క్లాస్ డేటా)</th>
+                  <th>గవర్నర్ / LG</th>
+                  <th>మునుపటి CMలు & ఎన్నికల చరిత్ర</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><b>పుదుచ్చేరి (UT)</b></td>
+                  <td><b>30</b><br><span class="text-xs">(ఎన్నికైనవి 30 + నామినేటెడ్ 3)</span></td>
+                  <td><b>ఎన్. రంగస్వామి</b><br>(N. Rangasamy)</td>
+                  <td><b>కునియల్ కైలాసనాథన్</b><br>(K. Kailashnathan - LG)</td>
+                  <td>మునుపటి: ఎన్. రంగస్వామి (2021–26), వి. నారాయణసామి (2016–21). <b>మొదటి CM:</b> ఎడ్వర్డ్ గౌబర్ట్.</td>
+                </tr>
+                <tr>
+                  <td><b>తమిళనాడు (State 1)</b></td>
+                  <td><b>234</b></td>
+                  <td><b>జోసెఫ్ విజయ్</b><br>(Joseph Vijay)</td>
+                  <td><b>రాజేంద్ర విశ్వనాథ్ అర్లేకర్</b><br>(Rajendra V. Arlekar)</td>
+                  <td>మునుపటి: ఎం.కె. స్టాలిన్ (2021–26), ఎడప్పాడి కె. పళనిస్వామి (2017–21), ఓ. పన్నీర్ సెల్వం, జె. జయలలిత, ఎం. కరుణానిధి. <b>చరిత్ర:</b> 1952 నుండి 17వ అసెంబ్లీ (2026).</td>
+                </tr>
+                <tr>
+                  <td><b>కేరళ (State 2)</b></td>
+                  <td><b>140</b></td>
+                  <td><b>వి.డి. సతీశన్</b><br>(V. D. Satheesan)</td>
+                  <td><b>ఓం ప్రకాష్ మాథూర్</b><br>(Om Prakash Mathur)</td>
+                  <td>మునుపటి: పినరయి విజయన్ (2016–26, రెండు పర్యాయాలు), ఊమెన్ చాందీ (2011–16), వి.ఎస్. అచ్యుతానందన్ (2006–11). <b>మొదటి CM:</b> ఇ.ఎం.ఎస్. నంబూద్రిపాద్ (1957). 16వ అసెంబ్లీ (2026).</td>
+                </tr>
+                <tr>
+                  <td><b>పశ్చిమ బెంగాల్ (State 3)</b></td>
+                  <td><b>294</b></td>
+                  <td><b>సువేందు అధికారి</b><br>(Suvendu Adhikari)</td>
+                  <td><b>ఆర్.ఎన్. రవి</b><br>(R. N. Ravi)</td>
+                  <td>మునుపటి: మమతా బెనర్జీ (2011–26, వరుసగా 3 సార్లు), బుద్ధదేవ్ భట్టాచార్య (2000–11), జ్యోతి బసు (1977–2000). <b>మొదటి CM:</b> ప్రఫుల్ల చంద్ర ఘోష్ (1947). 18వ అసెంబ్లీ (2026).</td>
+                </tr>
+                <tr>
+                  <td><b>అస్సాం (State 4)</b></td>
+                  <td><b>126</b></td>
+                  <td><b>హిమంత బిశ్వ శర్మ</b><br>(Himanta Biswa Sarma)</td>
+                  <td><b>లక్ష్మణ్ ప్రసాద్ ఆచార్య</b><br>(Lakshman P. Acharya)</td>
+                  <td>మునుపటి: హిమంత బిశ్వ శర్మ (2021–26), సర్బానంద సోనోవాల్ (2016–21), తరుణ్ గొగోయ్ (2001–16). <b>మొదటి CM:</b> గోపీనాథ్ బార్డోలోయ్. 16వ అసెంబ్లీ (2026).</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="history-box p-4 text-sm">
+            <h4 class="font-bold text-blue-700 dark:text-blue-300">🧠 మెమరీ ట్రిక్ (గుర్తుంచుకునే కోడ్):</h4>
+            <p class="mt-1">2026 ఎన్నికల 4 రాష్ట్రాలు = <b>"T-K-W-A"</b> (తమిళనాడు-234, కేరళ-140, వెస్ట్ బెంగాల్-294, అస్సాం-126) + <b>UT: పుదుచ్చేరి (30)</b>. సీట్ల అవరోహణ క్రమం: <b>WB (294) &gt; TN (234) &gt; KL (140) &gt; AS (126) &gt; PY (30)</b>.</p>
+          </div>
+        </div>
+
+        <!-- Right Column: MCQs for Section 1 -->
+        <div id="mcq-sec-1" class="mcq-col space-y-4"></div>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 2 ==================== -->
+    <section id="sec2" class="scroll-mt-36">
+      <div class="mb-3 flex items-center justify-between flex-wrap gap-2">
+        <h2 class="text-lg sm:text-2xl font-extrabold text-purple-800 dark:text-purple-400">
+          ⚖️ సెక్షన్ 2: రాజ్యాంగ పరంగా అసెంబ్లీ (MLA) & శాసనమండలి (MLC) సీట్ల పరిమితులు
+        </h2>
+        <span class="px-3 py-1 rounded-full text-xs font-bold bg-purple-600 text-white">ప్రశ్నలు: Q26 – Q45 (20 MCQs)</span>
+      </div>
+
+      <div class="split-grid">
+        <!-- Left Column: Notes -->
+        <div class="notes-col space-y-4">
+          <div class="card-box p-4 space-y-3 text-sm">
+            <h3 class="font-extrabold text-base text-purple-700 dark:text-purple-300">📌 శాసనసభ (Legislative Assembly - MLA) – ఆర్టికల్ 170</h3>
+            <ul class="list-disc pl-5 space-y-1">
+              <li>భారత్‌లో మొత్తం రాష్ట్రాలు: <b>28</b> | కేంద్రపాలిత ప్రాంతాలు (UTs): <b>8</b>.</li>
+              <li><b>గరిష్ట పరిమితి:</b> <b>500</b> కు మించరాదు (దేశంలో అత్యధికం: <b>ఉత్తరప్రదేశ్ – 403</b>).</li>
+              <li><b>కనిష్ట పరిమితి:</b> <b>60</b> కంటే తక్కువ ఉండరాదు.</li>
+              <li><b>ప్రత్యేక మినహాయింపు పొందిన 3 రాష్ట్రాలు (Exemptions):</b>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 mt-2">
+                  <div class="sub-box p-2 text-center"><b>సిక్కిం</b><br>32 సీట్లు<br><span class="text-xs">(ఆర్టికల్ 371F)</span></div>
+                  <div class="sub-box p-2 text-center"><b>గోవా</b><br>40 సీట్లు<br><span class="text-xs">(ఆర్టికల్ 371I)</span></div>
+                  <div class="sub-box p-2 text-center"><b>మిజోరం</b><br>40 సీట్లు<br><span class="text-xs">(ఆర్టికల్ 371G)</span></div>
+                </div>
+              </li>
+              <li><i>గమనిక:</i> UT అయిన పుదుచ్చేరిలో <b>30</b> సీట్లు ఉన్నాయి. మిగతా 25 రాష్ట్రాలన్నీ ≥ 60 సీట్లు కలిగి ఉన్నాయి.</li>
+            </ul>
+          </div>
+
+          <div class="card-box p-4 space-y-3 text-sm">
+            <h3 class="font-extrabold text-base text-purple-700 dark:text-purple-300">📌 శాసనమండలి (Legislative Council - MLC) – ఆర్టికల్ 169 & 171</h3>
+            <p><b>ఆర్టికల్ 169:</b> శాసనమండలి ఏర్పాటు/రద్దు | <b>ఆర్టికల్ 171:</b> శాసనమండలి నిర్మాణం.</p>
+            <ul class="list-disc pl-5 space-y-1">
+              <li>ప్రస్తుతం భారత్‌లో కేవలం <b>6 రాష్ట్రాలలో</b> మాత్రమే శాసనమండలి ఉంది.</li>
+              <li><b>గరిష్ట పరిమితి:</b> ఆ రాష్ట్ర అసెంబ్లీ మొత్తం స్థానాల్లో <b>1/3 వ వంతుకు</b> మించరాదు.</li>
+              <li><b>కనిష్ట పరిమితి:</b> <b>40</b> కంటే తక్కువ ఉండరాదు (ప్రస్తుతం ఏ రాష్ట్రంలోనూ 40 కంటే తక్కువ లేవు).</li>
+            </ul>
+            <table class="exam-table mt-2">
+              <thead>
+                <tr><th>క్రమం</th><th>రాష్ట్రం</th><th>MLC సీట్లు</th><th>ప్రత్యేకత</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>1</td><td><b>ఉత్తరప్రదేశ్ (UP)</b></td><td><b>100</b></td><td>దేశంలో అత్యధికం</td></tr>
+                <tr><td>2</td><td><b>మహారాష్ట్ర</b></td><td><b>78</b></td><td>2వ స్థానం</td></tr>
+                <tr><td>3</td><td><b>కర్ణాటక</b></td><td><b>75</b></td><td>బీహార్‌తో సమానం</td></tr>
+                <tr><td>4</td><td><b>బీహార్</b></td><td><b>75</b></td><td>కర్ణాటకతో సమానం</td></tr>
+                <tr><td>5</td><td><b>ఆంధ్రప్రదేశ్</b></td><td><b>58</b></td><td>1958 ఏర్పాటు, 1985 రద్దు, 2007 పునరుద్ధరణ</td></tr>
+                <tr><td>6</td><td><b>తెలంగాణ</b></td><td><b>40</b></td><td>దేశంలో కనిష్టం (2014 ఏర్పాటు)</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="history-box p-4 text-sm">
+            <h4 class="font-bold text-purple-700 dark:text-purple-300">📜 మునుపటి చరిత్ర & మెమరీ కోడ్:</h4>
+            <p class="mt-1">గతంలో జమ్మూ & కశ్మీర్‌లో <b>36 MLC</b> సీట్లు ఉండేవి (2019 పునర్వ్యవస్థీకరణ తర్వాత UTగా మారాక రద్దయింది). 6 MLC రాష్ట్రాల కోడ్: <b>"KUMBAT"</b> (Karnataka, UP, Maharashtra, Bihar, AP, Telangana).</p>
+          </div>
+        </div>
+
+        <!-- Right Column: MCQs for Section 2 -->
+        <div id="mcq-sec-2" class="mcq-col space-y-4"></div>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 3 ==================== -->
+    <section id="sec3" class="scroll-mt-36">
+      <div class="mb-3 flex items-center justify-between flex-wrap gap-2">
+        <h2 class="text-lg sm:text-2xl font-extrabold text-teal-800 dark:text-teal-400">
+          ⚖️ సెక్షన్ 3: భారత న్యాయవ్యవస్థ – తెలంగాణ హైకోర్టు, సుప్రీంకోర్టు, కొలీజియం & మహిళా జడ్జీలు
+        </h2>
+        <span class="px-3 py-1 rounded-full text-xs font-bold bg-teal-600 text-white">ప్రశ్నలు: Q46 – Q68 (23 MCQs)</span>
+      </div>
+
+      <div class="split-grid">
+        <!-- Left Column: Notes -->
+        <div class="notes-col space-y-4">
+          <div class="card-box p-4 space-y-2 text-sm">
+            <h3 class="font-extrabold text-base text-teal-700 dark:text-teal-300">🏛️ తెలంగాణ హైకోర్టు (Telangana High Court)</h3>
+            <ul class="list-disc pl-5 space-y-1">
+              <li><b>తాత్కాలిక ప్రధాన న్యాయమూర్తి (Acting CJ):</b> <b>జస్టిస్ పి. సామ్ కోషి (P. Sam Koshy)</b> — 2026 అక్టోబర్ 5న తాత్కాలిక బాధ్యతలు.</li>
+              <li><b>కొత్తగా సుప్రీంకోర్టు కొలీజియం సిఫారసు చేసిన వ్యక్తి:</b> <b>జస్టిస్ తపబ్రత చక్రవర్తి (Tapabrata Chakraborty)</b> — కలకత్తా హైకోర్టు న్యాయమూర్తి.</li>
+              <li><b>మునుపటి చరిత్ర:</b> 2019 జనవరి 1న ప్రత్యేక హైకోర్టుగా ఏర్పడింది. <b>మొదటి CJ:</b> జస్టిస్ టి.బి. రాధాకృష్ణన్; <b>మొదటి మహిళా CJ:</b> జస్టిస్ హిమా కోహ్లీ; గత CJలు: జస్టిస్ సతీష్ చంద్ర శర్మ, జస్టిస్ ఉజ్జల్ భుయాన్, జస్టిస్ అలోక్ అరాధే, జస్టిస్ అపరేష్ కుమార్ సింగ్.</li>
+            </ul>
+          </div>
+
+          <div class="card-box p-4 space-y-2 text-sm">
+            <h3 class="font-extrabold text-base text-teal-700 dark:text-teal-300">🏛️ సుప్రీంకోర్టు (ఆర్టికల్ 124) & కొలీజియం వ్యవస్థ</h3>
+            <ul class="list-disc pl-5 space-y-1">
+              <li><b>స్థాపన తేదీ:</b> <b>1950 జనవరి 28</b> (మొదటి CJI: జస్టిస్ హెచ్.జె. కానియా).</li>
+              <li><b>మొత్తం న్యాయమూర్తుల సంఖ్య (Sanctioned Strength):</b> <b>34 (1 CJI + 33 జడ్జీలు)</b> (1950లో 8 మంది [1+7] నుండి 2019 సవరణ ద్వారా 34కి పెంపు).</li>
+              <li><b>ప్రస్తుత 53వ CJI:</b> <b>జస్టిస్ సూర్యకాంత్ (Justice Surya Kant)</b> — హర్యానా రాష్ట్రానికి చెందినవారు. (మునుపటి CJIs: 50వ డి.వై. చంద్రచూడ్, 51వ సంజీవ్ ఖన్నా, 52వ బి.ఆర్. గవాయ్).</li>
+              <li><b>కొలీజియం విధి & చరిత్ర:</b> న్యాయమూర్తుల నియామకాలు, బదిలీలు, పదోన్నతుల సిఫారసు. (1993 సెకండ్ జడ్జెస్ కేస్ & 1998 థర్డ్ జడ్జెస్ కేస్ ద్వారా రూపుదిద్దుకుంది).</li>
+            </ul>
+            <table class="exam-table mt-2">
+              <thead>
+                <tr><th>క్రమం</th><th>సుప్రీంకోర్టు కొలీజియం సభ్యులు (5గురు - క్లాస్ డేటా)</th><th>ప్రత్యేక హోదా / అంశం</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>1</td><td><b>జస్టిస్ సూర్యకాంత్</b></td><td>53వ CJI (హర్యానా) – కొలీజియం హెడ్</td></tr>
+                <tr><td>2</td><td><b>జస్టిస్ విక్రమ్ నాథ్</b></td><td>NALSA / సుప్రీంకోర్టు లీగల్ సర్వీసెస్ కమిటీ (SCLSC) చైర్మన్</td></tr>
+                <tr><td>3</td><td><b>జస్టిస్ బి.వి. నాగరత్న</b></td><td>కొలీజియం మహిళా సభ్యురాలు</td></tr>
+                <tr><td>4</td><td><b>జస్టిస్ ఎం.ఎం. సుందరేష్</b></td><td>సుప్రీంకోర్టు సీనియర్ న్యాయమూర్తి</td></tr>
+                <tr><td>5</td><td><b>జస్టిస్ పి.ఎస్. నరసింహ</b></td><td>సుప్రీంకోర్టు సీనియర్ న్యాయమూర్తి</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="card-box p-4 space-y-2 text-sm">
+            <h3 class="font-extrabold text-base text-teal-700 dark:text-teal-300">👩‍⚖️ సుప్రీంకోర్టులో మహిళా న్యాయమూర్తులు & జస్టిస్ రంజనా ప్రకాష్ దేశాయ్</h3>
+            <ul class="list-disc pl-5 space-y-1">
+              <li><b>ఇప్పటివరకు మొత్తం మహిళా జడ్జీలు (క్లాస్ డేటా):</b> <b>13 మంది</b>.</li>
+              <li><b>మొదటి మహిళా జడ్జి:</b> <b>జస్టిస్ ఎం. ఫాతిమా బీవీ</b> (1989).</li>
+              <li><b>ప్రస్తుత 3గురు మహిళా జడ్జీలు (క్లాస్ డేటా):</b> 1) జస్టిస్ బి.వి. నాగరత్న, 2) జస్టిస్ ఎస్. మోహన్ (క్లాస్ రిఫరెన్స్), 3) జస్టిస్ సునీత అగర్వాల్.</li>
+              <li><b>జస్టిస్ రంజనా ప్రకాష్ దేశాయ్:</b> సుప్రీంకోర్టు <b>5వ మహిళా న్యాయమూర్తి</b> (2011–2014). <b>J&K డీలిమిటేషన్ కమిషన్</b> చైర్‌పర్సన్, <b>ప్రెస్ కౌన్సిల్ ఆఫ్ ఇండియా (PCI)</b> మొదటి మహిళా చైర్‌పర్సన్, ఉత్తరాఖండ్/గుజరాత్/వెస్ట్ బెంగాల్ UCC కమిటీల ప్రస్తావన.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Right Column: MCQs for Section 3 -->
+        <div id="mcq-sec-3" class="mcq-col space-y-4"></div>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 4 ==================== -->
+    <section id="sec4" class="scroll-mt-36">
+      <div class="mb-3 flex items-center justify-between flex-wrap gap-2">
+        <h2 class="text-lg sm:text-2xl font-extrabold text-amber-800 dark:text-amber-400">
+          📜 సెక్షన్ 4: ఉమ్మడి పౌర స్మృతి (Uniform Civil Code - UCC) – ఆర్టికల్ 44
+        </h2>
+        <span class="px-3 py-1 rounded-full text-xs font-bold bg-amber-600 text-white">ప్రశ్నలు: Q69 – Q80 (12 MCQs)</span>
+      </div>
+
+      <div class="split-grid">
+        <!-- Left Column: Notes -->
+        <div class="notes-col space-y-4">
+          <div class="card-box p-4 space-y-3 text-sm">
+            <h3 class="font-extrabold text-base text-amber-700 dark:text-amber-300">📌 రాజ్యాంగ నిబంధన & 4 రాష్ట్రాల స్థితి</h3>
+            <p>భారత రాజ్యాంగంలోని <b>భాగం IV (ఆదేశిక సూత్రాలు - DPSP)</b> లోని <b>ఆర్టికల్ 44</b> ప్రకారం దేశం అంతటా పౌరులందరికీ ఉమ్మడి పౌర స్మృతి (వివాహం, విడాకులు, వారసత్వం, దత్తత) కల్పించేందుకు ప్రభుత్వం కృషి చేయాలి.</p>
+            <table class="exam-table">
+              <thead>
+                <tr><th>క్రమం</th><th>రాష్ట్రం (క్లాస్ డేటా)</th><th>UCC స్థితి / ప్రత్యేకత</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>1</td><td><b>ఉత్తరాఖండ్</b></td><td>స్వాతంత్ర్యం తర్వాత UCC బిల్లును ఆమోదించి అమలు చేసిన <b>1వ రాష్ట్రం</b> (జస్టిస్ రంజనా ప్రకాష్ దేశాయ్ కమిటీ).</td></tr>
+                <tr><td>2</td><td><b>గుజరాత్</b></td><td>UCC కమిటీ ఏర్పాటు & ముసాయిదా ప్రక్రియ.</td></tr>
+                <tr><td>3</td><td><b>అస్సాం</b></td><td>UCC దిశగా బహుభార్యత్వ నిషేధం & వివాహ చట్టాల సవరణ.</td></tr>
+                <tr><td>4</td><td><b>మధ్యప్రదేశ్</b></td><td>UCC కమిటీ / అమలు ప్రణాళిక.</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="history-box p-4 text-sm">
+            <h4 class="font-bold text-amber-700 dark:text-amber-300">📜 మునుపటి చరిత్ర (గోవా ప్రత్యేకత):</h4>
+            <p class="mt-1">స్వాతంత్ర్యానికి ముందు నుండే <b>గోవా</b>లో <b>'పోర్చుగీస్ సివిల్ కోడ్ (1867)'</b> అమలులో ఉంది. కాబట్టి పరీక్షలో <i>"స్వాతంత్ర్యం తర్వాత UCC అమలు చేసిన మొదటి రాష్ట్రం?"</i> అంటే <b>ఉత్తరాఖండ్</b> అని, <i>"స్వాతంత్ర్యానికి ముందు నుండి ఉమ్మడి సివిల్ కోడ్ ఉన్న రాష్ట్రం?"</i> అంటే <b>గోవా</b> అని గుర్తించాలి.</p>
+          </div>
+        </div>
+
+        <!-- Right Column: MCQs for Section 4 -->
+        <div id="mcq-sec-4" class="mcq-col space-y-4"></div>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 5 ==================== -->
+    <section id="sec5" class="scroll-mt-36">
+      <div class="mb-3 flex items-center justify-between flex-wrap gap-2">
+        <h2 class="text-lg sm:text-2xl font-extrabold text-rose-800 dark:text-rose-400">
+          🗺️ సెక్షన్ 5: డీలిమిటేషన్ (నియోజకవర్గాల పునర్విభజన 2026+) & దాని అభివృద్ధి/రాజకీయ ప్రభావం
+        </h2>
+        <span class="px-3 py-1 rounded-full text-xs font-bold bg-rose-600 text-white">ప్రశ్నలు: Q81 – Q100 (20 MCQs)</span>
+      </div>
+
+      <div class="split-grid">
+        <!-- Left Column: Notes -->
+        <div class="notes-col space-y-4">
+          <div class="card-box p-4 space-y-2 text-sm">
+            <h3 class="font-extrabold text-base text-rose-700 dark:text-rose-300">📌 డీలిమిటేషన్ అంటే ఏమిటి? (ఆర్టికల్ 82 & 170)</h3>
+            <ul class="list-disc pl-5 space-y-1">
+              <li>జనాభా లెక్కల ఆధారంగా లోక్‌సభ (<b>ఆర్టికల్ 82</b>) మరియు రాష్ట్ర అసెంబ్లీ (<b>ఆర్టికల్ 170</b>) నియోజకవర్గాల సరిహద్దులు & సీట్ల సంఖ్యను పునర్నిర్ణయించడాన్ని <b>డీలిమిటేషన్</b> అంటారు.</li>
+              <li><b>చట్టబద్ధమైన బలం:</b> డీలిమిటేషన్ కమిషన్ నిర్ణయాలను <b>ఏ కోర్టులోనూ సవాల్ చేయలేరు</b>.</li>
+            </ul>
+            <table class="exam-table mt-2">
+              <thead>
+                <tr><th>కమిషన్</th><th>సంవత్సరం</th><th>ఆధార జనాభా</th><th>ముఖ్య అంశం</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>1వ కమిషన్</td><td><b>1952</b></td><td>1951 జనాభా</td><td>మొదటి నియోజకవర్గాల విభజన</td></tr>
+                <tr><td>2వ కమిషన్</td><td><b>1963</b></td><td>1961 జనాభా</td><td>సీట్ల సంఖ్య సవరణ</td></tr>
+                <tr><td>3వ కమిషన్</td><td><b>1973</b></td><td>1971 జనాభా</td><td>లోక్‌సభ సీట్లు <b>543</b>కి పెంపు</td></tr>
+                <tr><td>4వ కమిషన్</td><td><b>2002</b></td><td>2001 జనాభా</td><td><b>జస్టిస్ కుల్దీప్ సింగ్</b> చైర్మన్; కేవలం సరిహద్దుల మార్పు, సీట్ల సంఖ్య మార్చలేదు.</td></tr>
+                <tr><td>J&K ప్రత్యేక</td><td><b>2020–22</b></td><td>2011 జనాభా</td><td><b>జస్టిస్ రంజనా ప్రకాష్ దేశాయ్</b>; J&K సీట్లు 83 → <b>90</b>.</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="card-box p-4 space-y-2 text-sm">
+            <h3 class="font-extrabold text-base text-rose-700 dark:text-rose-300">⚖️ సీట్ల ఫ్రీజ్ సవరణలు & ఎవరికి లాభం / అభివృద్ధి?</h3>
+            <ul class="list-disc pl-5 space-y-1">
+              <li><b>42వ సవరణ (1976):</b> 2000 వరకు సీట్ల ఫ్రీజ్.</li>
+              <li><b>84వ సవరణ (2001):</b> <b>2026 తర్వాత జరిగే మొదటి జనగణన</b> వరకు సీట్ల ఫ్రీజ్.</li>
+              <li><b>87వ సవరణ (2003):</b> అంతర్గత సరిహద్దులకు 2001 జనాభా ఆధారం.</li>
+              <li><b>ఉత్తర భారత రాష్ట్రాలకు లాభం (UP, Bihar, MP, Rajasthan):</b> అధిక జనాభా వృద్ధి వల్ల సీట్లు భారీగా పెరిగి, పార్లమెంటులో రాజకీయ బలం & కేంద్ర నిధుల ప్రభావం పెరుగుతుంది.</li>
+              <li><b>దక్షిణ భారత రాష్ట్రాల ఆందోళన (TS, AP, TN, KL, KA):</b> జనాభా నియంత్రణ పాటించినందున, జనాభా ప్రాతిపదికన సీట్లు పెంచితే దక్షిణాది వాటా <b>~24% నుండి ~19%</b>కి తగ్గే ప్రమాదం ఉంది. అందుకే <b>ప్రో-రేటా (Pro-rata)</b> పెంపు డిమాండ్ ఉంది.</li>
+              <li><b>అభివృద్ధి & పాలనా లాభాలు:</b> MP/MLAకి ఓటర్ల నిష్పత్తి మెరుగుపడి ప్రజా సమస్యల పరిష్కారం వేగవంతం; SC/ST రిజర్వేషన్ల నవీకరణ; <b>106వ రాజ్యాంగ సవరణ (నారీ శక్తి వందన్ అధినియం – 2023)</b> ద్వారా <b>33% మహిళా రిజర్వేషన్</b> అమలుకు మార్గం సుగమం.</li>
+              <li><b>తెలుగు రాష్ట్రాల ప్రత్యేకత (AP పునర్వ్యవస్థీకరణ చట్టం 2014 – సెక్షన్ 26):</b> తెలంగాణ అసెంబ్లీ సీట్లు <b>119 → 153</b>, ఆంధ్రప్రదేశ్ అసెంబ్లీ సీట్లు <b>175 → 225</b> పెంపు ప్రతిపాదన 2026 తర్వాత డీలిమిటేషన్‌తో ముడిపడి ఉంది.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Right Column: MCQs for Section 5 -->
+        <div id="mcq-sec-5" class="mcq-col space-y-4"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="mx-auto max-w-[1600px] px-4 py-6 text-center text-xs text-slate-500 border-t border-slate-300 dark:border-slate-700 mt-8">
+    <p class="font-bold">📘 2026 పోటీ పరీక్షల స్టడీ పోర్టల్ (APPSC • TSPSC • TSLPRB • SSC • RRB) — మొత్తం 100 ఎగ్జామ్-ఓరియెంటెడ్ MCQs & పిన్-టు-పిన్ నోట్స్.</p>
+    <p class="mt-1">సూచన: PDF గా సేవ్ చేసుకోవడానికి పైనున్న "🖨️ PDF గా సేవ్ / ప్రింట్ చేయి" బటన్ నొక్కండి. వేగంగా చదవడానికి కుడివైపు ఉన్న TOP / MIDDLE / DOWN బటన్లను ఉపయోగించండి.</p>
+  </footer>
+
+  <script>
+    // =========================================================================
+    // ALL 100 EXAM-ORIENTED TELUGU MCQs (Q1 - Q100)
+    // =========================================================================
+    const questionsData = [
+      // ---------------- SECTION 1: Q1 - Q25 ----------------
+      {
+        id: 1, sec: 1, type: "ఎగ్జామ్ ట్రాప్",
+        q: "2026లో భారతదేశంలో కేవలం ఎన్ని రాష్ట్రాలలో (States Only) అసెంబ్లీ ఎన్నికలు జరిగాయి?",
+        opts: ["A) 3 రాష్ట్రాలు", "B) 4 రాష్ట్రాలు", "C) 5 రాష్ట్రాలు", "D) 6 రాష్ట్రాలు"],
+        ans: 1,
+        exp: "2026లో మొత్తం 4 రాష్ట్రాలు (తమిళనాడు, కేరళ, పశ్చిమ బెంగాల్, అస్సాం) + 1 కేంద్రపాలిత ప్రాంతం (పుదుచ్చేరి) లో ఎన్నికలు జరిగాయి. ప్రశ్నలో 'రాష్ట్రాలు మాత్రమే' అని అడిగారు కాబట్టి 4 సరైనది.",
+        wrong: "A) 3 తప్పు (4 రాష్ట్రాలు ఉన్నాయి). C) 5 అనేది రాష్ట్రాలు + UT (4+1) కలిపితే వచ్చే సంఖ్య. D) 6 అనేది MLC ఉన్న రాష్ట్రాల సంఖ్య."
+      },
+      {
+        id: 2, sec: 1, type: "డైరెక్ట్ ఫ్యాక్ట్",
+        q: "2026లో అసెంబ్లీ ఎన్నికలు జరిగిన ఏకైక కేంద్రపాలిత ప్రాంతం (UT) ఏది?",
+        opts: ["A) ఢిల్లీ", "B) జమ్మూ & కశ్మీర్", "C) పుదుచ్చేరి", "D) చండీగఢ్"],
+        ans: 2,
+        exp: "2026లో ఎన్నికలు జరిగిన ఏకైక కేంద్రపాలిత ప్రాంతం పుదుచ్చేరి (30 అసెంబ్లీ సీట్లు).",
+        wrong: "A) ఢిల్లీలో 2025లో ఎన్నికలు జరిగాయి (70 సీట్లు). B) జమ్మూ & కశ్మీర్‌లో 2024లో ఎన్నికలు జరిగాయి (90 సీట్లు). D) చండీగఢ్‌కు అసెంబ్లీ లేదు."
+      },
+      {
+        id: 3, sec: 1, type: "డైరెక్ట్ ఫ్యాక్ట్",
+        q: "పుదుచ్చేరి అసెంబ్లీలో ఎన్నికయ్యే మొత్తం శాసనసభ స్థానాలు (Elected Assembly Seats) ఎన్ని?",
+        opts: ["A) 30", "B) 32", "C) 40", "D) 60"],
+        ans: 0,
+        exp: "పుదుచ్చేరిలో ఎన్నికయ్యే అసెంబ్లీ స్థానాలు 30 (అదనంగా 3 నామినేటెడ్ సభ్యులు ఉంటారు).",
+        wrong: "B) 32 అనేది సిక్కిం అసెంబ్లీ సీట్ల సంఖ్య. C) 40 అనేది గోవా, మిజోరం అసెంబ్లీ సీట్లు & తెలంగాణ MLC సీట్లు. D) 60 అనేది రాష్ట్రాల కనిష్ట అసెంబ్లీ పరిమితి."
+      },
+      {
+        id: 4, sec: 1, type: "కరెంట్ అఫైర్స్",
+        q: "ప్రస్తుతం పుదుచ్చేరి ముఖ్యమంత్రి (CM) మరియు లెఫ్టినెంట్ గవర్నర్ (LG) వరుసగా ఎవరు?",
+        opts: ["A) వి. నారాయణసామి & ఆర్.ఎన్. రవి", "B) ఎన్. రంగస్వామి & కునియల్ కైలాసనాథన్", "C) జోసెఫ్ విజయ్ & రాజేంద్ర విశ్వనాథ్ అర్లేకర్", "D) ఎన్. రంగస్వామి & ఓం ప్రకాష్ మాథూర్"],
+        ans: 1,
+        exp: "పుదుచ్చేరి CM ఎన్. రంగస్వామి మరియు లెఫ్టినెంట్ గవర్నర్ కునియల్ కైలాసనాథన్ (K. Kailashnathan).",
+        wrong: "A) వి. నారాయణసామి పుదుచ్చేరి మాజీ CM; ఆర్.ఎన్. రవి వెస్ట్ బెంగాల్ గవర్నర్. C) వీరు తమిళనాడు CM & గవర్నర్. D) ఓం ప్రకాష్ మాథూర్ కేరళ గవర్నర్."
+      },
+      {
+        id: 5, sec: 1, type: "క్లాస్ డేటా",
+        q: "2026 క్లాస్ డేటా ప్రకారం తమిళనాడు ముఖ్యమంత్రి (CM) గా ఎవరు పేర్కొనబడ్డారు?",
+        opts: ["A) ఎం.కె. స్టాలిన్", "B) ఎడప్పాడి కె. పళనిస్వామి", "C) జోసెఫ్ విజయ్", "D) వి.డి. సతీశన్"],
+        ans: 2,
+        exp: "2026 క్లాస్ డేటా ప్రకారం తమిళనాడు ముఖ్యమంత్రి జోసెఫ్ విజయ్ (Joseph Vijay).",
+        wrong: "A) ఎం.కె. స్టాలిన్ 2021–26 మధ్య మునుపటి CM. B) పళనిస్వామి 2017–21 మధ్య మాజీ CM. D) వి.డి. సతీశన్ కేరళ CM."
+      },
+      {
+        id: 6, sec: 1, type: "డైరెక్ట్ ఫ్యాక్ట్",
+        q: "తమిళనాడు అసెంబ్లీ మొత్తం స్థానాల సంఖ్య ఎంత?",
+        opts: ["A) 140", "B) 234", "C) 294", "D) 126"],
+        ans: 1,
+        exp: "తమిళనాడులో మొత్తం 234 అసెంబ్లీ స్థానాలు ఉన్నాయి.",
+        wrong: "A) 140 కేరళ అసెంబ్లీ సీట్లు. C) 294 పశ్చిమ బెంగాల్ అసెంబ్లీ సీట్లు. D) 126 అస్సాం అసెంబ్లీ సీట్లు."
+      },
+      {
+        id: 7, sec: 1, type: "కరెంట్ అఫైర్స్",
+        q: "తమిళనాడు గవర్నర్‌గా పనిచేస్తున్న వ్యక్తి ఎవరు?",
+        opts: ["A) రాజేంద్ర విశ్వనాథ్ అర్లేకర్", "B) ఆర్.ఎన్. రవి", "C) లక్ష్మణ్ ప్రసాద్ ఆచార్య", "D) ఓం ప్రకాష్ మాథూర్"],
+        ans: 0,
+        exp: "తమిళనాడు గవర్నర్ రాజేంద్ర విశ్వనాథ్ అర్లేకర్.",
+        wrong: "B) ఆర్.ఎన్. రవి పశ్చిమ బెంగాల్ గవర్నర్. C) లక్ష్మణ్ ప్రసాద్ ఆచార్య అస్సాం గవర్నర్. D) ఓం ప్రకాష్ మాథూర్ కేరళ గవర్నర్."
+      },
+      {
+        id: 8, sec: 1, type: "క్లాస్ డేటా",
+        q: "2026 క్లాస్ డేటా ప్రకారం కేరళ ముఖ్యమంత్రి (CM) ఎవరు?",
+        opts: ["A) పినరయి విజయన్", "B) వి.డి. సతీశన్", "C) ఊమెన్ చాందీ", "D) సువేందు అధికారి"],
+        ans: 1,
+        exp: "2026 క్లాస్ డేటా ప్రకారం కేరళ ముఖ్యమంత్రి వి.డి. సతీశన్ (V. D. Satheesan).",
+        wrong: "A) పినరయి విజయన్ 2016–26 మధ్య మునుపటి CM. C) ఊమెన్ చాందీ 2011–16 మధ్య మాజీ CM. D) సువేందు అధికారి పశ్చిమ బెంగాల్ CM."
+      },
+      {
+        id: 9, sec: 1, type: "డైరెక్ట్ ఫ్యాక్ట్",
+        q: "కేరళ రాష్ట్ర అసెంబ్లీ సీట్ల సంఖ్య మరియు ప్రస్తుత గవర్నర్ వరుసగా:",
+        opts: ["A) 126 & లక్ష్మణ్ ప్రసాద్ ఆచార్య", "B) 140 & ఓం ప్రకాష్ మాథూర్", "C) 140 & ఆర్.ఎన్. రవి", "D) 234 & ఓం ప్రకాష్ మాథూర్"],
+        ans: 1,
+        exp: "కేరళ అసెంబ్లీ సీట్లు 140 మరియు గవర్నర్ ఓం ప్రకాష్ మాథూర్.",
+        wrong: "A) ఇవి అస్సాం వివరాలు. C) ఆర్.ఎన్. రవి పశ్చిమ బెంగాల్ గవర్నర్. D) 234 తమిళనాడు అసెంబ్లీ సీట్లు."
+      },
+      {
+        id: 10, sec: 1, type: "క్లాస్ డేటా",
+        q: "2026 క్లాస్ డేటా ప్రకారం పశ్చిమ బెంగాల్ ముఖ్యమంత్రి (CM) మరియు గవర్నర్ ఎవరు?",
+        opts: ["A) మమతా బెనర్జీ & సి.వి. ఆనంద బోస్", "B) సువేందు అధికారి & ఆర్.ఎన్. రవి", "C) సువేందు అధికారి & ఓం ప్రకాష్ మాథూర్", "D) హిమంత బిశ్వ శర్మ & ఆర్.ఎన్. రవి"],
+        ans: 1,
+        exp: "2026 క్లాస్ డేటా ప్రకారం పశ్చిమ బెంగాల్ CM సువేందు అధికారి మరియు గవర్నర్ ఆర్.ఎన్. రవి.",
+        wrong: "A) మమతా బెనర్జీ 2011–26 మధ్య మునుపటి CM. C) ఓం ప్రకాష్ మాథూర్ కేరళ గవర్నర్. D) హిమంత బిశ్వ శర్మ అస్సాం CM."
+      },
+      {
+        id: 11, sec: 1, type: "డైరెక్ట్ ఫ్యాక్ట్",
+        q: "2026లో ఎన్నికలు జరిగిన 4 రాష్ట్రాలలో అత్యధిక అసెంబ్లీ స్థానాలు కలిగిన రాష్ట్రం ఏది?",
+        opts: ["A) తమిళనాడు (234)", "B) కేరళ (140)", "C) పశ్చిమ బెంగాల్ (294)", "D) అస్సాం (126)"],
+        ans: 2,
+        exp: "పశ్చిమ బెంగాల్‌లో అత్యధికంగా 294 అసెంబ్లీ స్థానాలు ఉన్నాయి.",
+        wrong: "A) తమిళనాడు 2వ స్థానం (234). B) కేరళ 3వ స్థానం (140). D) అస్సాం 4వ స్థానం (126)."
+      },
+      {
+        id: 12, sec: 1, type: "డైరెక్ట్ ఫ్యాక్ట్",
+        q: "అస్సాం రాష్ట్ర అసెంబ్లీ సీట్లు, ముఖ్యమంత్రి మరియు గవర్నర్ సరైన జతను గుర్తించండి:",
+        opts: ["A) 126 – హిమంత బిశ్వ శర్మ – లక్ష్మణ్ ప్రసాద్ ఆచార్య", "B) 140 – హిమంత బిశ్వ శర్మ – ఆర్.ఎన్. రవి", "C) 126 – సర్బానంద సోనోవాల్ – లక్ష్మణ్ ప్రసాద్ ఆచార్య", "D) 126 – తరుణ్ గొగోయ్ – ఓం ప్రకాష్ మాథూర్"],
+        ans: 0,
+        exp: "అస్సాం అసెంబ్లీ సీట్లు 126, CM హిమంత బిశ్వ శర్మ, గవర్నర్ లక్ష్మణ్ ప్రసాద్ ఆచార్య.",
+        wrong: "B) 140 కేరళ సీట్లు & ఆర్.ఎన్. రవి వెస్ట్ బెంగాల్ గవర్నర్. C) సర్బానంద సోనోవాల్ 2016–21 మాజీ CM. D) తరుణ్ గొగోయ్ 2001–16 మాజీ CM."
+      },
+      {
+        id: 13, sec: 1, type: "జతపరచండి",
+        q: "రాష్ట్రాలు మరియు వాటి అసెంబ్లీ సీట్లను సరిగ్గా జతపరచండి: 1) పశ్చిమ బెంగాల్ (a-126), 2) తమిళనాడు (b-140), 3) కేరళ (c-234), 4) అస్సాం (d-294)",
+        opts: ["A) 1-d, 2-c, 3-b, 4-a", "B) 1-c, 2-d, 3-b, 4-a", "C) 1-d, 2-b, 3-c, 4-a", "D) 1-a, 2-b, 3-c, 4-d"],
+        ans: 0,
+        exp: "పశ్చిమ బెంగాల్-294 (d), తమిళనాడు-234 (c), కేరళ-140 (b), అస్సాం-126 (a).",
+        wrong: "B, C, D లలో రాష్ట్రాలకు తప్పుడు అసెంబ్లీ స్థానాల సంఖ్యలు జతచేయబడ్డాయి."
+      },
+      {
+        id: 14, sec: 1, type: "మునుపటి చరిత్ర",
+        q: "కేరళ రాష్ట్ర మొట్టమొదటి ముఖ్యమంత్రి (1957) ఎవరు?",
+        opts: ["A) పినరయి విజయన్", "B) ఇ.ఎం.ఎస్. నంబూద్రిపాద్", "C) ఊమెన్ చాందీ", "D) వి.ఎస్. అచ్యుతానందన్"],
+        ans: 1,
+        exp: "1957లో ప్రజాస్వామ్యబద్ధంగా ఎన్నికైన కేరళ మొదటి CM ఇ.ఎం.ఎస్. నంబూద్రిపాద్.",
+        wrong: "A) పినరయి విజయన్ 2016–26 CM. C) ఊమెన్ చాందీ 2011–16 CM. D) అచ్యుతానందన్ 2006–11 CM."
+      },
+      {
+        id: 15, sec: 1, type: "మునుపటి చరిత్ర",
+        q: "పశ్చిమ బెంగాల్ మొట్టమొదటి ముఖ్యమంత్రి (1947) ఎవరు?",
+        opts: ["A) జ్యోతి బసు", "B) బుద్ధదేవ్ భట్టాచార్య", "C) ప్రఫుల్ల చంద్ర ఘోష్", "D) మమతా బెనర్జీ"],
+        ans: 2,
+        exp: "1947లో పశ్చిమ బెంగాల్ మొదటి CM ప్రఫుల్ల చంద్ర ఘోష్.",
+        wrong: "A) జ్యోతి బసు 1977–2000 మధ్య సుదీర్ఘకాలం పనిచేసిన CM. B) బుద్ధదేవ్ భట్టాచార్య 2000–11 CM. D) మమతా బెనర్జీ 2011–26 CM."
+      },
+      {
+        id: 16, sec: 1, type: "మునుపటి చరిత్ర",
+        q: "అస్సాం రాష్ట్ర మొట్టమొదటి ముఖ్యమంత్రి ఎవరు?",
+        opts: ["A) గోపీనాథ్ బార్డోలోయ్", "B) తరుణ్ గొగోయ్", "C) సర్బానంద సోనోవాల్", "D) హిమంత బిశ్వ శర్మ"],
+        ans: 0,
+        exp: "భారతరత్న గోపీనాథ్ బార్డోలోయ్ అస్సాం మొదటి ముఖ్యమంత్రి.",
+        wrong: "B) తరుణ్ గొగోయ్ 2001–16 CM. C) సర్బానంద సోనోవాల్ 2016–21 CM. D) హిమంత బిశ్వ శర్మ ప్రస్తుత CM."
+      },
+      {
+        id: 17, sec: 1, type: "మునుపటి చరిత్ర",
+        q: "పుదుచ్చేరి మొట్టమొదటి ముఖ్యమంత్రి ఎవరు?",
+        opts: ["A) ఎన్. రంగస్వామి", "B) వి. నారాయణసామి", "C) ఎడ్వర్డ్ గౌబర్ట్", "D) ఎం. కరుణానిధి"],
+        ans: 2,
+        exp: "పుదుచ్చేరి మొదటి ముఖ్యమంత్రి ఎడ్వర్డ్ గౌబర్ట్.",
+        wrong: "A) ఎన్. రంగస్వామి ప్రస్తుత CM. B) వి. నారాయణసామి 2016–21 మాజీ CM. D) ఎం. కరుణానిధి తమిళనాడు మాజీ CM."
+      },
+      {
+        id: 18, sec: 1, type: "ప్రకటనలు",
+        q: "ప్రకటన I: 2026 ఎన్నికలు తమిళనాడుకు 17వ అసెంబ్లీ ఎన్నికలు. ప్రకటన II: 2026 ఎన్నికలు పశ్చిమ బెంగాల్‌కు 18వ అసెంబ్లీ ఎన్నికలు.",
+        opts: ["A) ప్రకటన I మాత్రమే సరైనది", "B) ప్రకటన II మాత్రమే సరైనది", "C) రెండు ప్రకటనలూ సరైనవే", "D) రెండూ తప్పు"],
+        ans: 2,
+        exp: "1952 నుండి లెక్కిస్తే 2026లో తమిళనాడు 17వ అసెంబ్లీ, పశ్చిమ బెంగాల్ 18వ అసెంబ్లీ ఎన్నికలు జరిగాయి. కాబట్టి రెండూ సరైనవే.",
+        wrong: "A, B, D తప్పు ఎందుకంటే రెండు ప్రకటనలూ చారిత్రక ఎన్నికల క్రమం ప్రకారం కచ్చితంగా సరిపోతాయి."
+      },
+      {
+        id: 19, sec: 1, type: "సరికాని జత",
+        q: "క్రింది వాటిలో 2026 గవర్నర్లకు సంబంధించి సరికాని జతను గుర్తించండి:",
+        opts: ["A) తమిళనాడు – రాజేంద్ర విశ్వనాథ్ అర్లేకర్", "B) కేరళ – ఓం ప్రకాష్ మాథూర్", "C) పశ్చిమ బెంగాల్ – లక్ష్మణ్ ప్రసాద్ ఆచార్య", "D) పుదుచ్చేరి – కునియల్ కైలాసనాథన్"],
+        ans: 2,
+        exp: "పశ్చిమ బెంగాల్ గవర్నర్ ఆర్.ఎన్. రవి. లక్ష్మణ్ ప్రసాద్ ఆచార్య అస్సాం గవర్నర్. కాబట్టి C సరికాని జత.",
+        wrong: "A, B, D అన్నీ సరిగ్గా జతచేయబడిన రాష్ట్రం & గవర్నర్లు."
+      },
+      {
+        id: 20, sec: 1, type: "అవరోహణ క్రమం",
+        q: "2026లో ఎన్నికలు జరిగిన ప్రాంతాలను వాటి అసెంబ్లీ సీట్ల సంఖ్య ప్రకారం అవరోహణ క్రమంలో (పెద్ద నుండి చిన్న) అమర్చండి:",
+        opts: ["A) వెస్ట్ బెంగాల్ > తమిళనాడు > కేరళ > అస్సాం > పుదుచ్చేరి", "B) తమిళనాడు > వెస్ట్ బెంగాల్ > అస్సాం > కేరళ > పుదుచ్చేరి", "C) వెస్ట్ బెంగాల్ > కేరళ > తమిళనాడు > అస్సాం > పుదుచ్చేరి", "D) అస్సాం > కేరళ > తమిళనాడు > వెస్ట్ బెంగాల్ > పుదుచ్చేరి"],
+        ans: 0,
+        exp: "వెస్ట్ బెంగాల్ (294) > తమిళనాడు (234) > కేరళ (140) > అస్సాం (126) > పుదుచ్చేరి (30).",
+        wrong: "B, C, D లలో సీట్ల క్రమం తప్పుగా ఇవ్వబడింది (D ఆరోహణ క్రమంలో ఉంది)."
+      },
+      {
+        id: 21, sec: 1, type: "మునుపటి చరిత్ర",
+        q: "పశ్చిమ బెంగాల్‌లో 2011 నుండి 2026 వరకు వరుసగా మూడు పర్యాయాలు ముఖ్యమంత్రిగా పనిచేసినది ఎవరు?",
+        opts: ["A) జ్యోతి బసు", "B) మమతా బెనర్జీ", "C) సువేందు అధికారి", "D) బుద్ధదేవ్ భట్టాచార్య"],
+        ans: 1,
+        exp: "మమతా బెనర్జీ 2011, 2016, 2021 ఎన్నికల్లో గెలిచి 2011–26 వరకు వరుసగా 3 సార్లు CMగా పనిచేశారు.",
+        wrong: "A) జ్యోతి బసు 1977–2000 వరకు పనిచేశారు. C) సువేందు అధికారి 2026 క్లాస్ డేటా CM. D) బుద్ధదేవ్ భట్టాచార్య 2000–11 CM."
+      },
+      {
+        id: 22, sec: 1, type: "మునుపటి చరిత్ర",
+        q: "కేరళలో 2016 నుండి 2026 వరకు వరుసగా రెండు పర్యాయాలు ముఖ్యమంత్రిగా పనిచేసినది ఎవరు?",
+        opts: ["A) ఊమెన్ చాందీ", "B) పినరయి విజయన్", "C) వి.డి. సతీశన్", "D) వి.ఎస్. అచ్యుతానందన్"],
+        ans: 1,
+        exp: "పినరయి విజయన్ 2016–21 మరియు 2021–26 వరుసగా రెండుసార్లు కేరళ CMగా పనిచేశారు.",
+        wrong: "A) ఊమెన్ చాందీ 2011–16 CM. C) వి.డి. సతీశన్ 2026 క్లాస్ డేటా CM. D) అచ్యుతానందన్ 2006–11 CM."
+      },
+      {
+        id: 23, sec: 1, type: "మునుపటి చరిత్ర",
+        q: "తమిళనాడులో 2021 నుండి 2026 వరకు ముఖ్యమంత్రిగా పనిచేసినది ఎవరు?",
+        opts: ["A) ఎడప్పాడి కె. పళనిస్వామి", "B) ఓ. పన్నీర్ సెల్వం", "C) ఎం.కె. స్టాలిన్", "D) జె. జయలలిత"],
+        ans: 2,
+        exp: "ఎం.కె. స్టాలిన్ 2021–26 మధ్య తమిళనాడు CMగా పనిచేశారు.",
+        wrong: "A) పళనిస్వామి 2017–21 CM. B) పన్నీర్ సెల్వం గతంలో 3 సార్లు CM. D) జయలలిత 2016 వరకు CMగా ఉన్నారు."
+      },
+      {
+        id: 24, sec: 1, type: "ఎగ్జామ్ ట్రాప్",
+        q: "2026లో ఎన్నికలు జరిగిన 4 రాష్ట్రాలు మరియు 1 UT ల మొత్తం అసెంబ్లీ స్థానాల (ఎన్నికైనవి) సంఖ్య ఎంత?",
+        opts: ["A) 794", "B) 824", "C) 800", "D) 764"],
+        ans: 1,
+        exp: "వెస్ట్ బెంగాల్ (294) + తమిళనాడు (234) + కేరళ (140) + అస్సాం (126) + పుదుచ్చేరి (30) = 824 స్థానాలు.",
+        wrong: "A) 794 అనేది కేవలం 4 రాష్ట్రాల మొత్తం (పుదుచ్చేరి 30 కలపకుండా). C, D తప్పుడు గణనలు."
+      },
+      {
+        id: 25, sec: 1, type: "డైరెక్ట్ ఫ్యాక్ట్",
+        q: "పుదుచ్చేరి అసెంబ్లీలో ఎన్నికయ్యే 30 మంది సభ్యులతో పాటు కేంద్ర ప్రభుత్వం నామినేట్ చేసే సభ్యుల సంఖ్య ఎంత?",
+        opts: ["A) 2", "B) 3", "C) 5", "D) 1"],
+        ans: 1,
+        exp: "పుదుచ్చేరి అసెంబ్లీలో 30 మంది ఎన్నికైన సభ్యులు + 3 మంది నామినేటెడ్ సభ్యులు (మొత్తం 33) ఉంటారు.",
+        wrong: "A) 2 గతంలో లోక్‌సభ ఆంగ్లో-ఇండియన్ సీట్లు (104వ సవరణతో రద్దు). C, D పుదుచ్చేరికి వర్తించవు."
+      },
+
+      // ---------------- SECTION 2: Q26 - Q45 ----------------
+      {
+        id: 26, sec: 2, type: "రాజ్యాంగ ఆర్టికల్",
+        q: "భారత రాజ్యాంగంలో రాష్ట్ర శాసనసభ (Legislative Assembly) నిర్మాణం & సీట్ల పరిమితిని తెలిపే ఆర్టికల్ ఏది?",
+        opts: ["A) ఆర్టికల్ 168", "B) ఆర్టికల్ 169", "C) ఆర్టికల్ 170", "D) ఆర్టికల్ 171"],
+        ans: 2,
+        exp: "ఆర్టికల్ 170 ప్రకారం రాష్ట్ర శాసనసభలో గరిష్టంగా 500, కనిష్టంగా 60 మంది సభ్యులు ఉండాలి.",
+        wrong: "A) ఆర్టికల్ 168 రాష్ట్ర శాసనమండలం నిర్మాణం. B) ఆర్టికల్ 169 శాసనమండలి ఏర్పాటు/రద్దు. D) ఆర్టికల్ 171 శాసనమండలి (MLC) నిర్మాణం."
+      },
+      {
+        id: 27, sec: 2, type: "డైరెక్ట్ ఫ్యాక్ట్",
+        q: "రాజ్యాంగం ప్రకారం ఒక రాష్ట్ర శాసనసభలో (MLA) గరిష్ట మరియు కనిష్ట సభ్యుల సంఖ్య వరుసగా:",
+        opts: ["A) 550 మరియు 40", "B) 500 మరియు 60", "C) 543 మరియు 60", "D) 500 మరియు 40"],
+        ans: 1,
+        exp: "ఆర్టికల్ 170 ప్రకారం అసెంబ్లీలో గరిష్టం 500, కనిష్టం 60 ఉండాలి.",
+        wrong: "A) 550 లోక్‌సభ గరిష్టం. C) 543 ప్రస్తుత లోక్‌సభ సీట్లు. D) 40 అనేది శాసనమండలి (MLC) కనిష్ట పరిమితి."
+      },
+      {
+        id: 28, sec: 2, type: "ఎగ్జామ్ ట్రాప్",
+        q: "60 కంటే తక్కువ అసెంబ్లీ సీట్లు కలిగి ఉండేందుకు రాజ్యాంగ మినహాయింపు పొందిన 3 రాష్ట్రాలు ఏవి?",
+        opts: ["A) సిక్కిం, గోవా, మిజోరం", "B) సిక్కిం, గోవా, త్రిపుర", "C) గోవా, మిజోరం, నాగాలాండ్", "D) సిక్కిం, మణిపూర్, మేఘాలయ"],
+        ans: 0,
+        exp: "సిక్కిం (32), గోవా (40), మిజోరం (40) ఈ మూడు రాష్ట్రాలకు మాత్రమే 60 కంటే తక్కువ సీట్లకు మినహాయింపు ఉంది.",
+        wrong: "B) త్రిపురలో 60 సీట్లు ఉన్నాయి. C) నాగాలాండ్‌లో 60 సీట్లు ఉన్నాయి. D) మణిపూర్, మేఘాలయలలో 60 సీట్లు ఉన్నాయి."
+      },
+      {
+        id: 29, sec: 2, type: "డైరెక్ట్ ఫ్యాక్ట్",
+        q: "భారతదేశంలో అత్యల్ప అసెంబ్లీ స్థానాలు (32) కలిగిన రాష్ట్రం ఏది?",
+        opts: ["A) గోవా", "B) మిజోరం", "C) సిక్కిం", "D) పుదుచ్చేరి"],
+        ans: 2,
+        exp: "రాష్ట్రాలలో అత్యల్పంగా సిక్కింలో 32 అసెంబ్లీ స్థానాలు ఉన్నాయి (ఆర్టికల్ 371F).",
+        wrong: "A) గోవాలో 40 సీట్లు. B) మిజోరంలో 40 సీట్లు. D) పుదుచ్చేరి (30) రాష్ట్రం కాదు, కేంద్రపాలిత ప్రాంతం (UT)."
+      },
+      {
+        id: 30, sec: 2, type: "డైరెక్ట్ ఫ్యాక్ట్",
+        q: "దేశంలో అత్యధిక అసెంబ్లీ స్థానాలు కలిగిన రాష్ట్రం ఏది?",
+        opts: ["A) మహారాష్ట్ర (288)", "B) పశ్చిమ బెంగాల్ (294)", "C) ఉత్తరప్రదేశ్ (403)", "D) బీహార్ (243)"],
+        ans: 2,
+        exp: "ఉత్తరప్రదేశ్‌లో దేశంలోనే అత్యధికంగా 403 అసెంబ్లీ స్థానాలు ఉన్నాయి.",
+        wrong: "A) మహారాష్ట్ర 3వ స్థానం (288). B) పశ్చిమ బెంగాల్ 2వ స్థానం (294). D) బీహార్ 4వ స్థానం (243)."
+      },
+      {
+        id: 31, sec: 2, type: "రాజ్యాంగ ఆర్టికల్",
+        q: "సిక్కిం, మిజోరం, గోవా రాష్ట్రాలకు అసెంబ్లీ సీట్ల మినహాయింపు కల్పించే ప్రత్యేక ఆర్టికల్స్ వరుసగా:",
+        opts: ["A) 371F, 371G, 371I", "B) 371A, 371B, 371C", "C) 371D, 371E, 371F", "D) 371G, 371H, 371J"],
+        ans: 0,
+        exp: "సిక్కిం (371F - 32 సీట్లు), మిజోరం (371G - 40 సీట్లు), గోవా (371I - 40 సీట్లు).",
+        wrong: "B) 371A నాగాలాండ్, 371B అస్సాం, 371C మణిపూర్. C) 371D, 371E ఆంధ్రప్రదేశ్/తెలంగాణ. D) 371H అరుణాచల్ ప్రదేశ్, 371J కర్ణాటక."
+      },
+      {
+        id: 32, sec: 2, type: "డైరెక్ట్ ఫ్యాక్ట్",
+        q: "ప్రస్తుతం భారతదేశంలో మొత్తం ఎన్ని రాష్ట్రాలు మరియు కేంద్రపాలిత ప్రాంతాలు (UTs) ఉన్నాయి?",
+        opts: ["A) 29 రాష్ట్రాలు & 7 UTs", "B) 28 రాష్ట్రాలు & 9 UTs", "C) 28 రాష్ట్రాలు & 8 UTs", "D) 27 రాష్ట్రాలు & 8 UTs"],
+        ans: 2,
+        exp: "ప్రస్తుతం భారత్‌లో 28 రాష్ట్రాలు మరియు 8 కేంద్రపాలిత ప్రాంతాలు ఉన్నాయి.",
+        wrong: "A) 2019కి ముందు ఉన్న సంఖ్య. B) దాద్రా నగర్ హవేలీ & డామన్ డయ్యూ విలీనానికి ముందు 9 UTs ఉండేవి. D) 27 తప్పు."
+      },
+      {
+        id: 33, sec: 2, type: "డైరెక్ట్ ఫ్యాక్ట్",
+        q: "ప్రస్తుతం భారతదేశంలో ఎన్ని రాష్ట్రాలలో శాసనమండలి (Legislative Council - MLC) ఉంది?",
+        opts: ["A) 5 రాష్ట్రాలు", "B) 6 రాష్ట్రాలు", "C) 7 రాష్ట్రాలు", "D) 8 రాష్ట్రాలు"],
+        ans: 1,
+        exp: "ప్రస్తుతం 6 రాష్ట్రాలలో (UP, మహారాష్ట్ర, కర్ణాటక, బీహార్, ఆంధ్రప్రదేశ్, తెలంగాణ) మాత్రమే MLC ఉంది.",
+        wrong: "A) 5 తప్పు. C) 2019కి ముందు J&K తో కలిపి 7 ఉండేవి. D) 8 అనేది కేంద్రపాలిత ప్రాంతాల సంఖ్య."
+      },
+      {
+        id: 34, sec: 2, type: "రాజ్యాంగ ఆర్టికల్",
+        q: "రాష్ట్ర శాసనమండలి (MLC) లో గరిష్ట మరియు కనిష్ట సభ్యుల సంఖ్య పరిమితి ఎంత?",
+        opts: ["A) అసెంబ్లీలో 1/2 గరిష్టం, 30 కనిష్టం", "B) అసెంబ్లీలో 1/3 గరిష్టం, 40 కనిష్టం", "C) అసెంబ్లీలో 1/4 గరిష్టం, 40 కనిష్టం", "D) అసెంబ్లీలో 1/3 గరిష్టం, 60 కనిష్టం"],
+        ans: 1,
+        exp: "ఆర్టికల్ 171 ప్రకారం MLC సీట్లు ఆ రాష్ట్ర అసెంబ్లీ సీట్లలో 1/3 వంతుకు మించరాదు మరియు 40 కంటే తక్కువ ఉండరాదు.",
+        wrong: "A) 1/2, 30 తప్పు. C) 1/4 తప్పు. D) 60 అనేది MLA కనిష్ట పరిమితి."
+      },
+      {
+        id: 35, sec: 2, type: "డైరెక్ట్ ఫ్యాక్ట్",
+        q: "దేశంలో అత్యధిక మరియు అత్యల్ప MLC సీట్లు కలిగిన రాష్ట్రాలు వరుసగా ఏవి?",
+        opts: ["A) ఉత్తరప్రదేశ్ (100) & తెలంగాణ (40)", "B) మహారాష్ట్ర (78) & ఆంధ్రప్రదేశ్ (58)", "C) ఉత్తరప్రదేశ్ (100) & బీహార్ (75)", "D) కర్ణాటక (75) & తెలంగాణ (40)"],
+        ans: 0,
+        exp: "ఉత్తరప్రదేశ్‌లో అత్యధికంగా 100 MLC సీట్లు, తెలంగాణలో అత్యల్పంగా 40 MLC సీట్లు ఉన్నాయి.",
+        wrong: "B) మహారాష్ట్ర 2వ స్థానం, AP 5వ స్థానం. C) బీహార్ 3వ/4వ స్థానం. D) కర్ణాటక 75 సీట్లు."
+      },
+      {
+        id: 36, sec: 2, type: "డైరెక్ట్ ఫ్యాక్ట్",
+        q: "సమాన సంఖ్యలో (75) శాసనమండలి (MLC) సీట్లు కలిగిన రెండు రాష్ట్రాలు ఏవి?",
+        opts: ["A) మహారాష్ట్ర & కర్ణాటక", "B) కర్ణాటక & బీహార్", "C) ఆంధ్రప్రదేశ్ & తెలంగాణ", "D) బీహార్ & మహారాష్ట్ర"],
+        ans: 1,
+        exp: "కర్ణాటక (75) మరియు బీహార్ (75) రెండు రాష్ట్రాలలో సమానంగా 75 MLC సీట్లు ఉన్నాయి.",
+        wrong: "A) మహారాష్ట్రలో 78 ఉన్నాయి. C) AP లో 58, తెలంగాణలో 40 ఉన్నాయి. D) మహారాష్ట్రలో 78 ఉన్నాయి."
+      },
+      {
+        id: 37, sec: 2, type: "డైరెక్ట్ ఫ్యాక్ట్",
+        q: "ఆంధ్రప్రదేశ్ మరియు తెలంగాణ రాష్ట్రాల MLC సీట్ల సంఖ్య వరుసగా:",
+        opts: ["A) 50 మరియు 40", "B) 58 మరియు 40", "C) 58 మరియు 43", "D) 60 మరియు 40"],
+        ans: 1,
+        exp: "ఆంధ్రప్రదేశ్‌లో 58 MLC సీట్లు, తెలంగాణలో 40 MLC సీట్లు ఉన్నాయి.",
+        wrong: "A, C, D లలో తప్పుడు సంఖ్యలు ఇవ్వబడ్డాయి."
+      },
+      {
+        id: 38, sec: 2, type: "మునుపటి చరిత్ర",
+        q: "ఆంధ్రప్రదేశ్ శాసనమండలి (MLC) ఏర్పాటు, రద్దు మరియు పునరుద్ధరణ జరిగిన సంవత్సరాలు వరుసగా:",
+        opts: ["A) 1956, 1983, 2005", "B) 1958, 1985, 2007", "C) 1958, 1984, 2007", "D) 1960, 1985, 2009"],
+        ans: 1,
+        exp: "ఆంధ్రప్రదేశ్ శాసనమండలి 1958లో ఏర్పడి, 1985లో (ఎన్టీఆర్ ప్రభుత్వం) రద్దయి, 2007లో (వైఎస్ఆర్ ప్రభుత్వం) పునరుద్ధరించబడింది.",
+        wrong: "A, C, D లలో సంవత్సరాలు తప్పుగా ఇవ్వబడ్డాయి."
+      },
+      {
+        id: 39, sec: 2, type: "మునుపటి చరిత్ర",
+        q: "2019లో కేంద్రపాలిత ప్రాంతంగా మారడం వల్ల రద్దయిన జమ్మూ & కశ్మీర్ శాసనమండలిలో గతంలో ఎన్ని సీట్లు ఉండేవి?",
+        opts: ["A) 30", "B) 36", "C) 40", "D) 45"],
+        ans: 1,
+        exp: "గతంలో జమ్మూ & కశ్మీర్ శాసనమండలిలో ప్రత్యేక హోదా (ఆర్టికల్ 370) కింద 36 MLC సీట్లు ఉండేవి.",
+        wrong: "A) 30 పుదుచ్చేరి MLA సీట్లు. C) 40 తెలంగాణ MLC సీట్లు. D) 45 తప్పు."
+      },
+      {
+        id: 40, sec: 2, type: "రాజ్యాంగ ఆర్టికల్",
+        q: "రాష్ట్ర శాసనమండలిని ఏర్పాటు చేసే లేదా రద్దు చేసే అధికారం పార్లమెంటుకు ఏ ఆర్టికల్ ద్వారా లభిస్తుంది?",
+        opts: ["A) ఆర్టికల్ 168", "B) ఆర్టికల్ 169", "C) ఆర్టికల్ 170", "D) ఆర్టికల్ 172"],
+        ans: 1,
+        exp: "ఆర్టికల్ 169 ప్రకారం సంబంధిత రాష్ట్ర అసెంబ్లీ ప్రత్యేక మెజారిటీతో తీర్మానం చేస్తే, పార్లమెంటు సాధారణ మెజారిటీతో శాసనమండలిని ఏర్పాటు/రద్దు చేయవచ్చు.",
+        wrong: "A) ఆర్టికల్ 168 రాష్ట్ర శాసనమండలం. C) 170 అసెంబ్లీ నిర్మాణం. D) 172 శాసనసభ కాలపరిమితి."
+      },
+      {
+        id: 41, sec: 2, type: "అవరోహణ క్రమం",
+        q: "శాసనమండలి (MLC) ఉన్న 6 రాష్ట్రాలను వాటి సీట్ల సంఖ్య ప్రకారం అవరోహణ క్రమంలో గుర్తించండి:",
+        opts: ["A) UP > మహారాష్ట్ర > కర్ణాటక/బీహార్ > AP > తెలంగాణ", "B) మహారాష్ట్ర > UP > బీహార్/కర్ణాటక > AP > తెలంగాణ", "C) UP > కర్ణాటక > మహారాష్ట్ర > బీహార్ > తెలంగాణ > AP", "D) UP > బీహార్ > మహారాష్ట్ర > కర్ణాటక > AP > తెలంగాణ"],
+        ans: 0,
+        exp: "UP (100) > మహారాష్ట్ర (78) > కర్ణాటక & బీహార్ (75) > ఆంధ్రప్రదేశ్ (58) > తెలంగాణ (40).",
+        wrong: "B, C, D లలో మహారాష్ట్ర, కర్ణాటక, AP, తెలంగాణ క్రమం తప్పుగా ఉంది."
+      },
+      {
+        id: 42, sec: 2, type: "సరికాని జత",
+        q: "క్రింది వాటిలో ద్విసభా విధానం (Bicameral Legislature - MLA & MLC రెండూ) లేని రాష్ట్రం ఏది?",
+        opts: ["A) బీహార్", "B) తమిళనాడు", "C) కర్ణాటక", "D) మహారాష్ట్ర"],
+        ans: 1,
+        exp: "తమిళనాడులో శాసనమండలి (MLC) లేదు (1986లో రద్దయింది). కేవలం ఏకసభా విధానం (MLA) మాత్రమే ఉంది.",
+        wrong: "A) బీహార్ (75), C) కర్ణాటక (75), D) మహారాష్ట్ర (78) లో MLC ఉంది."
+      },
+      {
+        id: 43, sec: 2, type: "ప్రకటనలు",
+        q: "ప్రకటన I: ప్రస్తుతం భారతదేశంలో ఏ రాష్ట్రంలోనూ 40 కంటే తక్కువ MLC సీట్లు లేవు. ప్రకటన II: తెలంగాణ శాసనమండలి 2014లో 40 సీట్లతో ఏర్పడింది.",
+        opts: ["A) I మాత్రమే సరైనది", "B) II మాత్రమే సరైనది", "C) రెండూ సరైనవే", "D) రెండూ తప్పు"],
+        ans: 2,
+        exp: "J&K (36) రద్దయిన తర్వాత ప్రస్తుతం కనిష్టంగా తెలంగాణలో 40 MLC సీట్లు ఉన్నాయి. తెలంగాణ MLC 2014లో ఏర్పడింది.",
+        wrong: "A, B, D తప్పు ఎందుకంటే రెండు ప్రకటనలూ వాస్తవాలు."
+      },
+      {
+        id: 44, sec: 2, type: "డైరెక్ట్ ఫ్యాక్ట్",
+        q: "మహారాష్ట్ర శాసనమండలి (MLC) మొత్తం సీట్ల సంఖ్య ఎంత?",
+        opts: ["A) 75", "B) 78", "C) 80", "D) 100"],
+        ans: 1,
+        exp: "మహారాష్ట్రలో 78 MLC సీట్లు ఉన్నాయి (దేశంలో 2వ స్థానం).",
+        wrong: "A) 75 కర్ణాటక & బీహార్. C) 80 తప్పు. D) 100 ఉత్తరప్రదేశ్."
+      },
+      {
+        id: 45, sec: 2, type: "ఎగ్జామ్ ట్రాప్",
+        q: "తెలంగాణ అసెంబ్లీ సీట్లు 119 కాగా, ఆర్టికల్ 171 ప్రకారం తెలంగాణలో గరిష్టంగా ఉండదగిన MLC సీట్లు (1/3 నియమం) సుమారుగా ఎంత?",
+        opts: ["A) 39 (కానీ కనిష్ట పరిమితి 40 వర్తిస్తుంది)", "B) 50", "C) 60", "D) 45"],
+        ans: 0,
+        exp: "119 లో 1/3 వంతు = 39.66, కానీ రాజ్యాంగ కనిష్ట పరిమితి 40 కాబట్టి తెలంగాణకు 40 MLC సీట్లు కేటాయించబడ్డాయి.",
+        wrong: "B, C, D లు 1/3 నియమాన్ని మించిపోతాయి కాబట్టి తప్పు."
+      },
+
+      // ---------------- SECTION 3: Q46 - Q68 ----------------
+      {
+        id: 46, sec: 3, type: "కరెంట్ అఫైర్స్",
+        q: "2026 అక్టోబర్ 5న తెలంగాణ హైకోర్టు తాత్కాలిక ప్రధాన న్యాయమూర్తి (Acting CJ) గా బాధ్యతలు చేపట్టినది ఎవరు?",
+        opts: ["A) జస్టిస్ పి. సామ్ కోషి", "B) జస్టిస్ తపబ్రత చక్రవర్తి", "C) జస్టిస్ అలోక్ అరాధే", "D) జస్టిస్ అపరేష్ కుమార్ సింగ్"],
+        ans: 0,
+        exp: "జస్టిస్ పి. సామ్ కోషి (P. Sam Koshy) 2026 అక్టోబర్ 5న తెలంగాణ హైకోర్టు తాత్కాలిక ప్రధాన న్యాయమూర్తిగా వచ్చారు.",
+        wrong: "B) తపబ్రత చక్రవర్తి కొత్త CJగా కొలీజియం సిఫారసు చేసిన వ్యక్తి. C, D లు తెలంగాణ హైకోర్టు మాజీ CJలు."
+      },
+      {
+        id: 47, sec: 3, type: "కరెంట్ అఫైర్స్",
+        q: "తెలంగాణ హైకోర్టు కొత్త ప్రధాన న్యాయమూర్తిగా సుప్రీంకోర్టు కొలీజియం ఎవరి పేరును సిఫారసు చేసింది?",
+        opts: ["A) జస్టిస్ పి. సామ్ కోషి", "B) జస్టిస్ తపబ్రత చక్రవర్తి", "C) జస్టిస్ విక్రమ్ నాథ్", "D) జస్టిస్ సూర్యకాంత్"],
+        ans: 1,
+        exp: "కలకత్తా హైకోర్టు న్యాయమూర్తి జస్టిస్ తపబ్రత చక్రవర్తిని తెలంగాణ హైకోర్టు CJగా కొలీజియం సిఫారసు చేసింది.",
+        wrong: "A) పి. సామ్ కోషి తాత్కాలిక CJ. C) విక్రమ్ నాథ్ సుప్రీంకోర్టు జడ్జి & NALSA చైర్మన్. D) సూర్యకాంత్ 53వ CJI."
+      },
+      {
+        id: 48, sec: 3, type: "డైరెక్ట్ ఫ్యాక్ట్",
+        q: "తెలంగాణ హైకోర్టు CJగా సిఫారసు చేయబడిన జస్టిస్ తపబ్రత చక్రవర్తి ఏ హైకోర్టుకు చెందిన న్యాయమూర్తి?",
+        opts: ["A) మద్రాస్ హైకోర్టు", "B) కలకత్తా హైకోర్టు", "C) బాంబే హైకోర్టు", "D) ఢిల్లీ హైకోర్టు"],
+        ans: 1,
+        exp: "జస్టిస్ తపబ్రత చక్రవర్తి కలకత్తా హైకోర్టు న్యాయమూర్తి.",
+        wrong: "A, C, D లు ఆయనకు సంబంధించిన హైకోర్టులు కావు."
+      },
+      {
+        id: 49, sec: 3, type: "మునుపటి చరిత్ర",
+        q: "తెలంగాణ ప్రత్యేక హైకోర్టు ఎప్పుడు ఏర్పడింది మరియు దాని మొట్టమొదటి ప్రధాన న్యాయమూర్తి ఎవరు?",
+        opts: ["A) 2014 జూన్ 2 – జస్టిస్ హిమా కోహ్లీ", "B) 2019 జనవరి 1 – జస్టిస్ టి.బి. రాధాకృష్ణన్", "C) 2019 జనవరి 1 – జస్టిస్ సతీష్ చంద్ర శర్మ", "D) 2018 డిసెంబర్ 26 – జస్టిస్ ఉజ్జల్ భుయాన్"],
+        ans: 1,
+        exp: "తెలంగాణ ప్రత్యేక హైకోర్టు 2019 జనవరి 1న ఏర్పడింది. మొదటి CJ జస్టిస్ టి.బి. రాధాకృష్ణన్.",
+        wrong: "A) 2014–2018 వరకు ఉమ్మడి హైకోర్టు ఉంది; హిమా కోహ్లీ మొదటి మహిళా CJ. C, D లు తర్వాత పనిచేసిన CJలు."
+      },
+      {
+        id: 50, sec: 3, type: "మునుపటి చరిత్ర",
+        q: "తెలంగాణ హైకోర్టు మొట్టమొదటి మహిళా ప్రధాన న్యాయమూర్తి ఎవరు?",
+        opts: ["A) జస్టిస్ బి.వి. నాగరత్న", "B) జస్టిస్ హిమా కోహ్లీ", "C) జస్టిస్ రంజనా ప్రకాష్ దేశాయ్", "D) జస్టిస్ సునీత అగర్వాల్"],
+        ans: 1,
+        exp: "జస్టిస్ హిమా కోహ్లీ తెలంగాణ హైకోర్టు మొదటి మహిళా ప్రధాన న్యాయమూర్తి.",
+        wrong: "A) బి.వి. నాగరత్న సుప్రీంకోర్టు జడ్జి. C) రంజనా ప్రకాష్ దేశాయ్ 5వ SC మహిళా జడ్జి. D) సునీత అగర్వాల్ క్లాస్ డేటా SC మహిళా జడ్జి."
+      },
+      {
+        id: 51, sec: 3, type: "కరెంట్ అఫైర్స్",
+        q: "భారతదేశ 53వ సుప్రీంకోర్టు ప్రధాన న్యాయమూర్తి (CJI) ఎవరు మరియు ఆయన ఏ రాష్ట్రానికి చెందినవారు?",
+        opts: ["A) జస్టిస్ బి.ఆర్. గవాయ్ – మహారాష్ట్ర", "B) జస్టిస్ సూర్యకాంత్ – హర్యానా", "C) జస్టిస్ సంజీవ్ ఖన్నా – ఢిల్లీ", "D) జస్టిస్ విక్రమ్ నాథ్ – ఉత్తరప్రదేశ్"],
+        ans: 1,
+        exp: "53వ CJI జస్టిస్ సూర్యకాంత్, ఆయన హర్యానా రాష్ట్రానికి చెందినవారు.",
+        wrong: "A) బి.ఆర్. గవాయ్ 52వ CJI. C) సంజీవ్ ఖన్నా 51వ CJI. D) విక్రమ్ నాథ్ కొలీజియం సభ్యుడు."
+      },
+      {
+        id: 52, sec: 3, type: "డైరెక్ట్ ఫ్యాక్ట్",
+        q: "భారత సుప్రీంకోర్టు స్థాపన తేదీ మరియు దాని మొట్టమొదటి ప్రధాన న్యాయమూర్తి (CJI) ఎవరు?",
+        opts: ["A) 1950 జనవరి 26 – జస్టిస్ హెచ్.జె. కానియా", "B) 1950 జనవరి 28 – జస్టిస్ హెచ్.జె. కానియా", "C) 1950 జనవరి 28 – జస్టిస్ పతంజలి శాస్త్రి", "D) 1947 ఆగస్టు 15 – జస్టిస్ ఎం.సి. మహాజన్"],
+        ans: 1,
+        exp: "భారత సుప్రీంకోర్టు 1950 జనవరి 28న ప్రారంభమైంది. మొదటి CJI జస్టిస్ హెచ్.జె. కానియా.",
+        wrong: "A) జనవరి 26 రాజ్యాంగం అమలు తేదీ. C) పతంజలి శాస్త్రి 2వ CJI. D) మహాజన్ 3వ CJI."
+      },
+      {
+        id: 53, sec: 3, type: "డైరెక్ట్ ఫ్యాక్ట్",
+        q: "ప్రస్తుతం సుప్రీంకోర్టులో మంజూరైన మొత్తం న్యాయమూర్తుల సంఖ్య (Sanctioned Strength) ఎంత?",
+        opts: ["A) 31 (1+30)", "B) 34 (1+33)", "C) 35 (1+34)", "D) 26 (1+25)"],
+        ans: 1,
+        exp: "2019 సవరణ ద్వారా సుప్రీంకోర్టు న్యాయమూర్తుల సంఖ్య 34 (1 CJI + 33 జడ్జీలు) కు పెంచబడింది.",
+        wrong: "A) 31 అనేది 2009–2019 మధ్య ఉన్న సంఖ్య. C, D తప్పు (1950లో 1+7 = 8 ఉండేవి)."
+      },
+      {
+        id: 54, sec: 3, type: "రాజ్యాంగ అంశం",
+        q: "సుప్రీంకోర్టు కొలీజియంలో మొత్తం ఎంతమంది సభ్యులు ఉంటారు?",
+        opts: ["A) 3 మంది (CJI + 2)", "B) 5 మంది (CJI + 4 సీనియర్ జడ్జీలు)", "C) 7 మంది", "D) 4 మంది"],
+        ans: 1,
+        exp: "సుప్రీంకోర్టు కొలీజియంలో CJI + నలుగురు అత్యంత సీనియర్ న్యాయమూర్తులు = మొత్తం 5 మంది ఉంటారు.",
+        wrong: "A) 3 మంది హైకోర్టు జడ్జీల నియామక కొలీజియంలో ఉంటారు. C, D తప్పు."
+      },
+      {
+        id: 55, sec: 3, type: "క్లాస్ డేటా",
+        q: "క్రింది వారిలో క్లాస్ డేటా ప్రకారం 5గురు సభ్యుల సుప్రీంకోర్టు కొలీజియంలో లేని వ్యక్తి ఎవరు?",
+        opts: ["A) జస్టిస్ సూర్యకాంత్", "B) జస్టిస్ విక్రమ్ నాథ్", "C) జస్టిస్ బి.వి. నాగరత్న", "D) జస్టిస్ పి. సామ్ కోషి"],
+        ans: 3,
+        exp: "కొలీజియం 5గురు: సూర్యకాంత్, విక్రమ్ నాథ్, బి.వి. నాగరత్న, ఎం.ఎం. సుందరేష్, పి.ఎస్. నరసింహ. పి. సామ్ కోషి తెలంగాణ హైకోర్టు తాత్కాలిక CJ.",
+        wrong: "A, B, C ముగ్గురూ సుప్రీంకోర్టు కొలీజియం సభ్యులు."
+      },
+      {
+        id: 56, sec: 3, type: "కరెంట్ అఫైర్స్",
+        q: "NALSA (National Legal Services Authority) / సుప్రీంకోర్టు లీగల్ సర్వీసెస్ కమిటీ (SCLSC) చైర్మన్‌గా ఎవరు వ్యవహరిస్తున్నారు?",
+        opts: ["A) జస్టిస్ సూర్యకాంత్", "B) జస్టిస్ విక్రమ్ నాథ్", "C) జస్టిస్ ఎం.ఎం. సుందరేష్", "D) జస్టిస్ పి.ఎస్. నరసింహ"],
+        ans: 1,
+        exp: "జస్టిస్ విక్రమ్ నాథ్ NALSA / SCLSC చైర్మన్‌గా వ్యవహరిస్తున్నారు.",
+        wrong: "A) సూర్యకాంత్ 53వ CJI. C, D లు కొలీజియం సభ్యులు."
+      },
+      {
+        id: 57, sec: 3, type: "మునుపటి చరిత్ర",
+        q: "సుప్రీంకోర్టులో కొలీజియం వ్యవస్థ ఏ సుప్రీంకోర్టు తీర్పుల ద్వారా రూపుదిద్దుకుంది?",
+        opts: ["A) కేశవానంద భారతి కేస్ (1973)", "B) సెకండ్ జడ్జెస్ కేస్ (1993) & థర్డ్ జడ్జెస్ కేస్ (1998)", "C) మినర్వా మిల్స్ కేస్ (1980)", "D) గోలక్‌నాథ్ కేస్ (1967)"],
+        ans: 1,
+        exp: "1993 సెకండ్ జడ్జెస్ కేస్ ద్వారా కొలీజియం పుట్టింది, 1998 థర్డ్ జడ్జెస్ కేస్ ద్వారా 5గురు సభ్యుల వ్యవస్థగా స్థిరపడింది.",
+        wrong: "A) మౌలిక స్వరూప సిద్ధాంతం. C) ప్రాథమిక హక్కులు & ఆదేశిక సూత్రాల సమతుల్యత. D) ప్రాథమిక హక్కుల సవరణ."
+      },
+      {
+        id: 58, sec: 3, type: "డైరెక్ట్ ఫ్యాక్ట్",
+        q: "భారత సుప్రీంకోర్టు మొట్టమొదటి మహిళా న్యాయమూర్తి ఎవరు?",
+        opts: ["A) జస్టిస్ సుజాత మనోహర్", "B) జస్టిస్ ఎం. ఫాతిమా బీవీ", "C) జస్టిస్ జ్ఞాన్ సుధా మిశ్రా", "D) జస్టిస్ రంజనా ప్రకాష్ దేశాయ్"],
+        ans: 1,
+        exp: "జస్టిస్ ఎం. ఫాతిమా బీవీ 1989లో సుప్రీంకోర్టు మొదటి మహిళా న్యాయమూర్తిగా నియమితులయ్యారు.",
+        wrong: "A) సుజాత మనోహర్ 2వ మహిళా జడ్జి. C) జ్ఞాన్ సుధా మిశ్రా 4వ మహిళా జడ్జి. D) రంజనా ప్రకాష్ దేశాయ్ 5వ మహిళా జడ్జి."
+      },
+      {
+        id: 59, sec: 3, type: "క్లాస్ డేటా",
+        q: "క్లాస్ డేటా ప్రకారం ఇప్పటివరకు సుప్రీంకోర్టులో పనిచేసిన మొత్తం మహిళా న్యాయమూర్తుల సంఖ్య ఎంత?",
+        opts: ["A) 11 మంది", "B) 13 మంది", "C) 15 మంది", "D) 9 మంది"],
+        ans: 1,
+        exp: "క్లాస్ డేటా ప్రకారం ఇప్పటివరకు సుప్రీంకోర్టులో మొత్తం 13 మంది మహిళా న్యాయమూర్తులు పనిచేశారు.",
+        wrong: "A, C, D లు క్లాస్ డేటా సంఖ్యతో సరిపోలవు."
+      },
+      {
+        id: 60, sec: 3, type: "క్లాస్ డేటా",
+        q: "క్లాస్ డేటా ప్రకారం ప్రస్తుతం సుప్రీంకోర్టులో ఉన్న ముగ్గురు మహిళా న్యాయమూర్తులు ఎవరు?",
+        opts: ["A) బి.వి. నాగరత్న, ఎస్. మోహన్, సునీత అగర్వాల్", "B) బి.వి. నాగరత్న, హిమా కోహ్లీ, బేలా త్రివేది", "C) రంజనా దేశాయ్, ఫాతిమా బీవీ, బి.వి. నాగరత్న", "D) సునీత అగర్వాల్, ఇందూ మల్హోత్రా, ఇందిరా బెనర్జీ"],
+        ans: 0,
+        exp: "క్లాస్ డేటా ప్రకారం ప్రస్తుత 3గురు మహిళా జడ్జీలు: బి.వి. నాగరత్న, ఎస్. మోహన్, సునీత అగర్వాల్.",
+        wrong: "B, C, D లలో పదవీ విరమణ చేసిన మాజీ మహిళా న్యాయమూర్తుల పేర్లు ఉన్నాయి."
+      },
+      {
+        id: 61, sec: 3, type: "డైరెక్ట్ ఫ్యాక్ట్",
+        q: "జస్టిస్ రంజనా ప్రకాష్ దేశాయ్ సుప్రీంకోర్టుకు ఎన్నవ మహిళా న్యాయమూర్తిగా పనిచేశారు?",
+        opts: ["A) 3వ", "B) 4వ", "C) 5వ", "D) 6వ"],
+        ans: 2,
+        exp: "జస్టిస్ రంజనా ప్రకాష్ దేశాయ్ సుప్రీంకోర్టు 5వ మహిళా న్యాయమూర్తి (2011–2014).",
+        wrong: "A) 3వ రుమా పాల్. B) 4వ జ్ఞాన్ సుధా మిశ్రా. D) 6వ ఆర్. భానుమతి."
+      },
+      {
+        id: 62, sec: 3, type: "బహుళ అంశాలు",
+        q: "జస్టిస్ రంజనా ప్రకాష్ దేశాయ్ నిర్వహించిన కీలక పదవులలో సరికానిది ఏది?",
+        opts: ["A) J&K డీలిమిటేషన్ కమిషన్ చైర్‌పర్సన్", "B) ప్రెస్ కౌన్సిల్ ఆఫ్ ఇండియా (PCI) మొదటి మహిళా చైర్‌పర్సన్", "C) ఉత్తరాఖండ్ UCC కమిటీ చైర్‌పర్సన్", "D) భారతదేశ మొదటి మహిళా CJI"],
+        ans: 3,
+        exp: "భారతదేశానికి ఇప్పటివరకు మహిళా CJI ఎవరూ రాలేదు (భవిష్యత్తులో జస్టిస్ బి.వి. నాగరత్న అయ్యే అవకాశం ఉంది). కాబట్టి D సరికానిది.",
+        wrong: "A, B, C మూడూ జస్టిస్ రంజనా ప్రకాష్ దేశాయ్ నిర్వహించిన కీలక బాధ్యతలు."
+      },
+      {
+        id: 63, sec: 3, type: "మునుపటి చరిత్ర",
+        q: "50వ, 51వ, 52వ సుప్రీంకోర్టు ప్రధాన న్యాయమూర్తుల (CJIs) సరైన క్రమాన్ని గుర్తించండి:",
+        opts: ["A) డి.వై. చంద్రచూడ్ → సంజీవ్ ఖన్నా → బి.ఆర్. గవాయ్", "B) ఎన్.వి. రమణ → డి.వై. చంద్రచూడ్ → సంజీవ్ ఖన్నా", "C) సంజీవ్ ఖన్నా → డి.వై. చంద్రచూడ్ → బి.ఆర్. గవాయ్", "D) యు.యు. లలిత్ → బి.ఆర్. గవాయ్ → సూర్యకాంత్"],
+        ans: 0,
+        exp: "50వ డి.వై. చంద్రచూడ్, 51వ సంజీవ్ ఖన్నా, 52వ బి.ఆర్. గవాయ్, 53వ సూర్యకాంత్.",
+        wrong: "B) ఎన్.వి. రమణ 48వ CJI. C) క్రమం తారుమారైంది. D) యు.యు. లలిత్ 49వ CJI."
+      },
+      {
+        id: 64, sec: 3, type: "రాజ్యాంగ ఆర్టికల్",
+        q: "భారత సుప్రీంకోర్టు స్థాపన మరియు నిర్మాణాన్ని తెలిపే రాజ్యాంగ ఆర్టికల్ ఏది?",
+        opts: ["A) ఆర్టికల్ 124", "B) ఆర్టికల్ 214", "C) ఆర్టికల్ 143", "D) ఆర్టికల్ 32"],
+        ans: 0,
+        exp: "ఆర్టికల్ 124 సుప్రీంకోర్టు స్థాపన & న్యాయమూర్తుల నియామకాన్ని తెలుపుతుంది.",
+        wrong: "B) ఆర్టికల్ 214 రాష్ట్ర హైకోర్టులు. C) ఆర్టికల్ 143 రాష్ట్రపతి సలహా అధికార పరిధి. D) ఆర్టికల్ 32 రాజ్యాంగ పరిహార హక్కు."
+      },
+      {
+        id: 65, sec: 3, type: "డైరెక్ట్ ఫ్యాక్ట్",
+        q: "సుప్రీంకోర్టు కొలీజియం సభ్యులైన జస్టిస్ ఎం.ఎం. సుందరేష్ మరియు జస్టిస్ పి.ఎస్. నరసింహ ఏ సంస్థలో పనిచేస్తున్నారు?",
+        opts: ["A) తెలంగాణ హైకోర్టు", "B) సుప్రీంకోర్టు", "C) ఆంధ్రప్రదేశ్ హైకోర్టు", "D) కలకత్తా హైకోర్టు"],
+        ans: 1,
+        exp: "వీరిద్దరూ సుప్రీంకోర్టు సీనియర్ న్యాయమూర్తులు మరియు 5గురు సభ్యుల కొలీజియంలో భాగస్వాములు.",
+        wrong: "A, C, D లు హైకోర్టులు కాబట్టి తప్పు."
+      },
+      {
+        id: 66, sec: 3, type: "డైరెక్ట్ ఫ్యాక్ట్",
+        q: "1950లో సుప్రీంకోర్టు ప్రారంభమైనప్పుడు అందులో ఉన్న మొత్తం న్యాయమూర్తుల సంఖ్య ఎంత?",
+        opts: ["A) 8 (1 CJI + 7 జడ్జీలు)", "B) 10 (1+9)", "C) 14 (1+13)", "D) 34 (1+33)"],
+        ans: 0,
+        exp: "1950 జనవరి 28న సుప్రీంకోర్టు 1 CJI + 7 జడ్జీలు = 8 మందితో ప్రారంభమైంది.",
+        wrong: "B, C తప్పుడు సంఖ్యలు. D) 34 అనేది ప్రస్తుత (2019 సవరణ తర్వాత) సంఖ్య."
+      },
+      {
+        id: 67, sec: 3, type: "మునుపటి చరిత్ర",
+        q: "క్రింది వారిలో తెలంగాణ హైకోర్టు ప్రధాన న్యాయమూర్తిగా పనిచేయని వ్యక్తి ఎవరు?",
+        opts: ["A) జస్టిస్ సతీష్ చంద్ర శర్మ", "B) జస్టిస్ ఉజ్జల్ భుయాన్", "C) జస్టిస్ అలోక్ అరాధే", "D) జస్టిస్ హెచ్.జె. కానియా"],
+        ans: 3,
+        exp: "జస్టిస్ హెచ్.జె. కానియా భారతదేశ మొట్టమొదటి సుప్రీంకోర్టు CJI (1950). మిగతా ముగ్గురూ తెలంగాణ హైకోర్టు CJలుగా పనిచేశారు.",
+        wrong: "A, B, C ముగ్గురూ తెలంగాణ హైకోర్టు మాజీ ప్రధాన న్యాయమూర్తులు."
+      },
+      {
+        id: 68, sec: 3, type: "ప్రకటనలు",
+        q: "ప్రకటన I: కొలీజియం న్యాయమూర్తుల నియామకాలు, బదిలీలు, పదోన్నతులను సిఫారసు చేస్తుంది. ప్రకటన II: ప్రెస్ కౌన్సిల్ ఆఫ్ ఇండియా (PCI) మొదటి మహిళా చైర్‌పర్సన్ జస్టిస్ రంజనా ప్రకాష్ దేశాయ్.",
+        opts: ["A) I మాత్రమే సరైనది", "B) II మాత్రమే సరైనది", "C) రెండూ సరైనవే", "D) రెండూ తప్పు"],
+        ans: 2,
+        exp: "కొలీజియం ప్రధాన విధి నియామకాలు & బదిలీలు; PCI మొదటి మహిళా చైర్‌పర్సన్ జస్టిస్ రంజనా ప్రకాష్ దేశాయ్. రెండూ సరైనవే.",
+        wrong: "A, B, D తప్పు."
+      },
+
+      // ---------------- SECTION 4: Q69 - Q80 ----------------
+      {
+        id: 69, sec: 4, type: "రాజ్యాంగ ఆర్టికల్",
+        q: "ఉమ్మడి పౌర స్మృతి (Uniform Civil Code - UCC) గురించి భారత రాజ్యాంగంలోని ఏ ఆర్టికల్ తెలుపుతుంది?",
+        opts: ["A) ఆర్టికల్ 40", "B) ఆర్టికల్ 44", "C) ఆర్టికల్ 45", "D) ఆర్టికల్ 50"],
+        ans: 1,
+        exp: "భాగం IV (ఆదేశిక సూత్రాలు - DPSP) లోని ఆర్టికల్ 44 ఉమ్మడి పౌర స్మృతిని తెలుపుతుంది.",
+        wrong: "A) ఆర్టికల్ 40 గ్రామ పంచాయతీలు. C) ఆర్టికల్ 45 బాల్య సంరక్షణ & విద్య. D) ఆర్టికల్ 50 కార్యనిర్వాహక వర్గం నుండి న్యాయశాఖ వేర్పాటు."
+      },
+      {
+        id: 70, sec: 4, type: "డైరెక్ట్ ఫ్యాక్ట్",
+        q: "స్వాతంత్ర్యం తర్వాత ఉమ్మడి పౌర స్మృతి (UCC) బిల్లును ఆమోదించి అమలు చేసిన భారతదేశ మొదటి రాష్ట్రం ఏది?",
+        opts: ["A) గోవా", "B) ఉత్తరాఖండ్", "C) గుజరాత్", "D) అస్సాం"],
+        ans: 1,
+        exp: "స్వాతంత్ర్యం తర్వాత UCC బిల్లును ఆమోదించి అమలు చేసిన 1వ రాష్ట్రం ఉత్తరాఖండ్.",
+        wrong: "A) గోవాలో స్వాతంత్ర్యానికి ముందు నుండే పోర్చుగీస్ సివిల్ కోడ్ ఉంది. C, D లు UCC ప్రక్రియలో ఉన్న రాష్ట్రాలు."
+      },
+      {
+        id: 71, sec: 4, type: "క్లాస్ డేటా",
+        q: "క్లాస్ డేటా ప్రకారం UCC ప్రక్రియలో ఉన్న 4 రాష్ట్రాల సరైన సమూహం ఏది?",
+        opts: ["A) ఉత్తరాఖండ్, గుజరాత్, అస్సాం, మధ్యప్రదేశ్", "B) కేరళ, తమిళనాడు, పశ్చిమ బెంగాల్, అస్సాం", "C) ఉత్తరాఖండ్, గోవా, తెలంగాణ, ఆంధ్రప్రదేశ్", "D) గుజరాత్, మహారాష్ట్ర, కర్ణాటక, బీహార్"],
+        ans: 0,
+        exp: "క్లాస్ డేటా ప్రకారం UCC ప్రక్రియలో ఉన్న 4 రాష్ట్రాలు: ఉత్తరాఖండ్, గుజరాత్, అస్సాం, మధ్యప్రదేశ్.",
+        wrong: "B) ఇవి 2026 ఎన్నికల రాష్ట్రాలు. C, D లు క్లాస్ డేటా జాబితా కాదు."
+      },
+      {
+        id: 72, sec: 4, type: "మునుపటి చరిత్ర",
+        q: "స్వాతంత్ర్యానికి ముందు నుండే గోవాలో అమలులో ఉన్న ఉమ్మడి పౌర చట్టం ఏది?",
+        opts: ["A) బ్రిటిష్ సివిల్ కోడ్ (1860)", "B) పోర్చుగీస్ సివిల్ కోడ్ (1867)", "C) ఫ్రెంచ్ సివిల్ కోడ్ (1804)", "D) హిందూ కోడ్ బిల్లు (1955)"],
+        ans: 1,
+        exp: "గోవాలో 1867 నాటి పోర్చుగీస్ సివిల్ కోడ్ అమలులో ఉంది.",
+        wrong: "A) 1860 అనేది IPC సంవత్సరం. C) ఫ్రెంచ్ సివిల్ కోడ్ పుదుచ్చేరి చరిత్రకు సంబంధించినది. D) హిందూ కోడ్ బిల్లు 1955–56."
+      },
+      {
+        id: 73, sec: 4, type: "డైరెక్ట్ ఫ్యాక్ట్",
+        q: "ఉత్తరాఖండ్ UCC ముసాయిదా కమిటీకి చైర్‌పర్సన్‌గా వ్యవహరించినది ఎవరు?",
+        opts: ["A) జస్టిస్ బి.వి. నాగరత్న", "B) జస్టిస్ రంజనా ప్రకాష్ దేశాయ్", "C) జస్టిస్ హిమా కోహ్లీ", "D) జస్టిస్ కుల్దీప్ సింగ్"],
+        ans: 1,
+        exp: "ఉత్తరాఖండ్ UCC కమిటీ చైర్‌పర్సన్ జస్టిస్ రంజనా ప్రకాష్ దేశాయ్.",
+        wrong: "A) నాగరత్న సుప్రీంకోర్టు జడ్జి. C) హిమా కోహ్లీ మాజీ జడ్జి. D) కుల్దీప్ సింగ్ 2002 డీలిమిటేషన్ కమిషన్ చైర్మన్."
+      },
+      {
+        id: 74, sec: 4, type: "రాజ్యాంగ అంశం",
+        q: "ఆర్టికల్ 44 భారత రాజ్యాంగంలోని ఏ భాగంలో ఉంది?",
+        opts: ["A) భాగం III (ప్రాథమిక హక్కులు)", "B) భాగం IV (ఆదేశిక సూత్రాలు - DPSP)", "C) భాగం IV-A (ప్రాథమిక విధులు)", "D) భాగం V (కేంద్ర ప్రభుత్వం)"],
+        ans: 1,
+        exp: "ఆర్టికల్ 36 నుండి 51 వరకు ఉన్న భాగం IV (DPSP) లో ఆర్టికల్ 44 ఉంది.",
+        wrong: "A) భాగం III (12–35). C) భాగం IV-A (51A). D) భాగం V (52–151)."
+      },
+      {
+        id: 75, sec: 4, type: "డైరెక్ట్ ఫ్యాక్ట్",
+        q: "ఆదేశిక సూత్రాలలోని (DPSP) ఆర్టికల్ 44 న్యాయస్థానాల ద్వారా అమలు చేయదగినదా (Justiciable)?",
+        opts: ["A) అవును, సుప్రీంకోర్టు ద్వారా అమలు చేయవచ్చు", "B) కాదు, ఇది న్యాయస్థానాల ద్వారా అమలు చేయదగినది కాదు (Non-justiciable)", "C) హైకోర్టు మాత్రమే అమలు చేయగలదు", "D) రాష్ట్రపతి ఆదేశంతో మాత్రమే"],
+        ans: 1,
+        exp: "ఆర్టికల్ 37 ప్రకారం ఆదేశిక సూత్రాలు (DPSP) న్యాయస్థానాల ద్వారా అమలు చేయదగినవి కావు (Non-justiciable).",
+        wrong: "A, C, D లు ప్రాథమిక హక్కులకు వర్తిస్తాయి తప్ప ఆదేశిక సూత్రాలకు కాదు."
+      },
+      {
+        id: 76, sec: 4, type: "డైరెక్ట్ ఫ్యాక్ట్",
+        q: "ఉమ్మడి పౌర స్మృతి (UCC) ప్రధానంగా ఏ అంశాలపై అందరికీ ఒకే చట్టాన్ని సూచిస్తుంది?",
+        opts: ["A) క్రిమినల్ నేరాలు & శిక్షలు", "B) వివాహం, విడాకులు, వారసత్వం, దత్తత", "C) పన్నులు & జీఎస్టీ", "D) సరిహద్దు భద్రత"],
+        ans: 1,
+        exp: "UCC వ్యక్తిగత చట్టాలైన వివాహం, విడాకులు, వారసత్వం, దత్తత, భరణం వంటి అంశాలకు వర్తిస్తుంది.",
+        wrong: "A) క్రిమినల్ చట్టాలు (BNS) ఇప్పటికే దేశమంతా ఒకేలా ఉన్నాయి. C, D లు UCC పరిధిలోకి రావు."
+      },
+      {
+        id: 77, sec: 4, type: "కరెంట్ అఫైర్స్",
+        q: "UCC దిశగా బహుభార్యత్వ నిషేధం మరియు వివాహ చట్టాల సవరణ చేపట్టిన ఈశాన్య రాష్ట్రం ఏది?",
+        opts: ["A) మిజోరం", "B) అస్సాం", "C) సిక్కిం", "D) నాగాలాండ్"],
+        ans: 1,
+        exp: "అస్సాం ప్రభుత్వం UCC దిశగా బహుభార్యత్వ నిషేధం & వివాహ నమోదు చట్టాల సవరణ చేపట్టింది.",
+        wrong: "A, C, D రాష్ట్రాలకు ప్రత్యేక గిరిజన రక్షణలు ఉన్నాయి."
+      },
+      {
+        id: 78, sec: 4, type: "ఎగ్జామ్ ట్రాప్",
+        q: "ప్రకటన I: ఆర్టికల్ 44 ఒక ఉదారవాద-మేధోపరమైన (Liberal-Intellectual) ఆదేశిక సూత్రం. ప్రకటన II: గోవాలో 1867 పోర్చుగీస్ సివిల్ కోడ్ అమలులో ఉంది.",
+        opts: ["A) I మాత్రమే సరైనది", "B) II మాత్రమే సరైనది", "C) రెండూ సరైనవే", "D) రెండూ తప్పు"],
+        ans: 2,
+        exp: "ఆర్టికల్ 44 ఉదారవాద-మేధోపరమైన సూత్రం మరియు గోవాలో 1867 పోర్చుగీస్ సివిల్ కోడ్ ఉంది. రెండూ సరైనవే.",
+        wrong: "A, B, D తప్పు."
+      },
+      {
+        id: 79, sec: 4, type: "సరికాని జత",
+        q: "క్రింది వాటిలో UCC ప్రక్రియలో భాగంగా క్లాస్ డేటాలో ప్రస్తావించబడని రాష్ట్రం ఏది?",
+        opts: ["A) ఉత్తరాఖండ్", "B) గుజరాత్", "C) మధ్యప్రదేశ్", "D) కేరళ"],
+        ans: 3,
+        exp: "క్లాస్ డేటాలో ఉత్తరాఖండ్, గుజరాత్, అస్సాం, మధ్యప్రదేశ్ ఉన్నాయి. కేరళ లేదు.",
+        wrong: "A, B, C మూడూ క్లాస్ డేటాలో ఉన్న UCC రాష్ట్రాలు."
+      },
+      {
+        id: 80, sec: 4, type: "డైరెక్ట్ ఫ్యాక్ట్",
+        q: "రాజ్యాంగంలోని 'వివాహం & విడాకులు' ఏ జాబితా (List) లో ఉన్నాయి, దీనివల్ల రాష్ట్రాలు కూడా UCC పై చట్టాలు చేయగలుగుతున్నాయి?",
+        opts: ["A) కేంద్ర జాబితా", "B) రాష్ట్ర జాబితా", "C) ఉమ్మడి జాబితా (Concurrent List - Entry 5)", "D) అవశిష్ట అధికారాలు"],
+        ans: 2,
+        exp: "7వ షెడ్యూల్‌లోని ఉమ్మడి జాబితా (Concurrent List) Entry 5 లో వివాహం, విడాకులు, వారసత్వం ఉన్నాయి కాబట్టి రాష్ట్రాలు చట్టం చేయవచ్చు.",
+        wrong: "A, B, D లలో వ్యక్తిగత చట్టాలు లేవు."
+      },
+
+      // ---------------- SECTION 5: Q81 - Q100 ----------------
+      {
+        id: 81, sec: 5, type: "రాజ్యాంగ ఆర్టికల్",
+        q: "ప్రతి జనగణన తర్వాత లోక్‌సభ నియోజకవర్గాల పునర్విభజన (డీలిమిటేషన్) గురించి తెలిపే ఆర్టికల్ ఏది?",
+        opts: ["A) ఆర్టికల్ 80", "B) ఆర్టికల్ 82", "C) ఆర్టికల్ 85", "D) ఆర్టికల్ 90"],
+        ans: 1,
+        exp: "ఆర్టికల్ 82 లోక్‌సభ డీలిమిటేషన్‌ను, ఆర్టికల్ 170 రాష్ట్ర అసెంబ్లీ డీలిమిటేషన్‌ను తెలుపుతాయి.",
+        wrong: "A) ఆర్టికల్ 80 రాజ్యసభ. C) ఆర్టికల్ 85 పార్లమెంటు సమావేశాలు. D) ఆర్టికల్ 90 రాజ్యసభ డిప్యూటీ చైర్మన్."
+      },
+      {
+        id: 82, sec: 5, type: "డైరెక్ట్ ఫ్యాక్ట్",
+        q: "భారతదేశంలో ఇప్పటివరకు మొత్తం ఎన్ని జాతీయ డీలిమిటేషన్ కమిషన్లు ఏర్పాటయ్యాయి?",
+        opts: ["A) 3", "B) 4", "C) 5", "D) 6"],
+        ans: 1,
+        exp: "ఇప్పటివరకు 4 జాతీయ డీలిమిటేషన్ కమిషన్లు ఏర్పాటయ్యాయి: 1952, 1963, 1973, 2002.",
+        wrong: "A, C, D లు జాతీయ కమిషన్ల సరైన సంఖ్య కాదు (2020 కమిషన్ కేవలం J&K కు మాత్రమే)."
+      },
+      {
+        id: 83, sec: 5, type: "కాలక్రమం",
+        q: "భారత్‌లో ఏర్పాటైన 4 జాతీయ డీలిమిటేషన్ కమిషన్ల సరైన సంవత్సరాలు ఏవి?",
+        opts: ["A) 1952, 1963, 1973, 2002", "B) 1951, 1961, 1971, 2001", "C) 1952, 1962, 1972, 2000", "D) 1950, 1960, 1970, 2002"],
+        ans: 0,
+        exp: "డీలిమిటేషన్ చట్టాల ప్రకారం 1952, 1963, 1973, 2002 లలో కమిషన్లు ఏర్పాటయ్యాయి.",
+        wrong: "B) ఇవి జనాభా లెక్కల (Census) సంవత్సరాలు, కమిషన్ సంవత్సరాలు కావు. C, D తప్పు."
+      },
+      {
+        id: 84, sec: 5, type: "డైరెక్ట్ ఫ్యాక్ట్",
+        q: "2002లో ఏర్పాటైన 4వ డీలిమిటేషన్ కమిషన్‌కు చైర్మన్‌గా వ్యవహరించినది ఎవరు?",
+        opts: ["A) జస్టిస్ రంజనా ప్రకాష్ దేశాయ్", "B) జస్టిస్ కుల్దీప్ సింగ్", "C) జస్టిస్ సూర్యకాంత్", "D) జస్టిస్ ఎం.ఎన్. వెంకటాచలయ్య"],
+        ans: 1,
+        exp: "4వ డీలిమిటేషన్ కమిషన్ (2002) చైర్మన్ జస్టిస్ కుల్దీప్ సింగ్.",
+        wrong: "A) రంజనా దేశాయ్ J&K డీలిమిటేషన్ (2020) చైర్‌పర్సన్. C) సూర్యకాంత్ 53వ CJI. D) వెంకటాచలయ్య రాజ్యాంగ సమీక్షా కమిషన్ చైర్మన్."
+      },
+      {
+        id: 85, sec: 5, type: "రాజ్యాంగ సవరణ",
+        q: "2026 తర్వాత జరిగే మొదటి జనగణన వరకు లోక్‌సభ & అసెంబ్లీ సీట్ల సంఖ్యను మార్చకుండా ఫ్రీజ్ చేసిన రాజ్యాంగ సవరణ ఏది?",
+        opts: ["A) 42వ సవరణ (1976)", "B) 84వ సవరణ (2001)", "C) 87వ సవరణ (2003)", "D) 106వ సవరణ (2023)"],
+        ans: 1,
+        exp: "84వ రాజ్యాంగ సవరణ (2001) ద్వారా 2026 తర్వాత జరిగే మొదటి జనగణన వరకు సీట్ల ఫ్రీజ్ పొడిగించబడింది.",
+        wrong: "A) 42వ సవరణ 2000 వరకు ఫ్రీజ్ చేసింది. C) 87వ సవరణ అంతర్గత సరిహద్దులకు 2001 జనాభాను ఆధారం చేసింది. D) 106వ సవరణ 33% మహిళా రిజర్వేషన్."
+      },
+      {
+        id: 86, sec: 5, type: "రాజ్యాంగ సవరణ",
+        q: "మొట్టమొదటిసారిగా 1971 జనాభా ప్రాతిపదికన 2000 సంవత్సరం వరకు సీట్ల సంఖ్యను ఫ్రీజ్ చేసిన సవరణ ఏది?",
+        opts: ["A) 42వ సవరణ (1976)", "B) 44వ సవరణ (1978)", "C) 84వ సవరణ (2001)", "D) 61వ సవరణ (1988)"],
+        ans: 0,
+        exp: "42వ రాజ్యాంగ సవరణ (1976) ద్వారా 2000 వరకు సీట్ల సంఖ్యను ఫ్రీజ్ చేశారు.",
+        wrong: "B) 44వ సవరణ ఆస్తి హక్కు & ఎమర్జెన్సీ. C) 84వ సవరణ 2026 వరకు పొడిగింపు. D) 61వ సవరణ ఓటు వయసు 21 నుండి 18కి తగ్గింపు."
+      },
+      {
+        id: 87, sec: 5, type: "ఎగ్జామ్ ట్రాప్",
+        q: "డీలిమిటేషన్ కమిషన్ జారీ చేసిన ఆదేశాలను ఏ న్యాయస్థానంలో సవాల్ చేయవచ్చు?",
+        opts: ["A) సుప్రీంకోర్టులో మాత్రమే", "B) సంబంధిత హైకోర్టులో", "C) ఏ కోర్టులోనూ సవాల్ చేయలేరు", "D) ఎన్నికల సంఘంలో"],
+        ans: 2,
+        exp: "డీలిమిటేషన్ కమిషన్ ఆదేశాలకు చట్టబద్ధమైన బలం ఉంటుంది; వాటిని ఏ కోర్టులోనూ సవాల్ చేయలేరు.",
+        wrong: "A, B, D తప్పు ఎందుకంటే ఆర్టికల్ 329(a) ప్రకారం కోర్టుల జోక్యం నిషేధించబడింది."
+      },
+      {
+        id: 88, sec: 5, type: "డైరెక్ట్ ఫ్యాక్ట్",
+        q: "ఏ డీలిమిటేషన్ కమిషన్ సిఫారసుతో లోక్‌సభ ఎన్నికయ్యే స్థానాల సంఖ్య 543కి పెరిగింది?",
+        opts: ["A) 1వ కమిషన్ (1952)", "B) 2వ కమిషన్ (1963)", "C) 3వ కమిషన్ (1973)", "D) 4వ కమిషన్ (2002)"],
+        ans: 2,
+        exp: "1973 (3వ కమిషన్ - 1971 జనాభా ఆధారంగా) ద్వారా లోక్‌సభ సీట్లు 543కి పెరిగాయి.",
+        wrong: "A, B లలో 543 కంటే తక్కువ సీట్లు ఉండేవి. D) 2002 కమిషన్ సీట్ల సంఖ్యను మార్చలేదు."
+      },
+      {
+        id: 89, sec: 5, type: "డైరెక్ట్ ఫ్యాక్ట్",
+        q: "2020–22 జమ్మూ & కశ్మీర్ ప్రత్యేక డీలిమిటేషన్ కమిషన్ (జస్టిస్ రంజనా ప్రకాష్ దేశాయ్) ద్వారా J&K అసెంబ్లీ సీట్లు 83 నుండి ఎంతకు పెరిగాయి?",
+        opts: ["A) 88", "B) 90", "C) 95", "D) 100"],
+        ans: 1,
+        exp: "J&K డీలిమిటేషన్ ద్వారా అసెంబ్లీ సీట్లు 83 నుండి 90కి (జమ్మూ 43, కశ్మీర్ 47) పెరిగాయి.",
+        wrong: "A, C, D లు తప్పుడు సంఖ్యలు."
+      },
+      {
+        id: 90, sec: 5, type: "తెలుగు రాష్ట్రాల ప్రత్యేకత",
+        q: "ఆంధ్రప్రదేశ్ పునర్వ్యవస్థీకరణ చట్టం (2014) సెక్షన్ 26 ప్రకారం తెలంగాణ & ఆంధ్రప్రదేశ్ అసెంబ్లీ సీట్లను ఎంతకు పెంచాలని ప్రతిపాదించారు?",
+        opts: ["A) తెలంగాణ 119→153, ఏపీ 175→225", "B) తెలంగాణ 119→140, ఏపీ 175→200", "C) తెలంగాణ 119→160, ఏపీ 175→250", "D) తెలంగాణ 119→150, ఏపీ 175→220"],
+        ans: 0,
+        exp: "AP పునర్వ్యవస్థీకరణ చట్టం-2014 సెక్షన్ 26 ప్రకారం తెలంగాణ 119→153, ఏపీ 175→225 పెంపు ప్రతిపాదన ఉంది.",
+        wrong: "B, C, D లలో తప్పుడు సీట్ల సంఖ్యలు ఇవ్వబడ్డాయి."
+      },
+      {
+        id: 91, sec: 5, type: "అభివృద్ధి & మహిళా రిజర్వేషన్",
+        q: "2026 తర్వాత జరిగే డీలిమిటేషన్ ప్రక్రియతో ముడిపడి ఉన్న 106వ రాజ్యాంగ సవరణ (నారీ శక్తి వందన్ అధినియం – 2023) దేనికి సంబంధించినది?",
+        opts: ["A) SC/ST రిజర్వేషన్ల పొడిగింపు", "B) లోక్‌సభ & అసెంబ్లీలలో 33% మహిళా రిజర్వేషన్", "C) ఓబీసీ రిజర్వేషన్లు", "D) ఒకే దేశం – ఒకే ఎన్నికలు"],
+        ans: 1,
+        exp: "106వ రాజ్యాంగ సవరణ (2023) ద్వారా లోక్‌సభ & రాష్ట్ర అసెంబ్లీలలో 33% మహిళా రిజర్వేషన్ డీలిమిటేషన్ తర్వాత అమలు కానుంది.",
+        wrong: "A) 104వ సవరణ. C) 102వ/105వ సవరణ. D) ఇంకా సవరణ కాలేదు."
+      },
+      {
+        id: 92, sec: 5, type: "విశ్లేషణాత్మక ప్రశ్న",
+        q: "కేవలం జనాభా ప్రాతిపదికన 2026+ డీలిమిటేషన్ జరిగితే ఏ ప్రాంతపు రాష్ట్రాలకు పార్లమెంటు సీట్లు భారీగా పెరిగి రాజకీయ లాభం కలుగుతుంది?",
+        opts: ["A) దక్షిణ భారత రాష్ట్రాలు (TS, AP, TN, KL, KA)", "B) ఉత్తర భారత రాష్ట్రాలు (UP, Bihar, MP, Rajasthan)", "C) ఈశాన్య రాష్ట్రాలు మాత్రమే", "D) కేంద్రపాలిత ప్రాంతాలు మాత్రమే"],
+        ans: 1,
+        exp: "అధిక జనాభా వృద్ధి రేటు ఉన్న ఉత్తర భారత రాష్ట్రాలకు (UP, బీహార్, MP, రాజస్థాన్) సీట్ల సంఖ్య భారీగా పెరుగుతుంది.",
+        wrong: "A) దక్షిణాది రాష్ట్రాలు జనాభా నియంత్రణ పాటించినందున వాటి వాటా శాతం తగ్గే ఆందోళన ఉంది. C, D తప్పు."
+      },
+      {
+        id: 93, sec: 5, type: "విశ్లేషణాత్మక ప్రశ్న",
+        q: "జనాభా ప్రాతిపదికన డీలిమిటేషన్ జరిగితే పార్లమెంటులో దక్షిణ భారత రాష్ట్రాల వాటా సుమారుగా ఎంత నుండి ఎంతకు తగ్గే ఆందోళన ఉంది?",
+        opts: ["A) ~24% నుండి ~19%కి", "B) ~40% నుండి ~30%కి", "C) ~15% నుండి ~10%కి", "D) ~50% నుండి ~25%కి"],
+        ans: 0,
+        exp: "దక్షిణాది 5 రాష్ట్రాల పార్లమెంటు వాటా ~24% (129 సీట్లు) నుండి ~19%కి తగ్గే ఆందోళన ఉంది.",
+        wrong: "B, C, D లు వాస్తవ అంచనాలు కావు."
+      },
+      {
+        id: 94, sec: 5, type: "విశ్లేషణాత్మక ప్రశ్న",
+        q: "దక్షిణ భారత రాష్ట్రాలకు అన్యాయం జరగకుండా డీలిమిటేషన్ చేయడానికి నిపుణులు & దక్షిణాది రాష్ట్రాలు సూచిస్తున్న ప్రధాన పరిష్కారం ఏది?",
+        opts: ["A) ప్రో-రేటా (Pro-rata) పద్ధతిలో ప్రస్తుత వాటా ప్రకారం సీట్ల పెంపు", "B) అసలు ఎన్నికలే నిర్వహించకపోవడం", "C) కేవలం ఉత్తరాది సీట్లు మాత్రమే పెంచడం", "D) రాజ్యసభను రద్దు చేయడం"],
+        ans: 0,
+        exp: "ప్రస్తుత రాష్ట్రాల శాతాన్ని (Pro-rata) అలాగే ఉంచి సీట్లు పెంచడం లేదా జనాభా నియంత్రణకు ప్రోత్సాహక వెయిటేజీ ఇవ్వడం ప్రధాన డిమాండ్.",
+        wrong: "B, C, D లు అప్రజాస్వామికమైనవి & అసంబద్ధమైనవి."
+      },
+      {
+        id: 95, sec: 5, type: "అభివృద్ధి ప్రభావం",
+        q: "డీలిమిటేషన్ వల్ల సామాన్య ప్రజలకు కలిగే ప్రధాన పాలనా & అభివృద్ధి లాభం ఏమిటి?",
+        opts: ["A) ఒక MP/MLA కింద ఉండే ఓటర్ల నిష్పత్తి మెరుగుపడి ప్రజా సమస్యల పరిష్కారం వేగవంతం అవుతుంది", "B) పన్నులు పూర్తిగా రద్దవుతాయి", "C) గవర్నర్ పదవి రద్దవుతుంది", "D) రాష్ట్రాల సరిహద్దులు మారుతాయి"],
+        ans: 0,
+        exp: "నియోజకవర్గాల పరిమాణం & ఓటర్ల నిష్పత్తి సమతుల్యం కావడం వల్ల నిధుల కేటాయింపు, ప్రజా ప్రతినిధుల అందుబాటు & అభివృద్ధి వేగవంతం అవుతాయి.",
+        wrong: "B, C, D లు డీలిమిటేషన్ వల్ల జరిగేవి కావు."
+      },
+      {
+        id: 96, sec: 5, type: "రాజ్యాంగ సవరణ",
+        q: "87వ రాజ్యాంగ సవరణ (2003) యొక్క ప్రధాన ఉద్దేశ్యం ఏమిటి?",
+        opts: ["A) సీట్ల సంఖ్యను 600కు పెంచడం", "B) రాష్ట్రాల లోపల నియోజకవర్గాల అంతర్గత సరిహద్దుల మార్పుకు 2001 జనాభాను ఆధారం చేయడం", "C) 2050 వరకు సీట్లు ఫ్రీజ్ చేయడం", "D) మహిళా రిజర్వేషన్ కల్పించడం"],
+        ans: 1,
+        exp: "87వ సవరణ (2003) ద్వారా రాష్ట్రాల లోపల అంతర్గత సరిహద్దుల పునర్విభజనకు 1991కి బదులుగా 2001 జనాభాను ఆధారం చేశారు.",
+        wrong: "A, C, D లు 87వ సవరణ అంశాలు కావు."
+      },
+      {
+        id: 97, sec: 5, type: "డైరెక్ట్ ఫ్యాక్ట్",
+        q: "2002లో ఏర్పాటైన 4వ డీలిమిటేషన్ కమిషన్ కింద ఉన్న ఏ అంశాన్ని మార్చలేదు?",
+        opts: ["A) నియోజకవర్గాల సరిహద్దులు", "B) SC/ST రిజర్వ్‌డ్ సీట్ల సంఖ్య", "C) రాష్ట్రాలకు కేటాయించిన మొత్తం లోక్‌సభ & అసెంబ్లీ సీట్ల సంఖ్య", "D) ఓటర్ల జాబితా"],
+        ans: 2,
+        exp: "84వ సవరణ ఫ్రీజ్ కారణంగా 2002 కమిషన్ మొత్తం సీట్ల సంఖ్యను మార్చలేదు; కేవలం సరిహద్దులు & SC/ST సీట్ల పునఃపంపిణీ మాత్రమే చేసింది.",
+        wrong: "A, B లను 2002 కమిషన్ సవరించింది. D ఎన్నికల సంఘం పని."
+      },
+      {
+        id: 98, sec: 5, type: "ప్రకటనలు",
+        q: "ప్రకటన I: డీలిమిటేషన్ వల్ల SC/ST రిజర్వేషన్ల సీట్ల సంఖ్య కొత్త జనాభా ప్రకారం నవీకరించబడుతుంది. ప్రకటన II: డీలిమిటేషన్ కమిషన్‌ను భారత రాష్ట్రపతి నియమిస్తారు.",
+        opts: ["A) I మాత్రమే సరైనది", "B) II మాత్రమే సరైనది", "C) రెండూ సరైనవే", "D) రెండూ తప్పు"],
+        ans: 2,
+        exp: "కొత్త జనాభా ప్రకారం SC/ST రిజర్వ్‌డ్ సీట్లు నవీకరించబడతాయి మరియు డీలిమిటేషన్ కమిషన్‌ను రాష్ట్రపతి నియమిస్తారు. రెండూ సరైనవే.",
+        wrong: "A, B, D తప్పు."
+      },
+      {
+        id: 99, sec: 5, type: "తెలుగు రాష్ట్రాల ప్రత్యేకత",
+        q: "తెలంగాణ అసెంబ్లీ సీట్లు 119 నుండి 153కు పెంచాలనే అంశం AP పునర్వ్యవస్థీకరణ చట్టం (2014) లోని ఏ సెక్షన్‌లో ఉంది?",
+        opts: ["A) సెక్షన్ 8", "B) సెక్షన్ 26", "C) సెక్షన్ 50", "D) సెక్షన్ 94"],
+        ans: 1,
+        exp: "AP పునర్వ్యవస్థీకరణ చట్టం-2014 లోని సెక్షన్ 26 అసెంబ్లీ సీట్ల పెంపు (TS: 119→153, AP: 175→225) గురించి తెలుపుతుంది.",
+        wrong: "A) సెక్షన్ 8 ఉమ్మడి రాజధాని భద్రత. C, D లు వేరే అంశాలు."
+      },
+      {
+        id: 100, sec: 5, type: "సమగ్ర రివిజన్",
+        q: "క్రింది వాటిలో పూర్తిగా సరైన జతను గుర్తించండి:",
+        opts: ["A) 2026 ఎన్నికల రాష్ట్రాలు – 4 | MLC రాష్ట్రాలు – 6 | సుప్రీంకోర్టు జడ్జీలు – 34 | UCC ఆర్టికల్ – 44", "B) 2026 ఎన్నికల రాష్ట్రాలు – 5 | MLC రాష్ట్రాలు – 7 | సుప్రీంకోర్టు జడ్జీలు – 31 | UCC ఆర్టికల్ – 40", "C) 2026 ఎన్నికల రాష్ట్రాలు – 4 | MLC రాష్ట్రాలు – 6 | సుప్రీంకోర్టు జడ్జీలు – 34 | UCC ఆర్టికల్ – 82", "D) 2026 ఎన్నికల రాష్ట్రాలు – 3 | MLC రాష్ట్రాలు – 6 | సుప్రీంకోర్టు జడ్జీలు – 34 | UCC ఆర్టికల్ – 44"],
+        ans: 0,
+        exp: "2026 ఎన్నికల రాష్ట్రాలు 4 (+1 UT), MLC రాష్ట్రాలు 6, సుప్రీంకోర్టు జడ్జీలు 34 (1+33), UCC ఆర్టికల్ 44. అన్నీ కచ్చితంగా సరిపోయాయి!",
+        wrong: "B) 5, 7, 31, 40 అన్నీ తప్పు. C) ఆర్టికల్ 82 డీలిమిటేషన్. D) 2026 ఎన్నికల రాష్ట్రాలు 3 కాదు, 4."
+      }
+    ];
+
+    // =========================================================================
+    // STATE & RENDERING ENGINE
+    // =========================================================================
+    let autoGreenMode = true; // Default ON as requested
+    let isSplitLayout = true;
+    let currentFontSize = 15;
+    let userSelections = {}; // For quiz mode
+
+    function renderAllQuestions(filterText = "") {
+      const qLower = filterText.trim().toLowerCase();
+      for (let s = 1; s <= 5; s++) {
+        const container = document.getElementById(`mcq-sec-${s}`);
+        if (!container) continue;
+        const secQuestions = questionsData.filter(item => {
+          if (item.sec !== s) return false;
+          if (!qLower) return true;
+          return (
+            item.q.toLowerCase().includes(qLower) ||
+            item.opts.some(o => o.toLowerCase().includes(qLower)) ||
+            item.exp.toLowerCase().includes(qLower) ||
+            item.wrong.toLowerCase().includes(qLower) ||
+            (`q${item.id}`).includes(qLower)
+          );
+        });
+
+        if (secQuestions.length === 0) {
+          container.innerHTML = `<div class="card-box p-4 text-sm text-center text-slate-500">ఈ సెక్షన్‌లో వెతికిన ప్రశ్నలు లేవు.</div>`;
+          continue;
+        }
+
+        container.innerHTML = secQuestions.map(item => {
+          const selected = userSelections[item.id];
+          const showAnswer = autoGreenMode || selected !== undefined;
+
+          const optionsHtml = item.opts.map((opt, idx) => {
+            let cls = "sub-box px-3 py-2 text-sm flex items-center justify-between gap-2 cursor-pointer transition-all hover:border-blue-500";
+            let badge = "";
+
+            if (showAnswer && idx === item.ans) {
+              cls += " opt-correct";
+              badge = `<span class="text-xs font-extrabold px-2 py-0.5 rounded-full bg-green-600 text-white shrink-0">✔ సరైన సమాధానం</span>`;
+            } else if (!autoGreenMode && selected === idx && idx !== item.ans) {
+              cls += " opt-wrong-selected";
+              badge = `<span class="text-xs font-extrabold px-2 py-0.5 rounded-full bg-red-600 text-white shrink-0">✘ తప్పు</span>`;
+            }
+
+            return `<div class="${cls}" onclick="selectOption(${item.id}, ${idx})">
+                      <span>${opt}</span>
+                      ${badge}
+                    </div>`;
+          }).join("");
+
+          const explanationHtml = showAnswer ? `
+            <div class="mt-3 space-y-2 text-xs sm:text-sm">
+              <div class="exp-box p-2.5">
+                <b>✅ సరైన వివరణ:</b> ${item.exp}
+              </div>
+              <div class="wrong-box p-2.5">
+                <b>❌ ఇతర ఆప్షన్లు ఎందుకు తప్పు & వాటి సరైన అంశం:</b> ${item.wrong}
+              </div>
+            </div>
+          ` : `<div class="mt-2 text-xs text-slate-500 italic">💡 సమాధానం చూడటానికి ఏదైనా ఆప్షన్‌పై క్లిక్ చేయండి (లేదా పైన "ఆన్సర్ ఆటోమేటిక్ గ్రీన్ మోడ్" ఆన్ చేయండి).</div>`;
+
+          return `
+            <article class="card-box mcq-card p-4">
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <span class="px-2.5 py-0.5 rounded-md text-xs font-extrabold bg-slate-800 text-white dark:bg-blue-700">Q${item.id}</span>
+                <span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-blue-100 text-blue-800 dark:bg-slate-700 dark:text-blue-200">${item.type}</span>
+              </div>
+              <h4 class="font-bold text-sm sm:text-base mb-3">${item.q}</h4>
+              <div class="space-y-2">${optionsHtml}</div>
+              ${explanationHtml}
+            </article>
+          `;
+        }).join("");
+      }
+    }
+
+    function selectOption(qId, optIdx) {
+      if (autoGreenMode) return; // Already visible in Green Mode
+      userSelections[qId] = optIdx;
+      renderAllQuestions(document.getElementById("searchInput").value);
+    }
+
+    function toggleAnswerMode() {
+      autoGreenMode = !autoGreenMode;
+      const btn = document.getElementById("btnAnswerMode");
+      if (autoGreenMode) {
+        btn.innerHTML = "✅ ఆన్సర్ ఆటోమేటిక్ గ్రీన్ మోడ్";
+        btn.className = "px-2.5 py-1.5 rounded-lg text-xs font-bold bg-emerald-600 text-white hover:bg-emerald-700";
+      } else {
+        userSelections = {};
+        btn.innerHTML = "📝 ప్రాక్టీస్ / క్విజ్ మోడ్ (ON)";
+        btn.className = "px-2.5 py-1.5 rounded-lg text-xs font-bold bg-amber-600 text-white hover:bg-amber-700";
+      }
+      renderAllQuestions(document.getElementById("searchInput").value);
+    }
+
+    function toggleLayout() {
+      isSplitLayout = !isSplitLayout;
+      document.body.classList.toggle("layout-split", isSplitLayout);
+      document.body.classList.toggle("layout-stacked", !isSplitLayout);
+      const btn = document.getElementById("btnLayout");
+      btn.innerHTML = isSplitLayout ? "📑 స్ప్లిట్ వ్యూ (ON)" : "📄 PDF స్టాక్డ్ వ్యూ (ON)";
+    }
+
+    function toggleTheme() {
+      const isDark = document.documentElement.classList.toggle("dark");
+      document.getElementById("btnTheme").innerHTML = isDark ? "☀️ లైట్" : "🌙 డార్క్";
+    }
+
+    function changeFont(delta) {
+      currentFontSize = Math.min(20, Math.max(12, currentFontSize + delta));
+      document.documentElement.style.setProperty("--base-font", currentFontSize + "px");
+    }
+
+    function filterQuestions() {
+      renderAllQuestions(document.getElementById("searchInput").value);
+    }
+
+    // Floating Quick Navigation Dock (TOP / MIDDLE / DOWN)
+    function scrollToPos(where) {
+      const maxH = document.documentElement.scrollHeight;
+      if (where === "top") {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      } else if (where === "middle") {
+        window.scrollTo({ top: Math.floor(maxH / 2), behavior: "smooth" });
+      } else if (where === "down") {
+        window.scrollTo({ top: maxH, behavior: "smooth" });
+      }
+    }
+
+    // Top Reading Progress Bar
+    window.addEventListener("scroll", () => {
+      const scrollTop = window.scrollY || document.documentElement.scrollTop;
+      const docHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+      const pct = docHeight > 0 ? Math.min(100, Math.round((scrollTop / docHeight) * 100)) : 0;
+      document.getElementById("progressBar").style.width = pct + "%";
+      document.getElementById("readPercentBadge").textContent = `చదివినది: ${pct}%`;
+    });
+
+    // Initial Render
+    window.addEventListener("DOMContentLoaded", () => {
+      renderAllQuestions();
+    });
+  </script>
+</body>
+</html>

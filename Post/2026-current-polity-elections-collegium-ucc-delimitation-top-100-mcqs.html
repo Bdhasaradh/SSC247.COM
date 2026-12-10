@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="te">
 <head>
@@ -10,13 +11,16 @@
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Telugu:wght@400;500;600;700;800&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg-main: #f1f5f9;
+      --bg-main: #f4f7fb;
       --bg-card: #ffffff;
       --bg-sub: #f8fafc;
       --text-main: #0f172a;
       --text-muted: #475569;
       --border-col: #cbd5e1;
-      --accent: #1d4ed8;
+      --navy-header: #0f294a;
+      --navy-pill: #214472;
+      --blue-active: #1976d2;
+      --table-head: #153a6b;
       --green-bg: #dcfce7;
       --green-border: #16a34a;
       --green-text: #14532d;
@@ -28,24 +32,6 @@
       --amber-text: #78350f;
       --base-font: 15px;
     }
-    .dark {
-      --bg-main: #0f172a;
-      --bg-card: #1e293b;
-      --bg-sub: #0f172a;
-      --text-main: #f1f5f9;
-      --text-muted: #94a3b8;
-      --border-col: #334155;
-      --accent: #3b82f6;
-      --green-bg: #052e16;
-      --green-border: #22c55e;
-      --green-text: #bbf7d0;
-      --red-bg: #450a0a;
-      --red-border: #f87171;
-      --red-text: #fecaca;
-      --amber-bg: #451a03;
-      --amber-border: #fbbf24;
-      --amber-text: #fde68a;
-    }
     html {
       scroll-behavior: smooth;
       font-size: var(--base-font);
@@ -54,30 +40,37 @@
       font-family: 'Noto Sans Telugu', 'Inter', sans-serif;
       background-color: var(--bg-main);
       color: var(--text-main);
-      transition: background-color 0.2s, color 0.2s;
       line-height: 1.65;
+      margin: 0;
+      padding: 0;
     }
+    /* Clean Academic White Cards & Left Accent Headings */
     .card-box {
       background-color: var(--bg-card);
       border: 1px solid var(--border-col);
-      border-radius: 14px;
-      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+      border-radius: 10px;
+      box-shadow: 0 1px 4px rgba(15, 41, 74, 0.05);
     }
     .sub-box {
       background-color: var(--bg-sub);
       border: 1px solid var(--border-col);
-      border-radius: 10px;
+      border-radius: 8px;
+    }
+    .sec-title-bar {
+      border-left: 5px solid #1976d2;
+      padding-left: 12px;
+      color: #0f294a;
     }
     .trap-box {
       background-color: var(--amber-bg);
       border-left: 5px solid var(--amber-border);
       color: var(--amber-text);
-      border-radius: 10px;
+      border-radius: 8px;
     }
     .history-box {
-      background-color: var(--bg-sub);
-      border-left: 5px solid var(--accent);
-      border-radius: 10px;
+      background-color: #eff6ff;
+      border-left: 5px solid #1976d2;
+      border-radius: 8px;
     }
     .opt-correct {
       background-color: var(--green-bg) !important;
@@ -85,196 +78,273 @@
       color: var(--green-text) !important;
       font-weight: 700;
     }
-    .opt-wrong-selected {
-      background-color: var(--red-bg) !important;
-      border: 2px solid var(--red-border) !important;
-      color: var(--red-text) !important;
-    }
     .exp-box {
       background-color: var(--green-bg);
       border: 1px solid var(--green-border);
       color: var(--green-text);
-      border-radius: 10px;
+      border-radius: 8px;
     }
     .wrong-box {
       background-color: var(--red-bg);
       border: 1px solid var(--red-border);
       color: var(--red-text);
-      border-radius: 10px;
+      border-radius: 8px;
     }
-    /* Split vs Stacked Layout */
+
+    /* Top Dark Navy Header & Horizontal Part Slider Bar */
+    .top-navy-header {
+      background-color: var(--navy-header);
+      color: #ffffff;
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+    }
+    .part-slider-bar {
+      background-color: #13335c;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 8px 12px;
+      white-space: nowrap;
+      scrollbar-width: none;
+    }
+    .part-slider-bar::-webkit-scrollbar {
+      display: none;
+    }
+    .part-pill {
+      background-color: var(--navy-pill);
+      color: #e2e8f0;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      padding: 5px 13px;
+      border-radius: 6px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color 0.15s, color 0.15s;
+      flex-shrink: 0;
+    }
+    .part-pill:hover {
+      background-color: #2b568f;
+      color: #ffffff;
+    }
+    .part-pill.active {
+      background-color: var(--blue-active);
+      color: #ffffff;
+      border-color: #60a5fa;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
+    }
+
+    /* Single Full-Page Academic Layout (No Nested Scrollbars) */
     .split-grid {
       display: grid;
       grid-template-columns: 1fr;
-      gap: 1.25rem;
+      gap: 1.5rem;
     }
     @media (min-width: 1024px) {
-      .layout-split .split-grid {
-        grid-template-columns: 46% 54%;
+      .split-grid {
+        grid-template-columns: 47% 53%;
         align-items: start;
       }
-      .layout-split .notes-col {
-        position: sticky;
-        top: 132px;
-        max-height: calc(100vh - 148px);
-        overflow-y: auto;
-        padding-right: 6px;
-      }
-      .layout-split .mcq-col {
-        max-height: calc(100vh - 148px);
-        overflow-y: auto;
-        padding-right: 6px;
-      }
     }
-    .layout-stacked .split-grid {
-      grid-template-columns: 1fr !important;
-    }
-    .layout-stacked .notes-col,
-    .layout-stacked .mcq-col {
-      position: static !important;
-      max-height: none !important;
-      overflow: visible !important;
-    }
-    /* Custom scrollbar */
-    ::-webkit-scrollbar { width: 7px; height: 7px; }
-    ::-webkit-scrollbar-track { background: transparent; }
-    ::-webkit-scrollbar-thumb { background: #94a3b8; border-radius: 99px; }
-    /* Table styling */
+
+    /* Table styling matching screenshot (#153a6b) */
     .exam-table {
       width: 100%;
       border-collapse: collapse;
       font-size: 0.9rem;
+      background: #ffffff;
     }
     .exam-table th, .exam-table td {
-      border: 1px solid var(--border-col);
+      border: 1px solid #cbd5e1;
       padding: 8px 10px;
       text-align: left;
       vertical-align: top;
     }
     .exam-table th {
-      background: linear-gradient(135deg, #1e3a8a, #1d4ed8);
+      background-color: var(--table-head);
       color: #ffffff;
       font-weight: 700;
     }
-    /* Floating Quick Navigation Dock */
-    .float-dock {
+    .exam-table tr:nth-child(even) td {
+      background-color: #f8fafc;
+    }
+
+    /* Right-Edge Flush Floating Navigation Buttons (TOP / MIDDLE / DOWN) */
+    .edge-nav-dock {
       position: fixed;
-      right: 16px;
-      bottom: 20px;
+      right: 0;
+      top: 50%;
+      transform: translateY(-50%);
       z-index: 90;
       display: flex;
       flex-direction: column;
-      gap: 8px;
-      background: rgba(15, 23, 42, 0.92);
-      padding: 10px;
-      border-radius: 16px;
-      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
-      backdrop-filter: blur(8px);
-      border: 1px solid rgba(255,255,255,0.15);
+      gap: 3px;
     }
-    .dock-btn {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      padding: 8px 12px;
-      border-radius: 10px;
-      font-weight: 700;
-      font-size: 0.82rem;
-      color: #fff;
+    .edge-nav-btn {
+      background-color: #0f294a;
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-right: none;
+      border-radius: 6px 0 0 6px;
+      padding: 7px 9px;
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.4px;
       cursor: pointer;
-      transition: transform 0.15s, filter 0.15s;
-      border: none;
-      white-space: nowrap;
+      text-align: center;
+      box-shadow: -2px 2px 6px rgba(0, 0, 0, 0.22);
+      transition: background-color 0.15s, padding-right 0.15s;
     }
-    .dock-btn:hover { transform: scale(1.04); filter: brightness(1.12); }
-    .dock-top { background: linear-gradient(135deg, #2563eb, #1d4ed8); }
-    .dock-mid { background: linear-gradient(135deg, #7c3aed, #6d28d9); }
-    .dock-down { background: linear-gradient(135deg, #059669, #047857); }
+    .edge-nav-btn:hover {
+      background-color: #1976d2;
+      padding-right: 13px;
+    }
 
     /* Print / PDF Styles */
     @media print {
-      .no-print, .float-dock, header, #progressWrap { display: none !important; }
-      body { background: #fff !important; color: #000 !important; font-size: 11pt !important; }
+      .no-print, .edge-nav-dock, .top-navy-header { display: none !important; }
+      body { background: #fff !important; color: #000 !important; }
       .split-grid { display: block !important; }
-      .notes-col, .mcq-col { position: static !important; max-height: none !important; overflow: visible !important; }
       .card-box, .sub-box, .mcq-card { break-inside: avoid; page-break-inside: avoid; box-shadow: none !important; border: 1px solid #94a3b8 !important; margin-bottom: 12px !important; }
       .opt-correct { background: #dcfce7 !important; border: 2px solid #16a34a !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
       .exp-box, .wrong-box, .trap-box, .exam-table th { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
     }
   </style>
 </head>
-<body class="layout-split">
+<body>
 
-  <!-- Top Reading Progress Bar -->
-  <div id="progressWrap" class="fixed top-0 left-0 w-full h-1.5 bg-slate-300 dark:bg-slate-800 z-[100]">
-    <div id="progressBar" class="h-full bg-gradient-to-r from-blue-600 via-purple-600 to-emerald-500 transition-all duration-150" style="width: 0%;"></div>
-  </div>
-
-  <!-- Sticky Header -->
-  <header class="sticky top-1.5 z-50 mx-auto max-w-[1600px] px-2 sm:px-4">
-    <div class="card-box p-3 sm:p-4 backdrop-blur-md">
-      <div class="flex flex-wrap items-center justify-between gap-2">
-        <div>
-          <div class="flex items-center gap-2 flex-wrap">
-            <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-blue-700 text-white">APPSC • TSPSC • TSLPRB • SSC • RRB</span>
-            <span id="readPercentBadge" class="px-2 py-0.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800">చదివినది: 0%</span>
-          </div>
-          <h1 class="text-base sm:text-xl font-extrabold mt-1 text-blue-800 dark:text-blue-400">
-            📘 2026 పోటీ పరీక్షల పిన్-టు-పిన్ స్టడీ పోర్టల్ & టాప్ 100 MCQs
+  <!-- Top Dark Navy Header & Horizontal Part Slider Bar -->
+  <header class="top-navy-header no-print">
+    <div class="mx-auto max-w-[1500px] px-3 py-2.5 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <button onclick="goBackPage()" class="px-3 py-1.5 rounded-md text-xs font-extrabold bg-[#1976d2] hover:bg-blue-500 text-white shrink-0 shadow">
+          ← Back
+        </button>
+        <div class="truncate">
+          <h1 class="text-sm sm:text-base font-extrabold text-white truncate">
+            2026 పోటీ పరీక్షల సమగ్ర స్టడీ నోట్స్ & టాప్ 100 MCQs
           </h1>
-        </div>
-
-        <!-- Toolbar Controls -->
-        <div class="flex flex-wrap items-center gap-1.5 sm:gap-2 no-print">
-          <button id="btnLayout" onclick="toggleLayout()" class="px-2.5 py-1.5 rounded-lg text-xs font-bold bg-indigo-600 text-white hover:bg-indigo-700">
-            📑 స్ప్లిట్ వ్యూ (ON)
-          </button>
-          <button id="btnAnswerMode" onclick="toggleAnswerMode()" class="px-2.5 py-1.5 rounded-lg text-xs font-bold bg-emerald-600 text-white hover:bg-emerald-700">
-            ✅ ఆన్సర్ ఆటోమేటిక్ గ్రీన్ మోడ్
-          </button>
-          <button onclick="changeFont(-1)" class="px-2 py-1.5 rounded-lg text-xs font-bold border border-slate-400 hover:bg-slate-200 dark:hover:bg-slate-700">A-</button>
-          <button onclick="changeFont(1)" class="px-2 py-1.5 rounded-lg text-xs font-bold border border-slate-400 hover:bg-slate-200 dark:hover:bg-slate-700">A+</button>
-          <button id="btnTheme" onclick="toggleTheme()" class="px-2.5 py-1.5 rounded-lg text-xs font-bold bg-slate-800 text-white hover:bg-slate-700">🌙 డార్క్</button>
-          <button onclick="window.print()" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-rose-600 text-white hover:bg-rose-700">
-            🖨️ PDF గా సేవ్ / ప్రింట్ చేయి
-          </button>
+          <p class="text-[11px] text-blue-200 hidden sm:block">APPSC • TSPSC • TSLPRB • SSC • RRB పిన్-టు-పిన్ మెటీరియల్</p>
         </div>
       </div>
 
-      <!-- Search & Quick Section Jump Tabs -->
-      <div class="mt-3 flex flex-col md:flex-row items-stretch md:items-center justify-between gap-2 no-print">
-        <div class="flex flex-wrap gap-1.5">
-          <a href="#sec1" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-blue-100 text-blue-900 hover:bg-blue-200">1. 2026 ఎన్నికలు (Q1–25)</a>
-          <a href="#sec2" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-purple-100 text-purple-900 hover:bg-purple-200">2. MLA & MLC (Q26–45)</a>
-          <a href="#sec3" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-teal-100 text-teal-900 hover:bg-teal-200">3. న్యాయవ్యవస్థ (Q46–68)</a>
-          <a href="#sec4" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-amber-100 text-amber-900 hover:bg-amber-200">4. UCC ఆర్టికల్ 44 (Q69–80)</a>
-          <a href="#sec5" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-rose-100 text-rose-900 hover:bg-rose-200">5. డీలిమిటేషన్ 2026+ (Q81–100)</a>
+      <!-- Outside Visible Saved Text-Size Badge & Admin Button -->
+      <div class="flex items-center gap-2 shrink-0">
+        <span id="outsideFontBadge" class="px-2.5 py-1 rounded-md text-xs font-bold bg-[#214472] text-blue-100 border border-blue-400/30">
+          టెక్స్ట్ సైజ్: 15px
+        </span>
+        <button onclick="openAdminModal()" class="px-3 py-1.5 rounded-md text-xs font-extrabold bg-amber-500 hover:bg-amber-400 text-slate-950 shadow">
+          ⚙️ Admin
+        </button>
+      </div>
+    </div>
+
+    <!-- Horizontal Scrollable Part Slider Bar -->
+    <nav class="part-slider-bar" aria-label="Study Parts Navigation">
+      <button id="tab-all" class="part-pill active" onclick="selectPart('all', this)">All Parts (మొత్తం)</button>
+      <button id="tab-sec1" class="part-pill" onclick="selectPart('sec1', this)">Part 1: 2026 ఎన్నికలు (Q1–25)</button>
+      <button id="tab-sec2" class="part-pill" onclick="selectPart('sec2', this)">Part 2: MLA & MLC (Q26–45)</button>
+      <button id="tab-sec3" class="part-pill" onclick="selectPart('sec3', this)">Part 3: న్యాయవ్యవస్థ (Q46–68)</button>
+      <button id="tab-sec4" class="part-pill" onclick="selectPart('sec4', this)">Part 4: UCC ఆర్టికల్ 44 (Q69–80)</button>
+      <button id="tab-sec5" class="part-pill" onclick="selectPart('sec5', this)">Part 5: డీలిమిటేషన్ 2026+ (Q81–100)</button>
+    </nav>
+  </header>
+
+  <!-- Right-Edge Flush Floating Navigation Buttons (TOP / MIDDLE / DOWN) -->
+  <div class="edge-nav-dock no-print" aria-label="Page Quick Scroll">
+    <button class="edge-nav-btn" onclick="scrollToPos('top')" title="పైకి వెళ్ళండి">TOP</button>
+    <button class="edge-nav-btn" onclick="scrollToPos('middle')" title="మధ్యలోకి వెళ్ళండి">MIDDLE</button>
+    <button class="edge-nav-btn" onclick="scrollToPos('down')" title="కిందకు వెళ్ళండి">DOWN</button>
+  </div>
+
+  <!-- Admin Panel Modal (Auto-Unlocks on typing '21') -->
+  <div id="adminModal" class="fixed inset-0 z-[100] hidden items-center justify-center bg-slate-950/70 backdrop-blur-sm p-4 no-print">
+    <div class="bg-white border border-slate-300 rounded-xl shadow-2xl w-full max-w-sm overflow-hidden">
+      <div class="bg-[#0f294a] text-white px-4 py-3 flex items-center justify-between">
+        <h3 class="font-extrabold text-sm">⚙️ Admin Panel – Text Size Control</h3>
+        <button onclick="closeAdminModal()" class="text-white/80 hover:text-white font-bold text-base px-1.5">✕</button>
+      </div>
+
+      <div class="p-5">
+        <!-- Password Lock Screen -->
+        <div id="adminLockBox" class="space-y-3">
+          <label for="adminPassInput" class="block text-xs font-bold text-slate-700">
+            అడ్మిన్ పాస్‌వర్డ్ ఎంటర్ చేయండి (పాస్‌వర్డ్ టైప్ చేయగానే ఆటోమేటిక్‌గా ఓపెన్ అవుతుంది):
+          </label>
+          <input
+            id="adminPassInput"
+            type="password"
+            inputmode="numeric"
+            autocomplete="off"
+            oninput="checkAdminPassword(this.value)"
+            placeholder="పాస్‌వర్డ్ ఎంటర్ చేయండి..."
+            class="w-full px-3 py-2.5 rounded-lg border-2 border-slate-300 focus:border-[#1976d2] focus:outline-none text-center text-lg font-extrabold tracking-widest"
+          />
+          <p id="adminPassHint" class="text-[11px] text-slate-500 text-center">సరైన పాస్‌వర్డ్ ఎంటర్ చేయగానే సెట్టింగ్ ఓపెన్ అవుతుంది.</p>
         </div>
-        <div class="relative min-w-[230px]">
-          <input id="searchInput" type="text" oninput="filterQuestions()" placeholder="🔍 క్వశ్చన్ / అంశం వెతకండి..." class="w-full px-3 py-1.5 rounded-lg text-xs border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500" />
+
+        <!-- Unlocked Single Setting: Text Size Control -->
+        <div id="adminEditorBox" class="hidden space-y-4">
+          <div class="p-3 rounded-lg bg-emerald-50 border border-emerald-300 text-emerald-900 text-xs font-bold text-center">
+            ✔ Admin Unlocked! మార్చిన వెంటనే ఆటోమేటిక్‌గా సేవ్ అవుతుంది.
+          </div>
+
+          <div>
+            <label class="block text-xs font-extrabold text-slate-700 mb-2 text-center">
+              పేజీ టెక్స్ట్ సైజ్ మార్చండి (Text Size in px):
+            </label>
+            <div class="flex items-center justify-center gap-3">
+              <button
+                type="button"
+                onclick="stepAdminFont(-1)"
+                class="w-11 h-11 rounded-lg bg-[#0f294a] hover:bg-[#1976d2] text-white font-extrabold text-xl shadow"
+              >−</button>
+
+              <input
+                id="adminFontNumberInput"
+                type="number"
+                min="11"
+                max="26"
+                oninput="setAdminFont(this.value)"
+                class="w-24 h-11 rounded-lg border-2 border-[#1976d2] text-center text-lg font-extrabold text-[#0f294a] focus:outline-none"
+              />
+
+              <button
+                type="button"
+                onclick="stepAdminFont(1)"
+                class="w-11 h-11 rounded-lg bg-[#0f294a] hover:bg-[#1976d2] text-white font-extrabold text-xl shadow"
+              >+</button>
+            </div>
+            <p id="adminSaveStatus" class="text-xs font-bold text-emerald-700 text-center mt-2">
+              ఆటో-సేవ్ అయింది (15px)
+            </p>
+          </div>
+
+          <button
+            type="button"
+            onclick="closeAdminModal()"
+            class="w-full py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-white text-xs font-bold"
+          >
+            పూర్తయింది (Close)
+          </button>
         </div>
       </div>
     </div>
-  </header>
-
-  <!-- Floating Quick Navigation Dock (TOP / MIDDLE / DOWN) -->
-  <div class="float-dock no-print" aria-label="PDF Quick Navigation">
-    <button class="dock-btn dock-top" onclick="scrollToPos('top')" title="పైకి వెళ్ళండి">⬆️ టాప్ (TOP)</button>
-    <button class="dock-btn dock-mid" onclick="scrollToPos('middle')" title="మధ్యలోకి వెళ్ళండి">⏺️ మిడిల్ (MIDDLE)</button>
-    <button class="dock-btn dock-down" onclick="scrollToPos('down')" title="కిందకు వెళ్ళండి">⬇️ డౌన్ (DOWN)</button>
   </div>
 
   <!-- Main Content Container -->
-  <main class="mx-auto max-w-[1600px] px-2 sm:px-4 py-5 space-y-10">
+  <main class="mx-auto max-w-[1500px] px-3 sm:px-5 py-6 space-y-10">
 
     <!-- ==================== SECTION 1 ==================== -->
-    <section id="sec1" class="scroll-mt-36">
-      <div class="mb-3 flex items-center justify-between flex-wrap gap-2">
-        <h2 class="text-lg sm:text-2xl font-extrabold text-blue-800 dark:text-blue-400">
-          🏛️ సెక్షన్ 1: 2026 భారతదేశ అసెంబ్లీ ఎన్నికలు – పూర్తి విశ్లేషణ & మునుపటి చరిత్ర
+    <section id="sec1" class="study-part-section scroll-mt-28">
+      <div class="mb-4 flex items-center justify-between flex-wrap gap-2 border-b border-slate-300 pb-2">
+        <h2 class="sec-title-bar text-lg sm:text-xl font-extrabold">
+          Part 1: 2026 భారతదేశ అసెంబ్లీ ఎన్నికలు – పూర్తి విశ్లేషణ & మునుపటి చరిత్ర
         </h2>
-        <span class="px-3 py-1 rounded-full text-xs font-bold bg-blue-600 text-white">ప్రశ్నలు: Q1 – Q25 (25 MCQs)</span>
+        <span class="px-3 py-1 rounded text-xs font-bold bg-[#153a6b] text-white">ప్రశ్నలు: Q1 – Q25 (25 MCQs)</span>
       </div>
 
       <div class="split-grid">
@@ -290,7 +360,7 @@
           </div>
 
           <div class="card-box p-4 overflow-x-auto">
-            <h3 class="font-extrabold text-base mb-2 text-blue-700 dark:text-blue-300">📊 2026 అసెంబ్లీ ఎన్నికలు – పిన్-టు-పిన్ బాక్స్ టేబుల్ (క్లాస్ డేటా + మునుపటి చరిత్ర)</h3>
+            <h3 class="font-extrabold text-base mb-2 text-[#0f294a]">📊 2026 అసెంబ్లీ ఎన్నికలు – పిన్-టు-పిన్ బాక్స్ టేబుల్ (క్లాస్ డేటా + మునుపటి చరిత్ర)</h3>
             <table class="exam-table">
               <thead>
                 <tr>
@@ -342,7 +412,7 @@
           </div>
 
           <div class="history-box p-4 text-sm">
-            <h4 class="font-bold text-blue-700 dark:text-blue-300">🧠 మెమరీ ట్రిక్ (గుర్తుంచుకునే కోడ్):</h4>
+            <h4 class="font-bold text-[#0f294a]">🧠 మెమరీ ట్రిక్ (గుర్తుంచుకునే కోడ్):</h4>
             <p class="mt-1">2026 ఎన్నికల 4 రాష్ట్రాలు = <b>"T-K-W-A"</b> (తమిళనాడు-234, కేరళ-140, వెస్ట్ బెంగాల్-294, అస్సాం-126) + <b>UT: పుదుచ్చేరి (30)</b>. సీట్ల అవరోహణ క్రమం: <b>WB (294) &gt; TN (234) &gt; KL (140) &gt; AS (126) &gt; PY (30)</b>.</p>
           </div>
         </div>
@@ -353,19 +423,19 @@
     </section>
 
     <!-- ==================== SECTION 2 ==================== -->
-    <section id="sec2" class="scroll-mt-36">
-      <div class="mb-3 flex items-center justify-between flex-wrap gap-2">
-        <h2 class="text-lg sm:text-2xl font-extrabold text-purple-800 dark:text-purple-400">
-          ⚖️ సెక్షన్ 2: రాజ్యాంగ పరంగా అసెంబ్లీ (MLA) & శాసనమండలి (MLC) సీట్ల పరిమితులు
+    <section id="sec2" class="study-part-section scroll-mt-28">
+      <div class="mb-4 flex items-center justify-between flex-wrap gap-2 border-b border-slate-300 pb-2">
+        <h2 class="sec-title-bar text-lg sm:text-xl font-extrabold">
+          Part 2: రాజ్యాంగ పరంగా అసెంబ్లీ (MLA) & శాసనమండలి (MLC) సీట్ల పరిమితులు
         </h2>
-        <span class="px-3 py-1 rounded-full text-xs font-bold bg-purple-600 text-white">ప్రశ్నలు: Q26 – Q45 (20 MCQs)</span>
+        <span class="px-3 py-1 rounded text-xs font-bold bg-[#153a6b] text-white">ప్రశ్నలు: Q26 – Q45 (20 MCQs)</span>
       </div>
 
       <div class="split-grid">
         <!-- Left Column: Notes -->
         <div class="notes-col space-y-4">
           <div class="card-box p-4 space-y-3 text-sm">
-            <h3 class="font-extrabold text-base text-purple-700 dark:text-purple-300">📌 శాసనసభ (Legislative Assembly - MLA) – ఆర్టికల్ 170</h3>
+            <h3 class="font-extrabold text-base text-[#0f294a]">📌 శాసనసభ (Legislative Assembly - MLA) – ఆర్టికల్ 170</h3>
             <ul class="list-disc pl-5 space-y-1">
               <li>భారత్‌లో మొత్తం రాష్ట్రాలు: <b>28</b> | కేంద్రపాలిత ప్రాంతాలు (UTs): <b>8</b>.</li>
               <li><b>గరిష్ట పరిమితి:</b> <b>500</b> కు మించరాదు (దేశంలో అత్యధికం: <b>ఉత్తరప్రదేశ్ – 403</b>).</li>
@@ -382,7 +452,7 @@
           </div>
 
           <div class="card-box p-4 space-y-3 text-sm">
-            <h3 class="font-extrabold text-base text-purple-700 dark:text-purple-300">📌 శాసనమండలి (Legislative Council - MLC) – ఆర్టికల్ 169 & 171</h3>
+            <h3 class="font-extrabold text-base text-[#0f294a]">📌 శాసనమండలి (Legislative Council - MLC) – ఆర్టికల్ 169 & 171</h3>
             <p><b>ఆర్టికల్ 169:</b> శాసనమండలి ఏర్పాటు/రద్దు | <b>ఆర్టికల్ 171:</b> శాసనమండలి నిర్మాణం.</p>
             <ul class="list-disc pl-5 space-y-1">
               <li>ప్రస్తుతం భారత్‌లో కేవలం <b>6 రాష్ట్రాలలో</b> మాత్రమే శాసనమండలి ఉంది.</li>
@@ -405,7 +475,7 @@
           </div>
 
           <div class="history-box p-4 text-sm">
-            <h4 class="font-bold text-purple-700 dark:text-purple-300">📜 మునుపటి చరిత్ర & మెమరీ కోడ్:</h4>
+            <h4 class="font-bold text-[#0f294a]">📜 మునుపటి చరిత్ర & మెమరీ కోడ్:</h4>
             <p class="mt-1">గతంలో జమ్మూ & కశ్మీర్‌లో <b>36 MLC</b> సీట్లు ఉండేవి (2019 పునర్వ్యవస్థీకరణ తర్వాత UTగా మారాక రద్దయింది). 6 MLC రాష్ట్రాల కోడ్: <b>"KUMBAT"</b> (Karnataka, UP, Maharashtra, Bihar, AP, Telangana).</p>
           </div>
         </div>
@@ -416,19 +486,19 @@
     </section>
 
     <!-- ==================== SECTION 3 ==================== -->
-    <section id="sec3" class="scroll-mt-36">
-      <div class="mb-3 flex items-center justify-between flex-wrap gap-2">
-        <h2 class="text-lg sm:text-2xl font-extrabold text-teal-800 dark:text-teal-400">
-          ⚖️ సెక్షన్ 3: భారత న్యాయవ్యవస్థ – తెలంగాణ హైకోర్టు, సుప్రీంకోర్టు, కొలీజియం & మహిళా జడ్జీలు
+    <section id="sec3" class="study-part-section scroll-mt-28">
+      <div class="mb-4 flex items-center justify-between flex-wrap gap-2 border-b border-slate-300 pb-2">
+        <h2 class="sec-title-bar text-lg sm:text-xl font-extrabold">
+          Part 3: భారత న్యాయవ్యవస్థ – తెలంగాణ హైకోర్టు, సుప్రీంకోర్టు, కొలీజియం & మహిళా జడ్జీలు
         </h2>
-        <span class="px-3 py-1 rounded-full text-xs font-bold bg-teal-600 text-white">ప్రశ్నలు: Q46 – Q68 (23 MCQs)</span>
+        <span class="px-3 py-1 rounded text-xs font-bold bg-[#153a6b] text-white">ప్రశ్నలు: Q46 – Q68 (23 MCQs)</span>
       </div>
 
       <div class="split-grid">
         <!-- Left Column: Notes -->
         <div class="notes-col space-y-4">
           <div class="card-box p-4 space-y-2 text-sm">
-            <h3 class="font-extrabold text-base text-teal-700 dark:text-teal-300">🏛️ తెలంగాణ హైకోర్టు (Telangana High Court)</h3>
+            <h3 class="font-extrabold text-base text-[#0f294a]">🏛️ తెలంగాణ హైకోర్టు (Telangana High Court)</h3>
             <ul class="list-disc pl-5 space-y-1">
               <li><b>తాత్కాలిక ప్రధాన న్యాయమూర్తి (Acting CJ):</b> <b>జస్టిస్ పి. సామ్ కోషి (P. Sam Koshy)</b> — 2026 అక్టోబర్ 5న తాత్కాలిక బాధ్యతలు.</li>
               <li><b>కొత్తగా సుప్రీంకోర్టు కొలీజియం సిఫారసు చేసిన వ్యక్తి:</b> <b>జస్టిస్ తపబ్రత చక్రవర్తి (Tapabrata Chakraborty)</b> — కలకత్తా హైకోర్టు న్యాయమూర్తి.</li>
@@ -437,7 +507,7 @@
           </div>
 
           <div class="card-box p-4 space-y-2 text-sm">
-            <h3 class="font-extrabold text-base text-teal-700 dark:text-teal-300">🏛️ సుప్రీంకోర్టు (ఆర్టికల్ 124) & కొలీజియం వ్యవస్థ</h3>
+            <h3 class="font-extrabold text-base text-[#0f294a]">🏛️ సుప్రీంకోర్టు (ఆర్టికల్ 124) & కొలీజియం వ్యవస్థ</h3>
             <ul class="list-disc pl-5 space-y-1">
               <li><b>స్థాపన తేదీ:</b> <b>1950 జనవరి 28</b> (మొదటి CJI: జస్టిస్ హెచ్.జె. కానియా).</li>
               <li><b>మొత్తం న్యాయమూర్తుల సంఖ్య (Sanctioned Strength):</b> <b>34 (1 CJI + 33 జడ్జీలు)</b> (1950లో 8 మంది [1+7] నుండి 2019 సవరణ ద్వారా 34కి పెంపు).</li>
@@ -459,7 +529,7 @@
           </div>
 
           <div class="card-box p-4 space-y-2 text-sm">
-            <h3 class="font-extrabold text-base text-teal-700 dark:text-teal-300">👩‍⚖️ సుప్రీంకోర్టులో మహిళా న్యాయమూర్తులు & జస్టిస్ రంజనా ప్రకాష్ దేశాయ్</h3>
+            <h3 class="font-extrabold text-base text-[#0f294a]">👩‍⚖️ సుప్రీంకోర్టులో మహిళా న్యాయమూర్తులు & జస్టిస్ రంజనా ప్రకాష్ దేశాయ్</h3>
             <ul class="list-disc pl-5 space-y-1">
               <li><b>ఇప్పటివరకు మొత్తం మహిళా జడ్జీలు (క్లాస్ డేటా):</b> <b>13 మంది</b>.</li>
               <li><b>మొదటి మహిళా జడ్జి:</b> <b>జస్టిస్ ఎం. ఫాతిమా బీవీ</b> (1989).</li>
@@ -475,19 +545,19 @@
     </section>
 
     <!-- ==================== SECTION 4 ==================== -->
-    <section id="sec4" class="scroll-mt-36">
-      <div class="mb-3 flex items-center justify-between flex-wrap gap-2">
-        <h2 class="text-lg sm:text-2xl font-extrabold text-amber-800 dark:text-amber-400">
-          📜 సెక్షన్ 4: ఉమ్మడి పౌర స్మృతి (Uniform Civil Code - UCC) – ఆర్టికల్ 44
+    <section id="sec4" class="study-part-section scroll-mt-28">
+      <div class="mb-4 flex items-center justify-between flex-wrap gap-2 border-b border-slate-300 pb-2">
+        <h2 class="sec-title-bar text-lg sm:text-xl font-extrabold">
+          Part 4: ఉమ్మడి పౌర స్మృతి (Uniform Civil Code - UCC) – ఆర్టికల్ 44
         </h2>
-        <span class="px-3 py-1 rounded-full text-xs font-bold bg-amber-600 text-white">ప్రశ్నలు: Q69 – Q80 (12 MCQs)</span>
+        <span class="px-3 py-1 rounded text-xs font-bold bg-[#153a6b] text-white">ప్రశ్నలు: Q69 – Q80 (12 MCQs)</span>
       </div>
 
       <div class="split-grid">
         <!-- Left Column: Notes -->
         <div class="notes-col space-y-4">
           <div class="card-box p-4 space-y-3 text-sm">
-            <h3 class="font-extrabold text-base text-amber-700 dark:text-amber-300">📌 రాజ్యాంగ నిబంధన & 4 రాష్ట్రాల స్థితి</h3>
+            <h3 class="font-extrabold text-base text-[#0f294a]">📌 రాజ్యాంగ నిబంధన & 4 రాష్ట్రాల స్థితి</h3>
             <p>భారత రాజ్యాంగంలోని <b>భాగం IV (ఆదేశిక సూత్రాలు - DPSP)</b> లోని <b>ఆర్టికల్ 44</b> ప్రకారం దేశం అంతటా పౌరులందరికీ ఉమ్మడి పౌర స్మృతి (వివాహం, విడాకులు, వారసత్వం, దత్తత) కల్పించేందుకు ప్రభుత్వం కృషి చేయాలి.</p>
             <table class="exam-table">
               <thead>
@@ -503,7 +573,7 @@
           </div>
 
           <div class="history-box p-4 text-sm">
-            <h4 class="font-bold text-amber-700 dark:text-amber-300">📜 మునుపటి చరిత్ర (గోవా ప్రత్యేకత):</h4>
+            <h4 class="font-bold text-[#0f294a]">📜 మునుపటి చరిత్ర (గోవా ప్రత్యేకత):</h4>
             <p class="mt-1">స్వాతంత్ర్యానికి ముందు నుండే <b>గోవా</b>లో <b>'పోర్చుగీస్ సివిల్ కోడ్ (1867)'</b> అమలులో ఉంది. కాబట్టి పరీక్షలో <i>"స్వాతంత్ర్యం తర్వాత UCC అమలు చేసిన మొదటి రాష్ట్రం?"</i> అంటే <b>ఉత్తరాఖండ్</b> అని, <i>"స్వాతంత్ర్యానికి ముందు నుండి ఉమ్మడి సివిల్ కోడ్ ఉన్న రాష్ట్రం?"</i> అంటే <b>గోవా</b> అని గుర్తించాలి.</p>
           </div>
         </div>
@@ -514,19 +584,19 @@
     </section>
 
     <!-- ==================== SECTION 5 ==================== -->
-    <section id="sec5" class="scroll-mt-36">
-      <div class="mb-3 flex items-center justify-between flex-wrap gap-2">
-        <h2 class="text-lg sm:text-2xl font-extrabold text-rose-800 dark:text-rose-400">
-          🗺️ సెక్షన్ 5: డీలిమిటేషన్ (నియోజకవర్గాల పునర్విభజన 2026+) & దాని అభివృద్ధి/రాజకీయ ప్రభావం
+    <section id="sec5" class="study-part-section scroll-mt-28">
+      <div class="mb-4 flex items-center justify-between flex-wrap gap-2 border-b border-slate-300 pb-2">
+        <h2 class="sec-title-bar text-lg sm:text-xl font-extrabold">
+          Part 5: డీలిమిటేషన్ (నియోజకవర్గాల పునర్విభజన 2026+) & దాని అభివృద్ధి/రాజకీయ ప్రభావం
         </h2>
-        <span class="px-3 py-1 rounded-full text-xs font-bold bg-rose-600 text-white">ప్రశ్నలు: Q81 – Q100 (20 MCQs)</span>
+        <span class="px-3 py-1 rounded text-xs font-bold bg-[#153a6b] text-white">ప్రశ్నలు: Q81 – Q100 (20 MCQs)</span>
       </div>
 
       <div class="split-grid">
         <!-- Left Column: Notes -->
         <div class="notes-col space-y-4">
           <div class="card-box p-4 space-y-2 text-sm">
-            <h3 class="font-extrabold text-base text-rose-700 dark:text-rose-300">📌 డీలిమిటేషన్ అంటే ఏమిటి? (ఆర్టికల్ 82 & 170)</h3>
+            <h3 class="font-extrabold text-base text-[#0f294a]">📌 డీలిమిటేషన్ అంటే ఏమిటి? (ఆర్టికల్ 82 & 170)</h3>
             <ul class="list-disc pl-5 space-y-1">
               <li>జనాభా లెక్కల ఆధారంగా లోక్‌సభ (<b>ఆర్టికల్ 82</b>) మరియు రాష్ట్ర అసెంబ్లీ (<b>ఆర్టికల్ 170</b>) నియోజకవర్గాల సరిహద్దులు & సీట్ల సంఖ్యను పునర్నిర్ణయించడాన్ని <b>డీలిమిటేషన్</b> అంటారు.</li>
               <li><b>చట్టబద్ధమైన బలం:</b> డీలిమిటేషన్ కమిషన్ నిర్ణయాలను <b>ఏ కోర్టులోనూ సవాల్ చేయలేరు</b>.</li>
@@ -546,7 +616,7 @@
           </div>
 
           <div class="card-box p-4 space-y-2 text-sm">
-            <h3 class="font-extrabold text-base text-rose-700 dark:text-rose-300">⚖️ సీట్ల ఫ్రీజ్ సవరణలు & ఎవరికి లాభం / అభివృద్ధి?</h3>
+            <h3 class="font-extrabold text-base text-[#0f294a]">⚖️ సీట్ల ఫ్రీజ్ సవరణలు & ఎవరికి లాభం / అభివృద్ధి?</h3>
             <ul class="list-disc pl-5 space-y-1">
               <li><b>42వ సవరణ (1976):</b> 2000 వరకు సీట్ల ఫ్రీజ్.</li>
               <li><b>84వ సవరణ (2001):</b> <b>2026 తర్వాత జరిగే మొదటి జనగణన</b> వరకు సీట్ల ఫ్రీజ్.</li>
@@ -567,9 +637,8 @@
   </main>
 
   <!-- Footer -->
-  <footer class="mx-auto max-w-[1600px] px-4 py-6 text-center text-xs text-slate-500 border-t border-slate-300 dark:border-slate-700 mt-8">
+  <footer class="mx-auto max-w-[1500px] px-4 py-6 text-center text-xs text-slate-500 border-t border-slate-300 mt-8">
     <p class="font-bold">📘 2026 పోటీ పరీక్షల స్టడీ పోర్టల్ (APPSC • TSPSC • TSLPRB • SSC • RRB) — మొత్తం 100 ఎగ్జామ్-ఓరియెంటెడ్ MCQs & పిన్-టు-పిన్ నోట్స్.</p>
-    <p class="mt-1">సూచన: PDF గా సేవ్ చేసుకోవడానికి పైనున్న "🖨️ PDF గా సేవ్ / ప్రింట్ చేయి" బటన్ నొక్కండి. వేగంగా చదవడానికి కుడివైపు ఉన్న TOP / MIDDLE / DOWN బటన్లను ఉపయోగించండి.</p>
   </footer>
 
   <script>
@@ -1389,126 +1458,139 @@
     ];
 
     // =========================================================================
-    // STATE & RENDERING ENGINE
+    // STATE, ADMIN PANEL (AUTO-UNLOCK '21'), PART SLIDER & RENDER ENGINE
     // =========================================================================
-    let autoGreenMode = true; // Default ON as requested
-    let isSplitLayout = true;
-    let currentFontSize = 15;
-    let userSelections = {}; // For quiz mode
+    const FONT_STORAGE_KEY = "telugu_exam_portal_font_px_v1";
+    let currentFontSize = parseInt(localStorage.getItem(FONT_STORAGE_KEY), 10) || 15;
 
-    function renderAllQuestions(filterText = "") {
-      const qLower = filterText.trim().toLowerCase();
+    function applyFontSize(px, save = true) {
+      const clamped = Math.min(26, Math.max(11, parseInt(px, 10) || 15));
+      currentFontSize = clamped;
+      document.documentElement.style.setProperty("--base-font", clamped + "px");
+      const badge = document.getElementById("outsideFontBadge");
+      if (badge) badge.textContent = `టెక్స్ట్ సైజ్: ${clamped}px`;
+      const numInp = document.getElementById("adminFontNumberInput");
+      if (numInp) numInp.value = clamped;
+      const saveStat = document.getElementById("adminSaveStatus");
+      if (saveStat) saveStat.textContent = `ఆటో-సేవ్ అయింది (${clamped}px)`;
+      if (save) {
+        try { localStorage.setItem(FONT_STORAGE_KEY, String(clamped)); } catch (e) {}
+      }
+    }
+
+    // Immediate Browser Back Button
+    function goBackPage() {
+      if (window.history.length > 1) {
+        window.history.back();
+      } else {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+    }
+
+    // Horizontal Part Slider Filter / Active State
+    function selectPart(partId, btnEl) {
+      document.querySelectorAll(".part-pill").forEach(p => p.classList.remove("active"));
+      if (btnEl) btnEl.classList.add("active");
+
+      const allSections = document.querySelectorAll(".study-part-section");
+      if (partId === "all") {
+        allSections.forEach(sec => sec.style.display = "block");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      } else {
+        allSections.forEach(sec => {
+          sec.style.display = (sec.id === partId) ? "block" : "none";
+        });
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+    }
+
+    // Admin Modal Controls (Auto-Unlock when password === "21")
+    function openAdminModal() {
+      const modal = document.getElementById("adminModal");
+      const lockBox = document.getElementById("adminLockBox");
+      const editorBox = document.getElementById("adminEditorBox");
+      const passInput = document.getElementById("adminPassInput");
+
+      lockBox.classList.remove("hidden");
+      editorBox.classList.add("hidden");
+      passInput.value = "";
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+      setTimeout(() => passInput.focus(), 50);
+    }
+
+    function closeAdminModal() {
+      const modal = document.getElementById("adminModal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    }
+
+    function checkAdminPassword(val) {
+      // Automatically unlocks the exact moment "21" (only "21") is entered
+      if (val.trim() === "21") {
+        document.getElementById("adminLockBox").classList.add("hidden");
+        document.getElementById("adminEditorBox").classList.remove("hidden");
+        document.getElementById("adminFontNumberInput").value = currentFontSize;
+      }
+    }
+
+    function stepAdminFont(delta) {
+      applyFontSize(currentFontSize + delta, true);
+    }
+
+    function setAdminFont(val) {
+      const num = parseInt(val, 10);
+      if (!isNaN(num) && num >= 11 && num <= 26) {
+        applyFontSize(num, true);
+      }
+    }
+
+    // Render All 100 MCQs with Automatic Green Answers & Box Explanations
+    function renderAllQuestions() {
       for (let s = 1; s <= 5; s++) {
         const container = document.getElementById(`mcq-sec-${s}`);
         if (!container) continue;
-        const secQuestions = questionsData.filter(item => {
-          if (item.sec !== s) return false;
-          if (!qLower) return true;
-          return (
-            item.q.toLowerCase().includes(qLower) ||
-            item.opts.some(o => o.toLowerCase().includes(qLower)) ||
-            item.exp.toLowerCase().includes(qLower) ||
-            item.wrong.toLowerCase().includes(qLower) ||
-            (`q${item.id}`).includes(qLower)
-          );
-        });
-
-        if (secQuestions.length === 0) {
-          container.innerHTML = `<div class="card-box p-4 text-sm text-center text-slate-500">ఈ సెక్షన్‌లో వెతికిన ప్రశ్నలు లేవు.</div>`;
-          continue;
-        }
+        const secQuestions = questionsData.filter(item => item.sec === s);
 
         container.innerHTML = secQuestions.map(item => {
-          const selected = userSelections[item.id];
-          const showAnswer = autoGreenMode || selected !== undefined;
-
           const optionsHtml = item.opts.map((opt, idx) => {
-            let cls = "sub-box px-3 py-2 text-sm flex items-center justify-between gap-2 cursor-pointer transition-all hover:border-blue-500";
-            let badge = "";
+            const isCorrect = idx === item.ans;
+            const cls = isCorrect
+              ? "sub-box px-3 py-2 text-sm flex items-center justify-between gap-2 opt-correct"
+              : "sub-box px-3 py-2 text-sm flex items-center justify-between gap-2";
+            const badge = isCorrect
+              ? `<span class="text-xs font-extrabold px-2 py-0.5 rounded bg-green-700 text-white shrink-0">✔ సరైన సమాధానం</span>`
+              : "";
 
-            if (showAnswer && idx === item.ans) {
-              cls += " opt-correct";
-              badge = `<span class="text-xs font-extrabold px-2 py-0.5 rounded-full bg-green-600 text-white shrink-0">✔ సరైన సమాధానం</span>`;
-            } else if (!autoGreenMode && selected === idx && idx !== item.ans) {
-              cls += " opt-wrong-selected";
-              badge = `<span class="text-xs font-extrabold px-2 py-0.5 rounded-full bg-red-600 text-white shrink-0">✘ తప్పు</span>`;
-            }
-
-            return `<div class="${cls}" onclick="selectOption(${item.id}, ${idx})">
+            return `<div class="${cls}">
                       <span>${opt}</span>
                       ${badge}
                     </div>`;
           }).join("");
 
-          const explanationHtml = showAnswer ? `
-            <div class="mt-3 space-y-2 text-xs sm:text-sm">
-              <div class="exp-box p-2.5">
-                <b>✅ సరైన వివరణ:</b> ${item.exp}
-              </div>
-              <div class="wrong-box p-2.5">
-                <b>❌ ఇతర ఆప్షన్లు ఎందుకు తప్పు & వాటి సరైన అంశం:</b> ${item.wrong}
-              </div>
-            </div>
-          ` : `<div class="mt-2 text-xs text-slate-500 italic">💡 సమాధానం చూడటానికి ఏదైనా ఆప్షన్‌పై క్లిక్ చేయండి (లేదా పైన "ఆన్సర్ ఆటోమేటిక్ గ్రీన్ మోడ్" ఆన్ చేయండి).</div>`;
-
           return `
             <article class="card-box mcq-card p-4">
               <div class="flex items-center justify-between gap-2 mb-2">
-                <span class="px-2.5 py-0.5 rounded-md text-xs font-extrabold bg-slate-800 text-white dark:bg-blue-700">Q${item.id}</span>
-                <span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-blue-100 text-blue-800 dark:bg-slate-700 dark:text-blue-200">${item.type}</span>
+                <span class="px-2.5 py-0.5 rounded text-xs font-extrabold bg-[#0f294a] text-white">Q${item.id}</span>
+                <span class="px-2.5 py-0.5 rounded text-[11px] font-bold bg-blue-100 text-[#0f294a]">${item.type}</span>
               </div>
-              <h4 class="font-bold text-sm sm:text-base mb-3">${item.q}</h4>
+              <h4 class="font-bold text-sm sm:text-base mb-3 text-slate-900">${item.q}</h4>
               <div class="space-y-2">${optionsHtml}</div>
-              ${explanationHtml}
+              <div class="mt-3 space-y-2 text-xs sm:text-sm">
+                <div class="exp-box p-2.5">
+                  <b>✅ సరైన వివరణ:</b> ${item.exp}
+                </div>
+                <div class="wrong-box p-2.5">
+                  <b>❌ ఇతర ఆప్షన్లు ఎందుకు తప్పు & వాటి సరైన అంశం:</b> ${item.wrong}
+                </div>
+              </div>
             </article>
           `;
         }).join("");
       }
     }
 
-    function selectOption(qId, optIdx) {
-      if (autoGreenMode) return; // Already visible in Green Mode
-      userSelections[qId] = optIdx;
-      renderAllQuestions(document.getElementById("searchInput").value);
-    }
-
-    function toggleAnswerMode() {
-      autoGreenMode = !autoGreenMode;
-      const btn = document.getElementById("btnAnswerMode");
-      if (autoGreenMode) {
-        btn.innerHTML = "✅ ఆన్సర్ ఆటోమేటిక్ గ్రీన్ మోడ్";
-        btn.className = "px-2.5 py-1.5 rounded-lg text-xs font-bold bg-emerald-600 text-white hover:bg-emerald-700";
-      } else {
-        userSelections = {};
-        btn.innerHTML = "📝 ప్రాక్టీస్ / క్విజ్ మోడ్ (ON)";
-        btn.className = "px-2.5 py-1.5 rounded-lg text-xs font-bold bg-amber-600 text-white hover:bg-amber-700";
-      }
-      renderAllQuestions(document.getElementById("searchInput").value);
-    }
-
-    function toggleLayout() {
-      isSplitLayout = !isSplitLayout;
-      document.body.classList.toggle("layout-split", isSplitLayout);
-      document.body.classList.toggle("layout-stacked", !isSplitLayout);
-      const btn = document.getElementById("btnLayout");
-      btn.innerHTML = isSplitLayout ? "📑 స్ప్లిట్ వ్యూ (ON)" : "📄 PDF స్టాక్డ్ వ్యూ (ON)";
-    }
-
-    function toggleTheme() {
-      const isDark = document.documentElement.classList.toggle("dark");
-      document.getElementById("btnTheme").innerHTML = isDark ? "☀️ లైట్" : "🌙 డార్క్";
-    }
-
-    function changeFont(delta) {
-      currentFontSize = Math.min(20, Math.max(12, currentFontSize + delta));
-      document.documentElement.style.setProperty("--base-font", currentFontSize + "px");
-    }
-
-    function filterQuestions() {
-      renderAllQuestions(document.getElementById("searchInput").value);
-    }
-
-    // Floating Quick Navigation Dock (TOP / MIDDLE / DOWN)
+    // Right-Edge Floating Navigation (TOP / MIDDLE / DOWN)
     function scrollToPos(where) {
       const maxH = document.documentElement.scrollHeight;
       if (where === "top") {
@@ -1520,17 +1602,9 @@
       }
     }
 
-    // Top Reading Progress Bar
-    window.addEventListener("scroll", () => {
-      const scrollTop = window.scrollY || document.documentElement.scrollTop;
-      const docHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
-      const pct = docHeight > 0 ? Math.min(100, Math.round((scrollTop / docHeight) * 100)) : 0;
-      document.getElementById("progressBar").style.width = pct + "%";
-      document.getElementById("readPercentBadge").textContent = `చదివినది: ${pct}%`;
-    });
-
-    // Initial Render
+    // Initialize Saved Font Size & Render Questions on Load
     window.addEventListener("DOMContentLoaded", () => {
+      applyFontSize(currentFontSize, false);
       renderAllQuestions();
     });
   </script>

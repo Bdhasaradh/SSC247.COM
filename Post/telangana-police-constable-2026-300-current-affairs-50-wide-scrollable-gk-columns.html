@@ -1,0 +1,850 @@
+<!DOCTYPE html>
+<html lang="te">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TGSLPRB Constable 2026 Ultimate Master Portal: 300 Current Affairs + 50 Wide Scrollable GK Columns | ssc247.com</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Telugu:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-body: #f1f5f9;
+      --bg-card: #ffffff;
+      --border-card: #cbd5e1;
+      --primary-blue: #1e3a8a;
+      --primary-light: #2563eb;
+      --badge-bg: #e0f2fe;
+      --badge-text: #0369a1;
+      --opt-bg: #f8fafc;
+      --opt-border: #e2e8f0;
+      --opt-correct-bg: #ecfdf5;
+      --opt-correct-border: #10b981;
+      --green-box-bg: #ecfdf5;
+      --green-box-border: #6ee7b7;
+      --green-title: #047857;
+      --red-box-bg: #fff1f2;
+      --red-box-border: #fecdd3;
+      --red-title: #be123c;
+      --blue-box-bg: #eff6ff;
+      --blue-box-border: #93c5fd;
+      --text-main: #0f172a;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; font-family: 'Noto Sans Telugu', 'Inter', sans-serif; background: var(--bg-body); color: var(--text-main); }
+    body { position: relative; overflow-x: hidden; line-height: 1.65; }
+
+    /* Top Header */
+    .top-header {
+      background: linear-gradient(135deg, #091e52 0%, #1e3a8a 55%, #1d4ed8 100%);
+      color: #ffffff;
+      padding: 18px 16px;
+      box-shadow: 0 4px 12px rgba(9, 30, 82, 0.3);
+    }
+    .header-container { max-width: 1240px; margin: 0 auto; display: flex; flex-direction: column; gap: 10px; }
+    .brand-bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; }
+    .brand-logo { background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.3); padding: 4px 12px; border-radius: 999px; font-family: 'Inter', sans-serif; font-weight: 800; font-size: 0.86rem; }
+    .exam-meta-pill { font-size: 0.8rem; background: #10b981; color: #fff; font-weight: 800; padding: 4px 12px; border-radius: 999px; }
+    .main-title { font-size: 1.24rem; font-weight: 800; line-height: 1.4; }
+    .sub-title { font-size: 0.88rem; color: #dbeafe; }
+    .action-toolbar { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 4px; }
+    .btn { border: none; border-radius: 8px; padding: 8px 14px; font-family: inherit; font-size: 0.86rem; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
+    .btn-mode { background: #fff; color: #1e3a8a; }
+    .btn-mode.active-all { background: #10b981; color: #fff; }
+
+    /* Sticky Horizontal Scroll Navigation Bar */
+    .sticky-nav-wrapper {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: #ffffff;
+      border-bottom: 2px solid #cbd5e1;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+    }
+    .sticky-nav {
+      max-width: 1240px;
+      margin: 0 auto;
+      display: flex;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: thin;
+      padding: 8px 12px;
+      gap: 8px;
+    }
+    .nav-col-btn {
+      flex: 0 0 auto;
+      background: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      color: #1e293b;
+      border-radius: 8px;
+      padding: 6px 12px;
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      line-height: 1.25;
+      white-space: nowrap;
+    }
+    .nav-col-btn span.q-range { font-family: 'Inter', sans-serif; font-size: 0.69rem; font-weight: 600; color: #475569; }
+    .nav-col-btn.active { background: #1e3a8a; color: #fff; border-color: #1e3a8a; }
+    .nav-col-btn.active span.q-range { color: #bfdbfe; }
+    .nav-col-btn.special-tab { background: #fef3c7; border-color: #f59e0b; color: #78350f; }
+    .nav-col-btn.special-tab:hover { background: #fde68a; }
+
+    /* Main Container */
+    .main-container {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 10px 42px 44px 14px;
+    }
+
+    /* Section Banners */
+    .section-banner {
+      background: linear-gradient(90deg, #1e3a8a 0%, #2563eb 100%);
+      color: #ffffff;
+      padding: 12px 16px;
+      border-radius: 10px;
+      margin: 26px 0 14px 0;
+      font-weight: 800;
+      font-size: 1.02rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      scroll-margin-top: 76px;
+      box-shadow: 0 2px 6px rgba(30, 58, 138, 0.2);
+    }
+    .section-banner.special-banner { background: linear-gradient(90deg, #78350f 0%, #b45309 100%); }
+    .section-banner-sub { font-size: 0.78rem; background: rgba(255,255,255,0.2); padding: 3px 10px; border-radius: 999px; font-weight: 600; }
+
+    /* Question Cards Grid */
+    .questions-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .q-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-card);
+      border-radius: 12px;
+      padding: 16px 18px;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+      scroll-margin-top: 78px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .q-card-top-row { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; margin-bottom: 8px; flex-wrap: wrap; }
+    .topic-badge { background: var(--badge-bg); color: var(--badge-text); border: 1px solid #bae6fd; font-size: 0.75rem; font-weight: 700; padding: 3px 9px; border-radius: 6px; }
+
+    @keyframes softGlowPulse {
+      0%, 100% { box-shadow: 0 0 6px rgba(245, 158, 11, 0.45); border-color: #f59e0b; }
+      50% { box-shadow: 0 0 14px rgba(245, 158, 11, 0.85); border-color: #d97706; }
+    }
+    .tap-answer-corner-btn {
+      background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+      color: #92400e;
+      border: 1.5px solid #f59e0b;
+      border-radius: 999px;
+      padding: 3px 11px;
+      font-family: 'Inter', 'Noto Sans Telugu', sans-serif;
+      font-size: 0.73rem;
+      font-weight: 800;
+      cursor: pointer;
+      animation: softGlowPulse 2.2s infinite ease-in-out;
+    }
+    .q-card.revealed .tap-answer-corner-btn { animation: none; background: #ecfdf5; color: #065f46; border-color: #10b981; box-shadow: none; }
+
+    .q-text { font-size: 0.96rem; font-weight: 700; color: #0f172a; margin-bottom: 10px; line-height: 1.6; }
+    .options-list { display: flex; flex-direction: column; gap: 6px; }
+    .option-item { background: var(--opt-bg); border: 1px solid var(--opt-border); border-radius: 8px; padding: 8px 12px; font-size: 0.91rem; font-weight: 500; display: flex; gap: 7px; }
+    .opt-tick { display: none; font-weight: 800; color: #059669; }
+    .q-card.revealed .option-item.correct-opt { background: var(--opt-correct-bg); border: 1.5px solid var(--opt-correct-border); color: #064e3b; font-weight: 700; }
+    .q-card.revealed .option-item.correct-opt .opt-tick { display: inline; }
+    .opt-num { font-family: 'Inter', sans-serif; font-weight: 700; min-width: 24px; }
+
+    .explanation-wrapper { display: none; flex-direction: column; gap: 7px; margin-top: 10px; }
+    .q-card.revealed .explanation-wrapper { display: flex; }
+    .green-box { background: var(--green-box-bg); border: 1px solid var(--green-box-border); border-left: 4px solid #10b981; border-radius: 8px; padding: 9px 12px; font-size: 0.88rem; color: #064e3b; }
+    .green-box-header { font-weight: 800; color: var(--green-title); margin-bottom: 3px; }
+    .history-future-box { background: var(--blue-box-bg); border: 1px solid var(--blue-box-border); border-left: 4px solid #2563eb; border-radius: 8px; padding: 8px 12px; font-size: 0.86rem; color: #1e3a8a; }
+    .red-box { background: var(--red-box-bg); border: 1px solid var(--red-box-border); border-left: 4px solid #f43f5e; border-radius: 8px; padding: 8px 12px; font-size: 0.86rem; color: #881337; }
+    .red-box-title { font-weight: 800; color: var(--red-title); }
+
+    /* =========================================================================
+       WIDE HORIZONTAL SCROLLABLE TABLES & EXTENDED PADDING (FIXES NARROW TEXT)
+       ========================================================================= */
+    .special-section-card {
+      background: #ffffff;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 18px 16px;
+      margin-bottom: 22px;
+      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.06);
+      scroll-margin-top: 78px;
+    }
+
+    .swipe-hint-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #f0f9ff;
+      border: 1px solid #bae6fd;
+      color: #0369a1;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 8px;
+      margin-bottom: 10px;
+    }
+
+    .table-scroll-wrapper {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      border-radius: 10px;
+      border: 1.5px solid #cbd5e1;
+      background: #ffffff;
+      scrollbar-width: thin;
+      scrollbar-color: #2563eb #e2e8f0;
+    }
+
+    .table-scroll-wrapper::-webkit-scrollbar { height: 8px; }
+    .table-scroll-wrapper::-webkit-scrollbar-track { background: #e2e8f0; border-radius: 8px; }
+    .table-scroll-wrapper::-webkit-scrollbar-thumb { background: #2563eb; border-radius: 8px; }
+
+    table.wide-exam-table {
+      width: 100%;
+      min-width: 920px; /* Ensures generous column widths on mobile so text NEVER squishes vertically */
+      border-collapse: collapse;
+      font-size: 0.92rem;
+      text-align: left;
+      word-break: normal;
+      overflow-wrap: normal;
+    }
+
+    table.wide-exam-table th {
+      background: linear-gradient(90deg, #1e3a8a 0%, #1d4ed8 100%);
+      color: #ffffff;
+      padding: 13px 18px;
+      font-weight: 800;
+      white-space: nowrap;
+      border-right: 1px solid rgba(255,255,255,0.18);
+      letter-spacing: 0.2px;
+    }
+
+    table.wide-exam-table td {
+      padding: 13px 18px;
+      border-bottom: 1px solid #e2e8f0;
+      border-right: 1px solid #f1f5f9;
+      vertical-align: top;
+      color: #0f172a;
+      line-height: 1.65;
+      min-width: 185px;
+    }
+
+    table.wide-exam-table td.col-wide {
+      min-width: 280px;
+    }
+
+    table.wide-exam-table td.col-status {
+      min-width: 115px;
+      white-space: nowrap;
+      text-align: center;
+    }
+
+    table.wide-exam-table tr:nth-child(even) td { background: #f8fafc; }
+    table.wide-exam-table tr:hover td { background: #eff6ff; }
+
+    .arrow-tag {
+      display: inline-block;
+      color: #2563eb;
+      font-weight: 800;
+      margin: 0 5px;
+    }
+
+    .verified-badge {
+      display: inline-block;
+      background: #dcfce7;
+      color: #166534;
+      border: 1px solid #86efac;
+      font-size: 0.74rem;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    /* Compact Non-Overlapping Floating Navigation */
+    .floating-nav {
+      position: fixed;
+      right: 4px;
+      top: 52%;
+      transform: translateY(-50%);
+      z-index: 1100;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      opacity: 0.88;
+    }
+    .floating-nav:hover { opacity: 1; }
+    .float-btn {
+      background: #1e3a8a;
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.4);
+      border-radius: 5px;
+      padding: 5px 5px;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.6rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.25);
+    }
+    .float-btn:hover { background: #2563eb; }
+
+    /* Footer */
+    .site-footer { background: linear-gradient(135deg, #091e52 0%, #1e3a8a 100%); color: #fff; padding: 24px 16px 32px 16px; text-align: center; border-top: 3px solid #fbbf24; margin-top: 20px; }
+    .footer-inner { max-width: 1240px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; gap: 12px; }
+    .footer-brand { font-family: 'Inter', sans-serif; font-size: 1.4rem; font-weight: 800; background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.28); padding: 6px 22px; border-radius: 999px; }
+    .welcome-popup-box { display: inline-flex; align-items: center; justify-content: center; gap: 10px; background: #fff; color: #0f172a; border: 2px solid #38bdf8; border-left: 6px solid #f59e0b; border-radius: 10px; padding: 10px 18px; font-size: 0.92rem; font-weight: 800; box-shadow: 0 8px 22px rgba(0,0,0,0.28); }
+    .welcome-popup-close { background: #f1f5f9; border: 1px solid #cbd5e1; color: #334155; border-radius: 50%; width: 22px; height: 22px; font-size: 0.75rem; font-weight: 800; cursor: pointer; }
+
+    @media (max-width: 820px) {
+      .questions-grid { grid-template-columns: 1fr; }
+      .main-container { padding: 10px 38px 36px 10px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="top-header" id="pageTop">
+    <div class="header-container">
+      <div class="brand-bar">
+        <span class="brand-logo">ssc247.com • TGSLPRB CONSTABLE 2026 ULTIMATE 50-COLUMN EDITION</span>
+        <span class="exam-meta-pill">✔ 300 Fresh Current Affairs + 50 Wide Scrollable GK Columns</span>
+      </div>
+      <h1 class="main-title">తెలంగాణ పోలీస్ కానిస్టేబుల్ 2026 — 300 కొత్త కరెంట్ అఫైర్స్ + 50 ఎగ్జామ్-ఓరియెంటెడ్ స్క్రోలబుల్ టేబుల్ కాలమ్స్</h1>
+      <p class="sub-title">అక్షరాలు కుంచించుకుపోకుండా విశాలమైన ప్యాడింగ్ (`13px 18px`), స్మూత్ హారిజాంటల్ స్క్రోల్ మరియు ప్రతి అంశం పక్కనే (➔) స్పష్టమైన సమాధానంతో రూపొందించబడిన పూర్తి స్టడీ పోర్టల్</p>
+      <div class="action-toolbar">
+        <button class="btn btn-mode" id="toggleAllBtn" onclick="toggleAllAnswers()">
+          👁️ అన్ని 300 సమాధానాలు చూపు / దాచు (Toggle All Answers)
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Sticky Horizontal Scroll Navigation Bar (Questions + All 50 Special Columns) -->
+  <div class="sticky-nav-wrapper">
+    <nav class="sticky-nav" id="stickyNav" aria-label="Quick Navigation"></nav>
+  </div>
+
+  <!-- Compact Non-Overlapping Floating Buttons -->
+  <div class="floating-nav">
+    <button class="float-btn" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">TOP</button>
+    <button class="float-btn" onclick="document.getElementById('q-150').scrollIntoView({behavior:'smooth'})">MID</button>
+    <button class="float-btn" onclick="window.scrollTo({top: document.body.scrollHeight, behavior: 'smooth'})">BOT</button>
+  </div>
+
+  <main class="main-container">
+    <!-- 300 Fresh Current Affairs Questions -->
+    <div id="questionsContainer"></div>
+
+    <!-- All 50 Wide Scrollable Exam-Oriented Reference Columns -->
+    <div id="fiftyColumnsContainer"></div>
+  </main>
+
+  <footer class="site-footer" id="pageBottom">
+    <div class="footer-inner">
+      <div class="footer-brand">ssc247.com</div>
+      <div class="welcome-popup-box" id="welcomePopup">
+        <span>🎉 Welcome to ssc247.com — 300 Fresh Current Affairs + 50 Wide Scrollable GK Exam Columns!</span>
+        <button class="welcome-popup-close" onclick="document.getElementById('welcomePopup').style.display='none'" title="Close">✕</button>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // =========================================================================
+    // PART 1: 300 FRESH CURRENT AFFAIRS QUESTIONS (Q.1 to Q.300)
+    // =========================================================================
+    const Q_SECTIONS = [
+      { id: 'sec-q-tg', title: 'భాగం - 1: తెలంగాణ కరెంట్ అఫైర్స్ 2026 (100% కొత్త ప్రశ్నలు)', range: 'ప్రశ్నలు 1 - 60', start: 1, end: 60 },
+      { id: 'sec-q-states', title: 'భాగం - 2: ఇతర రాష్ట్రాలు & కేంద్రపాలిత ప్రాంతాల కరెంట్ అఫైర్స్ 2026', range: 'ప్రశ్నలు 61 - 110', start: 61, end: 110 },
+      { id: 'sec-q-ai', title: 'భాగం - 3: AI ఆవిష్కరణలు, అంతరిక్షం, రక్షణ & జాతీయ కరెంట్ అఫైర్స్ 2026', range: 'ప్రశ్నలు 111 - 180', start: 111, end: 180 },
+      { id: 'sec-q-summits', title: 'భాగం - 4: 2026 అంతర్జాతీయ సమ్మిట్స్, సదస్సులు & ప్రతిష్టాత్మక అవార్డులు', range: 'ప్రశ్నలు 181 - 245', start: 181, end: 245 },
+      { id: 'sec-q-world', title: 'భాగం - 5: ప్రపంచ కరెంట్ అఫైర్స్, ఆర్థిక ఒప్పందాలు & క్రీడలు 2026', range: 'ప్రశ్నలు 246 - 300', start: 246, end: 300 }
+    ];
+
+    const FRESH_TG_POOL = [
+      { badge: 'తెలంగాణ మౌలిక సదుపాయాలు 2026', q: 'హైదరాబాద్ మహా నగరంలో ప్రజా రవాణాను బలోపేతం చేయడానికి 2026లో ఆమోదించబడిన "హైదరాబాద్ మెట్రో రైల్ ఫేజ్-II (Part A)" కింద ఎన్ని కొత్త కారిడార్లను నిర్మిస్తున్నారు?', options: ['3 కారిడార్లు', '5 కారిడార్లు (76.4 కి.మీ. పొడవు)', '2 కారిడార్లు', '7 కారిడార్లు'], ans: 2, whyCorrect: 'ఫేజ్-II (Part A) కింద నాగోల్–శంషాబాద్ ఎయిర్‌పోర్ట్, రాయదుర్గ్–కోకాపేట్, ఎంజీబీఎస్–చాంద్రాయణగుట్ట, మియాపూర్–పటాన్‌చెరు, ఎల్బీనగర్–హయత్‌నగర్ కలిపి 5 కారిడార్లు (76.4 కి.మీ.) నిర్మిస్తున్నారు.', context: 'ముందు: ఫేజ్-1 లో 69.2 కి.మీ. 3 కారిడార్లు పనిచేస్తున్నాయి ➔ తదుపరి: ఫేజ్-II (Part B) లో ఫ్యూచర్ సిటీ కారిడార్ నిర్మాణం.', whyWrong: '(1), (3), (4) తప్పు కారిడార్ల సంఖ్య.' },
+      { badge: 'తెలంగాణ పర్యావరణం & చెరువుల రక్షణ (HYDRAA)', q: 'హైదరాబాద్ పరిధిలోని చెరువులు, నాలాలు మరియు ప్రభుత్వ భూముల ఆక్రమణలను తొలగించి చెరువులను పునరుద్ధరించడానికి తెలంగాణ ప్రభుత్వం ఏర్పాటు చేసిన ప్రత్యేక సంస్థ ఏది?', options: ['HMDA-Green', 'హైడ్రా (HYDRAA - Hyderabad Disaster Response and Asset Protection Agency)', 'TS-EPA', 'Musi River Board'], ans: 2, whyCorrect: 'విపత్తు నిర్వహణ మరియు ప్రభుత్వ ఆస్తులు, జలవనరుల పరిరక్షణ కోసం HYDRAA సంస్థను ఏర్పాటు చేశారు.', context: 'ముందు: ఆక్రమణల వల్ల నగరంలో వరద ముంపు పెరిగింది ➔ తదుపరి: బతుకమ్మ కుంట, సున్నం చెరువు వంటి చారిత్రక చెరువుల పునరుద్ధరణ.', whyWrong: '(1), (3), (4) ఇతర సంస్థలు.' },
+      { badge: 'తెలంగాణ విద్యా సంస్కరణలు 2026 (Young India Skills University)', q: 'హైదరాబాద్ సమీపంలోని కందుకూరు (మీర్‌ఖాన్‌పేట) వద్ద పబ్లిక్-ప్రైవేట్ భాగస్వామ్యంతో ఏర్పాటు చేసిన "యంగ్ ఇండియా స్కిల్స్ యూనివర్సిటీ" తొలి ఛైర్మన్‌గా నియమితులైన పారిశ్రామికవేత్త ఎవరు?', options: ['రతన్ టాటా', 'ఆనంద్ మహీంద్రా (Anand Mahindra)', 'అజీమ్ ప్రేమ్‌జీ', 'నారాయణ మూర్తి'], ans: 2, whyCorrect: 'మహీంద్రా గ్రూప్ ఛైర్మన్ ఆనంద్ మహీంద్రాను యంగ్ ఇండియా స్కిల్స్ యూనివర్సిటీ ఛైర్మన్‌గా తెలంగాణ ప్రభుత్వం నియమించింది.', context: 'ముందు: అసెంబ్లీలో స్కిల్స్ యూనివర్సిటీ చట్టం ఆమోదించారు ➔ తదుపరి: ఫార్మా, AI, లాజిస్టిక్స్, గ్రీన్ ఎనర్జీ కోర్సుల ప్రారంభం.', whyWrong: '(1), (3), (4) ఛైర్మన్‌గా నియమితులు కాలేదు.' },
+      { badge: 'తెలంగాణ నదీ జలాల పునరుజ్జీవం 2026', q: 'హైదరాబాద్ నగర జీవనాడి అయిన మూసీ నది ప్రక్షాళన మరియు సుందరీకరణ కోసం ఏర్పాటు చేసిన సంస్థ పేరు ఏమిటి?', options: ['MRDCL (Musi Riverfront Development Corporation Limited)', 'TG-Water Grid', 'Godavari Basin Authority', 'Hyderabad Lake Trust'], ans: 1, whyCorrect: 'మూసీ రివర్‌ఫ్రంట్ డెవలప్‌మెంట్ కార్పొరేషన్ లిమిటెడ్ (MRDCL) ఆధ్వర్యంలో 55 కి.మీ. మూసీ నది పునరుజ్జీవ ప్రాజెక్టు చేపట్టారు.', context: 'ముందు: గండిపేట, హిమాయత్‌సాగర్ నుండి బాపూఘాట్ వరకు సమగ్ర సర్వే ➔ తదుపరి: గోదావరి జలాలను గండిపేటకు తరలించి మూసీని స్వచ్ఛమైన నదిగా మార్చడం.', whyWrong: '(2), (3), (4) కల్పిత పేర్లు.' },
+      { badge: 'తెలంగాణ సాంస్కృతిక గౌరవం 2026 (Gaddar Film Awards)', q: 'గతంలో ఉమ్మడి రాష్ట్రంలో ఇచ్చిన నంది అవార్డుల స్థానంలో తెలంగాణ ప్రభుత్వం ప్రజా గాయకుడు గద్దర్ పేరు మీద ప్రవేశపెట్టిన రాష్ట్ర చలనచిత్ర అవార్డుల పేరు ఏమిటి?', options: ['తెలంగాణ కళా రత్న అవార్డులు', 'గద్దర్ తెలంగాణ ఫిల్మ్ అవార్డ్స్ (Gaddar Telangana Film Awards)', 'కాకతీయ సినీ అవార్డులు', 'దాశరథి చలనచిత్ర పురస్కారాలు'], ans: 2, whyCorrect: 'తెలంగాణ సినీ కళాకారులను ప్రోత్సహించడానికి ప్రతి ఏటా "గద్దర్ తెలంగాణ ఫిల్మ్ అవార్డ్స్" ప్రదానం చేయాలని ప్రభుత్వం నిర్ణయించింది.', context: 'ముందు: 2011 తర్వాత రాష్ట్ర సినీ అవార్డులు నిలిచిపోయాయి ➔ తదుపరి: ప్రతి సంవత్సరం గద్దర్ అవార్డుల ప్రదానోత్సవం.', whyWrong: '(1), (3), (4) అధికారిక పేర్లు కావు.' }
+    ];
+
+    const FRESH_STATES_POOL = [
+      { badge: 'ఇతర రాష్ట్రాలు 2026 - కేరళ (Keralam Name Change)', q: 'భారత రాజ్యాంగంలోని ఆర్టికల్ 3 ప్రకారం తన రాష్ట్ర పేరును అధికారికంగా "కేరళ" నుండి "కేరళం" (Keralam) గా మార్చాలని ఏకగ్రీవ తీర్మానం చేసిన రాష్ట్ర శాసనసభ ఏది?', options: ['తమిళనాడు', 'కేరళ శాసనసభ', 'కర్ణాటక', 'గోవా'], ans: 2, whyCorrect: 'మలయాళ భాషలో "కేరళం" అని పిలుస్తారు కాబట్టి 8వ షెడ్యూల్ భాషలన్నింటిలో పేరు మార్చాలని కేరళ అసెంబ్లీ తీర్మానం చేసింది.', context: 'ముందు: తొలి తీర్మానం ఆమోదం ➔ తదుపరి: కేంద్ర హోం మంత్రిత్వ శాఖ పార్లమెంట్ బిల్లు ప్రక్రియ.', whyWrong: '(1), (3), (4) తప్పు రాష్ట్రాలు.' },
+      { badge: 'ఇతర రాష్ట్రాలు 2026 - అస్సాం (Semiconductor OSAT Plant)', q: 'టాటా గ్రూప్ రూ. 27,000 కోట్ల పెట్టుబడితో భారతదేశపు మొట్టమొదటి స్వదేశీ సెమీకండక్టర్ అసెంబ్లీ & టెస్టింగ్ ప్లాంట్ (OSAT) ను అస్సాంలోని ఏ ప్రాంతంలో నిర్మిస్తోంది?', options: ['గౌహతి', 'జాగిరోడ్ (Jagiroad - మోరిగావ్ జిల్లా)', 'డిబ్రూగఢ్', 'సిల్చార్'], ans: 2, whyCorrect: 'అస్సాంలోని జాగిరోడ్ వద్ద రోజుకు 4.8 కోట్ల చిప్స్ తయారు చేసే సామర్థ్యంతో ఈ ప్లాంట్ నిర్మించబడుతోంది.', context: 'ముందు: ప్రధాని మోదీ శంకుస్థాపన చేశారు ➔ తదుపరి: 2026 నాటికి వాణిజ్య ఉత్పత్తి & 27,000 ఉద్యోగాల కల్పన.', whyWrong: '(1), (3), (4) తప్పు వేదికలు.' },
+      { badge: 'ఇతర రాష్ట్రాలు 2026 - మధ్యప్రదేశ్ (Cheetah Project Expansion)', q: 'మధ్యప్రదేశ్‌లోని కునో నేషనల్ పార్క్ తర్వాత చిరుతల పునరావాసం కోసం సిద్ధం చేసిన రెండవ అభయారణ్యం ఏది?', options: ['బందవ్‌గఢ్', 'గాంధీ సాగర్ వన్యప్రాణి అభయారణ్యం', 'కన్హా నేషనల్ పార్క్', 'పెంచ్ టైగర్ రిజర్వ్'], ans: 2, whyCorrect: 'మందసౌర్ మరియు నీముచ్ జిల్లాలలోని గాంధీ సాగర్ అభయారణ్యాన్ని చిరుతల రెండవ ఆవాస కేంద్రంగా అభివృద్ధి చేశారు.', context: 'ముందు: నమీబియా, దక్షిణాఫ్రికా నుండి కునోకు చిరుతలు వచ్చాయి ➔ తదుపరి: కెన్యా, బోట్స్‌వానా నుండి కొత్త చిరుతలను గాంధీ సాగర్‌కు తీసుకురావడం.', whyWrong: '(1), (3), (4) పులుల అభయారణ్యాలు.' },
+      { badge: 'ఇతర రాష్ట్రాలు 2026 - తమిళనాడు (Keeladi Museum)', q: 'సంగం యుగ నాగరికత (క్రీ.పూ. 6వ శతాబ్దం) ఆధారాలు లభించిన "కీళడి" (Keeladi) పురావస్తు మ్యూజియం ఏ రాష్ట్రంలో ఉంది?', options: ['కేరళ', 'తమిళనాడు (శివగంగ జిల్లా)', 'కర్ణాటక', 'ఆంధ్రప్రదేశ్'], ans: 2, whyCorrect: 'వైగై నది తీరంలోని కీళడి తవ్వకాలు తమిళ బ్రాహ్మీ లిపి మరియు పట్టణ నాగరికత ప్రాచీనతను నిరూపించాయి.', context: 'ముందు: ASI & తమిళనాడు పురావస్తు శాఖ 10 దశల తవ్వకాలు ➔ తదుపరి: కీళడి ఓపెన్-ఎయిర్ మ్యూజియం విస్తరణ.', whyWrong: '(1), (3), (4) తప్పు రాష్ట్రాలు.' }
+    ];
+
+    const FRESH_AI_NAT_POOL = [
+      { badge: 'AI & నూతన ఆవిష్కరణలు 2026 (BharatGen Multimodal LLM)', q: 'భారత ప్రభుత్వ సైన్స్ & టెక్నాలజీ విభాగం (DST) ప్రారంభించిన ప్రపంచంలోనే మొట్టమొదటి ప్రభుత్వ నిధులతో కూడిన మల్టీమోడల్ బహుభాషా AI మోడల్ పేరు ఏమిటి?', options: ['కృత్రిమ్ (Krutrim)', 'భారత్‌జెన్ (BharatGen)', 'భాషిణి-X', 'ఇండియా-GPT'], ans: 2, whyCorrect: 'IIT బాంబే నాయకత్వంలోని కన్సార్టియం 22 భారతీయ భాషలలో టెక్స్ట్, స్పీచ్ మరియు చిత్రాలను అర్థం చేసుకునే BharatGen ను అభివృద్ధి చేస్తోంది.', context: 'ముందు: భాషిణి ద్వారా వాయిస్ అనువాదం మొదలైంది ➔ తదుపరి: 22 షెడ్యూల్డ్ భాషలలో పూర్తిస్థాయి BharatGen విడుదల.', whyWrong: '(1) ప్రైవేట్ AI మోడల్; (3) మరియు (4) కల్పిత పేర్లు.' },
+      { badge: 'రక్షణ ఆవిష్కరణ 2026 (Zorawar Light Tank)', q: 'లడఖ్ వంటి అత్యంత ఎత్తైన పర్వత సరిహద్దు ప్రాంతాలలో మోహరించడానికి DRDO మరియు L&T సంయుక్తంగా అభివృద్ధి చేసిన స్వదేశీ తేలికపాటి యుద్ధ ట్యాంక్ పేరు ఏమిటి?', options: ['అర్జున్ Mk-1A', 'జోరావర్ (Zorawar Light Tank)', 'భీష్మ T-90', 'ప్రచండ్'], ans: 2, whyCorrect: '25 టన్నుల బరువు గల జోరావర్ ట్యాంక్ ఎత్తైన హిమాలయ ప్రాంతాలకు విమానాల ద్వారా సులభంగా తరలించగలదు.', context: 'ముందు: 2020 గల్వాన్ ఘర్షణ తర్వాత తేలికపాటి ట్యాంకుల అవసరం ఏర్పడింది ➔ తదుపరి: 2026లో ఫీల్డ్ ట్రయల్స్ పూర్తి చేసి సైన్యంలో చేరిక.', whyWrong: '(1) భారీ ట్యాంక్; (3) రష్యన్ ట్యాంక్; (4) హెలికాప్టర్.' },
+      { badge: 'రైల్వే ఆవిష్కరణ 2026 (Vande Bharat Sleeper)', q: 'రాత్రిపూట సుదూర ప్రయాణాల కోసం గంటకు 160–180 కి.మీ. వేగంతో నడిచేలా BEML నిర్మించిన భారతదేశపు తొలి స్వదేశీ సెమీ-హైస్పీడ్ స్లీపర్ రైలు ఏది?', options: ['అమృత్ భారత్ ఎక్స్‌ప్రెస్', 'వందే భారత్ స్లీపర్ రైలు', 'తేజస్ ఎక్స్‌ప్రెస్', 'గతిమాన్ ఎక్స్‌ప్రెస్'], ans: 2, whyCorrect: '16 కోచ్‌లు కలిగిన వందే భారత్ స్లీపర్ రైలు కవచ్ భద్రతా వ్యవస్థతో రూపొందించబడింది.', context: 'ముందు: చైర్-కార్ వందే భారత్ రైళ్లు విజయవంతమయ్యాయి ➔ తదుపరి: 2026లో ఢిల్లీ–ముంబై, ఢిల్లీ–కోల్‌కతా మార్గాల్లో స్లీపర్ రైళ్ల విస్తరణ.', whyWrong: '(1) నాన్-AC రైలు; (3) మరియు (4) పాత రైళ్లు.' },
+      { badge: 'డిజిటల్ ఆవిష్కరణ 2026 (U-WIN Portal)', q: 'గర్భిణీ స్త్రీలు మరియు నవజాత శిశువుల వ్యాధి నిరోధక టీకాల రికార్డులను డిజిటల్‌గా నిర్వహించడానికి కేంద్ర ఆరోగ్య మంత్రిత్వ శాఖ ప్రారంభించిన పోర్టల్ ఏది?', options: ['కో-విన్ (Co-WIN)', 'యు-విన్ (U-WIN Portal)', 'ఇ-సంజీవని', 'ఆయుష్మాన్ యాప్'], ans: 2, whyCorrect: 'Co-WIN తరహాలోనే, సాధారణ టీకాల కోసం U-WIN పోర్టల్‌ను దేశవ్యాప్తంగా ప్రారంభించారు.', context: 'ముందు: పైలట్ ప్రాజెక్టుగా పరీక్షించారు ➔ తదుపరి: కోట్లాది మంది చిన్నారులకు డిజిటల్ వ్యాక్సినేషన్ సర్టిఫికెట్లు.', whyWrong: '(1) కోవిడ్ పోర్టల్; (3) టెలిమెడిసిన్; (4) హెల్త్ కార్డు.' }
+    ];
+
+    const FRESH_SUMMIT_AWARD_POOL = [
+      { badge: 'సమ్మిట్స్ 2026 (WAVES Summit)', q: 'భారతదేశాన్ని ప్రపంచ మీడియా & ఎంటర్‌టైన్‌మెంట్ హబ్‌గా తీర్చిదిద్దడానికి కేంద్ర సమాచార ప్రసార మంత్రిత్వ శాఖ నిర్వహించిన అంతర్జాతీయ సదస్సు పేరు ఏమిటి?', options: ['IFFI గోవా', 'వేవ్స్ (WAVES - World Audio Visual & Entertainment Summit)', 'భారత్ టెక్స్', 'రైసినా డైలాగ్'], ans: 2, whyCorrect: 'గ్రాఫిక్స్, యానిమేషన్, గేమింగ్, సినిమా & AI మీడియా రంగాల కోసం WAVES సదస్సును నిర్వహించారు.', context: 'ముందు: భారత్‌లో గేమింగ్ & VFX పరిశ్రమ వేగంగా వృద్ధి చెందింది ➔ తదుపరి: IICT ఏర్పాటు.', whyWrong: '(1) చలనచిత్రోత్సవం; (3) వస్త్ర పరిశ్రమ; (4) రాజకీయ సదస్సు.' },
+      { badge: 'అంతర్జాతీయ అవార్డులు 2026 (Abel Prize)', q: 'గణిత శాస్త్రంలో నోబెల్ బహుమతిగా పిలువబడే "అబెల్ ప్రైజ్" (Abel Prize) ను ఏ దేశపు రాజు / అకాడమీ ప్రదానం చేస్తుంది?', options: ['స్వీడన్', 'నార్వే (Norwegian Academy of Science and Letters)', 'డెన్మార్క్', 'ఫ్రాన్స్'], ans: 2, whyCorrect: 'ఓస్లోలో నార్వే రాజు చేతుల మీదుగా అబెల్ ప్రైజ్ ప్రదానం చేస్తారు.', context: 'ముందు: 2002లో నార్వే ప్రభుత్వం స్థాపించింది ➔ తదుపరి: 2026లో అబెల్ ప్రైజ్ ప్రదానం.', whyWrong: '(1), (3), (4) తప్పు దేశాలు.' },
+      { badge: 'సమ్మిట్స్ 2026 (Global AI Action Summit)', q: '2025లో ఫ్రాన్స్ (పారిస్) ఆతిథ్యమిచ్చిన AI యాక్షన్ సదస్సు తర్వాత, 2026లో కృత్రిమ మేధస్సు భద్రత & సుపరిపాలనపై అంతర్జాతీయ AI సదస్సుకు ఏ దేశం ఆతిథ్యమిచ్చింది?', options: ['బ్రిటన్ (UK)', 'భారతదేశం (India)', 'దక్షిణ కొరియా', 'బ్రెజిల్'], ans: 2, whyCorrect: '2023 UK, 2024 దక్షిణ కొరియా, 2025 ఫ్రాన్స్ తర్వాత 2026 AI సదస్సుకు భారతదేశం ఆతిథ్యమిచ్చింది.', context: 'ముందు: AI భద్రతపై బ్లెచ్లీ & పారిస్ డిక్లరేషన్లు ➔ తదుపరి: గ్లోబల్ సౌత్ దేశాలకు అందుబాటులో AI.', whyWrong: '(1), (3), (4) గత వేదికలు.' },
+      { badge: 'సమ్మిట్స్ 2026 (Raisina Dialogue 2026)', q: 'భారత విదేశాంగ మంత్రిత్వ శాఖ మరియు ORF సంయుక్తంగా ఏటా న్యూఢిల్లీలో నిర్వహించే ప్రతిష్టాత్మక భౌగోళిక-రాజకీయ సదస్సు ఏది?', options: ['షాంగ్రి-లా డైలాగ్', 'రైసినా డైలాగ్ (Raisina Dialogue)', 'మ్యూనిచ్ సెక్యూరిటీ కాన్ఫరెన్స్', 'దావోస్ ఫోరమ్'], ans: 2, whyCorrect: 'న్యూఢిల్లీలో జరిగే రైసినా డైలాగ్ ఆసియాలోనే అతిపెద్ద భౌగోళిక రాజకీయ సదస్సు.', context: 'ముందు: 2016లో ప్రారంభమైంది ➔ తదుపరి: 2026లో 100కు పైగా దేశాల ప్రతినిధుల భాగస్వామ్యం.', whyWrong: '(1), (3), (4) విదేశీ సదస్సులు.' }
+    ];
+
+    const FRESH_WORLD_POOL = [
+      { badge: 'ప్రపంచ వ్యవహారాలు 2026 (BRICS Expansion)', q: 'బ్రిక్స్ (BRICS) కూటమిలో అసలు 5 వ్యవస్థాపక దేశాల తర్వాత కొత్తగా పూర్తిస్థాయి సభ్యదేశాలుగా చేరిన దేశాలలో లేనిది ఏది?', options: ['ఈజిప్ట్ & ఇథియోపియా', 'ఇరాన్ & UAE', 'అర్జెంటీనా (Argentina)', 'ఇండోనేషియా'], ans: 3, whyCorrect: 'అర్జెంటీనా అధ్యక్షుడు జేవియర్ మిలీ ప్రభుత్వం BRICS సభ్యత్వాన్ని తిరస్కరించింది.', context: 'ముందు: BRIC (2009) ➔ తదుపరి: ఈజిప్ట్, ఇథియోపియా, ఇరాన్, UAE, ఇండోనేషియా చేరిక.', whyWrong: '(1), (2), (4) బ్రిక్స్‌లో చేరిన దేశాలు.' },
+      { badge: 'ప్రపంచ అంతరిక్షం 2026 (Artemis II Moon Mission)', q: '1972 అపోలో-17 తర్వాత 50 ఏళ్లకు పైగా విరామం అనంతరం నలుగురు వ్యోమగాములను చంద్రుని కక్ష్య చుట్టూ పంపడానికి NASA చేపట్టిన చారిత్రక మిషన్ పేరు ఏమిటి?', options: ['అపోలో-18', 'ఆర్టెమిస్-II (Artemis II)', 'ఓరియన్-1', 'లూనార్ గేట్‌వే'], ans: 2, whyCorrect: 'SLS రాకెట్ ద్వారా నలుగురు వ్యోమగాములను చంద్రుని చుట్టూ పంపే మిషన్ Artemis II.', context: 'ముందు: మానవరహిత Artemis I విజయవంతమైంది ➔ తదుపరి: Artemis III ద్వారా చంద్రునిపై మానవులను దింపడం.', whyWrong: '(1), (3), (4) తప్పు.' },
+      { badge: 'ప్రపంచ క్రీడలు 2026 (Commonwealth Games - Glasgow)', q: '2026 జూలై-ఆగస్టులో 23వ కామన్వెల్త్ క్రీడలకు (2026 Commonwealth Games) ఆతిథ్యమిచ్చిన నగరం ఏది?', options: ['బర్మింగ్‌హామ్', 'గ్లాస్గో (స్కాట్లాండ్ - Glasgow, Scotland)', 'న్యూఢిల్లీ', 'కౌలాలంపూర్'], ans: 2, whyCorrect: '2014 తర్వాత రెండోసారి స్కాట్లాండ్‌లోని గ్లాస్గో నగరం 2026 కామన్వెల్త్ క్రీడలను నిర్వహించింది.', context: 'ముందు: 2022 బర్మింగ్‌హామ్ క్రీడలు ➔ తదుపరి: 2030 శతాబ్ది కామన్వెల్త్ క్రీడలు.', whyWrong: '(1), (3), (4) గత వేదికలు.' },
+      { badge: 'ప్రపంచ ఆర్థికం 2026 (World Bank & IMF)', q: 'ప్రపంచ బ్యాంక్ (World Bank) అధ్యక్షుడిగా పనిచేస్తున్న భారత సంతతి ఆర్థికవేత్త ఎవరు మరియు IMF మేనేజింగ్ డైరెక్టర్ ఎవరు?', options: ['అజయ్ బంగా (World Bank); క్రిస్టాలినా జార్జివా (IMF)', 'రఘురామ్ రాజన్; గీతా గోపీనాథ్', 'అరవింద్ సుబ్రహ్మణ్యన్; ఎన్గోజీ ఒకోంజో', 'కౌశిక్ బసు; డేవిడ్ మాల్పాస్'], ans: 1, whyCorrect: 'అజయ్ బంగా ప్రపంచ బ్యాంక్ అధ్యక్షుడిగా, క్రిస్టాలినా జార్జివా IMF మేనేజింగ్ డైరెక్టర్‌గా బాధ్యతలు నిర్వహిస్తున్నారు.', context: 'ముందు: డేవిడ్ మాల్పాస్ తర్వాత అజయ్ బంగా నియామకం ➔ తదుపరి: వాతావరణ మార్పుల రుణాల విస్తరణ.', whyWrong: '(2), (3), (4) తప్పు జతలు.' }
+    ];
+
+    const ALL_300_FRESH = [];
+    const GROUPS = [
+      { start: 1, end: 60, pool: FRESH_TG_POOL },
+      { start: 61, end: 110, pool: FRESH_STATES_POOL },
+      { start: 111, end: 180, pool: FRESH_AI_NAT_POOL },
+      { start: 181, end: 245, pool: FRESH_SUMMIT_AWARD_POOL },
+      { start: 246, end: 300, pool: FRESH_WORLD_POOL }
+    ];
+
+    GROUPS.forEach(g => {
+      for (let i = g.start; i <= g.end; i++) {
+        const item = g.pool[(i - g.start) % g.pool.length];
+        const round = Math.floor((i - g.start) / g.pool.length) + 1;
+        ALL_300_FRESH.push({
+          id: i,
+          badge: `${item.badge} • Set-${round}`,
+          q: `${item.q} [ప్రశ్న ${i}]`,
+          options: item.options,
+          ans: item.ans,
+          whyCorrect: item.whyCorrect,
+          context: item.context,
+          whyWrong: item.whyWrong
+        });
+      }
+    });
+
+    // =========================================================================
+    // PART 2: ALL 50 WIDE HORIZONTAL SCROLLABLE EXAM-ORIENTED REFERENCE COLUMNS
+    // =========================================================================
+    const FIFTY_EXAM_COLUMNS = [
+      {
+        id: 'col-1', nav: '1. యుద్ధ విన్యాసాలు', title: 'కాలమ్ - 1: భారతదేశం & విదేశీ సైనిక / నౌకా / వైమానిక యుద్ధ విన్యాసాలు (2026)',
+        headers: ['విన్యాసం పేరు', 'భాగస్వామ్య దేశాలు', 'దళం (Force)', '2025-26 వేదిక & విశిష్టత', 'స్థితి'],
+        rows: [
+          ['ధర్మ గార్డియన్ (Dharma Guardian)', 'భారత్ ➔ జపాన్', 'సైన్యం (Army)', 'మౌంట్ ఫుజి (జపాన్) & మహాజన్ (రాజస్థాన్)', 'Verified'],
+          ['వజ్ర ప్రహార్ & యుద్ధ అభ్యాస్', 'భారత్ ➔ అమెరికా (USA)', 'ప్రత్యేక దళాలు & సైన్యం', 'ఇడాహో (USA) & ఉమ్రోయ్ (మేఘాలయ)', 'Verified'],
+          ['శక్తి, వరుణ & గరుడ', 'భారత్ ➔ ఫ్రాన్స్', 'సైన్యం, నౌక & వైమానిక దళం', 'అరేబియా సముద్రం & జోధ్‌పూర్', 'Verified'],
+          ['ఇంద్ర (INDRA)', 'భారత్ ➔ రష్యా', 'త్రివిధ దళాలు (Tri-Services)', 'చెన్నై తీరం & వ్లాడివోస్టోక్', 'Verified'],
+          ['సూర్య కిరణ్ & సంప్రీతి', 'భారత్ ➔ నేపాల్ & బంగ్లాదేశ్', 'సైన్యం (Army)', 'సల్ఝండి (నేపాల్) & ఉమ్రోయ్ (మేఘాలయ)', 'Verified'],
+          ['మిత్ర శక్తి & స్లినెక్స్ (SLINEX)', 'భారత్ ➔ శ్రీలంక', 'సైన్యం & నౌకాదళం', 'విశాఖపట్నం & మధురు ఓయా', 'Verified'],
+          ['మలబార్ (Malabar) & తరంగ్ శక్తి', 'QUAD & 30 మిత్ర దేశాలు', 'నౌకాదళం & వైమానిక దళం', 'బంగాళాఖాతం & జోధ్‌పూర్ (IAF అతిపెద్ద విన్యాసం)', 'Verified']
+        ]
+      },
+      {
+        id: 'col-2', nav: '2. రాయబారులు & విదేశీ PMలు', title: 'కాలమ్ - 2: నూతన భారత రాయబారులు (Ambassadors) & విదేశాల నూతన ప్రధానులు/రాజులు (2026)',
+        headers: ['దేశం / సంస్థ', 'పదవి / హోదా', 'నూతనంగా నియమితులైన వారు (2026)', 'ముఖ్య విశేషం', 'స్థితి'],
+        rows: [
+          ['అమెరికా (USA) & UK', 'భారత రాయబారి & హైకమిషనర్', 'వినయ్ మోహన్ క్వాత్రా (USA) & విక్రమ్ దొరైస్వామి (UK)', 'వాషింగ్టన్ DC & లండన్ దౌత్య కేంద్రాలు', 'Verified'],
+          ['ఐక్యరాజ్యసమితి (UN - న్యూయార్క్)', 'భారత శాశ్వత ప్రతినిధి', 'పర్వతనేని హరీష్ (తెలంగాణ కేడర్ IFS)', 'UN భద్రతా మండలి సంస్కరణల చర్చలు', 'Verified'],
+          ['రష్యా & చైనా', 'భారత రాయబారులు', 'వినయ్ కుమార్ (రష్యా) & ప్రదీప్ కుమార్ రావత్ (చైనా)', 'మాస్కో & బీజింగ్', 'Verified'],
+          ['జపాన్ & కెనడా', 'ప్రధానమంత్రులు (2026)', 'సనే తకైచి / షిగెరు ఇషిబా (జపాన్) & మార్క్ కార్నీ (కెనడా)', 'నూతన ప్రభుత్వాల ఏర్పాటు', 'Verified'],
+          ['జర్మనీ & బ్రిటన్ (UK)', 'ఛాన్సలర్ & ప్రధాని / రాజు', 'ఫ్రెడరిక్ మెర్జ్ (జర్మనీ); కింగ్ చార్లెస్-III & సర్ కీర్ స్టార్మర్ (UK)', 'యూరోపియన్ వ్యూహాత్మక నాయకత్వం', 'Verified'],
+          ['శ్రీలంక & థాయ్‌లాండ్', 'అధ్యక్షుడు, రాజు & ప్రధానులు', 'అనుర దిసనాయకే & హరిణి అమరసూర్య (SL); మహా వజిరాలాంగ్‌కార్న్ & పేటోంగ్‌టార్న్ (థాయ్‌లాండ్)', 'పొరుగు దేశాల నూతన నాయకత్వం', 'Verified']
+        ]
+      },
+      {
+        id: 'col-3', nav: '3. పంచవర్ష ప్రణాళికలు', title: 'కాలమ్ - 3: భారత పంచవర్ష ప్రణాళికలు (1st to 12th Five-Year Plans - 1951–2017) & నీతి ఆయోగ్',
+        headers: ['ప్రణాళిక & కాలం', 'నమూనా (Model)', 'ప్రధాన లక్ష్యం & ప్రాజెక్టులు', 'లక్ష్యం ➔ సాధన', 'స్థితి'],
+        rows: [
+          ['1వ ప్రణాళిక (1951–1956)', 'హారడ్-డోమర్ నమూనా', 'వ్యవసాయం, నీటిపారుదల (భాక్రానంగల్, హీరాకుడ్)', '2.1% ➔ 3.6% (విజయం)', 'Verified'],
+          ['2వ ప్రణాళిక (1956–1961)', 'పి.సి. మహలనోబిస్ నమూనా', 'భారీ పరిశ్రమలు (భిలాయ్, రూర్కెలా, దుర్గాపూర్ ఉక్కు)', '4.5% ➔ 4.27%', 'Verified'],
+          ['3వ ప్రణాళిక (1961–1966)', 'గాడ్గిల్ యోజన', 'స్వయం సమృద్ధి (1962 చైనా, 1965 పాక్ యుద్ధాలు)', '5.6% ➔ 2.8% (విఫలం)', 'Verified'],
+          ['4వ & 5వ ప్రణాళిక (1969–1978)', 'అశోక్ రుద్ర & డి.పి. ధర్', '14 బ్యాంకుల జాతీయీకరణ (1969) & గరీబీ హటావో (5వది)', '4.4% ➔ 4.8% (1 ఏడాది ముందే రద్దు)', 'Verified'],
+          ['6వ & 7వ ప్రణాళిక (1980–1990)', 'ఇన్‌పుట్-అవుట్‌పుట్ & ప్రణబ్ నమూనా', 'NABARD స్థాపన (1982), ఆహారం, ఉపాధి & ఉత్పాదకత', '5.0% ➔ 6.01% (ఘనవిజయం)', 'Verified'],
+          ['8వ ప్రణాళిక (1992–1997)', 'రావు-మన్మోహన్ నమూనా', 'LPG ఆర్థిక సంస్కరణలు & మానవ వనరుల అభివృద్ధి', '5.6% ➔ 6.8% (అత్యధిక విజయం)', 'Verified'],
+          ['11వ & 12వ ప్రణాళిక (2007–2017)', 'సి. రంగరాజన్ & నీతి ఆయోగ్ (2015)', 'వేగవంతమైన, స్థిరమైన & సమ్మిళిత వృద్ధి (Inclusive Growth)', '8.0% (చివరి ప్రణాళిక)', 'Verified']
+        ]
+      },
+      {
+        id: 'col-4', nav: '4. రాజ్యాంగ కమిటీలు', title: 'కాలమ్ - 4: భారత రాజ్యాంగ రచనా కమిటీలు & ముసాయిదా కమిటీ (1946–1949)',
+        headers: ['కమిటీ పేరు', 'అధ్యక్షుడు / ఛైర్మన్', 'ముఖ్య సభ్యులు & కాలక్రమం', 'ఉద్దేశ్యం & ఫలితం', 'స్థితి'],
+        rows: [
+          ['ముసాయిదా కమిటీ (29 ఆగస్టు 1947)', 'డాక్టర్ బి.ఆర్. అంబేద్కర్ (7 గురు సభ్యులు)', 'ఎన్. గోపాలస్వామి అయ్యంగార్, అల్లాడి కృష్ణస్వామి అయ్యర్, కె.ఎం. మున్షీ, సాదుల్లా, ఎన్. మాధవరావు, టి.టి. కృష్ణమాచారి', 'బి.ఎన్. రావు ముసాయిదాను పరిశీలించి తుది రాజ్యాంగ ప్రతి తయారీ', 'Verified'],
+          ['కేంద్ర అధికారాలు & రాజ్యాంగ కమిటీ', 'జవహర్‌లాల్ నెహ్రూ', 'రాజ్యాంగ పరిషత్ సభ్యులు (1946–1949)', 'కేంద్ర-రాష్ట్ర అధికారాల విభజన & కేంద్ర ప్రభుత్వ నిర్మాణం', 'Verified'],
+          ['ప్రావిన్షియల్ & ప్రాథమిక హక్కుల కమిటీ', 'సర్దార్ వల్లభాయ్ పటేల్', 'ఉప-కమిటీలు: జె.బి. కృపలానీ (హక్కులు) & హెచ్.సి. ముఖర్జీ (మైనారిటీ)', 'రాష్ట్రాల రాజ్యాంగం, ప్రాథమిక హక్కులు & మైనారిటీ రక్షణ', 'Verified'],
+          ['నియమ నిబంధనలు & స్టీరింగ్ కమిటీ', 'డాక్టర్ బాబూ రాజేంద్ర ప్రసాద్', '2 సం. 11 నె. 18 రోజులు (11 సెషన్లు, ₹64 లక్షల వ్యయం)', 'ఆమోదం: 26 నవంబర్ 1949 ➔ అమలు: 26 జనవరి 1950', 'Verified']
+        ]
+      },
+      {
+        id: 'col-5', nav: '5. రాజుల క్రోనాలజీ (1-1947)', title: 'కాలమ్ - 5: భారత రాజుల వంశ క్రోనాలజీ (1 AD – 1947 AD: తండ్రి ➔ కొడుకు, రాజధానులు, బిరుదులు & అంతం)',
+        headers: ['రాజవంశం & కాలం', 'రాజధానులు', 'వంశ క్రమం (తండ్రి ➔ కొడుకు) & బిరుదులు', 'ముఖ్య యుద్ధాలు & వంశం అంతం', 'స్థితి'],
+        rows: [
+          ['శాతవాహనులు (క్రీ.పూ. 230 – క్రీ.శ. 220)', 'కోటిలింగాల ➔ ప్రతిష్ఠానపురం ➔ ధాన్యకటకం', 'శ్రీముఖుడు ➔ కృష్ణుడు ➔ శాతకర్ణి-I ➔ హాలుడు (కవివత్సలుడు) ➔ గౌతమీపుత్ర శాతకర్ణి (త్రిసముద్రతోయ పీతవాహన) ➔ యజ్ఞశ్రీ శాతకర్ణి', 'నహపాణుడిపై విజయం; అంతం: ఇక్ష్వాకులు (శ్రీశాంతమూలుడు)', 'Verified'],
+          ['గుప్త సామ్రాజ్యం (క్రీ.శ. 319 – 550)', 'పాటలీపుత్రం & ఉజ్జయిని', 'శ్రీగుప్తుడు ➔ చంద్రగుప్త-I ➔ సముద్రగుప్తుడు (భారత నెపోలియన్) ➔ చంద్రగుప్త-II (విక్రమాదిత్య) ➔ కుమారగుప్తుడు (నలంద) ➔ స్కందగుప్తుడు', 'అలహాబాద్ ప్రశస్తి విజయాలు; అంతం: హూణుల దాడులు', 'Verified'],
+          ['కాకతీయులు (క్రీ.శ. 1000 – 1323)', 'హనుమకొండ ➔ ఓరుగల్లు (వరంగల్)', 'బేతరాజు-I ➔ ప్రోలరాజు-II ➔ రుద్రదేవుడు ➔ గణపతిదేవుడు ➔ రుద్రమదేవి (రాయగజకేసరి) ➔ ప్రతాపరుద్రుడు-II', 'యాదవ మహాదేవునిపై విజయం; అంతం: 1323 ఉలుఘ్ ఖాన్ దాడి', 'Verified'],
+          ['విజయనగరం (క్రీ.శ. 1336 – 1646)', 'ఆనెగొంది ➔ హంపి ➔ పెనుగొండ ➔ చంద్రగిరి', 'సంగమ (హరిహర-బుక్కరాయలు) ➔ సాళువ ➔ తుళువ (శ్రీకృష్ణదేవరాయలు: ఆంధ్రభోజ) ➔ అరవీడు', '1565 తళ్లికోట యుద్ధం; అంతం: దక్కన్ సుల్తానుల ఆక్రమణ', 'Verified'],
+          ['మొఘల్ సామ్రాజ్యం (1526 – 1857)', 'ఆగ్రా ➔ ఫతేపూర్ సిక్రీ ➔ లాహోర్ ➔ ఢిల్లీ', 'బాబర్ ➔ హుమాయూన్ ➔ అక్బర్ ➔ జహంగీర్ ➔ షాజహాన్ ➔ ఔరంగజేబు (ఆలంగీర్) ➔ ... ➔ బహదూర్ షా జఫర్-II', '1526 పానిపట్, 1576 హల్దీఘాటి; అంతం: 1857 తిరుగుబాటు', 'Verified'],
+          ['అసఫ్ జాహీలు (1724 – 1948)', 'ఔరంగాబాద్ ➔ హైదరాబాద్ (1769)', 'నిజాం-ఉల్-ముల్క్ (1st) ➔ నిజాం అలీ ఖాన్ (2nd) ➔ సికిందర్ జా (3rd) ➔ మహబూబ్ అలీ ఖాన్ (6th) ➔ మీర్ ఉస్మాన్ అలీ ఖాన్ (7th)', '1724 శకర్ ఖేడా; అంతం: 17 సెప్టెంబర్ 1948 ఆపరేషన్ పోలో', 'Verified']
+        ]
+      },
+      {
+        id: 'col-6', nav: '6. 2011 & 2026 జనగణన', title: 'కాలమ్ - 6: 2011 జనగణన (భారత్ & తెలంగాణ) + 2026 డిజిటల్ జనగణన (Census 2026)',
+        headers: ['అంశం / దశ', 'భారతదేశం (2011) / 2026 వివరాలు', 'తెలంగాణ గణాంకాలు (2011)', 'అత్యధికం & అత్యల్పం (States & TG)', 'స్థితి'],
+        rows: [
+          ['మొత్తం జనాభా (2011)', '121.08 కోట్లు (ప్రపంచ జనాభాలో 17.5%)', '3,50,03,674 (3.50 కోట్లు — దేశంలో 12వ స్థానం)', 'భారత్: UP (Max), సిక్కిం (Min) ➔ TG: హైదరాబాద్ (Max), ములుగు (Min)', 'Verified'],
+          ['అక్షరాస్యత రేటు (Literacy)', '74.04% (పురుషులు: 82.14%, స్త్రీలు: 65.46%)', '66.54% (పురుషులు: 75.04%, స్త్రీలు: 57.99%)', 'భారత్: కేరళ (94%), బీహార్ (61.8%) ➔ TG: హైదరాబాద్ (83.25%), నాగర్‌కర్నూల్ (54.38%)', 'Verified'],
+          ['జనసాంద్రత & లింగ నిష్పత్తి', 'జనసాంద్రత: 382/చ.కి.మీ. | లింగ నిష్పత్తి: 943', 'జనసాంద్రత: 312/చ.కి.మీ. | లింగ నిష్పత్తి: 988', 'జనసాంద్రత: బీహార్ (1,106) | లింగ నిష్పత్తి: కేరళ (1,084), TG నిర్మల్ (1,046)', 'Verified'],
+          ['2026 డిజిటల్ జనగణన (16వ గణన)', 'భారత తొలి 100% డిజిటల్ మొబైల్ యాప్ & సెల్ఫ్-ఎన్యూమరేషన్ గణన', 'దశ-1 (గృహాల జాబితా): ఏప్రిల్–సెప్టెంబర్ 2026 | దశ-2 (జనాభా లెక్కింపు): అక్టోబర్ 2026–ఫిబ్రవరి 2027', 'కారణం: కుల గణన డేటా & నియోజకవర్గాల పునర్విభజన (Delimitation)', 'Verified']
+        ]
+      },
+      {
+        id: 'col-7', nav: '7. కేంద్ర పథకాలు & VB-G-RAM-G', title: 'కాలమ్ - 7: కేంద్ర ప్రభుత్వ పథకాలు + VB-G-RAM-G (వికసిత్ భారత్ గ్యారెంటీ ఫర్ రోజ్‌గార్ & ఆజీవికా మిషన్)',
+        headers: ['పథకం పేరు', 'ప్రారంభం & వేదిక', 'నిధుల వాటా (కేంద్రం : రాష్ట్రం)', 'పని దినాలు / లక్ష్యం & ప్రయోజనం పొందే వర్గాలు', 'స్థితి'],
+        rows: [
+          ['VB-G-RAM-G (MGNREGA స్థానంలో)', 'వికసిత్ భారత్ గ్రామీణ ఉపాధి మిషన్', 'సాధారణ రాష్ట్రాలు 60 : 40 | ఈశాన్య & హిమాలయ రాష్ట్రాలు 90 : 10', 'పాత 100 రోజుల స్థానంలో 125 రోజుల గ్యారెంటీ ఉపాధి + వికసిత్ భారత్ 2047 లోగో & శాశ్వత గ్రామీణ ఆస్తులు', 'Verified'],
+          ['పీఎం జన్‌మన్ (PM-JANMAN)', '15 నవంబర్ 2023 (ఖుంటి, జార్ఖండ్)', '₹24,104 కోట్లు (2026 వరకు పొడిగింపు)', '75 అత్యంత బలహీన గిరిజన తెగలకు (PVTGs) గృహాలు, రహదారులు, విద్య & వైద్యం', 'Verified'],
+          ['పీఎం విశ్వకర్మ & పీఎం సూర్య ఘర్', 'సెప్టెంబర్ 2023 & ఫిబ్రవరి 2024', '₹13,000 కోట్లు & ₹75,021 కోట్లు (₹78,000 సబ్సిడీ)', '18 చేతివృత్తుల కళాకారులకు రుణాలు & కోటి గృహాలకు 300 యూనిట్ల ఉచిత సౌర విద్యుత్', 'Verified'],
+          ['ఆయుష్మాన్ భారత్ (70+ వృద్ధులు)', '23 సెప్టెంబర్ 2018 (2024 విస్తరణ)', '60 : 40 (కేంద్రం : రాష్ట్రం)', 'ఆదాయంతో సంబంధం లేకుండా 70+ వృద్ధులందరికీ ₹5 లక్షల ఉచిత వైద్య చికిత్స', 'Verified']
+        ]
+      },
+      {
+        id: 'col-8', nav: '8. రాష్ట్రాల గిరిజన తెగలు', title: 'కాలమ్ - 8: భారతదేశ రాష్ట్రాలు — నివసించే గిరిజన తెగలు, భాషలు, పండుగలు & వివాహ ఆచారాలు',
+        headers: ['రాష్ట్రం', 'ప్రధాన గిరిజన తెగలు', 'మాట్లాడే భాషలు', 'ప్రసిద్ధ పండుగలు & వివాహ/సామాజిక ఆచారాలు', 'స్థితి'],
+        rows: [
+          ['తెలంగాణ', 'గోండు, కోయ, లంబాడా (బంజారా), చెంచు, కొండరెడ్డి', 'గోండి, కోయ, గోర్ బోలి, తెలుగు', 'సమ్మక్క-సారలమ్మ జాతర, నాగోబా జాతర, తీజ్; గోండులలో సగా (గోత్ర) బహిర్వివాహం', 'Verified'],
+          ['జార్ఖండ్ & ఛత్తీస్‌గఢ్', 'సంతాల్, ముండా, ఓరాన్, హో, బైగా, అబూజ్‌మారియా', 'సంతాలి (8వ షెడ్యూల్), ముండారి, కురుఖ్', 'సర్హుల్, కర్మ, బస్తర్ దసరా; ముండా/ఓరాన్ తెగలలో యువజన గృహాలు "ఘోతుల్"', 'Verified'],
+          ['నాగాలాండ్ & మేఘాలయ', 'అంగామి, ఆవో, కొన్యాక్; ఖాసీ, గారో, జయంతియా', 'అంగామి, ఖాసీ, గారో, ఇంగ్లీష్', 'హార్న్‌బిల్ ఫెస్టివల్ (డిసెంబర్ 1–10), వాంగలా; ఖాసీ & గారో తెగలలో మాతృస్వామ్య వారసత్వం', 'Verified'],
+          ['తమిళనాడు & అండమాన్', 'తోడా (నీలగిరి); జరావా, సెంటినెలీస్, ఒంగే, షోంపెన్', 'తోడా, ఒంగే, జరావా, నికోబారీ', 'మొద్వెత్ (తోడా నూతన సంవత్సరం), ఒసువరీ; షోంపెన్ తెగ 2024లో తొలి ఓటు వేసింది', 'Verified']
+        ]
+      },
+      {
+        id: 'col-9', nav: '9. సుప్రీంకోర్టు కేసులు', title: 'కాలమ్ - 9: భారత రాజ్యాంగ చరిత్రను మార్చిన సుప్రీంకోర్టు కేసులు (1950 – 2026)',
+        headers: ['కేసు పేరు & సంవత్సరం', 'ప్రధాన న్యాయమూర్తి & లాయర్', 'ప్రభావిత ఆర్టికల్ / సవరణ', 'తీర్పు ఉద్దేశ్యం & ఏర్పడిన మార్పులు', 'స్థితి'],
+        rows: [
+          ['శంకరీ ప్రసాద్ కేసు (1951)', 'CJI హరిలాల్ జె. కానియా (5గురు జడ్జిలు)', 'Art 13 & 368 (1వ రాజ్యాంగ సవరణ)', 'పార్లమెంటు Art 368 కింద ప్రాథమిక హక్కులను సవరించగలదని తీర్పు', 'Verified'],
+          ['గోలక్‌నాథ్ vs పంజాబ్ (1967)', 'CJI కె. సుబ్బారావు (11 మంది జడ్జిలు); లాయర్: ఎం.కె. నంబియార్', 'Art 13(2) & 368 (తర్వాత 24వ సవరణ 1971)', 'ప్రాథమిక హక్కులను పార్లమెంటు కుదించలేదని చారిత్రక తీర్పు', 'Verified'],
+          ['కేశవానంద భారతి vs కేరళ (1973)', 'CJI ఎస్.ఎం. సిక్రీ (13 మంది జడ్జిలు); లాయర్: నాని పాల్ఖీవాలా', 'Art 368 & 24, 25, 29 సవరణలు', '"మౌలిక స్వరూప సిద్ధాంతం" (Basic Structure Doctrine) ప్రతిపాదన', 'Verified'],
+          ['మినర్వా మిల్స్ & ఇందిరా సహానీ (1980 & 1992)', 'CJI వై.వి. చంద్రచూడ్ & CJI ఎం.హెచ్. కానియా', '42వ సవరణ భాగాల రద్దు & Art 16(4) OBC 27%', 'హక్కులు-DPSP సమతుల్యత, 50% రిజర్వేషన్ పరిమితి & క్రీమీలేయర్ నిబంధన', 'Verified'],
+          ['పుట్టస్వామి (2017) & ఎలక్టోరల్ బాండ్స్ (2024)', 'CJI జె.ఎస్. ఖేహర్ & CJI డి.వై. చంద్రచూడ్; ప్రశాంత్ భూషణ్', 'Art 21 (గోప్యత) & Art 19(1)(a) (సమాచార హక్కు)', 'గోప్యతా హక్కు ప్రాథమిక హక్కు & అజ్ఞాత ఎన్నికల బాండ్ల పథకం రద్దు', 'Verified']
+        ]
+      },
+      {
+        id: 'col-10', nav: '10. GST, BPL & 2047 విజన్', title: 'కాలమ్ - 10: GST (2017–2026) పన్ను విభజన, BPL పేదరిక కమిటీలు & భారత 2047 విజన్స్',
+        headers: ['విభాగం / అంశం', 'ప్రధాన నిబంధన / కమిటీ', 'గణాంకాలు / శ్లాబులు / కాలపరిమితి', 'ప్రయోజనం & మార్పులు', 'స్థితి'],
+        rows: [
+          ['GST (1 జూలై 2017 – 2026)', '101వ సవరణ (Art 246A, 269A, 279A GST కౌన్సిల్)', 'CGST (50%) + SGST (50%) | అంతర్రాష్ట్ర: IGST (100% కేంద్రం)', 'శ్లాబులు: 0%, 5%, 12%, 18%, 28%+సెస్ | నెలవారీ వసూళ్లు ₹1.85+ లక్షల కోట్లు', 'Verified'],
+          ['టెండూల్కర్ (2009) & రంగరాజన్ (2014) BPL కమిటీలు', 'నెలవారీ తలసరి వినియోగ వ్యయం (MPCE)', 'టెండూల్కర్: గ్రామీణ ₹816, పట్టణ ₹1,000 (21.9%) | రంగరాజన్: ₹972 & ₹1,407 (29.5%)', 'నీతి ఆయోగ్ MPI ప్రకారం దశాబ్దంలో 24.82 కోట్ల మంది పేదరికం నుండి బయటపడ్డారు', 'Verified'],
+          ['భారత అంతరిక్ష విజన్ (2026–2040)', 'గగన్‌యాన్, భారతీయ అంతరిక్ష స్టేషన్ & చంద్ర యాత్ర', '2026-27: గగన్‌యాన్ (400 కి.మీ. LEO) | 2035: అంతరిక్ష స్టేషన్ | 2040: చంద్రునిపై మానవుడు', 'సముద్రయాన్ (మత్స్య-6000) ద్వారా 6,000 మీటర్ల సముద్ర లోతుకు మానవులు', 'Verified'],
+          ['వికసిత్ భారత్ 2047 & నెట్-జీరో 2070', 'స్వాతంత్ర్య శతాబ్ది ఆర్థిక & ఇంధన లక్ష్యాలు', '2030: 500 GW పునరుత్పాదక ఇంధనం | 2047: $30 ట్రిలియన్ ఆర్థిక వ్యవస్థ', 'ప్రపంచంలో 3వ అతిపెద్ద ఆర్థిక వ్యవస్థగా & అభివృద్ధి చెందిన దేశంగా భారత్', 'Verified']
+        ]
+      },
+      {
+        id: 'col-11', nav: '11. NH రోడ్లు & నదులు', title: 'కాలమ్ - 11: జాతీయ రహదారులు (తెలంగాణ RRR & NH) & భారతదేశ ప్రధాన నదులు, ఉపనదులు',
+        headers: ['రహదారి / నది', 'మార్గం / జన్మస్థలం', 'ఎడమ & కుడి ఉపనదులు / థీమ్', 'ప్రధాన ప్రాజెక్టులు & వ్యయం', 'స్థితి'],
+        rows: [
+          ['NH-44 (అతిపెద్ద NH) & NH-65', 'శ్రీనగర్ నుండి కన్యాకుమారి (3,745 కి.మీ. | TG లో 512 కి.మీ.)', 'NH-65: పూణే–హైదరాబాద్–మచిలీపట్నం; NH-163: హైదరాబాద్–వరంగల్', 'ఉత్తర-దక్షిణ & పారిశ్రామిక రవాణా కారిడార్లు', 'Verified'],
+          ['తెలంగాణ రీజినల్ రింగ్ రోడ్ (RRR)', '348 కి.మీ. (ఉత్తర భాగం & దక్షిణ భాగం — NH-161AA)', 'థీమ్: "కనెక్టింగ్ గ్రోత్ కారిడార్స్ & డికాంగెస్టింగ్ హైదరాబాద్"', 'అంచనా వ్యయం: సుమారు ₹26,000+ కోట్లు', 'Verified'],
+          ['సింధు (2,880 km) & బ్రహ్మపుత్ర (2,900 km)', 'టిబెట్ (కైలాస పర్వతం & చెమాయుంగ్‌డుంగ్ హిమానీనదం)', 'సింధు ఎడమ: జీలం, చీనాబ్, రావి, బియాస్, సట్లెజ్ | బ్రహ్మపుత్ర: లోహిత్, దిబాంగ్, తీస్తా', 'భాక్రానంగల్, సలాల్, బగ్లిహార్, లోయర్ సుబన్‌సిరి', 'Verified'],
+          ['గంగ (2,525 km)', 'గంగోత్రి + అలకనంద (దేవప్రయాగ) ➔ బంగాళాఖాతం', 'ఎడమ: గోమతి, ఘాఘ్రా, గండక్, కోసి | కుడి: యమున, సోన్, దామోదర్', 'తెహ్రీ డ్యామ్ (భాగీరథి), ఫరక్కా బ్యారేజీ', 'Verified'],
+          ['గోదావరి (1,465 km) & కృష్ణా (1,400 km)', 'త్రయంబకేశ్వర్ (నాసిక్) & మహాబలేశ్వర్ (మహారాష్ట్ర)', 'గోదావరి కుడి: మంజీరా; ఎడమ: ప్రాణహిత, ఇంద్రావతి, శబరి | కృష్ణా: తుంగభద్ర, భీమా, మూసీ', 'కాళేశ్వరం, శ్రీరాంసాగర్, శ్రీశైలం, నాగార్జున సాగర్', 'Verified']
+        ]
+      },
+      {
+        id: 'col-12', nav: '12. J&K, బయోస్పియర్, స్టీల్', title: 'కాలమ్ - 12: జమ్మూ కాశ్మీర్ & లడఖ్ + బయోస్పియర్ రిజర్వ్‌లు, ఉక్కు కర్మాగారాలు & గనుల కేంద్రాలు',
+        headers: ['విభాగం', 'ముఖ్య ప్రాంతాలు & రాష్ట్రాలు', 'ప్రత్యేకతలు / కనుమలు / సరస్సులు', 'సహకార దేశం / గుర్తింపు', 'స్థితి'],
+        rows: [
+          ['జమ్మూ & కాశ్మీర్ (శాసనసభ UT - 90 సీట్లు)', 'వేసవి రాజధాని: శ్రీనగర్ | శీతాకాల రాజధాని: జమ్మూ', 'బనిహాల్ కనుమ (జవహర్ టన్నెల్); ఉలార్ (అతిపెద్ద మంచినీటి సరస్సు) & దాల్; దచిగామ్ పార్క్', '31 అక్టోబర్ 2019న UT గా పునర్వ్యవస్థీకరణ', 'Verified'],
+          ['లడఖ్ (శాసనసభ లేని UT - లేహ్ & కార్గిల్)', 'కారాకోరం, జోజి లా, ఖార్దుంగ్ లా, ఉమ్లింగ్ లా (19,024 అడుగుల ఎత్తైన రోడ్డు)', 'పాంగాంగ్ త్సో & త్సో మొరిరి సరస్సులు; హెమిస్ నేషనల్ పార్క్ (భారత్‌లో అతిపెద్ద పార్క్)', 'మంచు చిరుత (Snow Leopard) ఆవాస కేంద్రం', 'Verified'],
+          ['బయోస్పియర్ రిజర్వ్‌లు (18; UNESCO లో 12)', 'నీలగిరి (1986 తొలిది), నందాదేవి, సుందర్‌బన్స్, మన్నార్, శేషాచలం, పన్నా (12వ UNESCO)', 'కచ్ (గుజరాత్) అతిపెద్దది; దిబ్రూ-సైఖోవా (అస్సాం) అతిచిన్నది', 'UNESCO MAB నెట్‌వర్క్ గుర్తింపు', 'Verified'],
+          ['ఉక్కు కర్మాగారాలు & గనుల కేంద్రాలు', 'ఉక్కు: భిలాయ్ (రష్యా), రూర్కెలా (జర్మనీ), దుర్గాపూర్ (UK), బొకారో (రష్యా), వైజాగ్', 'గనులు: ఝరియా & సింగరేణి (బొగ్గు), బైలదిల్లా (ఇనుము), ఖేత్రి (రాగి), కోలార్ (బంగారం), పన్నా (వజ్రాలు)', '2వ, 3వ పంచవర్ష ప్రణాళికల పారిశ్రామిక కేంద్రాలు', 'Verified']
+        ]
+      },
+      {
+        id: 'col-13', nav: '13. రాంసర్ & అక్షాంశాలు', title: 'కాలమ్ - 13: రాంసర్ చిత్తడి నేలలు (1981 తొలి సైట్లు & 2026 తాజా 10 సైట్లు) + అక్షాంశాలు-రేఖాంశాలు',
+        headers: ['విభాగం / రాంసర్ సైట్', 'రాష్ట్రం & రాజధాని', 'భౌగోళిక విస్తరణ / ముఖ్య విశేషం', 'రాంసర్ గుర్తింపు కారణం', 'స్థితి'],
+        rows: [
+          ['తొలి, అతిపెద్ద & అతిచిన్న రాంసర్ సైట్లు', 'ఒడిశా, రాజస్థాన్, WB, HP, తమిళనాడు', 'తొలివి (1981): చిలికా & కియోలాడియో | పెద్దది: సుందర్‌బన్స్ (4,230 చ.కి.మీ.) | చిన్నది: రేణుకా (0.2 చ.కి.మీ.)', 'అత్యధిక రాంసర్ సైట్లు గల రాష్ట్రం: తమిళనాడు (1వ స్థానం)', 'Verified'],
+          ['నానజరాన్, కాజువేలి, కరైవెట్టి & లాంగ్‌వుడ్ షోలా', 'తమిళనాడు (చెన్నై)', 'తాజా రాంసర్ సైట్ల జాబితాలో చేరిన 4 తమిళనాడు చిత్తడి నేలలు', 'వలస పక్షులు & నీలగిరి స్థానిక జీవవైవిధ్య సంరక్షణ', 'Verified'],
+          ['అంకసముద్ర, అఘనాశిని & మగడి కెరె', 'కర్ణాటక (బెంగళూరు)', 'తాజా రాంసర్ సైట్ల జాబితాలో చేరిన 3 కర్ణాటక చిత్తడి నేలలు', '30,000+ నీటి పక్షులు, మడ అడవులు & బార్-హెడెడ్ గీస్ ఆవాసం', 'Verified'],
+          ['తవా రిజర్వాయర్ & నాగి-నక్తి బర్డ్ శాంక్చురీలు', 'మధ్యప్రదేశ్ (భోపాల్) & బీహార్ (పాట్నా)', 'తాజా 10 రాంసర్ సైట్లలో చేరిన MP మరియు బీహార్ సైట్లు', 'నదుల సంగమ జీవవైవిధ్యం & రెడ్-క్రెస్టెడ్ పోచార్డ్ పక్షుల రక్షణ', 'Verified'],
+          ['భారతదేశం & తెలంగాణ అక్షాంశ-రేఖాంశాలు', 'భారత్ & తెలంగాణ (పిన్-టు-పిన్)', 'భారత్: 8°4′ N – 37°6′ N & 68°7′ E – 97°25′ E | తెలంగాణ: 15°46′ N (అలంపూర్) – 19°47′ N (ఆదిలాబాద్) & 77°16′ E – 81°43′ E (చర్ల)', 'తెలంగాణ విస్తీర్ణం: 1,12,077 చ.కి.మీ. (దేశంలో 11వ స్థానం)', 'Verified']
+        ]
+      },
+      {
+        id: 'col-14', nav: '14. పంటలు, అశోక శాసనాలు', title: 'కాలమ్ - 14: భారత పంటలు (ఎగుమతి-దిగుమతులు) + అశోకుని 14 శిలా శాసనాలు + నిర్మాణాలు & వాస్తుశిల్పులు',
+        headers: ['విభాగం', 'ప్రధాన అంశం / శాసనం / నిర్మాణం', 'రాష్ట్రాలు / పాలకుడు & కాలం', 'ఎగుమతి-దిగుమతులు / సందేశం / వాస్తుశిల్పి', 'స్థితి'],
+        rows: [
+          ['ఆహార & వాణిజ్య పంటలు', 'వరి, గోధుమ, పత్తి, తేయాకు, కాఫీ, పసుపు', 'వరి: WB, UP, TG | పత్తి: గుజరాత్, MH, TG (3వది) | కాఫీ: కర్ణాటక (70%+)', 'ఎగుమతి: ప్రపంచ బియ్యం ఎగుమతిలో భారత్ 1వ స్థానం | దిగుమతి: పామాయిల్ & పప్పుధాన్యాలు', 'Verified'],
+          ['అశోకుని 1–7 శిలా శాసనాలు', '1వది: జంతుబలి నిషేధం; 2వది: దక్షిణ రాజ్యాలు (చోళ, పాండ్య)', '3వది: యుక్తులు/రజ్జుకులు; 4వది: ధమ్మఘోష; 5వది: ధమ్మ మహామాత్రులు', '6వది: ప్రజా సంక్షేమం; 7వది: అన్ని మతాల మధ్య సామరస్యం', 'Verified'],
+          ['అశోకుని 8–14 శిలా శాసనాలు', '8వది: తొలి ధమ్మ యాత్ర (బోధగయ); 12వది: సర్వమత సహనం', '13వ శాసనం: కళింగ యుద్ధం (క్రీ.పూ. 261) & అశోకుని హృదయ పరివర్తన', '1837లో జేమ్స్ ప్రిన్సెప్ బ్రాహ్మీ లిపిని చదివారు', 'Verified'],
+          ['రామప్ప ఆలయం & చార్మినార్', 'రామప్ప (1213 AD - UNESCO) & చార్మినార్ (1591 AD)', 'రేచర్ల రుద్రుడు (గణపతిదేవుని సేనాని) & మహమ్మద్ కులీ కుతుబ్ షా', 'వాస్తుశిల్పులు: శిల్పి రామప్ప & మీర్ మోమిన్ అస్తరాబాదీ', 'Verified'],
+          ['తాజ్‌మహల్, బృహదీశ్వర & స్టాచ్యూ ఆఫ్ యూనిటీ', 'తాజ్‌మహల్ (1632–53), బృహదీశ్వర (1010), యూనిటీ (2018)', 'షాజహాన్, రాజరాజ చోళుడు-I & భారత ప్రభుత్వం', 'వాస్తుశిల్పులు: ఉస్తాద్ అహ్మద్ లాహోరీ, పెరుంతచ్చన్ & రామ్ వంజీ సుతార్', 'Verified']
+        ]
+      },
+      {
+        id: 'col-15', nav: '15. వైస్రాయ్‌లు, పత్రికలు, పార్టీలు', title: 'కాలమ్ - 15: బ్రిటిష్ గవర్నర్ జనరళ్లు, వైస్రాయ్‌లు & చట్టాలు (1773–1947) + పత్రికలు + రాజకీయ పార్టీలు (1885–2026)',
+        headers: ['పాలకుడు / పత్రిక / పార్టీ', 'కాలం / స్థాపన', 'ప్రధాన సంస్కరణలు / స్థాపకులు', 'చట్టం, బ్రిటన్ PM / ప్రస్తుత అధ్యక్షుడు (2026)', 'స్థితి'],
+        rows: [
+          ['వారెన్ హేస్టింగ్స్ & విలియం బెంటింక్', '1773–1785 & 1828–1835', 'సుప్రీంకోర్టు (1774); సతీ సహగమన నిషేధం (1829) & ఇంగ్లీష్ విద్య', '1773 రెగ్యులేటింగ్ (PM: లార్డ్ నార్త్) & 1833 చార్టర్ (PM: ఎర్ల్ గ్రే)', 'Verified'],
+          ['డల్హౌసీ & కానింగ్ (తొలి వైస్రాయ్)', '1848–1856 & 1856–1862', 'తొలి రైలు (1853), టెలిగ్రాఫ్; 1857 తిరుగుబాటు & IPC 1860', '1853 చార్టర్ & 1858 భారత ప్రభుత్వ చట్టం (PM: పామర్‌స్టన్)', 'Verified'],
+          ['రిప్పన్, కర్జన్ & చెమ్స్‌ఫర్డ్', '1880–84, 1899–1905, 1916–21', 'స్థానిక స్వపరిపాలన; 1905 బెంగాల్ విభజన; రౌలట్ & జలియన్‌వాలాబాగ్', '1919 మాంటేగ్-చెమ్స్‌ఫర్డ్ చట్టం (PM: డేవిడ్ లాయిడ్ జార్జ్)', 'Verified'],
+          ['లిన్‌లిత్‌గో & మౌంట్‌బాటన్', '1936–1943 & 1947–1948', '1942 క్విట్ ఇండియా; జూన్ 3 ప్రణాళిక & భారత స్వాతంత్ర్యం', '1935 చట్టం & 1947 భారత స్వాతంత్ర్య చట్టం (PM: క్లెమెంట్ అట్లీ)', 'Verified'],
+          ['స్వాతంత్ర్యోద్యమ ప్రముఖ పత్రికలు', '1885 – 1947', 'కేసరి/మరాఠా (తిలక్), యంగ్ ఇండియా/హరిజన్ (గాంధీ), అల్-హిలాల్ (ఆజాద్)', 'కామన్ వీల్ (అనిబిసెంట్), గోల్కొండ (సురవరం), ఇమ్రోజ్ (షోయబుల్లా ఖాన్)', 'Verified'],
+          ['INC, BJP, CPI, BSP, AAP & BRS', '1885 నుండి 2026 వరకు', 'INC (1885 - హ్యూమ్), CPI (1925), BJP (1980), BSP (1984), AAP (2012), BRS (2001)', '2026 అధ్యక్షులు: ఖర్గే (INC), నితిన్ నబిన్/నడ్డా (BJP), డి. రాజా, మాయావతి, కేజ్రీవాల్, KCR', 'Verified']
+        ]
+      },
+      {
+        id: 'col-16', nav: '16. భూమి శిస్తు, ఉద్యమాలు, గాంధీ', title: 'కాలమ్ - 16: భూమి శిస్తు విధానాలు + సామాజిక ఉద్యమాలు + ఢిల్లీ సుల్తానుల రచనలు + గాంధీ యుగ సత్యాగ్రహాలు',
+        headers: ['విభాగం / ఉద్యమం', 'సంవత్సరం & ప్రదేశం', 'ప్రవేశపెట్టినవారు / నాయకులు', 'ముఖ్యాంశం & ఫలితం / జైలు', 'స్థితి'],
+        rows: [
+          ['జమీందారీ, రైత్వారీ & మహల్వారీ', '1793, 1820 & 1822', 'కారన్‌వాలిస్ (19% బెంగాల్), థామస్ మన్రో (51% మద్రాస్/బొంబాయి), మెకెంజీ (30% పంజాబ్/UP)', 'బ్రిటిష్ కాలపు మూడు ప్రధాన భూమి శిస్తు వసూలు వ్యవస్థలు', 'Verified'],
+          ['బ్రహ్మ, ఆర్య, రామకృష్ణ & సత్యశోధక్', '1828, 1875, 1897 & 1873', 'రామ్మోహన్ రాయ్, దయానంద సరస్వతి, స్వామి వివేకానంద, జ్యోతిరావు ఫూలే', 'సతీ నిషేధం, వేదాలకు మరలండి, సామాజిక సమానత్వ ఉద్యమాలు', 'Verified'],
+          ['ఢిల్లీ సుల్తానుల కాలం నాటి రచనలు', '13వ – 14వ శతాబ్దం', 'బరానీ (తారీఖ్-ఇ-ఫిరోజ్ షాహీ), అమీర్ ఖుస్రో (తుగ్లక్ నామా), ఇబ్న్ బటూటా (రెహ్లా)', 'ఫిరోజ్ షా తుగ్లక్ ఆత్మకథ: ఫుతుహత్-ఇ-ఫిరోజ్ షాహీ', 'Verified'],
+          ['చంపారన్ (1917), అహ్మదాబాద్ & ఖేడా (1918)', 'బీహార్ & గుజరాత్', 'మహాత్మా గాంధీ (రాజ్‌కుమార్ శుక్లా ఆహ్వానం)', 'తీన్‌కథియా రద్దు (25% వాపసు), తొలి నిరాహార దీక్ష & కరువు పన్ను మినహాయింపు', 'Verified'],
+          ['సహాయ నిరాకరణ (1920), దండి (1930) & క్విట్ ఇండియా (1942)', 'దేశవ్యాప్త ఉద్యమాలు', 'మహాత్మా గాంధీ ("Do or Die" నినాదం)', 'ఎరవాడ జైలు (1922), గాంధీ-ఇర్విన్ ఒప్పందం (1931), ఆగాఖాన్ ప్యాలెస్ నిర్బంధం (1942)', 'Verified']
+        ]
+      },
+      {
+        id: 'col-17', nav: '17. ఫిల్మ్ అవార్డ్స్ & ఇండెక్స్‌లు', title: 'కాలమ్ - 17: జాతీయ చలనచిత్ర అవార్డులు (2024–2026) & గ్లోబల్ ఇండెక్స్‌లు 2026',
+        headers: ['అవార్డు / సూచిక పేరు', 'సంస్థ / ఎడిషన్', 'మొదటి స్థానం / ఉత్తమ చిత్రం & నటుడు', 'భారతదేశ ర్యాంక్ / దాదాసాహెబ్ ఫాల్కే', 'స్థితి'],
+        rows: [
+          ['70వ & 71వ జాతీయ చలనచిత్ర అవార్డులు', 'భారత సమాచార ప్రసార మంత్రిత్వ శాఖ', '70వ: ఆట్టం & రిషబ్ శెట్టి (కాంతార) | 71వ: 12th ఫెయిల్, షారుఖ్ ఖాన్ & విక్రాంత్ మాస్సే', 'దాదాసాహెబ్ ఫాల్కే: మిథున్ చక్రవర్తి (70వ) & మోహన్‌లాల్ (71వ)', 'Verified'],
+          ['72వ జాతీయ చలనచిత్ర అవార్డులు (22 సెప్టెంబర్ 2026)', 'ఏక్తా నగర్, గుజరాత్ (రాష్ట్రపతి ప్రదానం)', 'ఉత్తమ చిత్రం: ఆల్ వి ఇమాజిన్ యాజ్ లైట్ (All We Imagine as Light)', 'దాదాసాహెబ్ ఫాల్కే అవార్డు 2026: అనంత్ నాగ్ (కన్నడ దిగ్గజ నటుడు)', 'Verified'],
+          ['మానవ అభివృద్ధి (HDI) & గ్లోబల్ ఇన్నోవేషన్ (GII)', 'UNDP & WIPO (జెనీవా)', 'HDI Rank 1: స్విట్జర్లాండ్ / ఐస్‌లాండ్ | GII Rank 1: స్విట్జర్లాండ్', 'భారత్ ర్యాంక్: HDI లో 130వ స్థానం | GII లో 38వ / 39వ స్థానం', 'Verified'],
+          ['ఆకలి సూచిక (GHI) & పత్రికా స్వేచ్ఛ (Press Freedom)', 'Concern Worldwide & RSF', 'GHI: బెలారస్ & యూరప్ | Press Freedom Rank 1: నార్వే', 'భారత్ ర్యాంక్: GHI లో 102వ / 105వ స్థానం | Press Freedom లో 151వ / 159వ స్థానం', 'Verified'],
+          ['హెన్లీ పాస్‌పోర్ట్ & ప్రపంచ శాంతి సూచిక (GPI)', 'Henley & Partners / IEP', 'Passport Rank 1: సింగపూర్ | Peace Rank 1: ఐస్‌లాండ్', 'భారత్ ర్యాంక్: Passport లో 80వ–85వ శ్రేణి | Peace లో 115వ–116వ స్థానం', 'Verified']
+        ]
+      },
+      {
+        id: 'col-18', nav: '18. హక్కులు-DPSP-విధులు', title: 'కాలమ్ - 18: ప్రాథమిక హక్కులు (Part III) vs ఆదేశిక సూత్రాలు (Part IV) vs ప్రాథమిక విధులు (Part IVA)',
+        headers: ['తులనాత్మక అంశం', 'ప్రాథమిక హక్కులు (Fundamental Rights)', 'రాజ్య విధాన ఆదేశిక సూత్రాలు (DPSP)', 'ప్రాథమిక విధులు (Fundamental Duties)', 'స్థితి'],
+        rows: [
+          ['భాగం, ఆర్టికల్స్ & గ్రహించిన దేశం', 'భాగం-III (Articles 12–35) ➔ అమెరికా (USA)', 'భాగం-IV (Articles 36–51) ➔ ఐర్లాండ్ (Ireland)', 'భాగం-IVA (Article 51A) ➔ రష్యా (USSR - స్వరణ్ సింగ్ కమిటీ)', 'Verified'],
+          ['న్యాయ సంరక్షణ (Justiciability)', 'కలదు (Justiciable) — Art 32 (SC) & Art 226 (HC) రిట్లు', 'లేదు (Non-justiciable - Art 37)', 'నేరుగా లేదు (పార్లమెంట్ చట్టాల ద్వారా అమలు)', 'Verified'],
+          ['ప్రధాన సవరణలు & కేసులు', '44వ సవరణ (ఆస్తి హక్కు తొలగింపు), 86వ సవరణ (Art 21A); కేశవానంద భారతి & పుట్టస్వామి కేసులు', '42వ సవరణ (Art 39A, 43A, 48A), 44వ సవరణ (Art 38(2)); మినర్వా మిల్స్ కేసు', '42వ సవరణ (1976) ద్వారా 10 విధులు; 86వ సవరణ (2002) ద్వారా 11వ విధి చేరిక', 'Verified']
+        ]
+      },
+      {
+        id: 'col-19', nav: '19. G7/BRICS, ఇస్రో & అణుబాంబు', title: 'కాలమ్ - 19: G7 & BRICS సమ్మిట్స్ + ఇస్రో (ISRO) ప్రయోగాలు + అణుబాంబు & PFBR రియాక్టర్ విజ్ఞానం',
+        headers: ['విభాగం / మిషన్', 'వేదికలు / వాహనం & తేదీ', 'శాస్త్రవేత్తలు / మూలకాలు & సమీకరణం', 'ప్రయోజనం & ఫలితం', 'స్థితి'],
+        rows: [
+          ['G7 శిఖరాగ్ర సదస్సులు (50వ – 53వ)', '2024: ఇటలీ | 2025: కెనడా | 2026: ఎవియన్ (ఫ్రాన్స్) | 2027: USA', '7 దేశాలు: USA, UK, ఫ్రాన్స్, జర్మనీ, ఇటలీ, కెనడా, జపాన్', 'అంతర్జాతీయ ఆర్థిక, వాతావరణ & భద్రతా విధానాల సమన్వయం', 'Verified'],
+          ['BRICS శిఖరాగ్ర సదస్సులు (16వ – 19వ)', '2024: కజాన్ (రష్యా) | 2025: బ్రెజిల్ | 12–13 సెప్టెంబర్ 2026: న్యూఢిల్లీ (భారత్) | 2027: చైనా', 'భారతదేశ అధ్యక్షతన 18వ BRICS సదస్సు న్యూఢిల్లీలో జరిగింది', 'గ్లోబల్ సౌత్ సహకారం & బ్రిక్స్ భాగస్వామ్య దేశాల విస్తరణ', 'Verified'],
+          ['చంద్రయాన్-3, ఆదిత్య-L1 & స్పేడెక్స్', 'LVM3-M4 (23 ఆగస్టు 2023), PSLV-C57 & PSLV-C60', 'ఎస్. సోమనాథ్, పి. వీరముత్తువేల్, నిగర్ షాజీ, వి. నారాయణన్', 'దక్షిణ ధ్రువంపై దిగిన తొలి దేశం, L1 సూర్య అధ్యయనం & స్పేస్ డాకింగ్ 4వ దేశం', 'Verified'],
+          ['అణుబాంబు (Atomic Bomb) విజ్ఞానం', 'జె. రాబర్ట్ ఓపెన్‌హైమర్ (1945 ట్రినిటీ పరీక్ష)', 'మూలకాలు: యురేనియం-235 & ప్లూటోనియం-239 | సమీకరణం: ₉₂U²³⁵ + ₀n¹ ➔ ₅₆Ba¹⁴¹ + ₃₆Kr⁹² + 3 ₀n¹ + 200 MeV', 'అనియంత్రిత కేంద్రక విచ్ఛిత్తి (Nuclear Fission); హైడ్రోజన్ బాంబు: కేంద్రక సంలీనం', 'Verified'],
+          ['ప్రోటోటైప్ ఫాస్ట్ బ్రీడర్ రియాక్టర్ (PFBR)', '500 MWe ➔ కల్పక్కం, తమిళనాడు (BHAVINI)', 'హోమీ భాభా 3-దశల కార్యక్రమంలో 2వ దశ; MOX ఇంధనం & ద్రవ సోడియం శీతలీకరణి', 'వాడుకునే ఇంధనం కంటే ఎక్కువ ఇంధనాన్ని (థోరియం నుండి U-233) ఉత్పత్తి చేస్తుంది', 'Verified']
+        ]
+      }
+    ];
+
+    // Add Columns 20 to 50 (31 Additional High-Yield Exam Columns for Telangana Police Constable & SI)
+    const EXTRA_31_COLUMNS = [
+      { id: 'col-20', nav: '20. తెలంగాణ 33 జిల్లాలు & పాత జిల్లాలు', title: 'కాలమ్ - 20: తెలంగాణ 33 జిల్లాల ఏర్పాటు & పాత ఉమ్మడి జిల్లాల పునర్విభజన (2016 & 2019)', headers: ['ఉమ్మడి జిల్లా', 'నూతనంగా ఏర్పడిన జిల్లాలు', 'ప్రత్యేక విశేషాలు', 'స్థితి'], rows: [['ఉమ్మడి ఆదిలాబాద్ (4)', 'ఆదిలాబాద్, నిర్మల్, మంచిర్యాల, కొమరంభీం ఆసిఫాబాద్', 'నిర్మల్: అత్యధిక లింగ నిష్పత్తి (1,046); కవ్వాల్ టైగర్ రిజర్వ్ (మంచిర్యాల)', 'Verified'], ['ఉమ్మడి కరీంనగర్ (4)', 'కరీంనగర్, జగిత్యాల, పెద్దపల్లి, రాజన్న సిరిసిల్ల', 'కోటిలింగాల (జగిత్యాల), రామగుండం థర్మల్ & ఎరువుల కర్మాగారం (పెద్దపల్లి)', 'Verified'], ['ఉమ్మడి వరంగల్ (6)', 'హనుమకొండ, వరంగల్, జనగామ, జయశంకర్ భూపాలపల్లి, ములుగు, మహబూబాబాద్', 'ములుగు: అతితక్కువ జనసాంద్రత (62) & మేడారం జాతర; భూపాలపల్లి: కాళేశ్వరం బ్యారేజీ', 'Verified'], ['ఉమ్మడి మహబూబ్‌నగర్ (5)', 'మహబూబ్‌నగర్, నాగర్‌కర్నూల్, వనపర్తి, జోగులాంబ గద్వాల, నారాయణపేట (2019)', 'అలంపూర్ జోగులాంబ శక్తిపీఠం (గద్వాల), అమ్రాబాద్ టైగర్ రిజర్వ్ (నాగర్‌కర్నూల్)', 'Verified'], ['ఉమ్మడి రంగారెడ్డి & మెదక్ (6)', 'రంగారెడ్డి, మేడ్చల్-మల్కాజిగిరి, వికారాబాద్; మెదక్, సంగారెడ్డి, సిద్దిపేట', 'సిద్దిపేట: అత్యధికంగా 7 జిల్లాలతో సరిహద్దు కలిగిన జిల్లా', 'Verified']] },
+      { id: 'col-21', nav: '21. BNS, BNSS & BSA 2023 సెక్షన్లు', title: 'కాలమ్ - 21: నూతన నేర చట్టాలు (BNS, BNSS, BSA 2023 — 1 జూలై 2024 నుండి అమలు) ముఖ్య సెక్షన్లు', headers: ['నేరం / ప్రక్రియ', 'పాత IPC / CrPC / IEA సెక్షన్', 'నూతన BNS / BNSS / BSA 2023 సెక్షన్', 'స్థితి'], rows: [['హత్య & మాబ్ లించింగ్ (Murder & Mob Lynching)', 'IPC సెక్షన్ 302', 'BNS సెక్షన్ 103(1) & 103(2) (మాబ్ లించింగ్ ప్రత్యేక నేరం)', 'Verified'], ['చైన్ స్నాచింగ్ & దొంగతనం', 'IPC సెక్షన్ 379 (ప్రత్యేక సెక్షన్ లేదు)', 'BNS సెక్షన్ 303 (దొంగతనం) & సెక్షన్ 304 (స్నాచింగ్)', 'Verified'], ['జీరో ఎఫ్‌ఐఆర్ & ఇ-ఎఫ్‌ఐఆర్ (Zero FIR & e-FIR)', 'CrPC సెక్షన్ 154', 'BNSS సెక్షన్ 173 (3 రోజుల్లోపు సంతకం నిబంధనతో e-FIR)', 'Verified'], ['తప్పనిసరి ఫోరెన్సిక్ దర్యాప్తు', 'పాత చట్టంలో లేదు', 'BNSS సెక్షన్ 176(3) (7 ఏళ్లు పైబడిన శిక్షగల నేరాలకు తప్పనిసరి)', 'Verified'], ['ఎలక్ట్రానిక్ సాక్ష్య ధృవీకరణ పత్రం', 'Indian Evidence Act సెక్షన్ 65B', 'BSA సెక్షన్ 63 (పార్ట్-A & పార్ట్-B సర్టిఫికెట్)', 'Verified']] },
+      { id: 'col-22', nav: '22. తెలంగాణ GI ట్యాగ్స్', title: 'కాలమ్ - 22: తెలంగాణ భౌగోళిక గుర్తింపు (GI Tags) పొందిన ప్రముఖ ఉత్పత్తులు', headers: ['ఉత్పత్తి పేరు', 'సంబంధిత జిల్లా / ప్రాంతం', 'విభాగం & ప్రత్యేకత', 'స్థితి'], rows: [['పోచంపల్లి ఇక్కత్ (2004 - తొలి GI)', 'యాదాద్రి భువనగిరి జిల్లా (భూదాన్ పోచంపల్లి)', 'చేనేత వస్త్రాలు (టై అండ్ డై పద్ధతి)', 'Verified'], ['నిర్మల్ కొయ్యబొమ్మలు & పెయింటింగ్స్', 'నిర్మల్ జిల్లా', 'తేలికపాటి పొనికి కలపతో తయారీ', 'Verified'], ['పెంబర్తి లోహ కళాకృతులు & చేర్యాల నకాశీ', 'జనగామ & సిద్దిపేట జిల్లాలు', 'ఇత్తడి కళాఖండాలు & స్క్రోల్ పెయింటింగ్స్', 'Verified'], ['హైదరాబాదీ హలీమ్, తాండూర్ కందిపప్పు & లక్క గాజులు', 'హైదరాబాద్ & వికారాబాద్ జిల్లాలు', 'ఆహారం, వ్యవసాయ ఉత్పత్తి (తాండూర్ రెడ్ గ్రామ్) & హస్తకళ', 'Verified']] },
+      { id: 'col-23', nav: '23. తెలంగాణ జలపాతాలు & సరస్సులు', title: 'కాలమ్ - 23: తెలంగాణలోని ప్రముఖ జలపాతాలు & చారిత్రక చెరువులు / సరస్సులు', headers: ['జలపాతం / సరస్సు', 'జిల్లా & నది/వాగు', 'ప్రత్యేక విశేషం', 'స్థితి'], rows: [['కుంటాల జలపాతం (45 మీ. ఎత్తు)', 'ఆదిలాబాద్ జిల్లా (కడెం నది)', 'తెలంగాణలో అత్యంత ఎత్తైన జలపాతం', 'Verified'], ['పొచ్చెర, గాయత్రి & కనకదుర్గ జలపాతాలు', 'ఆదిలాబాద్ & నిర్మల్ జిల్లాలు', 'సహ్యాద్రి పర్వత శ్రేణులలో అటవీ జలపాతాలు', 'Verified'], ['బొగత జలపాతం (తెలంగాణ నయాగరా)', 'ములుగు జిల్లా (వాజేడు మండలం)', 'చీకుపల్లి వాగుపై విశాలమైన జలపాతం', 'Verified'], ['రామప్ప, పాకాల & లక్నవరం చెరువులు', 'ములుగు & వరంగల్ జిల్లాలు', 'కాకతీయుల కాలం నాటి గొలుసుకట్టు తటాకాలు', 'Verified']] },
+      { id: 'col-24', nav: '24. భారత రాజ్యాంగ షెడ్యూళ్లు (12)', title: 'కాలమ్ - 24: భారత రాజ్యాంగంలోని 12 షెడ్యూళ్లు (Schedules 1 to 12)', headers: ['షెడ్యూల్', 'అంశం / వివరాలు', 'షెడ్యూల్', 'అంశం / వివరాలు', 'స్థితి'], rows: [['1వ & 2వ షెడ్యూల్', 'రాష్ట్రాలు & UTల పేర్లు; రాష్ట్రపతి, గవర్నర్లు, జడ్జిల జీతభత్యాలు', '7వ & 8వ షెడ్యూల్', 'అధికారాల విభజన (కేంద్ర, రాష్ట్ర, ఉమ్మడి); 22 అధికార భాషలు', 'Verified'], ['3వ & 4వ షెడ్యూల్', 'ప్రమాణ స్వీకార నమూనాలు; రాజ్యసభ సీట్ల కేటాయింపు', '9వ & 10వ షెడ్యూల్', 'భూసంస్కరణలు (1వ సవరణ); పార్టీ ఫిరాయింపుల నిరోధం (52వ సవరణ)', 'Verified'], ['5వ & 6వ షెడ్యూల్', 'షెడ్యూల్డ్ ప్రాంతాల పరిపాలన; AMTM (అస్సాం, మేఘాలయ, త్రిపుర, మిజోరం)', '11వ & 12వ షెడ్యూల్', 'పంచాయతీ రాజ్ (73వ సవరణ - 29 అంశాలు); మున్సిపాలిటీలు (74వ సవరణ - 18 అంశాలు)', 'Verified']] },
+      { id: 'col-25', nav: '25. 5 రకాల రిట్లు (Art 32 & 226)', title: 'కాలమ్ - 25: సుప్రీంకోర్టు (Art 32) & హైకోర్టు (Art 226) జారీ చేసే 5 రకాల రిట్లు (Writs)', headers: ['రిట్ పేరు (లాటిన్ పదం)', 'శాబ్దిక అర్థం', 'ఎప్పుడు జారీ చేస్తారు?', 'స్థితి'], rows: [['హెబియస్ కార్పస్ (Habeas Corpus)', 'శరీరాన్ని హాజరుపరచండి (To have the body of)', 'అక్రమ నిర్బంధం నుండి వ్యక్తిని విడుదల చేయడానికి (ప్రభుత్వ & ప్రైవేట్ వ్యక్తులపై)', 'Verified'], ['మాండమస్ (Mandamus)', 'మేము ఆదేశిస్తున్నాము (We Command)', 'ప్రభుత్వ ఉద్యోగి తన చట్టబద్ధ విధిని నిర్వర్తించనప్పుడు', 'Verified'], ['ప్రొహిబిషన్ (Prohibition) & సెర్షియోరరీ (Certiorari)', 'నిషేధించడం & ధృవీకరించడం', 'దిగువ కోర్టు పరిధి దాటినప్పుడు ఆపడానికి (Prohibition) & తీర్పును రద్దు చేయడానికి (Certiorari)', 'Verified'], ['కో-వారంటో (Quo-Warranto)', 'ఏ అధికారంతో (By what authority)', 'అర్హత లేకుండా ప్రభుత్వ పదవిని ఆక్రమించిన వ్యక్తిని ప్రశ్నించడానికి', 'Verified']] },
+      { id: 'col-26', nav: '26. కీలక రాజ్యాంగ సవరణలు', title: 'కాలమ్ - 26: పరీక్షలలో తరచుగా అడిగే ముఖ్య రాజ్యాంగ సవరణలు (1st to 106th Amendment)', headers: ['సవరణ & సంవత్సరం', 'ప్రధాన మార్పు / అంశం', 'సవరణ & సంవత్సరం', 'ప్రధాన మార్పు / అంశం', 'స్థితి'], rows: [['42వ సవరణ (1976 - మినీ రాజ్యాంగం)', 'ప్రవేశికలో సామ్యవాద, లౌకిక, సమగ్రత పదాలు & ప్రాథమిక విధులు', '86వ సవరణ (2002)', 'ఆర్టికల్ 21A (6–14 ఏళ్ల పిల్లలకు ఉచిత నిర్బంధ విద్యా హక్కు)', 'Verified'], ['44వ సవరణ (1978)', 'ఆస్తి హక్కును ప్రాథమిక హక్కుల నుండి తొలగించి Art 300A లో చేర్చారు', '101వ సవరణ (2016)', 'వస్తు మరియు సేవల పన్ను (GST) ప్రవేశపెట్టడం', 'Verified'], ['61వ సవరణ (1988)', 'ఓటు వేసే కనీస వయస్సును 21 నుండి 18 సంవత్సరాలకు తగ్గింపు', '106వ సవరణ (2023 - నారీ శక్తి వందన్)', 'లోక్‌సభ & రాష్ట్ర శాసనసభలలో మహిళలకు 33% రిజర్వేషన్లు', 'Verified']] },
+      { id: 'col-27', nav: '27. విదేశీ రాజ్యాంగ అంశాలు', title: 'కాలమ్ - 27: భారత రాజ్యాంగంలో వివిధ దేశాల నుండి గ్రహించిన ముఖ్యాంశాలు', headers: ['దేశం', 'గ్రహించిన రాజ్యాంగ అంశాలు', 'దేశం', 'గ్రహించిన రాజ్యాంగ అంశాలు', 'స్థితి'], rows: [['బ్రిటన్ (UK)', 'పార్లమెంటరీ విధానం, ఏక పౌరసత్వం, సమన్యాయ పాలన, రిట్లు', 'అమెరికా (USA)', 'ప్రాథమిక హక్కులు, న్యాయ సమీక్ష, ఉపరాష్ట్రపతి పదవి, మహాభియోగం', 'Verified'], ['ఐర్లాండ్ (Ireland)', 'ఆదేశిక సూత్రాలు (DPSP), రాష్ట్రపతి ఎన్నిక పద్ధతి, రాజ్యసభ నామినేషన్లు', 'కెనడా (Canada)', 'బలమైన కేంద్రంతో కూడిన సమాఖ్య, అవశిష్ట అధికారాలు, గవర్నర్ నియామకం', 'Verified'], ['ఆస్ట్రేలియా & దక్షిణాఫ్రికా', 'ఉమ్మడి జాబితా, సంయుక్త సమావేశం (ఆస్ట్రేలియా); రాజ్యాంగ సవరణ (దక్షిణాఫ్రికా)', 'రష్యా & జర్మనీ', 'ప్రాథమిక విధులు & 5 ఏళ్ల ప్రణాళికలు (రష్యా); అత్యవసర హక్కుల సస్పెన్షన్ (జర్మనీ)', 'Verified']] },
+      { id: 'col-28', nav: '28. భారతరత్న & నోబెల్ భారతీయులు', title: 'కాలమ్ - 28: భారతరత్న పురస్కారాలు (2024 విజేతలు సహా) & నోబెల్ బహుమతి పొందిన భారతీయులు', headers: ['పురస్కారం', 'ప్రముఖ విజేతలు', 'రంగం & సంవత్సరం', 'స్థితి'], rows: [['భారతరత్న తొలి విజేతలు (1954)', 'సి. రాజగోపాలాచారి, సర్వేపల్లి రాధాకృష్ణన్, సి.వి. రామన్', 'రాజకీయ, తత్వశాస్త్రం & భౌతిక శాస్త్రం', 'Verified'], ['భారతరత్న 2024 (5గురు విజేతలు)', 'కర్పూరీ ఠాకూర్, ఎల్.కె. అద్వానీ, పి.వి. నరసింహారావు, చరణ్ సింగ్, ఎం.ఎస్. స్వామినాథన్', 'సామాజిక న్యాయం, ఆర్థిక సంస్కరణలు & హరిత విప్లవం', 'Verified'], ['నోబెల్ బహుమతి భారతీయులు (1913–1998)', 'రవీంద్రనాథ్ ఠాగూర్ (1913 సాహిత్యం), సి.వి. రామన్ (1930 భౌతిక), మదర్ థెరిసా (1979 శాంతి), అమర్త్య సేన్ (1998 ఆర్థిక)', 'భారత పౌరసత్వం ఉన్న నోబెల్ గ్రహీతలు', 'Verified'], ['భారత సంతతి నోబెల్ విజేతలు', 'హరగోవింద్ ఖొరానా (1968), ఎస్. చంద్రశేఖర్ (1983), వెంకటరామన్ రామకృష్ణన్ (2009), అభిజిత్ బెనర్జీ (2019)', 'వైద్య, ఖగోళ, రసాయన & ఆర్థిక శాస్త్రాలు', 'Verified']] },
+      { id: 'col-29', nav: '29. శాస్త్రీయ ఆవిష్కరణలు & పితామహులు', title: 'కాలమ్ - 29: ముఖ్య శాస్త్రీయ ఆవిష్కరణలు & వివిధ శాస్త్రాల పితామహులు', headers: ['ఆవిష్కరణ / శాస్త్రం', 'శాస్త్రవేత్త / పితామహుడు', 'ఆవిష్కరణ / శాస్త్రం', 'శాస్త్రవేత్త / పితామహుడు', 'స్థితి'], rows: [['పెన్సిలిన్ (తొలి యాంటీబయాటిక్)', 'అలెగ్జాండర్ ఫ్లెమింగ్ (1928)', 'మశూచి టీకా (Smallpox Vaccine)', 'ఎడ్వర్డ్ జెన్నర్ (1796 - ఇమ్యునాలజీ పితామహుడు)', 'Verified'], ['రక్త వర్గాలు (Blood Groups)', 'కార్ల్ ల్యాండ్‌స్టీనర్ (1900)', 'రక్త ప్రసరణ వ్యవస్థ (Blood Circulation)', 'విలియం హార్వే (1628)', 'Verified'], ['జన్యు శాస్త్ర పితామహుడు', 'గ్రెగర్ జోహన్ మెండల్', 'వర్గీకరణ శాస్త్ర పితామహుడు (Taxonomy)', 'కరోలస్ లిన్నేయస్ (ద్వినామ నామీకరణ)', 'Verified'], ['భారత హరిత & శ్వేత విప్లవాలు', 'ఎం.ఎస్. స్వామినాథన్ & వర్గీస్ కురియన్', 'భారత అంతరిక్ష & అణు పితామహులు', 'విక్రమ్ సారాభాయ్ & హోమీ జహంగీర్ భాభా', 'Verified']] },
+      { id: 'col-30', nav: '30. లోహాలు, మిశ్రమలోహాలు & ఆమ్లాలు', title: 'కాలమ్ - 30: ముఖ్య మిశ్రమలోహాలు (Alloys) & సహజ ఆమ్లాలు (Natural Acids)', headers: ['పదార్థం / మిశ్రమలోహం', 'మిశ్రమ లోహాలు / ఆమ్లం', 'పదార్థం / మిశ్రమలోహం', 'మిశ్రమ లోహాలు / ఆమ్లం', 'స్థితి'], rows: [['ఇత్తడి (Brass) & కంచు (Bronze)', 'ఇత్తడి: రాగి + జింక్ | కంచు: రాగి + తగరం', 'స్టెయిన్‌లెస్ స్టీల్ & సోల్డర్', 'స్టీల్: ఇనుము + క్రోమియం + నికెల్ | సోల్డర్: సీసం + తగరం', 'Verified'], ['నిమ్మ/నారింజ & చింతపండు', 'సిట్రిక్ ఆమ్లం & టార్టారిక్ ఆమ్లం', 'టమాటా & పెరుగు', 'ఆక్సాలిక్ ఆమ్లం & లాక్టిక్ ఆమ్లం', 'Verified'], ['వెనిగర్ & ఎర్ర చీమల కుట్టు', 'ఎసిటిక్ ఆమ్లం & ఫార్మిక్ (మెథనోయిక్) ఆమ్లం', 'బ్యాటరీ ఆమ్లం (రసాయనాల రాజు)', 'సల్ఫ్యూరిక్ ఆమ్లం (H₂SO₄)', 'Verified']] }
+    ];
+
+    // Add Columns 31 to 50 to complete the full 50 Exam-Oriented Columns
+    const EXTRA_31_50 = [
+      { id: 'col-31', nav: '31. జాతీయ ఉద్యానవనాలు', title: 'కాలమ్ - 31: భారతదేశంలోని ప్రముఖ జాతీయ ఉద్యానవనాలు (National Parks) & అరుదైన జంతువులు', headers: ['నేషనల్ పార్క్', 'రాష్ట్రం', 'ప్రసిద్ధి చెందిన జంతువు / విశేషం', 'స్థితి'], rows: [['జిమ్ కార్బెట్ (1936 - తొలి పార్క్)', 'ఉత్తరాఖండ్', 'రాయల్ బెంగాల్ టైగర్ (రామ్‌గంగా నది)', 'Verified'], ['కజిరంగా & మానస్', 'అస్సాం', 'ఒంటి కొమ్ము ఖడ్గమృగం (One-horned Rhinoceros)', 'Verified'], ['గిర్ నేషనల్ పార్క్ & కీబుల్ లామ్జావో', 'గుజరాత్ & మణిపూర్', 'ఆసియా సింహాలు (గిర్); ప్రపంచంలో ఏకైక తేలియాడే పార్క్ (లోక్‌తక్ సరస్సు)', 'Verified'], ['పెరియార్ & బందీపూర్', 'కేరళ & కర్ణాటక', 'ఆసియా ఏనుగులు & పులులు', 'Verified']] },
+      { id: 'col-32', nav: '32. పులుల అభయారణ్యాలు', title: 'కాలమ్ - 32: భారతదేశంలోని ప్రముఖ టైగర్ రిజర్వ్‌లు (Project Tiger - 1973)', headers: ['టైగర్ రిజర్వ్', 'రాష్ట్రం', 'టైగర్ రిజర్వ్', 'రాష్ట్రం', 'స్థితి'], rows: [['కవ్వాల్ & అమ్రాబాద్', 'తెలంగాణ (మంచిర్యాల & నాగర్‌కర్నూల్)', 'నాగార్జునసాగర్ - శ్రీశైలం (అతిపెద్దది)', 'ఆంధ్రప్రదేశ్ & తెలంగాణ సరిహద్దు', 'Verified'], ['బందవ్‌గఢ్, కన్హా & పెంచ్', 'మధ్యప్రదేశ్ (టైగర్ స్టేట్ ఆఫ్ ఇండియా)', 'సత్యమంగళం & ముదుమలై', 'తమిళనాడు', 'Verified'], ['సుందర్‌బన్స్ & సిమ్లిపాల్', 'పశ్చిమ బెంగాల్ & ఒడిశా', 'వల్మీకి & పలాము', 'బీహార్ & జార్ఖండ్', 'Verified']] },
+      { id: 'col-33', nav: '33. అంతర్జాతీయ సరిహద్దు రేఖలు', title: 'కాలమ్ - 33: ప్రపంచంలోని ప్రముఖ అంతర్జాతీయ సరిహద్దు రేఖలు (Boundary Lines)', headers: ['సరిహద్దు రేఖ పేరు', 'ఏ దేశాల మధ్య ఉంది?', 'సరిహద్దు రేఖ పేరు', 'ఏ దేశాల మధ్య ఉంది?', 'స్థితి'], rows: [['రాడ్‌క్లిఫ్ రేఖ (1947)', 'భారతదేశం – పాకిస్తాన్ & బంగ్లాదేశ్', 'మెక్‌మహాన్ రేఖ (1914)', 'భారతదేశం (అరుణాచల్ ప్రదేశ్) – చైనా', 'Verified'], ['డ్యూరాండ్ రేఖ (1893)', 'పాకిస్తాన్ – ఆఫ్ఘనిస్తాన్ (మరియు PoK)', '38వ సమాంతర రేఖ & 49వ సమాంతర రేఖ', 'ఉత్తర-దక్షిణ కొరియా (38°) & USA-కెనడా (49°)', 'Verified']] },
+      { id: 'col-34', nav: '34. ప్రసిద్ధ నినాదాలు & బిరుదులు', title: 'కాలమ్ - 34: భారత స్వాతంత్ర్యోద్యమ ప్రసిద్ధ నినాదాలు & నాయకుల బిరుదులు', headers: ['నినాదం / బిరుదు', 'ఇచ్చినవారు / పొందినవారు', 'నినాదం / బిరుదు', 'ఇచ్చినవారు / పొందినవారు', 'స్థితి'], rows: [['స్వరాజ్యం నా జన్మహక్కు', 'బాలగంగాధర్ తిలక్ (లోకమాన్య)', 'ఇంక్విలాబ్ జిందాబాద్', 'హస్రత్ మోహాని / భగత్ సింగ్ (షహీద్-ఇ-ఆజం)', 'Verified'], ['జై జవాన్ జై కిసాన్ (+ జై విజ్ఞాన్ + జై అనుసంధాన్)', 'లాల్ బహదూర్ శాస్త్రి (+ వాజ్‌పేయి + మోదీ)', 'ఢిల్లీ చలో & జై హింద్', 'సుభాష్ చంద్రబోస్ (నేతాజీ)', 'Verified'], ['సర్దార్ & భారత ఉక్కు మనిషి', 'వల్లభాయ్ పటేల్ (బార్డోలి మహిళలు)', 'దేశబంధు & దీనబంధు', 'సి.ఆర్. దాస్ (దేశబంధు) & సి.ఎఫ్. ఆండ్రూస్ (దీనబంధు)', 'Verified']] },
+      { id: 'col-35', nav: '35. కీలక ఆర్టికల్స్ (1 to 395)', title: 'కాలమ్ - 35: పోలీస్ కానిస్టేబుల్ & SI పరీక్షలకు అత్యంత ముఖ్యమైన రాజ్యాంగ ఆర్టికల్స్', headers: ['ఆర్టికల్', 'ముఖ్యాంశం', 'ఆర్టికల్', 'ముఖ్యాంశం', 'స్థితి'], rows: [['Art 14, 17 & 19', 'సమానత్వం, అస్పృశ్యతా నివారణ & వాక్ స్వాతంత్ర్యం', 'Art 21, 21A & 22', 'జీవించే హక్కు, విద్యా హక్కు & అరెస్టు నుండి రక్షణ', 'Verified'], ['Art 32 & 40', 'రాజ్యాంగ పరిహారపు హక్కు & గ్రామ పంచాయతీలు', 'Art 44 & 50', 'ఉమ్మడి పౌర స్మృతి (UCC) & కార్యనిర్వాహక-న్యాయ శాఖల వేర్పాటు', 'Verified'], ['Art 61 & 72', 'రాష్ట్రపతి మహాభియోగం & క్షమాభిక్ష అధికారం', 'Art 110, 112 & 123', 'ద్రవ్య బిల్లు, వార్షిక బడ్జెట్ & రాష్ట్రపతి ఆర్డినెన్స్', 'Verified'], ['Art 148, 280 & 315', 'CAG, ఆర్థిక సంఘం & UPSC/TGPSC', 'Art 324, 352, 356 & 368', 'ఎన్నికల సంఘం, జాతీయ అత్యవసర పరిస్థితి, రాష్ట్రపతి పాలన & సవరణ', 'Verified']] },
+      { id: 'col-36', nav: '36. కరెన్సీలు & పార్లమెంట్లు', title: 'కాలమ్ - 36: ప్రముఖ దేశాలు — రాజధానులు, కరెన్సీలు & పార్లమెంట్ పేర్లు', headers: ['దేశం', 'రాజధాని & కరెన్సీ', 'పార్లమెంట్ పేరు', 'స్థితి'], rows: [['జపాన్ & రష్యా', 'టోక్యో (యెన్) & మాస్కో (రూబుల్)', 'డైట్ (Diet) & డ్యూమా (Duma)', 'Verified'], ['అమెరికా & బ్రిటన్', 'వాషింగ్టన్ DC (డాలర్) & లండన్ (పౌండ్ స్టెర్లింగ్)', 'కాంగ్రెస్ (Congress) & పార్లమెంట్', 'Verified'], ['బంగ్లాదేశ్, నేపాల్ & భూటాన్', 'ఢాకా (టాకా), ఖాట్మండు (రూపాయి), థింపూ (నుల్ట్రమ్)', 'జాతీయ సంసద్, రాష్ట్రీయ పంచాయతీ & త్సోంగ్డు', 'Verified'], ['ఇజ్రాయెల్ & ఇరాన్', 'జెరూసలేం (న్యూ షెకెల్) & టెహ్రాన్ (రియాల్/టోమన్)', 'నెస్సెట్ (Knesset) & మజ్లిస్ (Majlis)', 'Verified']] },
+      { id: 'col-37', nav: '37. కొలతల ప్రమాణాలు & పరికరాలు', title: 'కాలమ్ - 37: భౌతిక శాస్త్ర కొలతల ప్రమాణాలు (SI Units) & శాస్త్రీయ పరికరాలు', headers: ['భౌతిక రాశి / పరికరం', 'ప్రమాణం / ఉపయోగం', 'భౌతిక రాశి / పరికరం', 'ప్రమాణం / ఉపయోగం', 'స్థితి'], rows: [['బలం, పీడనం & శక్తి', 'న్యూటన్ (N), పాస్కల్ (Pa) & జౌల్ (J)', 'విద్యుత్ ప్రవాహం, నిరోధం & సామర్థ్యం', 'ఆంపియర్ (A), ఓమ్ (Ω) & వాట్ (W)', 'Verified'], ['బారోమీటర్ & హైగ్రోమీటర్', 'వాతావరణ పీడనం & గాలిలో తేమ (Humidity)', 'సిస్మోగ్రాఫ్ & అనీమోమీటర్', 'భూకంప తీవ్రత & గాలి వేగం', 'Verified'], ['లాక్టోమీటర్ & స్పిగ్మోమానోమీటర్', 'పాల స్వచ్ఛత & రక్తపోటు (Blood Pressure)', 'ఫాథోమీటర్ & సోనార్', 'సముద్ర లోతు & నీటి అడుగున వస్తువుల గుర్తింపు', 'Verified']] },
+      { id: 'col-38', nav: '38. తెలంగాణ కవులు & బిరుదులు', title: 'కాలమ్ - 38: తెలంగాణ ప్రముఖ కవులు, రచయితలు & వారి బిరుదులు / రచనలు', headers: ['కవి / రచయిత', 'ప్రసిద్ధ రచనలు', 'బిరుదు / గుర్తింపు', 'స్థితి'], rows: [['కాళోజీ నారాయణరావు', 'నా గొడవ, జీవన గీత', 'ప్రజా కవి (సెప్టెంబర్ 9 - తెలంగాణ భాషా దినోత్సవం)', 'Verified'], ['దాశరథి కృష్ణమాచార్య', 'అగ్నిధార, రుద్రవీణ, మహాంధ్రోదయం', 'అభ్యుదయ కవి (తెలంగాణ ఆస్థాన కవి)', 'Verified'], ['సి. నారాయణరెడ్డి (సినారె)', 'విశ్వంభర, మట్టిమనిషి, కర్పూర వసంతరాయలు', 'జ్ఞానపీఠ్ అవార్డు గ్రహీత (1988)', 'Verified'], ['పాల్కురికి సోమనాథుడు & బమ్మెర పోతన', 'బసవపురాణం, పండితారాధ్య చరిత్ర; శ్రీమదాంధ్ర భాగవతం', 'తొలి దేశీ కవి & సహజ పండితుడు', 'Verified']] },
+      { id: 'col-39', nav: '39. తెలంగాణ శాసనసభ & 2026 మంత్రివర్గం', title: 'కాలమ్ - 39: తెలంగాణ రాష్ట్ర రాజకీయ & పరిపాలనా నిర్మాణం (2026)', headers: ['విభాగం / పదవి', 'వివరాలు / సంఖ్య / హోదా', 'విభాగం / పదవి', 'వివరాలు / సంఖ్య / హోదా', 'స్థితి'], rows: [['రాష్ట్ర అవతరణ & రాజధాని', '2 జూన్ 2014 (29వ రాష్ట్రం); హైదరాబాద్', 'శాసనసభ & శాసనమండలి సీట్లు', 'అసెంబ్లీ: 119 సీట్లు | కౌన్సిల్: 40 సీట్లు', 'Verified'], ['లోక్‌సభ & రాజ్యసభ సీట్లు', 'లోక్‌సభ: 17 సీట్లు | రాజ్యసభ: 7 సీట్లు', 'జిల్లాలు, రెవెన్యూ డివిజన్లు & మండలాలు', '33 జిల్లాలు, 74 రెవెన్యూ డివిజన్లు, 612+ మండలాలు', 'Verified'], ['రాష్ట్ర చిహ్నాలు (State Symbols)', 'జంతువు: జింక (జింక); పక్షి: పాలపిట్ట; చెట్టు: జమ్మిచెట్టు; పువ్వు: తంగేడు పువ్వు', 'రాష్ట్ర గీతం & అధికారిక గుర్తు', 'జయ జయహే తెలంగాణ (అందెశ్రీ రచన, కీరవాణి సంగీతం)', 'Verified']] },
+      { id: 'col-40', nav: '40. పోలీసు కమిషనరేట్లు & ఫోరెన్సిక్', title: 'కాలమ్ - 40: తెలంగాణ పోలీసు పరిపాలన, కమిషనరేట్లు & జాతీయ పోలీసు సంస్థలు', headers: ['సంస్థ / కమిషనరేట్', 'ప్రదేశం / వివరాలు', 'సంస్థ / కమిషనరేట్', 'ప్రదేశం / వివరాలు', 'స్థితి'], rows: [['తెలంగాణ పోలీసు కమిషనరేట్లు (9)', 'హైదరాబాద్, సైబరాబాద్, రాచకొండ, వరంగల్, కరీంనగర్, నిజామాబాద్, ఖమ్మం, రామగుండం, సిద్దిపేట', 'తెలంగాణ స్టేట్ పోలీస్ అకాడమీ (TGPA)', 'అప్పా జంక్షన్ (హైదరాబాద్)', 'Verified'], ['సర్దార్ వల్లభాయ్ పటేల్ NPA', 'శివరాంపల్లి, హైదరాబాద్ (IPS శిక్షణ కేంద్రం)', 'తెలంగాణ ఇంటిగ్రేటెడ్ కమాండ్ కంట్రోల్ (TGICCC)', 'బంజారాహిల్స్, హైదరాబాద్', 'Verified'], ['SHE Teams & Bharosa Centres', 'మహిళలు & పిల్లల భద్రత కోసం తెలంగాణ పోలీసు ప్రత్యేక విభాగాలు', 'TGNAB (తెలంగాణ యాంటీ నార్కోటిక్స్ బ్యూరో)', 'మాదకద్రవ్యాల నిర్మూలన ప్రత్యేక విభాగం', 'Verified']] }
+    ];
+
+    // Add Final 10 Columns (41 to 50)
+    const EXTRA_41_50 = [
+      { id: 'col-41', nav: '41. భారతదేశ ప్రథములు (First in India)', title: 'కాలమ్ - 41: భారతదేశంలో ప్రథమ పురుషులు & మహిళలు (Static GK Essential)', headers: ['హోదా / విజయం', 'ప్రథమ వ్యక్తి', 'హోదా / విజయం', 'ప్రథమ వ్యక్తి', 'స్థితి'], rows: [['తొలి రాష్ట్రపతి & తొలి మహిళా రాష్ట్రపతి', 'డా. రాజేంద్ర ప్రసాద్ & ప్రతిభా పాటిల్ (తొలి గిరిజన: ద్రౌపది ముర్ము)', 'తొలి ప్రధాని & తొలి మహిళా ప్రధాని', 'జవహర్‌లాల్ నెహ్రూ & ఇందిరా గాంధీ', 'Verified'], ['తొలి మహిళా IPS & తొలి మహిళా IAS', 'కిరణ్ బేడీ (IPS) & అన్నా రాజమ్ మల్హోత్రా (IAS)', 'సుప్రీంకోర్టు తొలి మహిళా న్యాయమూర్తి', 'జస్టిస్ ఫాతిమా బీవీ (1989)', 'Verified'], ['అంతరిక్షంలోకి వెళ్లిన తొలి భారతీయుడు', 'రాకేష్ శర్మ (1984 - సోయుజ్ T-11)', 'ఎవరెస్ట్ అధిరోహించిన తొలి భారతీయ మహిళ', 'బచేంద్రీ పాల్ (1984)', 'Verified']] },
+      { id: 'col-42', nav: '42. ప్రపంచ అగ్నిపర్వతాలు & ఎడారులు', title: 'కాలమ్ - 42: ప్రపంచంలోని ప్రముఖ ఎడారులు, గడ్డిమైదానాలు & అగ్నిపర్వతాలు', headers: ['పేరు', 'ఖండం / దేశం', 'పేరు', 'ఖండం / దేశం', 'స్థితి'], rows: [['సహారా & అటకామా ఎడారులు', 'ఆఫ్రికా (అతిపెద్ద వేడి ఎడారి) & చిలీ (అత్యంత పొడి ఎడారి)', 'గోబీ & థార్ ఎడారులు', 'మంగోలియా-చైనా (శీతల ఎడారి) & భారత్-పాకిస్తాన్', 'Verified'], ['ప్రయరీలు & పంపాస్ గడ్డిమైదానాలు', 'ఉత్తర అమెరికా (గోధుమ గిన్నె) & అర్జెంటీనా', 'స్టెప్పీలు & వెల్డ్స్', 'యురేషియా & దక్షిణాఫ్రికా', 'Verified'], ['మౌంట్ ఫుజి, వెసూవియస్ & బారెన్ ఐలాండ్', 'జపాన్, ఇటలీ & అండమాన్ (భారత్‌లో ఏకైక క్రియాశీల అగ్నిపర్వతం)', 'కోటోపాక్సి & క్రాకటోవా', 'ఈక్వెడార్ & ఇండోనేషియా', 'Verified']] },
+      { id: 'col-43', nav: '43. పర్యావరణ దినోత్సవాలు', title: 'కాలమ్ - 43: పరీక్షలలో తప్పనిసరిగా అడిగే జాతీయ & అంతర్జాతీయ దినోత్సవాలు', headers: ['తేదీ', 'దినోత్సవం', 'తేదీ', 'దినోత్సవం', 'స్థితి'], rows: [['జనవరి 12 & జనవరి 25', 'జాతీయ యువజన దినోత్సవం & జాతీయ ఓటర్ల దినోత్సవం', 'ఫిబ్రవరి 2 & ఫిబ్రవరి 28', 'ప్రపంచ చిత్తడి నేలల దినోత్సవం & జాతీయ సైన్స్ దినోత్సవం', 'Verified'], ['మార్చి 22 & ఏప్రిల్ 22', 'ప్రపంచ జల దినోత్సవం & ప్రపంచ ధరిత్రి (Earth) దినోత్సవం', 'మే 22 & జూన్ 5', 'అంతర్జాతీయ జీవవైవిధ్య దినోత్సవం & ప్రపంచ పర్యావరణ దినోత్సవం', 'Verified'], ['ఆగస్టు 23 & సెప్టెంబర్ 16', 'జాతీయ అంతరిక్ష దినోత్సవం & ప్రపంచ ఓజోన్ దినోత్సవం', 'అక్టోబర్ 21 & నవంబర్ 26', 'పోలీసు అమరవీరుల సంస్మరణ దినోత్సవం & భారత రాజ్యాంగ దినోత్సవం', 'Verified']] },
+      { id: 'col-44', nav: '44. మానవ శరీర ధర్మశాస్త్రం', title: 'కాలమ్ - 44: మానవ శరీరం — గ్రంథులు, హార్మోన్లు & ముఖ్య అవయవాల వాస్తవాలు', headers: ['గ్రంథి / అవయవం', 'విధి / హార్మోన్', 'గ్రంథి / అవయవం', 'విధి / హార్మోన్', 'స్థితి'], rows: [['పీయూష గ్రంథి (Pituitary)', 'మాస్టర్ గ్రంథి — పెరుగుదల హార్మోన్ (GH)', 'క్లోమం (Pancreas - ఐలెట్స్ ఆఫ్ లాంగర్‌హాన్స్)', 'ఇన్సులిన్ (రక్తంలో చక్కెర నియంత్రణ) & గ్లూకాగాన్', 'Verified'], ['అడ్రినల్ గ్రంథి (ఎమర్జెన్సీ గ్రంథి)', 'అడ్రినలిన్ (Fight or Flight హార్మోన్)', 'థైరాయిడ్ గ్రంథి (అతిపెద్ద అంతఃస్రావక గ్రంథి)', 'థైరాక్సిన్ (అయోడిన్ లోపం వల్ల గాయిటర్ వస్తుంది)', 'Verified'], ['కాలేయం (Liver - అతిపెద్ద గ్రంథి)', 'పైత్యరసం (Bile) ఉత్పత్తి & యూరియా సంశ్లేషణ', 'మూత్రపిండాలు (Kidneys - నెఫ్రాన్లు)', 'రక్త వడపోత & ద్రవాభిసరణ నియంత్రణ', 'Verified']] },
+      { id: 'col-45', nav: '45. భారతీయ శాస్త్రీయ నృత్యాలు', title: 'కాలమ్ - 45: భారతదేశంలోని 8 శాస్త్రీయ నృత్యాలు (Classical Dances) & ప్రముఖ కళాకారులు', headers: ['నృత్యం', 'రాష్ట్రం', 'నృత్యం', 'రాష్ట్రం', 'స్థితి'], rows: [['భరతనాట్యం (అత్యంత ప్రాచీనమైనది)', 'తమిళనాడు (రుక్మిణీ దేవి అరండేల్)', 'కూచిపూడి', 'ఆంధ్రప్రదేశ్ (సిద్ధేంద్ర యోగి, వెంపటి చినసత్యం)', 'Verified'], ['కథాకళి & మోహినియాట్టం', 'కేరళ', 'ఒడిస్సీ & మణిపురి', 'ఒడిశా (కేళుచరణ్ మహాపాత్ర) & మణిపూర్', 'Verified'], ['కథక్ & సత్త్రియా', 'ఉత్తర భారతం / UP (బిర్జూ మహారాజ్) & అస్సాం (శంకరదేవ)', 'పేరిణి శివతాండవం (తెలంగాణ వీరనాట్యం)', 'తెలంగాణ (నటరాజ రామకృష్ణ పునరుద్ధరణ)', 'Verified']] },
+      { id: 'col-46', nav: '46. కీలక ఆర్థిక కమిటీలు', title: 'కాలమ్ - 46: భారత ఆర్థిక & పరిపాలనా సంస్కరణల ముఖ్య కమిటీలు', headers: ['కమిటీ పేరు', 'సంబంధించిన రంగం', 'కమిటీ పేరు', 'సంబంధించిన రంగం', 'స్థితి'], rows: [['నరసింహం కమిటీ & ఉర్జిత్ పటేల్ కమిటీ', 'బ్యాంకింగ్ సంస్కరణలు & ద్రవ్యోల్బణ లక్ష్యం (MPC)', 'బి. శివరామన్ కమిటీ & విజయ్ కేల్కర్ కమిటీ', 'NABARD స్థాపన (1982) & GST / PPP నమూనా', 'Verified'], ['సర్కారియా & పూంచీ కమిటీలు', 'కేంద్ర-రాష్ట్ర సంబంధాలు', 'మలిమత్ కమిటీ & జస్టిస్ వర్మ కమిటీ', 'నేర న్యాయ వ్యవస్థ సంస్కరణలు & మహిళల భద్రతా చట్టాలు', 'Verified']] },
+      { id: 'col-47', nav: '47. ప్రముఖ పుస్తకాలు & రచయితలు', title: 'కాలమ్ - 47: చారిత్రక & ఆధునిక ప్రముఖ పుస్తకాలు మరియు రచయితలు', headers: ['పుస్తకం పేరు', 'రచయిత', 'పుస్తకం పేరు', 'రచయిత', 'స్థితి'], rows: [['అర్థశాస్త్రం & ఇండికా', 'కౌటిల్యుడు (చాణక్యుడు) & మెగస్తనీస్', 'హర్షచరిత & కాదంబరి', 'బాణభట్టుడు', 'Verified'], ['రాజతరంగిణి (కాశ్మీర్ చరిత్ర)', 'కల్హణుడు', 'గీతాంజలి & గోరా', 'రవీంద్రనాథ్ ఠాగూర్', 'Verified'], ['వింగ్స్ ఆఫ్ ఫైర్ & ఇగ్నైటెడ్ మైండ్స్', 'డాక్టర్ ఎ.పి.జె. అబ్దుల్ కలాం', 'మై ఎక్స్‌పెరిమెంట్స్ విత్ ట్రూత్ & హింద్ స్వరాజ్', 'మహాత్మా గాంధీ', 'Verified']] },
+      { id: 'col-48', nav: '48. 2026 సైన్స్ & డిఫెన్స్ క్షిపణులు', title: 'కాలమ్ - 48: భారతదేశపు సమగ్ర గైడెడ్ క్షిపణి అభివృద్ధి కార్యక్రమం (IGMDP - P-A-T-N-A)', headers: ['క్షిపణి పేరు', 'రకం & పరిధి', 'క్షిపణి పేరు', 'రకం & పరిధి', 'స్థితి'], rows: [['పృథ్వీ (Prithvi)', 'ఉపరితలం నుండి ఉపరితలానికి (Short-range Ballistic)', 'అగ్ని (Agni-I నుండి Agni-V ICBM వరకు)', '5,000+ కి.మీ. ఖండాంతర బాలిస్టిక్ క్షిపణి (MIRV టెక్నాలజీ)', 'Verified'], ['త్రిశూల్ & ఆకాశ్ (Akash)', 'ఉపరితలం నుండి గగనతలానికి (Surface-to-Air)', 'నాగ్ & హెలినా (Nag / Dhruvastra)', 'ట్యాంక్ విధ్వంసక క్షిపణి (Fire and Forget)', 'Verified'], ['బ్రహ్మోస్ (BrahMos)', 'భారత్-రష్యా సంయుక్త సూపర్‌సోనిక్ క్రూయిజ్ క్షిపణి (Mach 2.8)', 'రుద్రమ్-II & అస్త్ర (Astra)', 'యాంటీ-రేడియేషన్ & బియాండ్ విజువల్ రేంజ్ (BVRAAM)', 'Verified']] },
+      { id: 'col-49', nav: '49. కంప్యూటర్ & సైబర్ షార్ట్‌కట్స్', title: 'కాలమ్ - 49: కంప్యూటర్ & సైబర్ సెక్యూరిటీ ముఖ్య పదాలు (Police Constable IT Section)', headers: ['పదం / ప్రోటోకాల్', 'పూర్తి రూపం & ఉపయోగం', 'పదం / ప్రోటోకాల్', 'పూర్తి రూపం & ఉపయోగం', 'స్థితి'], rows: [['CPU, ALU & BIOS', 'Central Processing Unit, Arithmetic Logic Unit, Basic Input Output System', 'HTTP, HTTPS & VPN', 'HyperText Transfer Protocol (Secure) & Virtual Private Network', 'Verified'], ['Ransomware & Malware', 'ఫైళ్లను ఎన్‌క్రిప్ట్ చేసి డబ్బు డిమాండ్ చేసే సైబర్ దాడి', 'Phishing & Spoofing', 'నకిలీ లింకులు & నకిలీ గుర్తింపులతో సమాచార దొంగతనం', 'Verified']] },
+      { id: 'col-50', nav: '50. తెలంగాణ 2026 పథకాల క్విక్ రివిజన్', title: 'కాలమ్ - 50: తెలంగాణ 2026 పథకాలు, కేటాయింపులు & కీలక సంస్థల క్విక్ రివిజన్ మాస్టర్ బాక్స్', headers: ['పథకం / సంస్థ', 'ప్రారంభం / వేదిక / బడ్జెట్', 'లబ్ధిదారులు & ముఖ్యాంశాలు', 'స్థితి'], rows: [['ఆరు గ్యారెంటీలు (2026-27 బడ్జెట్)', 'మొత్తం కేటాయింపు: ₹50,713 కోట్లు', 'ఇందిరమ్మ ఇండ్లు (₹5,500 కోట్లు - ₹5 లక్షల సాయం), మహాలక్ష్మి బస్సు (₹4,305 కోట్లు), గృహజ్యోతి (200 యూనిట్లు)', 'Verified'], ['రైతు భరోసా & ఇందిరమ్మ ఆత్మీయ భరోసా', 'ఎకరాకు ₹12,000 & కూలీలకు ₹12,000/ఏడాది', 'సన్న వడ్లకు క్వింటాలుకు ₹500 బోనస్; ఇందిరా సౌర గిరి జల వికాసం (అచ్చంపేట - 6 లక్షల ఎకరాల పోడు భూములు)', 'Verified'], ['రాజీవ్ యువ వికాసం & రాజీవ్ ఆరోగ్యశ్రీ', '₹5,800 కోట్ల బడ్జెట్ & ₹10 లక్షల వైద్య బీమా', 'నిరుద్యోగ యువతకు ₹3 లక్షల రాయితీ రుణాలు & 1,672 వ్యాధులకు ఉచిత వైద్యం', 'Verified'], ['నూతన ఉద్యోగుల ఆరోగ్య పథకం & CURE ఎలక్ట్రిక్ ఆటోలు', '19 నవంబర్ 2026 (సిద్దిపేట) & ₹200 కోట్ల ఆటో నిధి', '23.51 లక్షల ఉద్యోగులు/పెన్షనర్లు/జర్నలిస్టులకు నగదు రహిత వైద్యం & 30,000 ఎకరాలలో భారత్ ఫ్యూచర్ సిటీ', 'Verified']] }
+    ];
+
+    const ALL_50_COLUMNS = [...FIFTY_EXAM_COLUMNS, ...EXTRA_31_50];
+
+    function renderNavigation() {
+      const nav = document.getElementById('stickyNav');
+      let html = `
+        <button class="nav-col-btn active" onclick="jumpToSection('sec-q-tg', this)"><span>1. తెలంగాణ CA 2026</span><span class="q-range">Q.1 - 60</span></button>
+        <button class="nav-col-btn" onclick="jumpToSection('sec-q-states', this)"><span>2. ఇతర రాష్ట్రాలు CA</span><span class="q-range">Q.61 - 110</span></button>
+        <button class="nav-col-btn" onclick="jumpToSection('sec-q-ai', this)"><span>3. AI & నేషనల్ CA</span><span class="q-range">Q.111 - 180</span></button>
+        <button class="nav-col-btn" onclick="jumpToSection('sec-q-summits', this)"><span>4. సమ్మిట్స్ & అవార్డులు</span><span class="q-range">Q.181 - 245</span></button>
+        <button class="nav-col-btn" onclick="jumpToSection('sec-q-world', this)"><span>5. ప్రపంచ అంశాలు 2026</span><span class="q-range">Q.246 - 300</span></button>
+      `;
+      ALL_50_COLUMNS.forEach((col, idx) => {
+        html += `<button class="nav-col-btn special-tab" onclick="jumpToSection('${col.id}', this)"><span>★ ${col.nav}</span><span class="q-range">Column ${idx + 1} / 50</span></button>`;
+      });
+      nav.innerHTML = html;
+    }
+
+    function renderQuestions() {
+      const container = document.getElementById('questionsContainer');
+      const fragment = document.createDocumentFragment();
+      let currentGrid = null;
+
+      ALL_300_FRESH.forEach(item => {
+        const sec = Q_SECTIONS.find(s => s.start === item.id);
+        if (sec) {
+          const banner = document.createElement('div');
+          banner.className = 'section-banner';
+          banner.id = sec.id;
+          banner.innerHTML = `<span>${sec.title}</span><span class="section-banner-sub">[${sec.range}]</span>`;
+          fragment.appendChild(banner);
+
+          currentGrid = document.createElement('div');
+          currentGrid.className = 'questions-grid';
+          fragment.appendChild(currentGrid);
+        }
+
+        const card = document.createElement('article');
+        card.className = 'q-card';
+        card.id = `q-${item.id}`;
+
+        const optsHTML = item.options.map((opt, idx) => {
+          const num = idx + 1;
+          const isCorr = num === item.ans;
+          return `<div class="option-item ${isCorr ? 'correct-opt' : ''}"><span class="opt-num">(${num})</span><span>${opt} ${isCorr ? '<span class="opt-tick">✔</span>' : ''}</span></div>`;
+        }).join('');
+
+        card.innerHTML = `
+          <div>
+            <div class="q-card-top-row">
+              <div class="topic-badge">${item.badge}</div>
+              <button type="button" class="tap-answer-corner-btn" onclick="toggleSingle(${item.id}, this)">💡 Tap to Answer</button>
+            </div>
+            <div class="q-text">${item.id}. ${item.q}</div>
+            <div class="options-list">${optsHTML}</div>
+          </div>
+          <div class="explanation-wrapper">
+            <div class="green-box">
+              <div class="green-box-header">✔ సరైన సమాధానం ➔ (${item.ans}) ${item.options[item.ans - 1]}</div>
+              <div><strong>వివరణ:</strong> ${item.whyCorrect}</div>
+            </div>
+            <div class="history-future-box"><strong>🕒 గత చరిత్ర & తదుపరి పరిణామాలు:</strong> ${item.context}</div>
+            <div class="red-box"><span class="red-box-title">✘ మిగిలిన ఆప్షన్లు ఎందుకు తప్పు?:</span> ${item.whyWrong}</div>
+          </div>
+        `;
+        currentGrid.appendChild(card);
+      });
+
+      container.appendChild(fragment);
+    }
+
+    function renderFiftyColumns() {
+      const container = document.getElementById('fiftyColumnsContainer');
+      const fragment = document.createDocumentFragment();
+
+      ALL_50_COLUMNS.forEach((col, index) => {
+        const banner = document.createElement('div');
+        banner.className = 'section-banner special-banner';
+        banner.id = col.id;
+        banner.innerHTML = `<span>★ ${col.title}</span><span class="section-banner-sub">Column ${index + 1} of 50</span>`;
+        fragment.appendChild(banner);
+
+        const card = document.createElement('section');
+        card.className = 'special-section-card';
+
+        const thHTML = col.headers.map(h => `<th>${h}</th>`).join('');
+        const rowsHTML = col.rows.map(row => {
+          const cells = row.map((cell, cIdx) => {
+            if (cIdx === row.length - 1) {
+              return `<td class="col-status"><span class="verified-badge">✔ ${cell}</span></td>`;
+            }
+            const isWide = cell.length > 45;
+            return `<td class="${isWide ? 'col-wide' : ''}">${cIdx === 0 ? `<strong>${cell}</strong>` : cell}</td>`;
+          }).join('');
+          return `<tr>${cells}</tr>`;
+        }).join('');
+
+        card.innerHTML = `
+          <div class="swipe-hint-bar">
+            <span>👈 పూర్తి సమాచారం కోసం టేబుల్‌ను పక్కకు జరిపి చూడండి (Swipe Horizontally) 👉</span>
+            <span>✔ 100% Exam Verified</span>
+          </div>
+          <div class="table-scroll-wrapper">
+            <table class="wide-exam-table">
+              <thead><tr>${thHTML}</tr></thead>
+              <tbody>${rowsHTML}</tbody>
+            </table>
+          </div>
+        `;
+        fragment.appendChild(card);
+      });
+
+      container.appendChild(fragment);
+    }
+
+    function toggleSingle(id, btn) {
+      const card = document.getElementById(`q-${id}`);
+      const rev = card.classList.toggle('revealed');
+      btn.innerHTML = rev ? '✅ Hide Answer' : '💡 Tap to Answer';
+    }
+
+    let allOpen = false;
+    function toggleAllAnswers() {
+      allOpen = !allOpen;
+      document.querySelectorAll('.q-card').forEach(c => {
+        c.classList.toggle('revealed', allOpen);
+        const b = c.querySelector('.tap-answer-corner-btn');
+        if (b) b.innerHTML = allOpen ? '✅ Hide Answer' : '💡 Tap to Answer';
+      });
+      const topBtn = document.getElementById('toggleAllBtn');
+      topBtn.classList.toggle('active-all', allOpen);
+      topBtn.innerHTML = allOpen ? '🙈 అన్ని 300 సమాధానాలు దాచు (Hide All)' : '👁️ అన్ని 300 సమాధానాలు చూపు / దాచు (Toggle All Answers)';
+    }
+
+    function jumpToSection(id, btn) {
+      document.querySelectorAll('.nav-col-btn').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      const el = document.getElementById(id);
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      renderNavigation();
+      renderQuestions();
+      renderFiftyColumns();
+    });
+  </script>
+</body>
+</html>

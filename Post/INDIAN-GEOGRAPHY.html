@@ -1,0 +1,1477 @@
+<!DOCTYPE html>
+<html lang="te">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>భారత & తెలంగాణ జాగ్రఫీ — Clean State-Merged D3.js SVG Atlas & Special Columns | ssc247.com</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Telugu:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- D3.js & TopoJSON Libraries -->
+  <script src="https://d3js.org/d3.v7.min.js"></script>
+  <script src="https://unpkg.com/topojson-client@3"></script>
+
+  <style>
+    :root {
+      --bg-page: #f1f5f9;
+      --bg-surface: #ffffff;
+      --navy-deep: #091e52;
+      --navy-royal: #1e3a8a;
+      --blue-vivid: #2563eb;
+      --gold-accent: #f59e0b;
+      --border-subtle: #cbd5e1;
+      --text-primary: #0f172a;
+      --shadow-card: 0 10px 28px -6px rgba(15, 23, 42, 0.08);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; font-family: 'Noto Sans Telugu', 'Inter', sans-serif; background: var(--bg-page); color: var(--text-primary); }
+    body { overflow-x: hidden; line-height: 1.65; }
+
+    /* Header */
+    .premium-header {
+      background: linear-gradient(135deg, #061338 0%, #0f296e 48%, #1d4ed8 100%);
+      color: #ffffff;
+      padding: 18px 16px;
+      border-bottom: 3px solid var(--gold-accent);
+      box-shadow: 0 8px 24px rgba(6, 19, 56, 0.32);
+    }
+    .header-inner { max-width: 1360px; margin: 0 auto; display: flex; flex-direction: column; gap: 8px; }
+    .top-badges { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; }
+    .brand-pill {
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      padding: 4px 14px;
+      border-radius: 999px;
+      font-family: 'Inter', sans-serif;
+      font-weight: 800;
+      font-size: 0.84rem;
+    }
+    .status-pill {
+      background: linear-gradient(90deg, #10b981, #059669);
+      color: #ffffff;
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 4px 14px;
+      border-radius: 999px;
+    }
+    .hero-title { font-size: 1.32rem; font-weight: 800; }
+    .hero-subtitle { font-size: 0.88rem; color: #dbeafe; }
+
+    /* Sticky Tabs */
+    .sticky-bar {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 2px solid #cbd5e1;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+    }
+    .sticky-nav-scroll {
+      max-width: 1360px;
+      margin: 0 auto;
+      display: flex;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      padding: 8px 14px;
+      gap: 8px;
+      scrollbar-width: thin;
+    }
+    .jump-tab {
+      flex: 0 0 auto;
+      background: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      color: #1e293b;
+      padding: 7px 13px;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.2s ease;
+    }
+    .jump-tab:hover { background: #e0f2fe; border-color: #38bdf8; }
+    .jump-tab.active { background: var(--navy-royal); color: #ffffff; border-color: var(--navy-royal); }
+    .jump-tab.gold-tab { background: #fffbeb; border-color: #f59e0b; color: #92400e; }
+
+    .container { max-width: 1360px; margin: 0 auto; padding: 14px 12px 48px 12px; }
+
+    /* Interactive D3.js SVG Atlas Workspace */
+    .atlas-workspace {
+      display: grid;
+      grid-template-columns: 1.45fr 1fr;
+      gap: 16px;
+      background: var(--bg-surface);
+      border: 1.5px solid #cbd5e1;
+      border-radius: 16px;
+      padding: 16px;
+      box-shadow: var(--shadow-card);
+      margin-bottom: 24px;
+      scroll-margin-top: 72px;
+    }
+
+    .map-stage {
+      background: #ffffff;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 14px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .map-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      background: #f8fafc;
+      padding: 8px 10px;
+      border-radius: 10px;
+      border: 1px solid #cbd5e1;
+    }
+    .map-title-badge { font-weight: 800; font-size: 0.9rem; color: var(--navy-royal); }
+    .toggle-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .mini-toggle {
+      background: #ffffff;
+      border: 1px solid #94a3b8;
+      color: #0f172a;
+      padding: 5px 10px;
+      border-radius: 6px;
+      font-family: inherit;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .mini-toggle.on { background: #2563eb; color: #ffffff; border-color: #1d4ed8; }
+    .zoom-btn {
+      background: #1e3a8a;
+      color: #ffffff;
+      border: none;
+      padding: 5px 10px;
+      border-radius: 6px;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .zoom-btn:hover { background: #2563eb; }
+
+    /* 5-Color Swatch Selector (Pink, Red, Green, Blue, Black) */
+    .color-palette-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 7px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: #334155;
+    }
+    .swatch-btn {
+      width: 21px;
+      height: 21px;
+      border-radius: 50%;
+      border: 2px solid #ffffff;
+      box-shadow: 0 0 0 1.5px #94a3b8;
+      cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+    .swatch-btn:hover, .swatch-btn.selected {
+      transform: scale(1.2);
+      box-shadow: 0 0 0 2px #0f172a;
+    }
+
+    /* Large, Clear Map Canvas Box */
+    .svg-canvas-box {
+      width: 100%;
+      height: 620px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: #ffffff;
+      border-radius: 10px;
+      border: 1px solid #e2e8f0;
+      position: relative;
+      overflow: hidden;
+      touch-action: none;
+    }
+
+    .svg-canvas-box svg {
+      width: 100%;
+      height: 100%;
+      cursor: grab;
+    }
+    .svg-canvas-box svg:active {
+      cursor: grabbing;
+    }
+
+    /* Clean State/District Polygon Styles (Zero Internal Fragments) */
+    .geo-region {
+      fill: #f2f2f2;
+      stroke: #64748b;
+      stroke-width: 1.1px;
+      stroke-linejoin: round;
+      stroke-linecap: round;
+      transition: fill 0.25s ease, stroke 0.25s ease;
+      cursor: pointer;
+    }
+    .geo-region:hover {
+      stroke: #0f172a;
+      stroke-width: 1.8px;
+    }
+    .geo-label {
+      font-family: 'Noto Sans Telugu', 'Inter', sans-serif;
+      font-size: 10px;
+      font-weight: 800;
+      fill: #0f172a;
+      text-anchor: middle;
+      pointer-events: none;
+      paint-order: stroke;
+      stroke: #ffffff;
+      stroke-width: 2.5px;
+      stroke-linejoin: round;
+    }
+    .geo-label.dark-bg-text {
+      fill: #ffffff;
+      stroke: #0f172a;
+      stroke-width: 2.5px;
+    }
+    .geo-cap-popup {
+      font-family: 'Inter', 'Noto Sans Telugu', sans-serif;
+      font-size: 8.5px;
+      font-weight: 800;
+      fill: #b45309;
+      text-anchor: middle;
+      pointer-events: none;
+      paint-order: stroke;
+      stroke: #ffffff;
+      stroke-width: 3px;
+    }
+
+    /* Bottom Info Bar inside Map */
+    .map-tooltip {
+      position: absolute;
+      bottom: 10px;
+      left: 10px;
+      right: 10px;
+      background: rgba(15, 23, 42, 0.92);
+      color: #ffffff;
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      pointer-events: none;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    }
+
+    /* Right Control & Side Callout Panel */
+    .control-callout-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .control-card {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 14px;
+    }
+    .control-label { font-size: 0.84rem; font-weight: 800; color: var(--navy-royal); margin-bottom: 6px; display: block; }
+    .unit-dropdown {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 2px solid #2563eb;
+      background: #ffffff;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: #0f172a;
+      cursor: pointer;
+    }
+
+    .subtopic-checklist {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      margin-top: 10px;
+      max-height: 250px;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+    .sub-check-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: #ffffff;
+      border: 1.5px solid #cbd5e1;
+      padding: 8px 11px;
+      border-radius: 8px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      user-select: none;
+    }
+    .sub-check-item:hover { border-color: #2563eb; background: #eff6ff; }
+    .sub-check-item.checked { background: #dbeafe; border-color: #1d4ed8; color: #1e3a8a; }
+
+    /* Side Callout Arrow Box */
+    .side-callout-box {
+      background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+      border: 1.5px solid #f59e0b;
+      border-left: 6px solid #d97706;
+      border-radius: 12px;
+      padding: 14px;
+      flex: 1;
+    }
+    .callout-header {
+      font-weight: 800;
+      font-size: 0.95rem;
+      color: #92400e;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .callout-list { list-style: none; display: flex; flex-direction: column; gap: 7px; font-size: 0.88rem; }
+    .callout-list li {
+      background: rgba(255, 255, 255, 0.9);
+      padding: 8px 11px;
+      border-radius: 7px;
+      border: 1px solid #fde68a;
+    }
+    .star-rank { color: #b45309; font-weight: 800; }
+
+    /* Dedicated Separate Data Columns */
+    .section-divider-banner {
+      background: linear-gradient(90deg, #78350f 0%, #b45309 100%);
+      color: #ffffff;
+      padding: 14px 18px;
+      border-radius: 12px;
+      margin: 26px 0 14px 0;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      border-left: 6px solid #38bdf8;
+      box-shadow: 0 4px 12px rgba(9, 30, 82, 0.18);
+      scroll-margin-top: 72px;
+    }
+    .banner-title { font-size: 1.05rem; font-weight: 800; }
+    .banner-tag { background: rgba(255,255,255,0.2); padding: 4px 12px; border-radius: 999px; font-size: 0.78rem; font-weight: 700; }
+
+    .premium-table-card {
+      background: #ffffff;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 22px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .scroll-guide {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #f0f9ff;
+      border: 1px solid #bae6fd;
+      color: #0369a1;
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 7px 14px;
+      border-radius: 8px;
+      margin-bottom: 12px;
+    }
+
+    .horizontal-scroll-box {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      border-radius: 10px;
+      border: 1.5px solid #cbd5e1;
+    }
+    table.premium-grid-table {
+      width: 100%;
+      min-width: 980px;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+      text-align: left;
+      word-break: normal;
+    }
+    table.premium-grid-table th {
+      background: linear-gradient(90deg, #1e3a8a 0%, #1d4ed8 100%);
+      color: #ffffff;
+      padding: 13px 18px;
+      font-weight: 800;
+      white-space: nowrap;
+      border-right: 1px solid rgba(255,255,255,0.16);
+    }
+    table.premium-grid-table td {
+      padding: 13px 18px;
+      border-bottom: 1px solid #e2e8f0;
+      border-right: 1px solid #f1f5f9;
+      vertical-align: top;
+      color: #0f172a;
+      line-height: 1.65;
+      min-width: 185px;
+    }
+    table.premium-grid-table td.wide-col { min-width: 290px; }
+    table.premium-grid-table tr:nth-child(even) td { background: #f8fafc; }
+    table.premium-grid-table tr:hover td { background: #eff6ff; }
+
+    .verified-chip {
+      display: inline-block;
+      background: #dcfce7;
+      color: #166534;
+      border: 1px solid #86efac;
+      font-size: 0.74rem;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    /* Footer */
+    .premium-footer {
+      background: linear-gradient(135deg, #061338 0%, #1e3a8a 100%);
+      color: #ffffff;
+      padding: 26px 16px 34px 16px;
+      text-align: center;
+      border-top: 3px solid var(--gold-accent);
+      margin-top: 24px;
+    }
+    .footer-brand {
+      display: inline-block;
+      font-family: 'Inter', sans-serif;
+      font-size: 1.45rem;
+      font-weight: 800;
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.3);
+      padding: 6px 24px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+    .welcome-banner {
+      max-width: 740px;
+      margin: 0 auto;
+      background: #ffffff;
+      color: #0f172a;
+      border: 2px solid #38bdf8;
+      border-left: 6px solid var(--gold-accent);
+      border-radius: 10px;
+      padding: 10px 18px;
+      font-size: 0.94rem;
+      font-weight: 800;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+    }
+
+    @media (max-width: 960px) {
+      .atlas-workspace { grid-template-columns: 1fr; }
+      .svg-canvas-box { height: 540px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="premium-header">
+    <div class="header-inner">
+      <div class="top-badges">
+        <span class="brand-pill">ssc247.com • CLEAN STATE-MERGED D3.JS GEOGRAPHY ATLAS 2026</span>
+        <span class="status-pill">✔ Zero Internal District Fragments • Touch State for Capital • Zoom In/Out</span>
+      </div>
+      <h1 class="hero-title">భారతదేశం & తెలంగాణ క్లీన్ SVG జాగ్రఫీ అట్లాస్ (28 రాష్ట్రాలు, 8 UTs & తెలంగాణ 33 జిల్లాలు)</h1>
+      <p class="hero-subtitle">మ్యాప్‌పై అన్ని రాష్ట్రాల/జిల్లాల పేర్లు స్పష్టంగా కనిపిస్తాయి; ఏ రాష్ట్రం/జిల్లాపై టచ్ చేసినా దాని రాజధాని కనిపిస్తుంది. సబ్-టాపిక్ నొక్కితే ఆయా ప్రాంతాలు హైలైట్ అవుతాయి, మళ్లీ నొక్కితే అన్-సెలెక్ట్ అవుతాయి.</p>
+    </div>
+  </header>
+
+  <!-- Sticky Navigation Tabs -->
+  <div class="sticky-bar">
+    <nav class="sticky-nav-scroll">
+      <button class="jump-tab active" onclick="scrollToSec('sec-atlas', this)">🗺️ ఇంటరాక్టివ్ ఇండియా & తెలంగాణ మ్యాప్</button>
+      <button class="jump-tab gold-tab" onclick="scrollToSec('col-projects', this)">★ కాలమ్ 1: ప్రధాన ప్రాజెక్టులు & డ్యామ్‌లు</button>
+      <button class="jump-tab gold-tab" onclick="scrollToSec('col-reservoirs', this)">★ కాలమ్ 2: ప్రముఖ రిజర్వాయర్లు & సరస్సులు</button>
+      <button class="jump-tab gold-tab" onclick="scrollToSec('col-biosphere', this)">★ కాలమ్ 3: బయోస్పియర్ రిజర్వ్‌లు (18)</button>
+      <button class="jump-tab gold-tab" onclick="scrollToSec('col-ramsar', this)">★ కాలమ్ 4: రాంసర్ చిత్తడి నేలలు (1981–2026)</button>
+      <button class="jump-tab gold-tab" onclick="scrollToSec('col-tg-special', this)">★ కాలమ్ 5: తెలంగాణ ప్రాజెక్టులు & ఖనిజాలు</button>
+    </nav>
+  </div>
+
+  <main class="container">
+
+    <!-- ==================== INTERACTIVE D3.JS INDIA & TELANGANA SVG ATLAS ==================== -->
+    <section class="atlas-workspace" id="sec-atlas">
+      <!-- Left: Large Clean State-Merged D3.js SVG Map -->
+      <div class="map-stage">
+        <div class="map-toolbar">
+          <span class="map-title-badge" id="activeMapHeader">🗺️ భారతదేశం (28 రాష్ట్రాలు & 8 UTs — Clean Borders)</span>
+          <div class="toggle-group">
+            <button class="zoom-btn" onclick="zoomMap(1.3)" title="Zoom In">➕ Zoom In</button>
+            <button class="zoom-btn" onclick="zoomMap(0.77)" title="Zoom Out">➖ Zoom Out</button>
+            <button class="mini-toggle" onclick="resetZoom()">🔄 Reset</button>
+            <button class="mini-toggle on" id="btnToggleNames" onclick="toggleMapNames()">పేర్లు: ON</button>
+            <button class="mini-toggle" id="btnSwitchTG" onclick="switchToTelanganaMap()">తెలంగాణ మ్యాప్ చూపు</button>
+          </div>
+        </div>
+
+        <!-- 5 Highlight Colors: Pink, Red, Green, Blue, Black -->
+        <div class="map-toolbar" style="padding: 6px 10px;">
+          <div class="color-palette-bar">
+            <span>🎨 హైలైట్ రంగు:</span>
+            <button class="swatch-btn" style="background:#ec4899;" title="Pink" onclick="setManualColor('#ec4899', this)"></button>
+            <button class="swatch-btn" style="background:#ef4444;" title="Red" onclick="setManualColor('#ef4444', this)"></button>
+            <button class="swatch-btn" style="background:#10b981;" title="Green" onclick="setManualColor('#10b981', this)"></button>
+            <button class="swatch-btn" style="background:#2563eb;" title="Blue" onclick="setManualColor('#2563eb', this)"></button>
+            <button class="swatch-btn" style="background:#1e293b;" title="Black" onclick="setManualColor('#1e293b', this)"></button>
+            <button class="mini-toggle" onclick="clearSelection()">✖ అన్-సెలెక్ట్ (Clear)</button>
+          </div>
+        </div>
+
+        <div class="svg-canvas-box" id="svgCanvasBox">
+          <svg id="india-svg" viewBox="0 0 800 900" preserveAspectRatio="xMidYMid meet"></svg>
+          <svg id="telangana-svg" viewBox="0 0 700 800" preserveAspectRatio="xMidYMid meet" style="display:none;"></svg>
+          <div class="map-tooltip" id="mapTooltip">
+            <span>👆 ఏదైనా రాష్ట్రం లేదా జిల్లాపై టచ్/క్లిక్ చేస్తే దాని రాజధాని కనిపిస్తుంది</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Unit Dropdown + Unselected Checkboxes + Side Callout Arrow Panel -->
+      <div class="control-callout-panel">
+        <div class="control-card">
+          <label class="control-label" for="unitSelector">📂 యూనిట్ ఎంచుకోండి (Units 1–12 & తెలంగాణ):</label>
+          <select id="unitSelector" class="unit-dropdown" onchange="onUnitChange(this.value)">
+            <option value="u1">UNIT-1: భారతదేశ ఉనికి & విస్తరణ (Location & Extent)</option>
+            <option value="u2">UNIT-2: భారతదేశ నైసర్గిక స్వరూపము (Physiography & Himalayas)</option>
+            <option value="u3">UNIT-3: భారతదేశ మృత్తికలు (Soils & Research Centres)</option>
+            <option value="u4">UNIT-4: భారతదేశ శీతోష్ణస్థితి & ఋతుపవనాలు (Climate & Monsoons)</option>
+            <option value="u5">UNIT-5: భారతదేశ వ్యవసాయం & పంట కాలాలు (Agriculture)</option>
+            <option value="u6">UNIT-6: భారతదేశ నదీ వ్యవస్థ (Himalayan & Peninsular Rivers)</option>
+            <option value="u7">UNIT-7: భారతదేశ అడవులు & వన్యప్రాణి సంరక్షణ (Forests & Wildlife)</option>
+            <option value="u8">UNIT-8: భారతదేశ ఖనిజ వనరులు (Minerals - ★ Top 3 States)</option>
+            <option value="u9">UNIT-9: భారతదేశ పరిశ్రమలు (Industries - ★ Top 3 States)</option>
+            <option value="u10">UNIT-10: భారతదేశ రవాణా వ్యవస్థ (NH, Railways, Ports, Airports)</option>
+            <option value="u11">UNIT-11: భారతదేశ జనాభా & అక్షరాస్యత (Census 2011 & Tribes)</option>
+            <option value="u12">UNIT-12: భారతదేశ శక్తివనరులు (Conventional & Renewable Energy)</option>
+            <option value="tg">★ ప్రత్యేక విభాగం: తెలంగాణ రాష్ట్ర జాగ్రఫీ (33 జిల్లాలు, నదులు & ప్రాజెక్టులు)</option>
+          </select>
+
+          <div class="control-label" style="margin-top:12px;">☑️ సబ్-టాపిక్ నొక్కండి (మళ్లీ నొక్కితే అన్-సెలెక్ట్ అవుతుంది):</div>
+          <div class="subtopic-checklist" id="subtopicChecklist"></div>
+        </div>
+
+        <!-- Side Callout Arrow Explanation Box -->
+        <div class="side-callout-box" id="sideCalloutBox">
+          <div class="callout-header">➔ <span id="calloutTitle">సబ్-టాపిక్ వివరాలు</span></div>
+          <ul class="callout-list" id="calloutList"></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SEPARATE COLUMN 1: MAJOR DAMS & PROJECTS ==================== -->
+    <div class="section-divider-banner" id="col-projects">
+      <span class="banner-title">★ ప్రత్యేక కాలమ్ - 1: భారతదేశంలోని ప్రధాన ప్రాజెక్టులు & బహుళార్థసాధక డ్యామ్‌లు</span>
+      <span class="banner-tag">Separate Column 1 • 100% Verified</span>
+    </div>
+    <section class="premium-table-card">
+      <div class="scroll-guide">
+        <span>👈 పూర్తి వివరాలు చదవడానికి టేబుల్‌ను పక్కకు జరపండి 👉</span>
+        <span>✔ Central Water Commission Verified</span>
+      </div>
+      <div class="horizontal-scroll-box">
+        <table class="premium-grid-table">
+          <thead>
+            <tr><th>ప్రాజెక్టు / డ్యామ్ పేరు</th><th>నది (River)</th><th>రాష్ట్రం (State)</th><th class="wide-col">ప్రసిద్ధ విశిష్టత & ప్రయోజనాలు</th><th>స్థితి</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>తెహ్రీ డ్యామ్ (Tehri Dam)</strong></td><td>భాగీరథి</td><td>ఉత్తరాఖండ్</td><td>భారతదేశంలో అత్యంత ఎత్తైన డ్యామ్ (260.5 మీటర్లు); జలవిద్యుత్ & తాగునీరు</td><td><span class="verified-chip">✔ Verified</span></td></tr>
+            <tr><td><strong>భాక్రా నంగల్ ప్రాజెక్టు</strong></td><td>సట్లెజ్</td><td>హిమాచల్ ప్రదేశ్ & పంజాబ్</td><td>భారతదేశంలో అత్యంత ఎత్తైన గురుత్వాకర్షణ డ్యామ్ (226 మీ.); గోవింద్ సాగర్ రిజర్వాయర్</td><td><span class="verified-chip">✔ Verified</span></td></tr>
+            <tr><td><strong>హీరాకుడ్ డ్యామ్ (Hirakud)</strong></td><td>మహానది</td><td>ఒడిశా (సంబల్‌పూర్)</td><td>ప్రపంచంలోనే అత్యంత పొడవైన మట్టి డ్యామ్ (మొత్తం పొడవు 25.8 కి.మీ.)</td><td><span class="verified-chip">✔ Verified</span></td></tr>
+            <tr><td><strong>సర్దార్ సరోవర్ ప్రాజెక్టు</strong></td><td>నర్మద</td><td>గుజరాత్ (కెవాడియా)</td><td>గుజరాత్, MP, మహారాష్ట్ర, రాజస్థాన్ ఉమ్మడి ప్రాజెక్టు; సమీపంలో స్టాచ్యూ ఆఫ్ యూనిటీ</td><td><span class="verified-chip">✔ Verified</span></td></tr>
+            <tr><td><strong>నాగార్జున సాగర్ ప్రాజెక్టు</strong></td><td>కృష్ణా</td><td>తెలంగాణ & ఆంధ్రప్రదేశ్</td><td>ప్రపంచంలోనే అతిపెద్ద రాతి కట్టడం (Masonry Dam); 1955లో శంకుస్థాపన</td><td><span class="verified-chip">✔ Verified</span></td></tr>
+            <tr><td><strong>శ్రీశైలం ప్రాజెక్టు</strong></td><td>కృష్ణా</td><td>తెలంగాణ & ఆంధ్రప్రదేశ్</td><td>నల్లమల కొండల మధ్య నిర్మించిన కీలక జలవిద్యుత్ & సాగునీటి ప్రాజెక్టు</td><td><span class="verified-chip">✔ Verified</span></td></tr>
+            <tr><td><strong>కాళేశ్వరం ఎత్తిపోతల పథకం</strong></td><td>గోదావరి & ప్రాణహిత</td><td>తెలంగాణ (భూపాలపల్లి)</td><td>మేడిగడ్డ (లక్ష్మీ), అన్నారం (సరస్వతి), సుందిళ్ల (పార్వతి) బ్యారేజీల లిఫ్ట్ ఇరిగేషన్</td><td><span class="verified-chip">✔ Verified</span></td></tr>
+            <tr><td><strong>శ్రీరాంసాగర్ & పోలవరం</strong></td><td>గోదావరి</td><td>తెలంగాణ & ఆంధ్రప్రదేశ్</td><td>శ్రీరాంసాగర్ (నిజామాబాద్ - ఉత్తర తెలంగాణ); పోలవరం (జాతీయ ప్రాజెక్టు - AP)</td><td><span class="verified-chip">✔ Verified</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ==================== SEPARATE COLUMN 2: RESERVOIRS & LAKES ==================== -->
+    <div class="section-divider-banner" id="col-reservoirs">
+      <span class="banner-title">★ ప్రత్యేక కాలమ్ - 2: భారతదేశంలోని ప్రముఖ రిజర్వాయర్లు & సహజ సరస్సులు</span>
+      <span class="banner-tag">Separate Column 2 • 100% Verified</span>
+    </div>
+    <section class="premium-table-card">
+      <div class="scroll-guide">
+        <span>👈 పూర్తి వివరాలు చదవడానికి టేబుల్‌ను పక్కకు జరపండి 👉</span>
+        <span>✔ Reservoir & Hydrological Data</span>
+      </div>
+      <div class="horizontal-scroll-box">
+        <table class="premium-grid-table">
+          <thead>
+            <tr><th>రిజర్వాయర్ / సరస్సు పేరు</th><th>రాష్ట్రం / UT</th><th>నది / రకం</th><th class="wide-col">ప్రత్యేక గుర్తింపు & ప్రాముఖ్యత</th><th>స్థితి</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>ఇందిరా సాగర్ రిజర్వాయర్</strong></td><td>మధ్యప్రదేశ్</td><td>నర్మద నది (కృత్రిమ)</td><td>నీటి నిల్వ సామర్థ్యం (12.22 BCM) పరంగా భారతదేశంలో అతిపెద్ద రిజర్వాయర్</td><td><span class="verified-chip">✔ Verified</span></td></tr>
+            <tr><td><strong>గోవింద్ వల్లభ్ పంత్ సాగర్</strong></td><td>ఉత్తరప్రదేశ్ & MP</td><td>రిహాండ్ నది</td><td>ఉపరితల వైశాల్యం పరంగా భారతదేశంలో అతిపెద్ద కృత్రిమ సరస్సు</td><td><span class="verified-chip">✔ Verified</span></td></tr>
+            <tr><td><strong>ఉలార్ సరస్సు (Wular Lake)</strong></td><td>జమ్మూ & కాశ్మీర్</td><td>జీలం నది (టెక్టోనిక్)</td><td>భారతదేశంలో అతిపెద్ద మంచినీటి సరస్సు (Largest Freshwater Lake)</td><td><span class="verified-chip">✔ Verified</span></td></tr>
+            <tr><td><strong>చిలికా సరస్సు (Chilika Lake)</strong></td><td>ఒడిశా</td><td>ఉప్పునీటి లగూన్</td><td>భారతదేశంలో అతిపెద్ద ఉప్పునీటి సరస్సు & 1981 తొలి రాంసర్ సైట్</td><td><span class="verified-chip">✔ Verified</span></td></tr>
+            <tr><td><strong>వెంబనాడ్ & లోక్‌తక్ సరస్సులు</strong></td><td>కేరళ & మణిపూర్</td><td>లగూన్ & మంచినీటి సరస్సు</td><td>వెంబనాడ్: పొడవైన సరస్సు (96.5 కి.మీ.) | లోక్‌తక్: ఏకైక తేలియాడే పార్క్</td><td><span class="verified-chip">✔ Verified</span></td></tr>
+            <tr><td><strong>సాంబార్, లోనార్, కొల్లేరు & పులికాట్</strong></td><td>RJ, MH, AP & TN</td><td>ఉప్పునీటి, క్రేటర్ & డెల్టా సరస్సులు</td><td>సాంబార్: లోతట్టు ఉప్పునీటి సరస్సు; లోనార్: ఉల్కాపాత బిలం సరస్సు</td><td><span class="verified-chip">✔ Verified</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ==================== SEPARATE COLUMN 3: ALL 18 BIOSPHERE RESERVES ==================== -->
+    <div class="section-divider-banner" id="col-biosphere">
+      <span class="banner-title">★ ప్రత్యేక కాలమ్ - 3: భారతదేశంలోని బయోస్పియర్ రిజర్వ్‌లు (మొత్తం 18 & UNESCO MAB)</span>
+      <span class="banner-tag">Separate Column 3 • All 18 Bio-Reserves</span>
+    </div>
+    <section class="premium-table-card">
+      <div class="scroll-guide">
+        <span>👈 మొత్తం 18 బయోస్పియర్ రిజర్వ్‌ల వివరాల కోసం పక్కకు జరపండి 👉</span>
+        <span>✔ 12 Included in UNESCO MAB Network</span>
+      </div>
+      <div class="horizontal-scroll-box">
+        <table class="premium-grid-table">
+          <thead>
+            <tr><th>క్ర.సం</th><th>బయోస్పియర్ రిజర్వ్ పేరు</th><th>రాష్ట్రం / రాష్ట్రాలు</th><th>స్థాపన & UNESCO</th><th class="wide-col">ప్రముఖ వన్యప్రాణులు & విశిష్టత</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>1–3</td><td><strong>నీలగిరి (1986 తొలిది), నందాదేవి & నోక్రెక్</strong></td><td>TN-KL-KA, ఉత్తరాఖండ్, మేఘాలయ</td><td>మూడూ UNESCO MAB</td><td>నీలగిరి తహర్, సింహపు తోక కోతి, మంచు చిరుత, రెడ్ పాండా</td></tr>
+            <tr><td>4–6</td><td><strong>గ్రేట్ నికోబార్, మన్నార్ సింధుశాఖ & మానస్</strong></td><td>అండమాన్, తమిళనాడు, అస్సాం</td><td>నికోబార్ & మన్నార్ UNESCO</td><td>సముద్ర ఆవు (Dugong), సాల్ట్ వాటర్ మొసలి, ఒక కొమ్ము ఖడ్గమృగం</td></tr>
+            <tr><td>7–9</td><td><strong>సుందర్‌బన్స్, సిమ్లిపాల్ & దిబ్రూ-సైఖోవా</strong></td><td>పశ్చిమ బెంగాల్, ఒడిశా, అస్సాం</td><td>సుందర్‌బన్స్ & సిమ్లిపాల్ UNESCO</td><td>రాయల్ బెంగాల్ టైగర్, నల్ల చారల పులులు; దిబ్రూ-సైఖోవా అతిచిన్నది (765 చ.కి.మీ.)</td></tr>
+            <tr><td>10–12</td><td><strong>దిహాంగ్-దిబాంగ్, పచ్‌మఢీ & కాంచనజంగా</strong></td><td>అరుణాచల్, మధ్యప్రదేశ్, సిక్కిం</td><td>పచ్‌మఢీ & కాంచనజంగా UNESCO</td><td>కాంచనజంగా: భారత్ తొలి మిశ్రమ (Mixed) UNESCO వారసత్వ ప్రదేశం</td></tr>
+            <tr><td>13–15</td><td><strong>అగస్త్యమలై, అచానక్‌మార్-అమరకంటక్ & కచ్</strong></td><td>KL-TN, MP-CG, గుజరాత్</td><td>అగస్త్యమలై & అమరకంటక్ UNESCO</td><td>గ్రేట్ రాన్ ఆఫ్ కచ్: భారతదేశంలో అతిపెద్ద బయోస్పియర్ రిజర్వ్ (12,454 చ.కి.మీ.)</td></tr>
+            <tr><td>16–18</td><td><strong>కోల్డ్ డెసర్ట్, శేషాచలం & పన్నా (2011)</strong></td><td>హిమాచల్, ఆంధ్రప్రదేశ్, మధ్యప్రదేశ్</td><td>పన్నా: 12వ UNESCO (2020)</td><td>ఎర్రచందనం (శేషాచలం), మంచు చిరుత (కోల్డ్ డెసర్ట్)</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ==================== SEPARATE COLUMN 4: RAMSAR WETLANDS ==================== -->
+    <div class="section-divider-banner" id="col-ramsar">
+      <span class="banner-title">★ ప్రత్యేక కాలమ్ - 4: రాంసర్ చిత్తడి నేలలు (1981 తొలి సైట్లు & 2026 తాజా 10 రాంసర్ సైట్లు)</span>
+      <span class="banner-tag">Separate Column 4 • MoEFCC 2026 Verified</span>
+    </div>
+    <section class="premium-table-card">
+      <div class="scroll-guide">
+        <span>👈 రాంసర్ సైట్ల పూర్తి జాబితా & రాష్ట్రాల రాజధానుల కోసం పక్కకు జరపండి 👉</span>
+        <span>✔ Ramsar Convention (2 Feb 1971)</span>
+      </div>
+      <div class="horizontal-scroll-box">
+        <table class="premium-grid-table">
+          <thead>
+            <tr><th>వర్గం / రాంసర్ సైట్ పేరు</th><th>రాష్ట్రం (రాజధాని)</th><th>విస్తీర్ణం / సంవత్సరం</th><th class="wide-col">ప్రత్యేకత & రాంసర్ గుర్తింపు కారణం</th><th>స్థితి</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>చిలికా & కియోలాడియో (తొలివి)</strong></td><td>ఒడిశా (భువనేశ్వర్) & రాజస్థాన్ (జైపూర్)</td><td>1 అక్టోబర్ 1981</td><td>భారతదేశంలో తొలి రాంసర్ సైట్లు; సుందర్‌బన్స్ అతిపెద్దది, రేణుకా అతిచిన్నది</td><td><span class="verified-chip">✔ First Sites</span></td></tr>
+            <tr><td><strong>నానజరాన్, కాజువేలి, కరైవెట్టి & లాంగ్‌వుడ్ షోలా</strong></td><td>తమిళనాడు (చెన్నై)</td><td>తాజా 10 రాంసర్ సైట్లలో 4</td><td>తమిళనాడులో దేశంలోనే అత్యధిక రాంసర్ సైట్లు ఉన్నాయి; వలస పక్షుల ఆవాసం</td><td><span class="verified-chip">✔ Latest 10</span></td></tr>
+            <tr><td><strong>అంకసముద్ర, అఘనాశిని & మగడి కెరె</strong></td><td>కర్ణాటక (బెంగళూరు)</td><td>తాజా 10 రాంసర్ సైట్లలో 3</td><td>30,000+ నీటి పక్షులు, మడ అడవులు & బార్-హెడెడ్ గీస్ విడిది</td><td><span class="verified-chip">✔ Latest 10</span></td></tr>
+            <tr><td><strong>తవా రిజర్వాయర్ & నాగి-నక్తి బర్డ్ శాంక్చురీలు</strong></td><td>మధ్యప్రదేశ్ (భోపాల్) & బీహార్ (పాట్నా)</td><td>తాజా 10 రాంసర్ సైట్లలో 3</td><td>నదుల సంగమ జీవవైవిధ్యం & రెడ్-క్రెస్టెడ్ పోచార్డ్ పక్షుల సంరక్షణ</td><td><span class="verified-chip">✔ Latest 10</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ==================== SEPARATE COLUMN 5: TELANGANA SPECIAL ==================== -->
+    <div class="section-divider-banner" id="col-tg-special">
+      <span class="banner-title">★ ప్రత్యేక కాలమ్ - 5: తెలంగాణ రాష్ట్ర ప్రత్యేక జాగ్రఫీ (ప్రాజెక్టులు, జలపాతాలు & ఖనిజాలు)</span>
+      <span class="banner-tag">Separate Column 5 • Telangana State Focus</span>
+    </div>
+    <section class="premium-table-card">
+      <div class="scroll-guide">
+        <span>👈 తెలంగాణ ప్రత్యేక భౌగోళిక వివరాల కోసం పక్కకు జరపండి 👉</span>
+        <span>✔ Telangana State Atlas Data</span>
+      </div>
+      <div class="horizontal-scroll-box">
+        <table class="premium-grid-table">
+          <thead>
+            <tr><th>విభాగం</th><th>ముఖ్య పేరు / ప్రాజెక్టు / ఖనిజం</th><th>జిల్లా & నది/ప్రాంతం</th><th class="wide-col">పరీక్షా ముఖ్యాంశాలు</th><th>స్థితి</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>గోదావరి బేసిన్ ప్రాజెక్టులు</strong></td><td>కాళేశ్వరం, శ్రీరాంసాగర్, నిజాంసాగర్, సింగూరు, కడెం, దేవాదుల</td><td>భూపాలపల్లి, నిజామాబాద్, కామారెడ్డి, సంగారెడ్డి, నిర్మల్, ములుగు</td><td>నిజాంసాగర్ (1923–31) మంజీరా నదిపై నిర్మించిన పురాతన ప్రాజెక్టు</td><td><span class="verified-chip">✔ Verified</span></td></tr>
+            <tr><td><strong>కృష్ణా బేసిన్ ప్రాజెక్టులు</strong></td><td>జూరాల, శ్రీశైలం, నాగార్జున సాగర్, నెట్టెంపాడు, కల్వకుర్తి</td><td>గద్వాల, నాగర్‌కర్నూల్, నల్గొండ, మహబూబ్‌నగర్</td><td>ప్రియదర్శిని జూరాల ప్రాజెక్టు కృష్ణా నది తెలంగాణలోకి ప్రవేశించగానే ఉంది</td><td><span class="verified-chip">✔ Verified</span></td></tr>
+            <tr><td><strong>జలపాతాలు & టైగర్ రిజర్వ్‌లు</strong></td><td>కుంటాల (45 మీ. ఎత్తు), బొగత (తెలంగాణ నయాగరా); కవ్వాల్ & అమ్రాబాద్</td><td>ఆదిలాబాద్, ములుగు, మంచిర్యాల, నాగర్‌కర్నూల్</td><td>అమ్రాబాద్ తెలంగాణలో అతిపెద్ద టైగర్ రిజర్వ్</td><td><span class="verified-chip">✔ Verified</span></td></tr>
+            <tr><td><strong>ఖనిజ వనరులు & పరిశ్రమలు</strong></td><td>సింగరేణి బొగ్గు, బయ్యారం ఇనుము, నల్గొండ సున్నపురాయి, హైదరాబాద్ IT/ఫార్మా</td><td>మంచిర్యాల, పెద్దపల్లి, కొత్తగూడెం, నల్గొండ, హైదరాబాద్</td><td>సింగరేణి ప్రధాన కార్యాలయం కొత్తగూడెం</td><td><span class="verified-chip">✔ Verified</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="premium-footer">
+    <div class="footer-brand">ssc247.com</div>
+    <div class="welcome-banner">
+      🎉 Welcome to ssc247.com — Clean State-Merged D3.js ఇండియా & తెలంగాణ జాగ్రఫీ అట్లాస్ పోర్టల్!
+    </div>
+  </footer>
+
+  <script>
+    // Complete State Metadata (Telugu Name + Capital + Label Offset for Small States)
+    const STATE_META = {
+      'Jammu & Kashmir': { te: 'జమ్మూ & కాశ్మీర్', cap: 'Srinagar / Jammu', dx: -8, dy: 4 },
+      'Ladakh': { te: 'లడఖ్', cap: 'Leh', dx: 6, dy: -4 },
+      'Himachal Pradesh': { te: 'హిమాచల్', cap: 'Shimla', dx: 0, dy: 2 },
+      'Punjab': { te: 'పంజాబ్', cap: 'Chandigarh', dx: -4, dy: 2 },
+      'Uttarakhand': { te: 'ఉత్తరాఖండ్', cap: 'Dehradun', dx: 4, dy: 2 },
+      'Haryana': { te: 'హర్యానా', cap: 'Chandigarh', dx: -4, dy: 3 },
+      'NCT of Delhi': { te: 'ఢిల్లీ', cap: 'New Delhi', dx: 12, dy: 2 },
+      'Delhi': { te: 'ఢిల్లీ', cap: 'New Delhi', dx: 12, dy: 2 },
+      'Rajasthan': { te: 'రాజస్థాన్', cap: 'Jaipur', dx: 0, dy: 0 },
+      'Uttar Pradesh': { te: 'ఉత్తరప్రదేశ్', cap: 'Lucknow', dx: 0, dy: 4 },
+      'Bihar': { te: 'బీహార్', cap: 'Patna', dx: 0, dy: 2 },
+      'Sikkim': { te: 'సిక్కిం', cap: 'Gangtok', dx: 0, dy: -8 },
+      'Arunachal Pradesh': { te: 'అరుణాచల్ ప్రదేశ్', cap: 'Itanagar', dx: 4, dy: -2 },
+      'Assam': { te: 'అస్సాం', cap: 'Dispur', dx: 0, dy: -2 },
+      'Nagaland': { te: 'నాగాలాండ్', cap: 'Kohima', dx: 18, dy: 0 },
+      'Manipur': { te: 'మణిపూర్', cap: 'Imphal', dx: 18, dy: 2 },
+      'Mizoram': { te: 'మిజోరం', cap: 'Aizawl', dx: 12, dy: 8 },
+      'Tripura': { te: 'త్రిపుర', cap: 'Agartala', dx: -12, dy: 10 },
+      'Meghalaya': { te: 'మేఘాలయ', cap: 'Shillong', dx: -6, dy: 8 },
+      'West Bengal': { te: 'పశ్చిమ బెంగాల్', cap: 'Kolkata', dx: -2, dy: 8 },
+      'Jharkhand': { te: 'జార్ఖండ్', cap: 'Ranchi', dx: 0, dy: 2 },
+      'Odisha': { te: 'ఒడిశా', cap: 'Bhubaneswar', dx: 0, dy: 2 },
+      'Chhattisgarh': { te: 'ఛత్తీస్‌గఢ్', cap: 'Raipur', dx: -2, dy: 2 },
+      'Madhya Pradesh': { te: 'మధ్యప్రదేశ్', cap: 'Bhopal', dx: 0, dy: 4 },
+      'Gujarat': { te: 'గుజరాత్', cap: 'Gandhinagar', dx: -4, dy: 2 },
+      'Maharashtra': { te: 'మహారాష్ట్ర', cap: 'Mumbai', dx: -4, dy: 2 },
+      'Telangana': { te: 'తెలంగాణ', cap: 'Hyderabad', dx: 0, dy: 2 },
+      'Andhra Pradesh': { te: 'ఆంధ్రప్రదేశ్', cap: 'Amaravati', dx: -6, dy: 6 },
+      'Goa': { te: 'గోవా', cap: 'Panaji', dx: -14, dy: 2 },
+      'Karnataka': { te: 'కర్ణాటక', cap: 'Bengaluru', dx: -2, dy: 4 },
+      'Kerala': { te: 'కేరళ', cap: 'Thiruvananthapuram', dx: -10, dy: 4 },
+      'Tamil Nadu': { te: 'తమిళనాడు', cap: 'Chennai', dx: 2, dy: 4 },
+      'Andaman & Nicobar': { te: 'అండమాన్ & నికోబార్', cap: 'Port Blair', dx: 0, dy: 0 },
+      'Andaman & Nicobar Island': { te: 'అండమాన్ & నికోబార్', cap: 'Port Blair', dx: 0, dy: 0 },
+      'Lakshadweep': { te: 'లక్షద్వీప్', cap: 'Kavaratti', dx: 0, dy: 0 },
+      'Puducherry': { te: 'పుదుచ్చేరి', cap: 'Puducherry', dx: 18, dy: 0 },
+      'Chandigarh': { te: 'చండీగఢ్', cap: 'Chandigarh', dx: -16, dy: -4 },
+      'Dadra and Nagar Haveli and Daman and Diu': { te: 'దాద్రా & నగర్ హవేలీ', cap: 'Daman', dx: -24, dy: 0 }
+    };
+
+    // Telangana 33 Districts Telugu Names + Headquarters (Capitals)
+    const DISTRICT_META = {
+      'Adilabad': { te: 'ఆదిలాబాద్', cap: 'Adilabad' },
+      'Bhadradri Kothagudem': { te: 'కొత్తగూడెం', cap: 'Kothagudem' },
+      'Hyderabad': { te: 'హైదరాబాద్', cap: 'Hyderabad' },
+      'Jagtial': { te: 'జగిత్యాల', cap: 'Jagtial' },
+      'Jangaon': { te: 'జనగామ', cap: 'Jangaon' },
+      'Jayashankar Bhupalpally': { te: 'భూపాలపల్లి', cap: 'Bhupalpally' },
+      'Jogulamba Gadwal': { te: 'గద్వాల', cap: 'Gadwal' },
+      'Kamareddy': { te: 'కామారెడ్డి', cap: 'Kamareddy' },
+      'Karimnagar': { te: 'కరీంనగర్', cap: 'Karimnagar' },
+      'Khammam': { te: 'ఖమ్మం', cap: 'Khammam' },
+      'Komaram Bheem': { te: 'ఆసిఫాబాద్', cap: 'Asifabad' },
+      'Mahabubabad': { te: 'మహబూబాబాద్', cap: 'Mahabubabad' },
+      'Mahabubnagar': { te: 'మహబూబ్‌నగర్', cap: 'Mahabubnagar' },
+      'Mancherial': { te: 'మంచిర్యాల', cap: 'Mancherial' },
+      'Medak': { te: 'మెదక్', cap: 'Medak' },
+      'Medchal': { te: 'మేడ్చల్', cap: 'Shamirpet' },
+      'Mulugu': { te: 'ములుగు', cap: 'Mulugu' },
+      'Nagarkurnool': { te: 'నాగర్‌కర్నూల్', cap: 'Nagarkurnool' },
+      'Nalgonda': { te: 'నల్గొండ', cap: 'Nalgonda' },
+      'Narayanpet': { te: 'నారాయణపేట', cap: 'Narayanpet' },
+      'Nirmal': { te: 'నిర్మల్', cap: 'Nirmal' },
+      'Nizamabad': { te: 'నిజామాబాద్', cap: 'Nizamabad' },
+      'Peddapalli': { te: 'పెద్దపల్లి', cap: 'Peddapalli' },
+      'Rajanna Sircilla': { te: 'సిరిసిల్ల', cap: 'Sircilla' },
+      'Rangareddy': { te: 'రంగారెడ్డి', cap: 'Shamshabad' },
+      'Sangareddy': { te: 'సంగారెడ్డి', cap: 'Sangareddy' },
+      'Siddipet': { te: 'సిద్దిపేట', cap: 'Siddipet' },
+      'Suryapet': { te: 'సూర్యాపేట', cap: 'Suryapet' },
+      'Vikarabad': { te: 'వికారాబాద్', cap: 'Vikarabad' },
+      'Wanaparthy': { te: 'వనపర్తి', cap: 'Wanaparthy' },
+      'Warangal Rural': { te: 'వరంగల్', cap: 'Warangal' },
+      'Warangal Urban': { te: 'హనుమకొండ', cap: 'Hanumakonda' },
+      'Yadadri Bhuvanagiri': { te: 'యాదాద్రి', cap: 'Bhongir' }
+    };
+
+    // Complete 12 Geography Units + Telangana Special (Accurate State Lists)
+    const UNIT_DATA = {
+      u1: {
+        title: 'UNIT-1: భారతదేశ ఉనికి & విస్తరణ (Location & Extent)',
+        subs: [
+          {
+            name: '1. భారతదేశ భౌగోళిక ఉనికి & విస్తరణ (4 చివరి బిందువులు)',
+            match: ['Jammu & Kashmir', 'Ladakh', 'Tamil Nadu', 'Gujarat', 'Arunachal Pradesh', 'Andaman & Nicobar', 'Andaman & Nicobar Island'],
+            color: '#2563eb',
+            points: [
+              '<strong>అక్షాంశాలు ➔</strong> 8°4′ ఉత్తర (కన్యాకుమారి, తమిళనాడు) నుండి 37°6′ ఉత్తర (ఇందిరా కాల్, లడఖ్) వరకు; ఇందిరా పాయింట్ (గ్రేట్ నికోబార్): 6°45′ N.',
+              '<strong>రేఖాంశాలు ➔</strong> 68°7′ తూర్పు (గుహార్ మోతి, గుజరాత్) నుండి 97°25′ తూర్పు (కిబితు, అరుణాచల్ ప్రదేశ్) వరకు.',
+              '<strong>విస్తీర్ణం ➔</strong> 32,87,263 చ.కి.మీ. (ప్రపంచ భూభాగంలో 2.4% — 7వ అతిపెద్ద దేశం).'
+            ]
+          },
+          {
+            name: '2. అంతర్జాతీయ సరిహద్దులు (7 దేశాలు & 16 రాష్ట్రాలు/2 UTs)',
+            match: ['Gujarat', 'Rajasthan', 'Punjab', 'Jammu & Kashmir', 'Ladakh', 'Himachal Pradesh', 'Uttarakhand', 'Uttar Pradesh', 'Bihar', 'West Bengal', 'Sikkim', 'Assam', 'Arunachal Pradesh', 'Nagaland', 'Manipur', 'Mizoram', 'Tripura', 'Meghalaya'],
+            color: '#ef4444',
+            points: [
+              '<strong>భూసరిహద్దు పొడవు ➔</strong> 15,200 కి.మీ. (మొత్తం 7 దేశాలతో సరిహద్దు).',
+              '<strong>అత్యధికం నుండి అత్యల్పం ➔</strong> బంగ్లాదేశ్ (4,096.7 కి.మీ.) ➔ చైనా (3,488 కి.మీ.) ➔ పాకిస్తాన్ (3,323 కి.మీ.) ➔ నేపాల్ (1,751 కి.మీ.) ➔ మయన్మార్ (1,643 కి.మీ.) ➔ భూటాన్ (699 కి.మీ.) ➔ ఆఫ్ఘనిస్తాన్ (106 కి.మీ.).'
+            ]
+          },
+          {
+            name: '3. కర్కటరేఖ (23°30′ N - 8 రాష్ట్రాలు)',
+            match: ['Gujarat', 'Rajasthan', 'Madhya Pradesh', 'Chhattisgarh', 'Jharkhand', 'West Bengal', 'Tripura', 'Mizoram'],
+            color: '#ec4899',
+            points: [
+              '<strong>8 రాష్ట్రాలు (పశ్చిమం నుండి తూర్పుకు) ➔</strong> గుజరాత్, రాజస్థాన్, మధ్యప్రదేశ్, ఛత్తీస్‌గఢ్, జార్ఖండ్, పశ్చిమ బెంగాల్, త్రిపుర, మిజోరం.',
+              '<strong>నదులు & నగరాలు ➔</strong> మహి నది కర్కటరేఖను రెండుసార్లు కత్తిరిస్తుంది; రాంచీ, భోపాల్, గాంధీనగర్, అగర్తల సమీప నగరాలు.'
+            ]
+          },
+          {
+            name: '4. భారత ప్రామాణిక రేఖాంశం (IST 82°30′ E - 5 రాష్ట్రాలు)',
+            match: ['Uttar Pradesh', 'Madhya Pradesh', 'Chhattisgarh', 'Odisha', 'Andhra Pradesh'],
+            color: '#1e293b',
+            points: [
+              '<strong>5 రాష్ట్రాలు ➔</strong> ఉత్తరప్రదేశ్ (మీర్జాపూర్/ప్రయాగ్‌రాజ్), మధ్యప్రదేశ్, ఛత్తీస్‌గఢ్, ఒడిశా, ఆంధ్రప్రదేశ్ (కాకినాడ).',
+              '<strong>సమయ వ్యత్యాసం ➔</strong> గ్రీన్‌విచ్ సమయం (GMT) కంటే +5 గంటల 30 నిమిషాలు ముందుంటుంది.'
+            ]
+          },
+          {
+            name: '5. భూపరివేష్టిత రాష్ట్రాలు (5) & తీరరేఖ రాష్ట్రాలు (9)',
+            match: ['Telangana', 'Haryana', 'Madhya Pradesh', 'Chhattisgarh', 'Jharkhand', 'Gujarat', 'Andhra Pradesh', 'Tamil Nadu', 'Maharashtra', 'Kerala', 'Odisha', 'Karnataka', 'West Bengal', 'Goa'],
+            color: '#10b981',
+            points: [
+              '<strong>భూపరివేష్టిత రాష్ట్రాలు (5 - అంతర్జాతీయ/తీర సరిహద్దు లేనివి) ➔</strong> తెలంగాణ, హర్యానా, మధ్యప్రదేశ్, ఛత్తీస్‌గఢ్, జార్ఖండ్.',
+              '<strong>తీరరేఖ రాష్ట్రాలు (9 - 7,516.6 కి.మీ.) ➔</strong> <span class="star-rank">★1st</span> గుజరాత్ (1,214.7 కి.మీ.), <span class="star-rank">★2nd</span> ఆంధ్రప్రదేశ్ (973.7 కి.మీ.), <span class="star-rank">★3rd</span> తమిళనాడు (906.9 కి.మీ.).'
+            ]
+          },
+          {
+            name: '6. దీవులు (అండమాన్, లక్షద్వీప్) & ఇండియా-శ్రీలంక',
+            match: ['Tamil Nadu', 'Kerala', 'Andaman & Nicobar', 'Andaman & Nicobar Island', 'Lakshadweep'],
+            color: '#2563eb',
+            points: [
+              '<strong>అండమాన్ & నికోబార్ (572 దీవులు) ➔</strong> 10° ఛానల్ వేరు చేస్తుంది; బారెన్ ఐలాండ్ ఏకైక క్రియాశీల అగ్నిపర్వతం.',
+              '<strong>లక్షద్వీప్ (36 పగడపు దీవులు) ➔</strong> రాజధాని కవరత్తి; 9° ఛానల్ మినికాయ్-లక్షద్వీప్‌లను, 8° ఛానల్ మినికాయ్-మాల్దీవులను వేరు చేస్తాయి.',
+              '<strong>ఇండియా & శ్రీలంక ➔</strong> పాక్ జలసంధి (Palk Strait), మన్నార్ సింధుశాఖ & ఆడమ్స్ బ్రిడ్జ్ (రామసేతు).'
+            ]
+          }
+        ]
+      },
+      u2: {
+        title: 'UNIT-2: భారతదేశ నైసర్గిక స్వరూపము (Physiography & Himalayas)',
+        subs: [
+          {
+            name: '1. హిమాలయాలు (హిమాద్రి, హిమాచల్, శివాలిక్ & ట్రాన్స్ హిమాలయాలు)',
+            match: ['Jammu & Kashmir', 'Ladakh', 'Himachal Pradesh', 'Uttarakhand', 'Sikkim', 'West Bengal', 'Arunachal Pradesh'],
+            color: '#2563eb',
+            points: [
+              '<strong>విస్తరణ (పశ్చిమం నుండి తూర్పుకు 2,400 కి.మీ.) ➔</strong> జమ్మూ & కాశ్మీర్, లడఖ్, హిమాచల్ ప్రదేశ్, ఉత్తరాఖండ్, సిక్కిం, పశ్చిమ బెంగాల్ (డార్జిలింగ్) మరియు అరుణాచల్ ప్రదేశ్ రాష్ట్రాలలో విస్తరించి ఉన్నాయి.',
+              '<strong>ట్రాన్స్ హిమాలయాలు ➔</strong> కారాకోరం (K2 / గాడ్విన్ ఆస్టిన్ - 8,611 మీ.), లడఖ్ & జస్కర్ శ్రేణులు.',
+              '<strong>హిమాద్రి, హిమాచల్ & శివాలిక్ ➔</strong> కాంచనజంగా (8,586 మీ. - సిక్కిం, భారత్‌లో ఎత్తైనది), నందాదేవి (7,816 మీ. - ఉత్తరాఖండ్), పీర్ పంజాల్ & డెహ్రాడూన్ లోయలు.'
+            ]
+          },
+          {
+            name: '2. ముఖ్య కనుమలు & నదుల పరంగా హిమాలయాల వర్గీకరణ',
+            match: ['Jammu & Kashmir', 'Ladakh', 'Himachal Pradesh', 'Uttarakhand', 'Sikkim', 'Arunachal Pradesh'],
+            color: '#ec4899',
+            points: [
+              '<strong>కనుమలు ➔</strong> జోజి లా & బనిహాల్ (J&K), షిప్కి లా & రోహ్‌తంగ్ (HP), లిపులేఖ్ (UK), నాథూ లా & జెలెప్ లా (సిక్కిం), బొమ్మిడి లా & దిఫు (అరుణాచల్).',
+              '<strong>నదుల పరంగా వర్గీకరణ (సిడ్నీ బురార్డ్) ➔</strong> పంజాబ్ హిమాలయాలు (సింధు–సట్లెజ్) ➔ కుమావూన్ (సట్లెజ్–కాళి) ➔ నేపాల్ (కాళి–తీస్తా) ➔ అస్సాం హిమాలయాలు (తీస్తా–దిహాంగ్).'
+            ]
+          },
+          {
+            name: '3. ఉత్తర మైదానాలు & తూర్పు-పశ్చిమ తీర మైదానాలు',
+            match: ['Punjab', 'Haryana', 'Uttar Pradesh', 'Bihar', 'West Bengal', 'Assam', 'Gujarat', 'Maharashtra', 'Goa', 'Karnataka', 'Kerala', 'Tamil Nadu', 'Andhra Pradesh', 'Odisha'],
+            color: '#10b981',
+            points: [
+              '<strong>ఉత్తర మైదానాలు ➔</strong> భాబర్, టెరాయ్, భంగర్ (పాత ఒండ్రు), ఖాదర్ (కొత్త ఒండ్రు మట్టి).',
+              '<strong>పశ్చిమ తీరం ➔</strong> కొంకణ్ (MH-GA), కెనరా (KA), మలబార్ తీరం (KL - కయాల్స్).',
+              '<strong>తూర్పు తీరం ➔</strong> ఉత్కల్ తీరం (OD), ఉత్తర సర్కార్ తీరం (AP), కోరమాండల్ తీరం (TN).'
+            ]
+          },
+          {
+            name: '4. ద్వీపకల్ప పీఠభూమి, కనుమలు & థార్ ఎడారి',
+            match: ['Rajasthan', 'Madhya Pradesh', 'Jharkhand', 'Chhattisgarh', 'Maharashtra', 'Telangana', 'Karnataka', 'Tamil Nadu'],
+            color: '#ef4444',
+            points: [
+              '<strong>పీఠభూములు & కొండలు ➔</strong> మాళ్వా, బుందేల్‌ఖండ్, చోటానాగ్‌పూర్, దక్కన్ పీఠభూమి; వింధ్య & సాత్పురా (ధూప్‌గఢ్ - 1,350 మీ.), మహదేవ & రాజ్‌మహల్ కొండలు.',
+              '<strong>పశ్చిమ & తూర్పు కనుమలు ➔</strong> అనాముడి (2,695 మీ.), దొడబెట్ట (2,637 మీ.); జిందగడ (1,690 మీ. - తూర్పు కనుమలు).',
+              '<strong>ఎడారి & కనుమలు ➔</strong> థార్ ఎడారి (రాజస్థాన్); థాల్ ఘాట్, భోర్ ఘాట్ (MH), పాల్ ఘాట్ (KL-TN).'
+            ]
+          }
+        ]
+      },
+      u3: {
+        title: 'UNIT-3: భారతదేశ మృత్తికలు (Soils of India - ICAR 8 Types)',
+        subs: [
+          {
+            name: '1. ఒండ్రు (Alluvial) & నల్లరేగడి మృత్తికలు (Black Soils)',
+            match: ['Uttar Pradesh', 'Punjab', 'Haryana', 'Bihar', 'West Bengal', 'Maharashtra', 'Gujarat', 'Madhya Pradesh', 'Telangana'],
+            color: '#10b981',
+            points: [
+              '<strong>ఒండ్రు మృత్తికలు (~43% — అత్యధిక విస్తీర్ణం) ➔</strong> సింధు-గంగా-బ్రహ్మపుత్ర మైదానాలు & డెల్టాలలో ఉంటాయి; వరి, గోధుమ, చెరకు సాగుకు అత్యుత్తమం.',
+              '<strong>నల్లరేగడి మృత్తికలు (~15% - Regur) ➔</strong> దక్కన్ బసాల్ట్ లావా శిలల వల్ల ఏర్పడ్డాయి; "స్వయంగా దున్నుకునే నేలలు"; పత్తి పంటకు ప్రసిద్ధి.'
+            ]
+          },
+          {
+            name: '2. ఎర్ర (Red), జేగురు (Laterite) & ఎడారి మృత్తికలు',
+            match: ['Telangana', 'Andhra Pradesh', 'Tamil Nadu', 'Karnataka', 'Odisha', 'Kerala', 'Rajasthan'],
+            color: '#ef4444',
+            points: [
+              '<strong>ఎర్ర మృత్తికలు (~18.5%) ➔</strong> గ్రానైట్, నీస్ శిలల వల్ల ఏర్పడతాయి; ఐరన్ ఆక్సైడ్ వల్ల ఎరుపు రంగు (తెలంగాణలో అత్యధికం).',
+              '<strong>జేగురు/లాటరైట్ మృత్తికలు (~3.7%) ➔</strong> అధిక వర్షపాతం వల్ల "లీచింగ్" ప్రక్రియతో ఏర్పడతాయి; జీడిమామిడి, కాఫీ, తేయాకు సాగుకు అనుకూలం.',
+              '<strong>మృత్తిక పరిశోధనా సంస్థ ➔</strong> ఇండియన్ ఇన్‌స్టిట్యూట్ ఆఫ్ సాయిల్ సైన్స్ (IISS) — భోపాల్.'
+            ]
+          }
+        ]
+      },
+      u4: {
+        title: 'UNIT-4: భారతదేశ శీతోష్ణస్థితి & ఋతుపవనాలు (Climate & Monsoons)',
+        subs: [
+          {
+            name: '1. నైరుతి & ఈశాన్య ఋతుపవనాలు, వర్షపాతం',
+            match: ['Kerala', 'Karnataka', 'Maharashtra', 'West Bengal', 'Assam', 'Meghalaya', 'Tamil Nadu', 'Andhra Pradesh', 'Rajasthan'],
+            color: '#2563eb',
+            points: [
+              '<strong>నైరుతి ఋతుపవనాలు (జూన్ – సెప్టెంబర్) ➔</strong> జూన్ 1న కేరళ తీరాన్ని తాకుతాయి; దేశ మొత్తం వర్షపాతంలో 75% వీటి వల్లే కురుస్తుంది; మాసిన్రామ్ (మేఘాలయ - 1,187 సెం.మీ.) అత్యధిక వర్షపాతం.',
+              '<strong>ఈశాన్య ఋతుపవనాలు (అక్టోబర్ – డిసెంబర్) ➔</strong> తమిళనాడు (కోరమాండల్ తీరం) మరియు దక్షిణ కోస్తా ఆంధ్రలో భారీ వర్షాలు కురుస్తాయి.',
+              '<strong>కరువు పీడిత ప్రాంతాలు ➔</strong> పశ్చిమ రాజస్థాన్ (జైసల్మేర్ < 10 సెం.మీ.), లడఖ్ & దక్కన్ వర్షచ్ఛాయా ప్రాంతం.'
+            ]
+          }
+        ]
+      },
+      u5: {
+        title: 'UNIT-5: భారతదేశ వ్యవసాయం & పంట కాలాలు (Agriculture)',
+        subs: [
+          {
+            name: '1. ఖరీఫ్, రబీ, జయాద్ & పరిశోధనా సంస్థలు',
+            match: ['Punjab', 'Haryana', 'Uttar Pradesh', 'West Bengal', 'Telangana', 'Andhra Pradesh', 'Gujarat', 'Karnataka'],
+            color: '#10b981',
+            points: [
+              '<strong>ఖరీఫ్ (వానాకాలం: జూన్ – అక్టోబర్) ➔</strong> వరి, పత్తి, మొక్కజొన్న, జొన్న, కందులు, సోయాబీన్, వేరుశనగ.',
+              '<strong>రబీ (యాసంగి: నవంబర్ – ఏప్రిల్) ➔</strong> గోధుమ, బార్లీ, శనగలు, ఆవాలు, పొద్దుతిరుగుడు.',
+              '<strong>జయాద్ (వేసవి: మార్చి – జూన్) ➔</strong> పుచ్చకాయ, కర్బూజా, దోసకాయ, కూరగాయలు.',
+              '<strong>పరిశోధనా సంస్థలు ➔</strong> వరి (కటక్), గోధుమ (కర్నాల్), పత్తి (నాగ్‌పూర్), చెరకు (లక్నో), పొగాకు (రాజమండ్రి), వరి డైరెక్టరేట్ (హైదరాబాద్).'
+            ]
+          }
+        ]
+      },
+      u6: {
+        title: 'UNIT-6: భారతదేశ నదీ వ్యవస్థ (Himalayan & Peninsular Rivers)',
+        subs: [
+          {
+            name: '1. హిమాలయ నదులు (సింధు, గంగ, బ్రహ్మపుత్ర)',
+            match: ['Jammu & Kashmir', 'Ladakh', 'Himachal Pradesh', 'Punjab', 'Uttarakhand', 'Uttar Pradesh', 'Bihar', 'West Bengal', 'Assam', 'Arunachal Pradesh'],
+            color: '#2563eb',
+            points: [
+              '<strong>సింధు నది (2,880 కి.మీ.) ➔</strong> టిబెట్ కైలాస పర్వతం; ఉపనదులు: జీలం, చీనాబ్, రావి, బియాస్, సట్లెజ్.',
+              '<strong>గంగా నది (2,525 కి.మీ.) ➔</strong> దేవప్రయాగ వద్ద భాగీరథి + అలకనంద సంగమం; ఉపనదులు: యమున, గోమతి, ఘాఘ్రా, గండక్, కోసి, సోన్.',
+              '<strong>బ్రహ్మపుత్ర (2,900 కి.మీ.) ➔</strong> టిబెట్‌లో సాంగ్‌పో, అరుణాచల్‌లో దిహాంగ్, అస్సాంలో బ్రహ్మపుత్ర (మజులి నదీ ద్వీపం).'
+            ]
+          },
+          {
+            name: '2. ద్వీపకల్ప నదులు & పశ్చిమాన ప్రవహించే నదులు',
+            match: ['Maharashtra', 'Telangana', 'Andhra Pradesh', 'Karnataka', 'Tamil Nadu', 'Odisha', 'Jharkhand', 'Madhya Pradesh', 'Gujarat'],
+            color: '#ec4899',
+            points: [
+              '<strong>తూర్పు వైపు ప్రవహించేవి ➔</strong> మహానది, గోదావరి (1,465 కి.మీ.), కృష్ణా (1,400 కి.మీ.), పెన్నా, కావేరి, సుబర్ణరేఖ.',
+              '<strong>పశ్చిమ వైపు ప్రవహించేవి ➔</strong> నర్మద (1,312 కి.మీ.), తపతి (724 కి.మీ.), మహి, సబర్మతి, మాండోవి, పెరియార్.',
+              '<strong>జలపాతాలు ➔</strong> కుంచికల్ (455 మీ. - కర్ణాటక, భారత్‌లో ఎత్తైనది), జోగ్, దూద్‌సాగర్, ధువాంధర్.'
+            ]
+          }
+        ]
+      },
+      u7: {
+        title: 'UNIT-7: భారతదేశ అడవులు & వన్యప్రాణి సంరక్షణ (Forests & Wildlife)',
+        subs: [
+          {
+            name: '1. ఫారెస్ట్ సర్వే 2023, అడవుల రకాలు & ప్రాజెక్టులు',
+            match: ['Madhya Pradesh', 'Arunachal Pradesh', 'Chhattisgarh', 'Odisha', 'Maharashtra', 'West Bengal', 'Mizoram', 'Uttarakhand'],
+            color: '#10b981',
+            points: [
+              '<strong>ISFR 2023 ➔</strong> విస్తీర్ణంలో అగ్ర రాష్ట్రాలు: <span class="star-rank">★1st</span> మధ్యప్రదేశ్, <span class="star-rank">★2nd</span> అరుణాచల్ ప్రదేశ్, <span class="star-rank">★3rd</span> ఛత్తీస్‌గఢ్; శాతంలో మిజోరం (84.53%); మడ అడవుల్లో <span class="star-rank">★1st</span> పశ్చిమ బెంగాల్.',
+              '<strong>వన్యప్రాణి ప్రాజెక్టులు ➔</strong> ప్రాజెక్ట్ టైగర్ (1973), ప్రాజెక్ట్ ఎలిఫెంట్ (1992), ప్రాజెక్ట్ రైనో (2005); FRI — డెహ్రాడూన్.'
+            ]
+          }
+        ]
+      },
+      u8: {
+        title: 'UNIT-8: భారతదేశ ఖనిజ వనరులు (Minerals — ★ Top 3 States)',
+        subs: [
+          {
+            name: '1. లోహ, అణు ఖనిజాలు & శిలాజ ఇంధనాలు',
+            match: ['Odisha', 'Chhattisgarh', 'Jharkhand', 'Karnataka', 'Rajasthan', 'Andhra Pradesh', 'Kerala', 'Telangana', 'Gujarat', 'Assam'],
+            color: '#1e293b',
+            points: [
+              '<strong>ఇనుప ఖనిజం ➔</strong> <span class="star-rank">★1st</span> ఒడిశా, <span class="star-rank">★2nd</span> ఛత్తీస్‌గఢ్ (బైలదిల్లా), <span class="star-rank">★3rd</span> కర్ణాటక (బళ్లారి).',
+              '<strong>బాక్సైట్, రాగి & బంగారం ➔</strong> బాక్సైట్: <span class="star-rank">★1st</span> ఒడిశా; రాగి: <span class="star-rank">★1st</span> MP (మలజ్‌ఖండ్), <span class="star-rank">★2nd</span> రాజస్థాన్ (ఖేత్రి); బంగారం: <span class="star-rank">★1st</span> కర్ణాటక (కోలార్ & హట్టి).',
+              '<strong>అణు ఖనిజాలు & బొగ్గు ➔</strong> యురేనియం: జాదుగూడ (JH) & తుమ్మలపల్లె (AP); థోరియం: కేరళ; బొగ్గు: ఛత్తీస్‌గఢ్, జార్ఖండ్, ఒడిశా, తెలంగాణ (సింగరేణి).'
+            ]
+          }
+        ]
+      },
+      u9: {
+        title: 'UNIT-9: భారతదేశ పరిశ్రమలు (Industries — ★ Top 3 States)',
+        subs: [
+          {
+            name: '1. వస్త్ర, ఉక్కు, ఫార్మా & సాఫ్ట్‌వేర్ పరిశ్రమలు',
+            match: ['Maharashtra', 'Gujarat', 'Tamil Nadu', 'Jharkhand', 'Odisha', 'Chhattisgarh', 'Telangana', 'Karnataka', 'Andhra Pradesh', 'West Bengal'],
+            color: '#ec4899',
+            points: [
+              '<strong>వస్త్ర పరిశ్రమ ➔</strong> <span class="star-rank">★1st</span> మహారాష్ట్ర (ముంబై), <span class="star-rank">★2nd</span> గుజరాత్ (అహ్మదాబాద్), <span class="star-rank">★3rd</span> తమిళనాడు (కోయంబత్తూర్).',
+              '<strong>ఇనుము & ఉక్కు ➔</strong> <span class="star-rank">★1st</span> ఒడిశా, <span class="star-rank">★2nd</span> జార్ఖండ్ (జంషెడ్‌పూర్ TISCO, బొకారో), <span class="star-rank">★3rd</span> ఛత్తీస్‌గఢ్ (భిలాయ్).',
+              '<strong>ఫార్మా & IT పరిశ్రమలు ➔</strong> ఫార్మా: <span class="star-rank">★1st</span> తెలంగాణ (హైదరాబాద్ జీనోమ్ వ్యాలీ); IT: <span class="star-rank">★1st</span> కర్ణాటక (బెంగళూరు), <span class="star-rank">★2nd</span> తెలంగాణ (హైదరాబాద్).'
+            ]
+          }
+        ]
+      },
+      u10: {
+        title: 'UNIT-10: భారతదేశ రవాణా వ్యవస్థ (Transport Network)',
+        subs: [
+          {
+            name: '1. రోడ్డు, రైల్వే జోన్లు, జలమార్గాలు & 13 ప్రధాన పోర్టులు',
+            match: ['Maharashtra', 'Uttar Pradesh', 'Rajasthan', 'Tamil Nadu', 'West Bengal', 'Gujarat', 'Andhra Pradesh', 'Kerala', 'Odisha', 'Goa'],
+            color: '#2563eb',
+            points: [
+              '<strong>స్వర్ణ చతుర్భుజి & కారిడార్లు ➔</strong> ఢిల్లీ–ముంబై–చెన్నై–కోల్‌కతా; ఉత్తర-దక్షిణ & తూర్పు-పడమర కారిడార్లు ఝాన్సీ వద్ద కలుస్తాయి.',
+              '<strong>రైల్వే జోన్లు (19) & జలమార్గాలు ➔</strong> SCR (సికింద్రాబాద్), SCoR (విశాఖపట్నం); NW-1 (గంగా నది - 1,620 కి.మీ.), NW-4 (కాకినాడ–పుదుచ్చేరి).',
+              '<strong>ప్రధాన పోర్టులు ➔</strong> కాండ్లా, ముంబై, JNPT, మర్మగోవా, న్యూ మంగళూరు, కొచ్చిన్, కోల్‌కతా, పారాదీప్, విశాఖపట్నం, ఎన్నోర్, చెన్నై, టూటికోరిన్ & పోర్ట్ బ్లెయిర్.'
+            ]
+          }
+        ]
+      },
+      u11: {
+        title: 'UNIT-11: భారతదేశ జనాభా & అక్షరాస్యత (Census 2011)',
+        subs: [
+          {
+            name: '1. అక్షరాస్యత, లింగ నిష్పత్తి, జనసాంద్రత & SC/ST',
+            match: ['Kerala', 'Bihar', 'Uttar Pradesh', 'Maharashtra', 'Haryana', 'Punjab', 'Madhya Pradesh', 'Mizoram', 'Lakshadweep'],
+            color: '#ef4444',
+            points: [
+              '<strong>అక్షరాస్యత (74.04%) ➔</strong> <span class="star-rank">★1st</span> కేరళ (94.00%), <span class="star-rank">★2nd</span> లక్షద్వీప్ (91.85%), <span class="star-rank">★3rd</span> మిజోరం (91.33%); అత్యల్పం: బీహార్ (61.80%).',
+              '<strong>లింగ నిష్పత్తి (943) & జనసాంద్రత (382) ➔</strong> లింగ నిష్పత్తి: కేరళ (1,084 Max), హర్యానా (879 Min); జనసాంద్రత: బీహార్ (1,106 Max), అరుణాచల్ ప్రదేశ్ (17 Min).'
+            ]
+          }
+        ]
+      },
+      u12: {
+        title: 'UNIT-12: భారతదేశ శక్తివనరులు (Energy Resources)',
+        subs: [
+          {
+            name: '1. థర్మల్, అణు విద్యుత్ (7) & సౌర/పవన శక్తి',
+            match: ['Gujarat', 'Rajasthan', 'Tamil Nadu', 'Karnataka', 'Maharashtra', 'Uttar Pradesh', 'Telangana', 'Madhya Pradesh'],
+            color: '#10b981',
+            points: [
+              '<strong>అణు విద్యుత్ కేంద్రాలు (7) ➔</strong> తారాపూర్ (MH - 1969 తొలిది), రావత్‌భటా (RJ), కల్పక్కం & కూడంకుళం (TN - అతిపెద్దది), నరోరా (UP), కాక్రాపార్ (GJ), కైగా (KA).',
+              '<strong>సౌర & పవన శక్తి ➔</strong> సౌర విద్యుత్: <span class="star-rank">★1st</span> రాజస్థాన్ (భడ్లా), <span class="star-rank">★2nd</span> గుజరాత్; పవన విద్యుత్: <span class="star-rank">★1st</span> గుజరాత్, <span class="star-rank">★2nd</span> తమిళనాడు.'
+            ]
+          }
+        ]
+      },
+      tg: {
+        title: '★ తెలంగాణ ప్రత్యేక జాగ్రఫీ (33 జిల్లాలు, నదులు, ప్రాజెక్టులు & గణాంకాలు)',
+        subs: [
+          {
+            name: '1. గోదావరి బేసిన్ & ఉత్తర/తూర్పు తెలంగాణ జిల్లాలు (11 జిల్లాలు)',
+            match: ['Nizamabad', 'Adilabad', 'Nirmal', 'Mancherial', 'Jagtial', 'Peddapalli', 'Karimnagar', 'Jayashankar Bhupalpally', 'Mulugu', 'Bhadradri Kothagudem', 'Khammam'],
+            color: '#2563eb',
+            points: [
+              '<strong>గోదావరి నది (తెలంగాణలో 560 కి.మీ.) ➔</strong> నిజామాబాద్ జిల్లా కందకుర్తి వద్ద ప్రవేశిస్తుంది.',
+              '<strong>ప్రధాన ప్రాజెక్టులు ➔</strong> కాళేశ్వరం (భూపాలపల్లి), శ్రీరాంసాగర్ (నిజామాబాద్), నిజాంసాగర్ & సింగూరు (మంజీరా నది), కడెం (నిర్మల్), దేవాదుల (ములుగు).'
+            ]
+          },
+          {
+            name: '2. కృష్ణా బేసిన్ & దక్షిణ తెలంగాణ జిల్లాలు (8 జిల్లాలు)',
+            match: ['Narayanpet', 'Mahabubnagar', 'Jogulamba Gadwal', 'Wanaparthy', 'Nagarkurnool', 'Nalgonda', 'Suryapet', 'Yadadri Bhuvanagiri'],
+            color: '#10b981',
+            points: [
+              '<strong>కృష్ణా నది (తెలంగాణలో 290 కి.మీ.) ➔</strong> నారాయణపేట జిల్లా తంగడి వద్ద ప్రవేశిస్తుంది.',
+              '<strong>ప్రధాన ప్రాజెక్టులు ➔</strong> ప్రియదర్శిని జూరాల (గద్వాల), శ్రీశైలం (నాగర్‌కర్నూల్), నాగార్జున సాగర్ (నల్గొండ), కల్వకుర్తి, నెట్టెంపాడు.'
+            ]
+          },
+          {
+            name: '3. హైదరాబాద్ CURE, IT, ఫార్మా & 2011 జనగణన అగ్ర జిల్లాలు',
+            match: ['Hyderabad', 'Rangareddy', 'Medchal', 'Sangareddy', 'Siddipet', 'Vikarabad', 'Warangal Urban'],
+            color: '#ec4899',
+            points: [
+              '<strong>IT & ఫార్మా హబ్ ➔</strong> హైదరాబాద్, మేడ్చల్, రంగారెడ్డి, సంగారెడ్డి (CURE పరిధి); భారత్ ఫ్యూచర్ సిటీ (30,000 ఎకరాలు); సిద్దిపేట (7 జిల్లాలతో సరిహద్దు).',
+              '<strong>జనగణన 2011 ➔</strong> హైదరాబాద్: అత్యధిక జనాభా (39.43 లక్షలు) & అత్యధిక అక్షరాస్యత (83.25%); నిర్మల్: అత్యధిక లింగ నిష్పత్తి (1,046).'
+            ]
+          },
+          {
+            name: '4. తెలంగాణ ఖనిజాలు (సింగరేణి బొగ్గు, బయ్యారం ఇనుము, సున్నపురాయి)',
+            match: ['Komaram Bheem', 'Mancherial', 'Peddapalli', 'Jayashankar Bhupalpally', 'Bhadradri Kothagudem', 'Mahabubabad', 'Nalgonda', 'Suryapet'],
+            color: '#1e293b',
+            points: [
+              '<strong>సింగరేణి బొగ్గు గనులు ➔</strong> కుమరంభీం ఆసిఫాబాద్, మంచిర్యాల, పెద్దపల్లి, భూపాలపల్లి, భద్రాద్రి కొత్తగూడెం.',
+              '<strong>ఇతర ఖనిజాలు ➔</strong> బయ్యారం ఇనుము (మహబూబాబాద్), సున్నపురాయి (నల్గొండ & సూర్యాపేట).'
+            ]
+          }
+        ]
+      }
+    };
+
+    // State Variables (Default: NO subtopic selected so map opens 100% clean)
+    let showNames = true;
+    let isTelanganaMode = false;
+    let currentUnitKey = 'u1';
+    let selectedSubIndex = null; // null = Default clean map with NO highlights
+    let manualColor = null;
+    let tappedRegionName = null;
+
+    let indiaPaths = null, indiaLabels = null, indiaCapPopups = null, indiaZoom = null, indiaSvg = null;
+    let tgPaths = null, tgLabels = null, tgCapPopups = null, tgZoom = null, tgSvg = null;
+
+    // 1. Initialize Clean State-Merged India D3.js Map (Eliminates all internal district fragments!)
+    function initIndiaD3Map() {
+      const width = 800, height = 900;
+      indiaSvg = d3.select("#india-svg");
+      const projection = d3.geoMercator().center([82.8, 22.5]).scale(1380).translate([width / 2, height / 2]);
+      const pathGenerator = d3.geoPath().projection(projection);
+      const indiaMapUrl = "https://raw.githubusercontent.com/udit-001/india-maps-data/main/topojson/india.json";
+
+      const zoomLayer = indiaSvg.append("g").attr("class", "zoom-layer");
+      indiaZoom = d3.zoom()
+        .scaleExtent([0.8, 6])
+        .on("zoom", (event) => zoomLayer.attr("transform", event.transform));
+      indiaSvg.call(indiaZoom);
+
+      d3.json(indiaMapUrl).then(function(topology) {
+        const objectKey = Object.keys(topology.objects)[0];
+        const rawObj = topology.objects[objectKey];
+
+        // Group geometries by State Name (st_nm) and MERGE them into single clean state polygons!
+        const stateGroups = {};
+        rawObj.geometries.forEach(geom => {
+          const stName = (geom.properties && (geom.properties.st_nm || geom.properties.NAME_1 || geom.properties.name)) || "Other";
+          if (!stateGroups[stName]) stateGroups[stName] = [];
+          stateGroups[stName].push(geom);
+        });
+
+        const mergedStates = Object.keys(stateGroups).map(stName => {
+          const mergedGeom = topojson.merge(topology, stateGroups[stName]);
+          return {
+            type: "Feature",
+            properties: { st_nm: stName },
+            geometry: mergedGeom
+          };
+        });
+
+        // Draw Clean State Polygons (Zero Internal District Lines!)
+        indiaPaths = zoomLayer.selectAll("path.geo-region")
+          .data(mergedStates)
+          .enter()
+          .append("path")
+          .attr("class", "geo-region")
+          .attr("d", pathGenerator)
+          .on("click touchstart", function(event, d) {
+            event.stopPropagation();
+            const stName = d.properties.st_nm;
+            tappedRegionName = (tappedRegionName === stName) ? null : stName;
+            const meta = STATE_META[stName] || { te: stName, cap: 'N/A' };
+            document.getElementById("mapTooltip").innerHTML = `<span>🏛️ <strong>${meta.te} (${stName})</strong></span><span>⭐ రాజధాని (Capital): <strong>${meta.cap}</strong></span>`;
+            applyMapHighlight();
+          });
+
+        // Draw All State Names Clearly
+        indiaLabels = zoomLayer.selectAll("text.geo-label")
+          .data(mergedStates)
+          .enter()
+          .append("text")
+          .attr("class", "geo-label")
+          .attr("transform", d => {
+            const c = pathGenerator.centroid(d);
+            const meta = STATE_META[d.properties.st_nm] || { dx: 0, dy: 0 };
+            return isNaN(c[0]) ? "translate(-999,-999)" : `translate(${c[0] + (meta.dx || 0)}, ${c[1] + (meta.dy || 0)})`;
+          })
+          .text(d => {
+            const stName = d.properties.st_nm;
+            return STATE_META[stName] ? STATE_META[stName].te : stName;
+          });
+
+        // Capital Popup Labels (Appears right below State Name ONLY when tapped!)
+        indiaCapPopups = zoomLayer.selectAll("text.geo-cap-popup")
+          .data(mergedStates)
+          .enter()
+          .append("text")
+          .attr("class", "geo-cap-popup")
+          .attr("transform", d => {
+            const c = pathGenerator.centroid(d);
+            const meta = STATE_META[d.properties.st_nm] || { dx: 0, dy: 0 };
+            return isNaN(c[0]) ? "translate(-999,-999)" : `translate(${c[0] + (meta.dx || 0)}, ${c[1] + (meta.dy || 0) + 12})`;
+          })
+          .text(d => {
+            const stName = d.properties.st_nm;
+            return STATE_META[stName] ? `★ ${STATE_META[stName].cap}` : "";
+          });
+
+        applyMapHighlight();
+      }).catch(err => console.error("India Map Load Error:", err));
+    }
+
+    // 2. Initialize Clean Telangana 33 Districts D3.js Map (With Automatic District Names & Tap-for-HQ)
+    function initTelanganaD3Map() {
+      const width = 700, height = 800;
+      tgSvg = d3.select("#telangana-svg");
+      const projection = d3.geoMercator().center([79.2, 17.6]).scale(6900).translate([width / 2, height / 2]);
+      const pathGenerator = d3.geoPath().projection(projection);
+      const telanganaGeoJsonUrl = "https://raw.githubusercontent.com/gpavanb1/Telangana-Visualisation/master/data/Telangana.geojson";
+
+      const zoomLayer = tgSvg.append("g").attr("class", "zoom-layer");
+      tgZoom = d3.zoom()
+        .scaleExtent([0.8, 6])
+        .on("zoom", (event) => zoomLayer.attr("transform", event.transform));
+      tgSvg.call(tgZoom);
+
+      d3.json(telanganaGeoJsonUrl).then(function(geoData) {
+        tgPaths = zoomLayer.selectAll("path.geo-region")
+          .data(geoData.features)
+          .enter()
+          .append("path")
+          .attr("class", "geo-region")
+          .attr("d", pathGenerator)
+          .on("click touchstart", function(event, d) {
+            event.stopPropagation();
+            const rawDist = d.properties.Dist_Name || d.properties.DISTRICT || d.properties.name || "District";
+            tappedRegionName = (tappedRegionName === rawDist) ? null : rawDist;
+            const meta = DISTRICT_META[rawDist] || { te: rawDist, cap: rawDist };
+            document.getElementById("mapTooltip").innerHTML = `<span>📍 తెలంగాణ జిల్లా: <strong>${meta.te} (${rawDist})</strong></span><span>⭐ కేంద్రం: <strong>${meta.cap}</strong></span>`;
+            applyMapHighlight();
+          });
+
+        // Automatic Telugu Names for All 33 Districts
+        tgLabels = zoomLayer.selectAll("text.geo-label")
+          .data(geoData.features)
+          .enter()
+          .append("text")
+          .attr("class", "geo-label")
+          .style("font-size", "9.5px")
+          .attr("transform", d => {
+            const c = pathGenerator.centroid(d);
+            return isNaN(c[0]) ? "translate(-999,-999)" : `translate(${c[0]}, ${c[1]})`;
+          })
+          .text(d => {
+            const rawDist = d.properties.Dist_Name || d.properties.DISTRICT || d.properties.name || "";
+            return DISTRICT_META[rawDist] ? DISTRICT_META[rawDist].te : rawDist;
+          });
+
+        // District HQ Popup when tapped
+        tgCapPopups = zoomLayer.selectAll("text.geo-cap-popup")
+          .data(geoData.features)
+          .enter()
+          .append("text")
+          .attr("class", "geo-cap-popup")
+          .attr("transform", d => {
+            const c = pathGenerator.centroid(d);
+            return isNaN(c[0]) ? "translate(-999,-999)" : `translate(${c[0]}, ${c[1] + 12})`;
+          })
+          .text(d => {
+            const rawDist = d.properties.Dist_Name || d.properties.DISTRICT || d.properties.name || "";
+            return DISTRICT_META[rawDist] ? `★ ${DISTRICT_META[rawDist].cap}` : "";
+          });
+
+        applyMapHighlight();
+      }).catch(err => console.error("Telangana Map Load Error:", err));
+    }
+
+    function applyMapHighlight() {
+      const unitObj = UNIT_DATA[currentUnitKey];
+      const activeSub = (selectedSubIndex !== null) ? unitObj.subs[selectedSubIndex] : null;
+      const matchList = activeSub ? activeSub.match : [];
+      const activeFill = manualColor || (activeSub ? activeSub.color : '#2563eb');
+      const isDarkFill = (activeFill === '#1e293b' || activeFill === '#2563eb' || activeFill === '#ef4444');
+
+      // Update India Map
+      if (indiaPaths) {
+        indiaPaths
+          .style("fill", d => {
+            const nm = d.properties.st_nm;
+            if (matchList.includes(nm)) return activeFill;
+            if (tappedRegionName === nm) return "#fde047"; // Yellow highlight when tapped
+            return "#f2f2f2";
+          })
+          .style("stroke", d => {
+            const nm = d.properties.st_nm;
+            return (matchList.includes(nm) || tappedRegionName === nm) ? "#0f172a" : "#64748b";
+          })
+          .style("stroke-width", d => {
+            const nm = d.properties.st_nm;
+            return (matchList.includes(nm) || tappedRegionName === nm) ? "1.8px" : "1.1px";
+          });
+      }
+      if (indiaLabels) {
+        indiaLabels
+          .style("display", showNames ? "block" : "none")
+          .attr("class", d => {
+            const nm = d.properties.st_nm;
+            return (matchList.includes(nm) && isDarkFill) ? "geo-label dark-bg-text" : "geo-label";
+          });
+      }
+      if (indiaCapPopups) {
+        indiaCapPopups.style("display", d => (tappedRegionName === d.properties.st_nm) ? "block" : "none");
+      }
+
+      // Update Telangana Map
+      if (tgPaths) {
+        tgPaths
+          .style("fill", d => {
+            const nm = d.properties.Dist_Name || d.properties.DISTRICT || d.properties.name || "";
+            if (matchList.includes(nm)) return activeFill;
+            if (tappedRegionName === nm) return "#fde047";
+            return "#f2f2f2";
+          })
+          .style("stroke", d => {
+            const nm = d.properties.Dist_Name || d.properties.DISTRICT || d.properties.name || "";
+            return (matchList.includes(nm) || tappedRegionName === nm) ? "#0f172a" : "#64748b";
+          })
+          .style("stroke-width", d => {
+            const nm = d.properties.Dist_Name || d.properties.DISTRICT || d.properties.name || "";
+            return (matchList.includes(nm) || tappedRegionName === nm) ? "1.8px" : "1.1px";
+          });
+      }
+      if (tgLabels) {
+        tgLabels
+          .style("display", showNames ? "block" : "none")
+          .attr("class", d => {
+            const nm = d.properties.Dist_Name || d.properties.DISTRICT || d.properties.name || "";
+            return (matchList.includes(nm) && isDarkFill) ? "geo-label dark-bg-text" : "geo-label";
+          });
+      }
+      if (tgCapPopups) {
+        tgCapPopups.style("display", d => {
+          const nm = d.properties.Dist_Name || d.properties.DISTRICT || d.properties.name || "";
+          return (tappedRegionName === nm) ? "block" : "none";
+        });
+      }
+    }
+
+    function renderSubtopicsAndCallout() {
+      const unitObj = UNIT_DATA[currentUnitKey];
+      const listEl = document.getElementById('subtopicChecklist');
+      listEl.innerHTML = unitObj.subs.map((sub, idx) => {
+        const isChecked = (selectedSubIndex === idx);
+        return `
+          <div class="sub-check-item ${isChecked ? 'checked' : ''}" onclick="toggleSubTopic(${idx})">
+            <input type="checkbox" ${isChecked ? 'checked' : ''} style="pointer-events:none;" />
+            <span>${sub.name}</span>
+          </div>
+        `;
+      }).join('');
+
+      if (selectedSubIndex !== null && unitObj.subs[selectedSubIndex]) {
+        const activeSub = unitObj.subs[selectedSubIndex];
+        document.getElementById('calloutTitle').textContent = `${unitObj.title} ➔ ${activeSub.name}`;
+        document.getElementById('calloutList').innerHTML = activeSub.points.map(p => `<li>➔ ${p}</li>`).join('');
+      } else {
+        document.getElementById('calloutTitle').textContent = `${unitObj.title} (సబ్-టాపిక్ ఎంచుకోండి)`;
+        document.getElementById('calloutList').innerHTML = `
+          <li>➔ పైన ఉన్న జాబితాలో ఏదైనా సబ్-టాపిక్‌పై నొక్కితే (Tick), ఆ ప్రాంతాలు మ్యాప్‌పై హైలైట్ అవుతాయి.</li>
+          <li>➔ మళ్లీ అదే సబ్-టాపిక్‌పై నొక్కితే అన్-సెలెక్ట్ (Unselect) అవుతుంది.</li>
+          <li>➔ మ్యాప్‌పై ఏదైనా రాష్ట్రం లేదా తెలంగాణ జిల్లాపై టచ్ చేస్తే దాని రాజధాని పేరు కనిపిస్తుంది.</li>
+        `;
+      }
+    }
+
+    // Toggle Subtopic On/Off (Click again to unselect!)
+    function toggleSubTopic(idx) {
+      selectedSubIndex = (selectedSubIndex === idx) ? null : idx;
+      renderSubtopicsAndCallout();
+      applyMapHighlight();
+    }
+
+    function clearSelection() {
+      selectedSubIndex = null;
+      manualColor = null;
+      tappedRegionName = null;
+      document.querySelectorAll('.swatch-btn').forEach(b => b.classList.remove('selected'));
+      renderSubtopicsAndCallout();
+      applyMapHighlight();
+    }
+
+    function onUnitChange(val) {
+      currentUnitKey = val;
+      selectedSubIndex = null; // Keep clean until user clicks a subtopic
+      tappedRegionName = null;
+      setMapMode(val === 'tg');
+      renderSubtopicsAndCallout();
+      applyMapHighlight();
+    }
+
+    function setMapMode(toTelangana) {
+      isTelanganaMode = toTelangana;
+      document.getElementById('india-svg').style.display = isTelanganaMode ? 'none' : 'block';
+      document.getElementById('telangana-svg').style.display = isTelanganaMode ? 'block' : 'none';
+      document.getElementById('activeMapHeader').textContent = isTelanganaMode
+        ? '🗺️ తెలంగాణ రాష్ట్రం (33 జిల్లాలు — టచ్ చేస్తే కేంద్రం కనిపిస్తుంది)'
+        : '🗺️ భారతదేశం (28 రాష్ట్రాలు & 8 UTs — టచ్ చేస్తే రాజధాని కనిపిస్తుంది)';
+      const tgBtn = document.getElementById('btnSwitchTG');
+      tgBtn.classList.toggle('on', isTelanganaMode);
+      tgBtn.textContent = isTelanganaMode ? 'ఇండియా మ్యాప్ చూపు' : 'తెలంగాణ మ్యాప్ చూపు';
+    }
+
+    function switchToTelanganaMap() {
+      const nextMode = !isTelanganaMode;
+      currentUnitKey = nextMode ? 'tg' : 'u1';
+      document.getElementById('unitSelector').value = currentUnitKey;
+      selectedSubIndex = null;
+      tappedRegionName = null;
+      setMapMode(nextMode);
+      renderSubtopicsAndCallout();
+      applyMapHighlight();
+    }
+
+    function toggleMapNames() {
+      showNames = !showNames;
+      const b = document.getElementById('btnToggleNames');
+      b.classList.toggle('on', showNames);
+      b.textContent = `పేర్లు: ${showNames ? 'ON' : 'OFF'}`;
+      applyMapHighlight();
+    }
+
+    function setManualColor(hex, btnEl) {
+      manualColor = hex;
+      document.querySelectorAll('.swatch-btn').forEach(b => b.classList.remove('selected'));
+      if (btnEl) btnEl.classList.add('selected');
+      if (selectedSubIndex === null) selectedSubIndex = 0;
+      renderSubtopicsAndCallout();
+      applyMapHighlight();
+    }
+
+    // Zoom In / Zoom Out / Reset Controls
+    function zoomMap(factor) {
+      if (isTelanganaMode && tgSvg && tgZoom) {
+        tgSvg.transition().duration(250).call(tgZoom.scaleBy, factor);
+      } else if (indiaSvg && indiaZoom) {
+        indiaSvg.transition().duration(250).call(indiaZoom.scaleBy, factor);
+      }
+    }
+
+    function resetZoom() {
+      if (isTelanganaMode && tgSvg && tgZoom) {
+        tgSvg.transition().duration(250).call(tgZoom.transform, d3.zoomIdentity);
+      } else if (indiaSvg && indiaZoom) {
+        indiaSvg.transition().duration(250).call(indiaZoom.transform, d3.zoomIdentity);
+      }
+    }
+
+    function scrollToSec(id, btn) {
+      document.querySelectorAll('.jump-tab').forEach(t => t.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      const el = document.getElementById(id);
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      renderSubtopicsAndCallout();
+      initIndiaD3Map();
+      initTelanganaD3Map();
+    });
+  </script>
+</body>
+</html>

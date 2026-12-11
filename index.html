@@ -8,6 +8,8 @@
     <meta http-equiv="Expires" content="0">
     <title>SSC247.com - Free Exam Portal, PDF & Free Mock Test</title>
     <meta name="description" content="Welcome to ❤️ SSC247 Free Exam Portal & PDF Free Portal & Free Mock Test">
+    <meta property="og:site_name" content="SSC247.com">
+    <meta property="og:type" content="website">
     <meta property="og:title" content="SSC247.com - Free Exam Portal, PDF & Free Mock Test">
     <meta property="og:description" content="Welcome to ❤️ SSC247 Free Exam Portal & PDF Free Portal & Free Mock Test">
     <meta name="x-cipher-stream" id="cipherStream" content="sitarifotw⁹52⁹525#{(•306₹&(₹{°{×&!=&#{6×a7z9k3m8p1q4w0e">
@@ -306,7 +308,7 @@
             padding: 8px 12px; display: flex; justify-content: space-between; gap: 10px; flex-shrink: 0;
         }
 
-        /* Footer & 360-Degree Neon Visitor Box */
+        /* Footer & 360-Degree Neon Visitor + Live Members Box */
         footer { background: #0f172a; color: #cbd5e1; padding: 32px 15px 26px; margin-top: 50px; }
         .footer-inner { max-width: 1100px; margin: 0 auto; text-align: center; }
         .footer-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-bottom: 20px; }
@@ -316,19 +318,41 @@
         }
         .footer-link:hover { background: var(--primary); }
 
+        .stats-bar-wrap {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: center;
+            gap: 14px;
+            margin-top: 16px;
+        }
         @keyframes spin360 { 100% { transform: rotate(360deg); } }
         @keyframes neonPulse {
             0%, 100% { box-shadow: 0 0 8px #00f2fe, 0 0 18px rgba(0,242,254,0.4); }
             50% { box-shadow: 0 0 16px #4facfe, 0 0 28px rgba(79,172,254,0.8); }
         }
+        @keyframes liveGreenPulse {
+            0%, 100% { box-shadow: 0 0 8px #22c55e, 0 0 18px rgba(34,197,94,0.4); }
+            50% { box-shadow: 0 0 16px #4ade80, 0 0 28px rgba(74,222,128,0.8); }
+        }
         .neon-visitor-wrap {
             position: relative; display: inline-flex; align-items: center; justify-content: center;
-            padding: 3px; border-radius: 12px; overflow: hidden; margin-top: 16px;
+            padding: 3px; border-radius: 12px; overflow: hidden;
             animation: neonPulse 2s infinite;
         }
         .neon-visitor-wrap::before {
             content: ""; position: absolute; width: 220%; height: 220%;
             background: conic-gradient(#00f2fe, #4facfe, #f093fb, #f5576c, #00f2fe);
+            animation: spin360 3s linear infinite;
+        }
+        .neon-live-wrap {
+            position: relative; display: inline-flex; align-items: center; justify-content: center;
+            padding: 3px; border-radius: 12px; overflow: hidden;
+            animation: liveGreenPulse 2s infinite;
+        }
+        .neon-live-wrap::before {
+            content: ""; position: absolute; width: 220%; height: 220%;
+            background: conic-gradient(#22c55e, #10b981, #a3e635, #16a34a, #22c55e);
             animation: spin360 3s linear infinite;
         }
         .neon-visitor-inner {
@@ -337,6 +361,20 @@
             font-size: 14px; font-weight: 700; z-index: 1;
         }
         .neon-count { color: #00f2fe; font-size: 16px; font-weight: 900; }
+        .live-count { color: #4ade80; font-size: 16px; font-weight: 900; }
+        .live-dot {
+            width: 9px; height: 9px; border-radius: 50%; background: #22c55e;
+            box-shadow: 0 0 8px #22c55e; display: inline-block;
+        }
+
+        /* Toggle Switch for Special Folder ON/OFF */
+        .switch-pill {
+            display: inline-flex; align-items: center; gap: 8px; cursor: pointer;
+            padding: 5px 11px; border-radius: 20px; font-weight: 800; font-size: 12px;
+            border: 1px solid var(--border); user-select: none; transition: all 0.2s;
+        }
+        .switch-pill.on { background: #dcfce7; color: #15803d; border-color: #22c55e; }
+        .switch-pill.off { background: #fee2e2; color: #b91c1c; border-color: #ef4444; }
 
         /* Modals & Admin Panel */
         .modal-overlay {
@@ -491,10 +529,19 @@
             <div style="font-size:11.5px;opacity:0.65;margin-top:5px;">
                 Disclaimer: SSC247.com is an Independent Educational Website and is NOT affiliated with any Government organization.
             </div>
-            <div class="neon-visitor-wrap">
-                <div class="neon-visitor-inner">
-                    <span>👁 Visitors</span>
-                    <span class="neon-count" id="realVisitorCount">0</span>
+            <div class="stats-bar-wrap">
+                <div class="neon-visitor-wrap">
+                    <div class="neon-visitor-inner">
+                        <span>👁 Visitors</span>
+                        <span class="neon-count" id="realVisitorCount">0</span>
+                    </div>
+                </div>
+                <div class="neon-live-wrap">
+                    <div class="neon-visitor-inner">
+                        <span class="live-dot"></span>
+                        <span>Live Members</span>
+                        <span class="live-count" id="liveMembersCount">0</span>
+                    </div>
                 </div>
             </div>
         </div>
@@ -554,7 +601,7 @@ function triggerParentCleanPrint(title, rawHtml) {
 }
 
 /* ==========================================================================
-   2. CLEAN SHAREABLE URL SLUGS, DYNAMIC PAGE TITLES & BACK NAVIGATION
+   2. ZERO-404 CLEAN QUERY ROUTING (?p=folder-slug or ?p=folder/post-slug)
    ========================================================================== */
 const SITE_TAGLINE = "Welcome to ❤️ SSC247 Free Exam Portal & PDF Free Portal & Free Mock Test";
 let hasInternalHistory = false;
@@ -568,15 +615,15 @@ function toCleanSlug(str) {
 }
 
 function buildCleanShareUrl(slideName, itemTitle = "") {
-    const origin = (window.location.origin && window.location.origin !== "null")
+    const origin = (window.location.origin && window.location.origin !== "null" && !window.location.origin.startsWith("file:"))
         ? window.location.origin
         : "https://ssc247.com";
     const sSlug = toCleanSlug(slideName || "Home");
     if (!itemTitle) {
-        return sSlug === "home" ? `${origin}/` : `${origin}/${sSlug}`;
+        return sSlug === "home" ? `${origin}/` : `${origin}/?p=${sSlug}`;
     }
     const tSlug = toCleanSlug(itemTitle);
-    return `${origin}/${sSlug}/${tSlug}`;
+    return `${origin}/?p=${sSlug}/${tSlug}`;
 }
 
 function updateCleanRouteAndTitle(slideName, itemTitle = "", pushHistory = true) {
@@ -593,41 +640,31 @@ function updateCleanRouteAndTitle(slideName, itemTitle = "", pushHistory = true)
 
     const sSlug = toCleanSlug(sName);
     const tSlug = itemTitle ? toCleanSlug(itemTitle) : "";
-    const targetPath = (sSlug === "home" && !tSlug)
-        ? "/"
-        : (tSlug ? `/${sSlug}/${tSlug}` : `/${sSlug}`);
+    const targetSearch = (sSlug === "home" && !tSlug)
+        ? ""
+        : (tSlug ? `?p=${sSlug}/${tSlug}` : `?p=${sSlug}`);
+    const newUrl = window.location.pathname + targetSearch;
 
     try {
-        if (pushHistory && window.location.pathname !== targetPath) {
-            history.pushState({ ssc247Slide: sName, ssc247Title: itemTitle }, pageTitle, targetPath);
+        if (pushHistory && (window.location.pathname + window.location.search) !== newUrl) {
+            history.pushState({ ssc247Slide: sName, ssc247Title: itemTitle }, pageTitle, newUrl);
             hasInternalHistory = true;
         } else {
-            history.replaceState({ ssc247Slide: sName, ssc247Title: itemTitle }, pageTitle, targetPath);
+            history.replaceState({ ssc247Slide: sName, ssc247Title: itemTitle }, pageTitle, newUrl);
         }
-    } catch (e) {
-        // Fallback if opened via local file:// protocol where pushState path throws SecurityError
-        try {
-            const hashRoute = tSlug ? `#/${sSlug}/${tSlug}` : `#/${sSlug}`;
-            if (pushHistory) {
-                history.pushState({ ssc247Slide: sName, ssc247Title: itemTitle }, pageTitle, hashRoute);
-                hasInternalHistory = true;
-            }
-        } catch (err) {}
-    }
+    } catch (e) {}
 }
 
 function copyCleanShareLink(slideName, itemTitle = "", event = null) {
     if (event) event.stopPropagation();
-    const url = buildCleanShareUrl(slideName, itemTitle);
-    const heading = itemTitle ? `📌 ${itemTitle} (${slideName})` : `📌 ${slideName} - SSC247.com`;
-    const shareText = `${heading}\n🔗 ${url}\n\n${SITE_TAGLINE}`;
+    const cleanUrl = buildCleanShareUrl(slideName, itemTitle);
 
     if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(shareText).then(() => {
-            alert(`✅ Link & Title Copied!\n\n${shareText}`);
-        }).catch(() => fallbackCopyText(shareText));
+        navigator.clipboard.writeText(cleanUrl).then(() => {
+            alert(`✅ Clean Link Copied! Ready to paste in WhatsApp:\n\n${cleanUrl}`);
+        }).catch(() => fallbackCopyText(cleanUrl));
     } else {
-        fallbackCopyText(shareText);
+        fallbackCopyText(cleanUrl);
     }
 }
 
@@ -638,15 +675,23 @@ function fallbackCopyText(text) {
     ta.select();
     document.execCommand("copy");
     document.body.removeChild(ta);
-    alert(`✅ Link & Title Copied!\n\n${text}`);
+    alert(`✅ Clean Link Copied! Ready to paste in WhatsApp:\n\n${text}`);
 }
 
 function resolveRouteFromUrl() {
-    let rawPath = window.location.pathname || "/";
-    if (window.location.hash && window.location.hash.startsWith("#/")) {
-        rawPath = window.location.hash.slice(1);
+    const params = new URLSearchParams(window.location.search);
+    let routeParam = params.get("p") || params.get("folder") || params.get("s") || "";
+
+    if (!routeParam && window.location.pathname && window.location.pathname !== "/" && !window.location.pathname.endsWith(".html")) {
+        routeParam = window.location.pathname.replace(/^\/+|\/+$/g, "");
     }
-    const parts = rawPath.split("/").filter(Boolean).map(p => decodeURIComponent(p).toLowerCase());
+    if (!routeParam && window.location.hash && window.location.hash.startsWith("#/")) {
+        routeParam = window.location.hash.slice(2);
+    }
+
+    if (!routeParam) return false;
+
+    const parts = routeParam.split("/").filter(Boolean).map(p => decodeURIComponent(p).toLowerCase());
     if (parts.length === 0) return false;
 
     const slideSlug = parts[0];
@@ -658,25 +703,28 @@ function resolveRouteFromUrl() {
         renderSlides();
     }
 
-    if (itemSlug) {
-        // 1. Check Private Folders
-        const pf = (appState.privateFolders || []).find(f => toCleanSlug(f.publicTitle) === itemSlug);
-        if (pf) {
-            promptPrivateFolder(pf.uid, false);
-            return true;
-        }
-        // 2. Check GitHub Live Posts
-        const gh = githubLivePosts.find(p => toCleanSlug(p.title) === itemSlug);
-        if (gh && gh.visibility !== "private") {
-            openGitHubPost(gh.uid, false);
-            return true;
-        }
-        // 3. Check Local Posts
-        const lp = appState.posts.find(p => toCleanSlug(p.title) === itemSlug);
-        if (lp && lp.visibility !== "private") {
-            openPost(lp.uid, false);
-            return true;
-        }
+    // If only 1 slug is provided, check if it's a slide OR directly a post/folder slug
+    const searchSlug = itemSlug || slideSlug;
+
+    // 1. Check Private / Special Folders (only if enabled)
+    const pf = (appState.privateFolders || []).find(f => f.enabled !== false && toCleanSlug(f.publicTitle) === searchSlug);
+    if (pf && (itemSlug || !matchedSlide)) {
+        promptPrivateFolder(pf.uid, false);
+        return true;
+    }
+
+    // 2. Check GitHub Live Posts
+    const gh = githubLivePosts.find(p => toCleanSlug(p.title) === searchSlug);
+    if (gh && gh.visibility !== "private" && (itemSlug || !matchedSlide)) {
+        openGitHubPost(gh.uid, false);
+        return true;
+    }
+
+    // 3. Check Local Posts
+    const lp = appState.posts.find(p => toCleanSlug(p.title) === searchSlug);
+    if (lp && lp.visibility !== "private" && (itemSlug || !matchedSlide)) {
+        openPost(lp.uid, false);
+        return true;
     }
 
     if (matchedSlide) {
@@ -688,7 +736,7 @@ function resolveRouteFromUrl() {
 
 function pushInternalHistory(viewKey) {
     try {
-        history.pushState({ ssc247View: viewKey }, "", "#" + viewKey);
+        history.pushState({ ssc247View: viewKey }, "", window.location.pathname + window.location.search + "#" + viewKey);
         hasInternalHistory = true;
     } catch (e) {}
 }
@@ -733,7 +781,7 @@ function sortPinnedThenSerial(list) {
     return [...list].sort((a, b) => {
         const pinA = a.pinned ? 1 : 0;
         const pinB = b.pinned ? 1 : 0;
-        if (pinB !== pinA) return pinB - pinA; // Top Red Pinned items always come first
+        if (pinB !== pinA) return pinB - pinA;
         return getItemTimestamp(a, 0) - getItemTimestamp(b, 0);
     });
 }
@@ -820,6 +868,9 @@ const DEFAULT_STATE = {
     adminLoginLogs: [],
     visitorLogs: [],
     totalRealVisitors: 0,
+    liveMembersBase: 24,
+    liveMembersAutoChange: true,
+    liveMembersIntervalSec: 5,
     blockedIPs: [],
     failedAttempts: {}
 };
@@ -839,6 +890,9 @@ function mergePermanentState(saved) {
     if (!Array.isArray(merged.privateFolders)) merged.privateFolders = [];
     if (!Array.isArray(merged.posts)) merged.posts = [];
     if (!merged.ghPostMeta || typeof merged.ghPostMeta !== "object") merged.ghPostMeta = {};
+    if (typeof merged.liveMembersBase !== "number") merged.liveMembersBase = 24;
+    if (typeof merged.liveMembersAutoChange !== "boolean") merged.liveMembersAutoChange = true;
+    if (typeof merged.liveMembersIntervalSec !== "number") merged.liveMembersIntervalSec = 5;
 
     merged.posts.forEach((p, idx) => {
         if (!p.updatedAt) p.updatedAt = getItemTimestamp(p, idx);
@@ -848,6 +902,7 @@ function mergePermanentState(saved) {
         if (!pf.updatedAt) pf.updatedAt = getItemTimestamp(pf, idx);
         if (typeof pf.pinned !== "boolean") pf.pinned = false;
         if (!pf.parentUid) pf.parentUid = "";
+        if (typeof pf.enabled !== "boolean") pf.enabled = true;
     });
     return merged;
 }
@@ -868,6 +923,7 @@ let currentSlide = "Home";
 let activeIframeRef = null;
 let activePdfFrameWindow = null;
 let examTimerInterval = null;
+let liveMembersTimer = null;
 let lastSubmittedExamData = null;
 let currentVisitor = { ip: "Detecting...", area: "Detecting...", lat: 0, lon: 0, deviceId: getDeviceFp() };
 
@@ -894,7 +950,28 @@ function setFullscreenMode(enabled) {
 }
 
 /* ==========================================================================
-   6. EXAM SESSION STORAGE (CLEANED ON REFRESH)
+   6. LIVE MEMBERS ENGINE (AUTO-CHANGING IN SECONDS/MINUTES + MANUAL ADMIN)
+   ========================================================================== */
+function startLiveMembersEngine() {
+    if (liveMembersTimer) clearInterval(liveMembersTimer);
+    const base = Math.max(0, parseInt(appState.liveMembersBase, 10) || 0);
+    const el = document.getElementById("liveMembersCount");
+    if (el) el.textContent = base;
+
+    if (!appState.liveMembersAutoChange) return;
+
+    const intervalMs = Math.max(2, parseInt(appState.liveMembersIntervalSec, 10) || 5) * 1000;
+    liveMembersTimer = setInterval(() => {
+        const currentBase = Math.max(1, parseInt(appState.liveMembersBase, 10) || 1);
+        const delta = Math.floor(Math.random() * 7) - 3; // -3 to +3 realistic fluctuation
+        const displayed = Math.max(1, currentBase + delta);
+        const target = document.getElementById("liveMembersCount");
+        if (target) target.textContent = displayed;
+    }, intervalMs);
+}
+
+/* ==========================================================================
+   7. EXAM SESSION STORAGE (CLEANED ON REFRESH)
    ========================================================================== */
 function saveActiveExamByIP(session) {
     session.ip = currentVisitor.ip || "LOCAL";
@@ -913,7 +990,7 @@ function clearActiveExamByIP() {
 }
 
 /* ==========================================================================
-   7. GITHUB /Post LIVE LOADER & GLOBAL AUTO-SYNC
+   8. GITHUB /Post LIVE LOADER & GLOBAL AUTO-SYNC (ALL FOLDERS & POSTS)
    ========================================================================== */
 async function loadGitHubFolderPosts() {
     const dirs = ["Post", "post"];
@@ -929,12 +1006,13 @@ async function loadGitHubFolderPosts() {
                     if (item.type === "file" && /\.(html|htm|md)$/i.test(item.name)) {
                         const cleanTitle = item.name.replace(/\.(html|htm|md)$/i, "").replace(/[-_]+/g, " ");
                         const meta = (appState.ghPostMeta && appState.ghPostMeta[item.path]) || {};
-                        const assignedFolder = meta.folder || "Exams";
-                        const assignedType = meta.postType || (assignedFolder.toLowerCase().includes("pdf") ? "pdf" : "exam");
+                        const assignedFolder = meta.folder || "Home";
+                        // Clean default button type: 'post' ("Open →") unless Admin specifically marks it as 'exam' or 'pdf'
+                        const assignedType = meta.postType || (assignedFolder.toLowerCase().includes("pdf") ? "pdf" : "post");
 
                         let sections = Array.isArray(meta.sections) && meta.sections.length > 0
                             ? meta.sections
-                            : (assignedType === "exam" ? ["Home", assignedFolder] : [assignedFolder]);
+                            : ["Home"];
 
                         let ts = meta.updatedAt;
                         if (!ts) {
@@ -984,9 +1062,12 @@ async function loadGlobalDataFromGitHub() {
                 const localVisitorMax = Math.max(appState.totalRealVisitors || 0, remote.totalRealVisitors || 0);
                 appState = mergePermanentState({ ...appState, ...remote, totalRealVisitors: localVisitorMax });
                 localStorage.setItem(PERMANENT_VAULT_KEY, JSON.stringify(appState));
-                applyUI(); renderSlides(); renderFooter();
+                applyUI(); renderSlides(); renderFooter(); startLiveMembersEngine();
                 await loadGitHubFolderPosts();
-                resolveRouteFromUrl();
+                if (!document.getElementById("adminPanelRoot") && !document.body.classList.contains("fullscreen-app-mode")) {
+                    const resolved = resolveRouteFromUrl();
+                    if (!resolved) renderPosts();
+                }
             }
         }
     } catch (e) {}
@@ -1010,7 +1091,7 @@ async function autoSyncToGitHub() {
 }
 
 /* ==========================================================================
-   8. UNIQUE VISITOR TRACKING
+   9. UNIQUE VISITOR TRACKING
    ========================================================================== */
 async function trackVisitor() {
     try {
@@ -1054,7 +1135,7 @@ async function trackVisitor() {
 }
 
 /* ==========================================================================
-   9. UI & NAVIGATION
+   10. UI & NAVIGATION
    ========================================================================== */
 function applyUI() {
     const t = TOP_12_THEMES[appState.themeIdx] || TOP_12_THEMES[0];
@@ -1066,6 +1147,7 @@ function applyUI() {
     document.getElementById("moonIcon").textContent = appState.darkMode ? "🌙" : "🌕";
     document.getElementById("modeText").textContent = appState.darkMode ? "Dark" : "Day";
     document.getElementById("realVisitorCount").textContent = appState.totalRealVisitors || 0;
+    startLiveMembersEngine();
 }
 
 function toggleDarkMode() { appState.darkMode = !appState.darkMode; saveState(false); applyUI(); }
@@ -1121,12 +1203,11 @@ function redirectHome() {
 }
 
 /* ==========================================================================
-   10. STRICT SECTION-BASED POST FILTERING (PINNED TOP + SERIAL ORDER)
+   11. STRICT SECTION-BASED POST FILTERING (PINNED TOP + ENABLED FOLDERS ONLY)
    ========================================================================== */
 function getPostSections(p) {
     if (Array.isArray(p.sections) && p.sections.length > 0) return p.sections;
-    const isExam = (p.postType === "exam") || (p.type === "exam") || (p.folder && p.folder.toLowerCase().includes("exam"));
-    return isExam ? ["Home", p.folder || "Exams"] : [p.folder || "PDFs"];
+    return [p.folder || "Home"];
 }
 
 function renderPosts() {
@@ -1142,28 +1223,28 @@ function renderPosts() {
         return secs.includes(currentSlide.toLowerCase());
     });
 
-    // Only root-level Private Folders (those without a parentUid) appear directly on slide bars
+    // Only root-level Special/Private Folders that are Turned ON (enabled !== false)
     const pfCards = sortPinnedThenSerial(
-        (appState.privateFolders || []).filter(pf => !pf.parentUid)
+        (appState.privateFolders || []).filter(pf => !pf.parentUid && pf.enabled !== false)
     ).filter(pf => {
         const linked = Array.isArray(pf.linkedSlides) && pf.linkedSlides.length > 0 ? pf.linkedSlides : ["Home"];
         return linked.map(s => s.toLowerCase()).includes(currentSlide.toLowerCase());
     }).map(pf => {
-        const subCount = (appState.privateFolders || []).filter(c => c.parentUid === pf.uid).length;
+        const subCount = (appState.privateFolders || []).filter(c => c.parentUid === pf.uid && c.enabled !== false).length;
         const safePfTitle = pf.publicTitle.replace(/'/g, "\\'");
         const safeSlide = currentSlide.replace(/'/g, "\\'");
         return `
         <article class="post-card ${pf.pinned ? 'is-pinned' : ''}" style="border-left:4px solid var(--accent);" onclick="promptPrivateFolder('${pf.uid}')">
             <div>
                 <div style="display:flex;flex-wrap:wrap;align-items:center;margin-bottom:8px;">
-                    <span class="badge" style="margin-bottom:0;">🔒 Private Folder${subCount ? ` (${subCount} Inside)` : ''}</span>
+                    <span class="badge" style="margin-bottom:0;">${pf.accessSig ? '🔒 Protected Folder' : '📂 Folder'}${subCount ? ` (${subCount} Inside)` : ''}</span>
                     ${pf.pinned ? `<span class="pin-punch-badge">📌 PINNED</span>` : ''}
                 </div>
                 <h2 class="post-title">${pf.publicTitle}</h2>
             </div>
             <div class="post-footer">
                 <button class="share-mini-btn" title="Copy Clean Link" onclick="copyCleanShareLink('${safeSlide}', '${safePfTitle}', event)">🔗 Share</button>
-                <button class="read-btn" style="background:#d97706;">${pf.accessSig ? '🔑 Open Folder →' : '📂 Open Folder →'}</button>
+                <button class="read-btn" style="background:#d97706;">${pf.accessSig ? '🔑 Open Folder →' : 'Open Folder →'}</button>
             </div>
         </article>`;
     }).join('');
@@ -1181,8 +1262,8 @@ function renderPosts() {
 
     const postCards = visiblePosts.map(p => {
         const secs = getPostSections(p);
-        const isPdf = p.postType === "pdf" || p.folder.toLowerCase().includes("pdf") || currentSlide.toLowerCase().includes("pdf");
-        const isExam = !isPdf && ((p.postType === "exam") || (p.type === "exam") || p.folder.toLowerCase().includes("exam"));
+        const isPdf = p.postType === "pdf" || (p.folder && p.folder.toLowerCase().includes("pdf")) || currentSlide.toLowerCase().includes("pdf");
+        const isExam = !isPdf && (p.postType === "exam" || p.type === "exam");
         const btnText = isPdf ? "Open PDF →" : (isExam ? "Start Exam →" : "Open →");
         const btnClass = isPdf ? "read-btn pdf-btn" : (isExam ? "read-btn exam-btn" : "read-btn");
         const badgeLabel = currentSlide === "Home" ? (secs.find(s => s !== "Home") || "Home") : currentSlide;
@@ -1209,7 +1290,7 @@ function renderPosts() {
 }
 
 /* ==========================================================================
-   11. PDF-ONLY 3-BUTTON NAVIGATION (TOP, MIDDLE, BOTTOM)
+   12. PDF-ONLY 3-BUTTON NAVIGATION (TOP, MIDDLE, BOTTOM)
    ========================================================================== */
 function scrollPdfTarget(pos) {
     if (activePdfFrameWindow) {
@@ -1237,7 +1318,7 @@ function mountPdfNav(iframeWin = null) {
 }
 
 /* ==========================================================================
-   12. PURE FULL-SCREEN GITHUB VIEWER
+   13. PURE FULL-SCREEN GITHUB VIEWER
    ========================================================================== */
 function injectExamAndPdfBridge(rawHtml, postObj) {
     const safeTitle = (postObj.title || "SSC247").replace(/'/g, "\\'");
@@ -1416,7 +1497,7 @@ async function openGitHubPost(uid, pushHist = true) {
     const activeSection = currentSlide === "Home" ? (getPostSections(p).find(s => s !== "Home") || "Home") : currentSlide;
     updateCleanRouteAndTitle(activeSection, p.title, pushHist);
 
-    const isPdf = p.postType === "pdf" || p.folder.toLowerCase().includes("pdf") || currentSlide.toLowerCase().includes("pdf");
+    const isPdf = p.postType === "pdf" || (p.folder && p.folder.toLowerCase().includes("pdf")) || currentSlide.toLowerCase().includes("pdf");
     clearPdfFloatNav();
     setFullscreenMode(true);
 
@@ -1451,8 +1532,8 @@ function openPost(uid, pushHist = true) {
     const activeSection = currentSlide === "Home" ? (getPostSections(p).find(s => s !== "Home") || "Home") : currentSlide;
     updateCleanRouteAndTitle(activeSection, p.title, pushHist);
 
-    const isPdf = p.postType === "pdf" || p.folder.toLowerCase().includes("pdf") || currentSlide.toLowerCase().includes("pdf");
-    if (!isPdf && (p.postType === "exam" || p.type === "exam" || p.folder.toLowerCase().includes("exam"))) {
+    const isPdf = p.postType === "pdf" || (p.folder && p.folder.toLowerCase().includes("pdf")) || currentSlide.toLowerCase().includes("pdf");
+    if (!isPdf && (p.postType === "exam" || p.type === "exam")) {
         openExamPortal(p);
         return;
     }
@@ -1481,7 +1562,7 @@ function openPost(uid, pushHist = true) {
 }
 
 /* ==========================================================================
-   13. LOCAL EXAM ENGINE (NO AUTO-DASHBOARD ON PAGE REFRESH)
+   14. LOCAL EXAM ENGINE (NO AUTO-DASHBOARD ON PAGE REFRESH)
    ========================================================================== */
 function openExamPortal(p) {
     clearPdfFloatNav();
@@ -1641,7 +1722,7 @@ function downloadSubmittedExam(withGreenTick) {
 }
 
 /* ==========================================================================
-   14. NESTED PRIVATE FOLDERS (FOLDER INSIDE FOLDER + CIPHERTEXT PASSWORDS)
+   15. SPECIAL & NESTED PRIVATE FOLDERS (TURN ON/OFF + CIPHERTEXT PASSWORDS)
    ========================================================================== */
 function getPrivateFolderTrail(pf) {
     const trail = [];
@@ -1657,7 +1738,7 @@ function getPrivateFolderTrail(pf) {
 
 function promptPrivateFolder(uid, pushHist = true) {
     const pf = (appState.privateFolders || []).find(x => x.uid === uid);
-    if (!pf) return;
+    if (!pf || pf.enabled === false) return redirectHome();
     if (!pf.accessSig) {
         renderPrivateFolderContent(pf, pushHist);
         return;
@@ -1684,17 +1765,16 @@ function unlockPrivateFolder(uid) {
 }
 
 function renderPrivateFolderContent(pf, pushHist = true) {
+    if (!pf || pf.enabled === false) return redirectHome();
     mountPdfNav(null);
     const trail = getPrivateFolderTrail(pf);
     const rootPf = trail[0] || pf;
     const activeSec = (rootPf.linkedSlides && rootPf.linkedSlides.length) ? rootPf.linkedSlides[0] : currentSlide;
-    const fullFolderTitle = trail.map(t => t.publicTitle).join(" / ");
 
-    updateCleanRouteAndTitle(activeSec, fullFolderTitle, pushHist);
+    updateCleanRouteAndTitle(activeSec, pf.publicTitle, pushHist);
 
-    // Sub-folders / Inner protected files created inside this folder
     const childFolders = sortPinnedThenSerial(
-        (appState.privateFolders || []).filter(c => c.parentUid === pf.uid)
+        (appState.privateFolders || []).filter(c => c.parentUid === pf.uid && c.enabled !== false)
     );
 
     const childGridHtml = childFolders.length ? `
@@ -1735,7 +1815,7 @@ function renderPrivateFolderContent(pf, pushHist = true) {
                     <button class="btn-green" onclick="triggerParentCleanPrint('${safeTitle}', document.getElementById('livePfContent').innerHTML)">⬇ Download PDF</button>
                 </div>
             </div>
-            <span class="badge no-print">🔒 ${trail.map(t => t.publicTitle).join(' › ')}</span>
+            <span class="badge no-print">📂 ${trail.map(t => t.publicTitle).join(' › ')}</span>
             <h2 style="margin:6px 0 14px;">${pf.publicTitle}</h2>
             ${childGridHtml}
             <div id="livePfContent">${pf.htmlContent || ''}</div>
@@ -1775,7 +1855,7 @@ function runEmbeddedScripts(containerId) {
 }
 
 /* ==========================================================================
-   15. ADMIN LOGIN, DEVICE TRACKING & MASTER DASHBOARD
+   16. ADMIN LOGIN, DEVICE TRACKING & MASTER DASHBOARD
    ========================================================================== */
 function recordAdminDeviceLogin(isConfirmedNow = false) {
     if (!Array.isArray(appState.adminLoginLogs)) appState.adminLoginLogs = [];
@@ -1881,22 +1961,22 @@ function renderAdminDashboard(tab) {
         content = `
             <h4>📂 GitHub /Post Section, Top Red Pin & Visibility Organizer</h4>
             <p style="font-size:12.5px;color:var(--muted);margin:6px 0 12px;">
-                Click <b>📌 Pin</b> to highlight a post at the top with a Red Pin Punch badge, or select sections and click <b>Save Selected</b>.
+                Tick posts, choose target Slide Sections, set Button Mode (<b>Open</b> / <b>Start Exam</b> / <b>Open PDF</b>), and click <b>Save Selected</b> (Auto-saves to GitHub so ALL users see it).
             </p>
             <div style="background:var(--bg);padding:12px;border-radius:8px;margin-bottom:12px;border:1px solid var(--border);">
                 <div style="font-size:12px;font-weight:700;margin-bottom:6px;">Select Target Sections (Multi-Select):</div>
                 <div class="chk-group" style="margin-bottom:10px;background:var(--card-bg);">
                     ${allSlideNames.map(n => `
                         <label class="chk-pill">
-                            <input type="checkbox" class="gh-sec-chk" value="${n}" ${n === 'Exams' ? 'checked' : ''}> ${n}
+                            <input type="checkbox" class="gh-sec-chk" value="${n}" ${n === 'Home' ? 'checked' : ''}> ${n}
                         </label>
                     `).join('')}
                 </div>
                 <div style="display:flex;flex-wrap:wrap;gap:8px;">
                     <select id="bulkTypeSelect" class="input-ctrl" style="flex:1;margin:0;min-width:140px;">
-                        <option value="exam">Button: Start Exam</option>
-                        <option value="pdf">Button: Open PDF (With Top/Mid/Bot Nav)</option>
-                        <option value="post">Button: Open</option>
+                        <option value="post">Button: Open → (Clean Default)</option>
+                        <option value="pdf">Button: Open PDF → (With Top/Mid/Bot Nav)</option>
+                        <option value="exam">Button: Start Exam →</option>
                     </select>
                     <button class="btn-green" onclick="applyBulkGitHubMapping()">💾 Save Selected</button>
                 </div>
@@ -1906,18 +1986,21 @@ function renderAdminDashboard(tab) {
                 <tr>
                     <th><input type="checkbox" onclick="document.querySelectorAll('.gh-chk').forEach(c=>c.checked=this.checked)"></th>
                     <th>#</th>
-                    <th>Title & Auto Date/Time</th>
+                    <th>Title & Clean Share Link</th>
                     <th>Top Pin</th>
                     <th>Visible Sections</th>
                     <th>Mode</th>
                 </tr>
-                ${githubLivePosts.length ? githubLivePosts.map((p, idx) => `
+                ${githubLivePosts.length ? githubLivePosts.map((p, idx) => {
+                    const secForUrl = getPostSections(p).find(s => s !== "Home") || "Home";
+                    return `
                     <tr>
                         <td><input type="checkbox" class="gh-chk" value="${p.path}"></td>
                         <td><b>${idx + 1}</b></td>
                         <td>
                             <b>${p.title}</b>
                             <button class="btn-edit" style="margin-left:6px;padding:3px 7px;font-size:11px;" onclick="renameGitHubPost('${p.path}')">✏ Title</button>
+                            <button class="share-mini-btn" style="margin-left:4px;padding:3px 7px;font-size:11px;" onclick="copyCleanShareLink('${secForUrl.replace(/'/g, "\\'")}', '${p.title.replace(/'/g, "\\'")}', event)">🔗 Link</button>
                             <div style="font-size:11px;color:var(--muted);margin-top:3px;">🕒 ${formatDateTime(p.updatedAt)}</div>
                         </td>
                         <td>
@@ -1926,28 +2009,29 @@ function renderAdminDashboard(tab) {
                             </button>
                         </td>
                         <td>${getPostSections(p).map(s => `<span class="badge-safe" style="margin-right:3px;">${s}</span>`).join('')}</td>
-                        <td>${p.postType === 'exam' ? '📝 Exam' : (p.postType === 'pdf' ? '📄 PDF' : '📌 Post')}</td>
-                    </tr>`).join('') : '<tr><td colspan="6" style="text-align:center;">No files found in GitHub /Post yet.</td></tr>'}
+                        <td>${p.postType === 'exam' ? '📝 Exam' : (p.postType === 'pdf' ? '📄 PDF' : '📌 Open')}</td>
+                    </tr>`;
+                }).join('') : '<tr><td colspan="6" style="text-align:center;">No files found in GitHub /Post yet.</td></tr>'}
             </table></div>`;
     } else if (tab === "privateFolders") {
         const sortedPfs = sortPinnedThenSerial(appState.privateFolders || []);
         const rootFolders = (appState.privateFolders || []).filter(f => !f.parentUid);
 
         content = `
-            <h4>🔒 Create / Edit Private Folder & Nested Sub-Folders (Ciphertext Encrypted)</h4>
+            <h4>🔒 Special & Private Folders (Turn ON / OFF Switch + Auto-Save)</h4>
             <p style="font-size:12.5px;color:var(--muted);margin:6px 0 12px;">
-                Create a main Private Folder or place a password-protected folder/file <b>inside another Private Folder</b>. All passwords are converted into Ciphertext signatures.
+                Use the <b>ON / OFF</b> switch on any Special Folder to show or hide it immediately for all users (Auto-saves to GitHub). You can also create nested folders/files inside a folder with separate Ciphertext passwords.
             </p>
             <input type="hidden" id="editPfUid" value="">
-            <label style="font-size:12px;font-weight:700;display:block;margin-bottom:4px;">Location (Top-Level Slide Bar OR Inside Another Private Folder):</label>
+            <label style="font-size:12px;font-weight:700;display:block;margin-bottom:4px;">Location (Top-Level Slide Bar OR Inside Another Special Folder):</label>
             <select id="pfParentSelect" class="input-ctrl" onchange="togglePfSlidePicker()">
-                <option value="">🌐 Top-Level Private Folder (Show on Slide Bar)</option>
+                <option value="">🌐 Top-Level Special Folder (Show on Slide Bar)</option>
                 ${rootFolders.map(rf => `<option value="${rf.uid}">📁 Inside Folder: ${rf.publicTitle}</option>`).join('')}
             </select>
             <input type="text" id="pfTitleInput" class="input-ctrl" placeholder="Folder / Inner File Title">
-            <input type="password" id="pfPassInput" class="input-ctrl" placeholder="Create Password (Stored as Ciphertext - Optional)">
+            <input type="password" id="pfPassInput" class="input-ctrl" placeholder="Create Password (Stored as Ciphertext - Leave blank for Open Folder)">
             <div id="pfSlidePickerWrap">
-                <div style="font-size:12px;font-weight:700;margin-bottom:6px;">Show this Top-Level Folder in Slide Sections:</div>
+                <div style="font-size:12px;font-weight:700;margin-bottom:6px;">Show this Special Folder in Slide Sections:</div>
                 <div class="chk-group">
                     ${allSlideNames.map(n => `
                         <label class="chk-pill">
@@ -1957,20 +2041,28 @@ function renderAdminDashboard(tab) {
                 </div>
             </div>
             <textarea id="pfHtmlInput" class="input-ctrl" rows="6" placeholder="Paste HTML / CSS / JS / Study Material or Exam Code inside this Folder/File..."></textarea>
-            <button class="btn-primary" onclick="savePrivateFolder()">💾 Save Private Folder / File</button>
-            <h4 style="margin-top:20px;">Saved Private Folders & Inner Files</h4>
+            <button class="btn-primary" onclick="savePrivateFolder()">💾 Save Special Folder / File</button>
+            <h4 style="margin-top:20px;">All Special & Private Folders (One-Click ON/OFF Auto-Save)</h4>
             <div style="overflow-x:auto;">
             <table>
-                <tr><th>#</th><th>Folder / File Title</th><th>Location</th><th>Top Pin</th><th>Ciphertext Lock</th><th>Actions</th></tr>
+                <tr><th>#</th><th>Folder / File Title & Clean Link</th><th>ON / OFF</th><th>Location</th><th>Top Pin</th><th>Lock</th><th>Actions</th></tr>
                 ${sortedPfs.length ? sortedPfs.map((pf, idx) => {
                     const parent = pf.parentUid ? (appState.privateFolders || []).find(x => x.uid === pf.parentUid) : null;
-                    const locLabel = parent ? `📁 Inside: <b>${parent.publicTitle}</b>` : `🌐 Slides: ${(pf.linkedSlides || ['Home']).join(', ')}`;
+                    const locLabel = parent ? `📁 Inside: <b>${parent.publicTitle}</b>` : `🌐 ${(pf.linkedSlides || ['Home']).join(', ')}`;
+                    const isOn = pf.enabled !== false;
+                    const secForUrl = (pf.linkedSlides && pf.linkedSlides[0]) ? pf.linkedSlides[0] : "Home";
                     return `
                     <tr>
                         <td><b>${idx + 1}</b></td>
                         <td>
-                            <b>${parent ? '📄' : '🔒'} ${pf.publicTitle}</b>
+                            <b>${parent ? '📄' : '📂'} ${pf.publicTitle}</b>
+                            <button class="share-mini-btn" style="margin-left:5px;padding:3px 7px;font-size:11px;" onclick="copyCleanShareLink('${secForUrl.replace(/'/g, "\\'")}', '${pf.publicTitle.replace(/'/g, "\\'")}', event)">🔗 Link</button>
                             <div style="font-size:11px;color:var(--muted);">🕒 ${formatDateTime(pf.updatedAt)}</div>
+                        </td>
+                        <td>
+                            <button class="switch-pill ${isOn ? 'on' : 'off'}" onclick="toggleSpecialFolderStatus('${pf.uid}')">
+                                ${isOn ? '🟢 ON (Live)' : '🔴 OFF (Hidden)'}
+                            </button>
                         </td>
                         <td>${locLabel}</td>
                         <td>
@@ -1978,13 +2070,13 @@ function renderAdminDashboard(tab) {
                                 ${pf.pinned ? '📌 Pinned' : '📌 Pin'}
                             </button>
                         </td>
-                        <td>${pf.accessSig ? `<span class="badge-danger" title="${pf.accessSig}">🔐 Cipher Locked</span>` : '<span class="badge-safe">Open</span>'}</td>
+                        <td>${pf.accessSig ? `<span class="badge-danger" title="${pf.accessSig}">🔐 Cipher</span>` : '<span class="badge-safe">Open</span>'}</td>
                         <td>
                             <button class="btn-edit" onclick="editPrivateFolder('${pf.uid}')">Edit</button>
                             <button class="btn-del-sm" onclick="deletePrivateFolder('${pf.uid}')">Delete</button>
                         </td>
                     </tr>`;
-                }).join('') : '<tr><td colspan="6" style="text-align:center;">No private folders created yet.</td></tr>'}
+                }).join('') : '<tr><td colspan="7" style="text-align:center;">No special folders created yet.</td></tr>'}
             </table></div>`;
     } else if (tab === "posts") {
         const sortedPosts = sortPinnedThenSerial(appState.posts);
@@ -2005,9 +2097,9 @@ function renderAdminDashboard(tab) {
             </div>
             <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px;">
                 <select id="pType" class="input-ctrl" style="flex:1;margin:0;">
-                    <option value="html">HTML / CSS / JS Code (Article / PDF)</option>
-                    <option value="exam">Smart Text → Timed Exam</option>
+                    <option value="html">HTML / CSS / JS Code (Open →)</option>
                     <option value="pdf">PDF Mode (With Top/Mid/Bot Nav)</option>
+                    <option value="exam">Smart Text → Timed Exam</option>
                 </select>
                 <select id="pVis" class="input-ctrl" style="flex:1;margin:0;">
                     <option value="public">Public (Default - Live)</option>
@@ -2020,14 +2112,16 @@ function renderAdminDashboard(tab) {
             <h4 style="margin-top:20px;">Permanent Local Posts</h4>
             <div style="overflow-x:auto;">
             <table>
-                <tr><th>#</th><th>Title & Auto Date/Time</th><th>Top Pin</th><th>Sections</th><th>Visibility</th><th>Actions</th></tr>
+                <tr><th>#</th><th>Title & Clean Link</th><th>Top Pin</th><th>Sections</th><th>Visibility</th><th>Actions</th></tr>
                 ${sortedPosts.length ? sortedPosts.map((p, idx) => {
                     const isPub = (p.visibility || "public") === "public";
+                    const secForUrl = getPostSections(p).find(s => s !== "Home") || "Home";
                     return `
                     <tr>
                         <td><b>${idx + 1}</b></td>
                         <td>
                             <b>${p.title}</b>
+                            <button class="share-mini-btn" style="margin-left:5px;padding:3px 7px;font-size:11px;" onclick="copyCleanShareLink('${secForUrl.replace(/'/g, "\\'")}', '${p.title.replace(/'/g, "\\'")}', event)">🔗 Link</button>
                             <div style="font-size:11px;color:var(--muted);">🕒 ${formatDateTime(p.updatedAt)}</div>
                         </td>
                         <td>
@@ -2050,12 +2144,19 @@ function renderAdminDashboard(tab) {
             </table></div>`;
     } else if (tab === "slides") {
         content = `
-            <h4>Manage Header Slide Bars</h4>
-            <input type="text" id="sName" class="input-ctrl" placeholder="Slide Name">
+            <h4>Manage Header Slide Bars (Folders)</h4>
+            <input type="text" id="sName" class="input-ctrl" placeholder="Slide / Folder Name">
             <textarea id="sHtml" class="input-ctrl" rows="4" placeholder="Optional Custom HTML/CSS/JS Code"></textarea>
             <button class="btn-primary" onclick="saveSlide()">Add / Update Slide</button>
             <div style="margin-top:14px;">
-                ${appState.slides.map((s, idx) => `<div class="drag-item" draggable="true" ondragstart="dragSlideStart(${idx})" ondragover="event.preventDefault()" ondrop="dropSlide(${idx})"><span>☰ <b>${s.name}</b></span>${idx>0?`<button class="btn-del-sm" onclick="removeSlide(${idx})">Delete</button>`:'<span>Default</span>'}</div>`).join('')}
+                ${appState.slides.map((s, idx) => `
+                    <div class="drag-item" draggable="true" ondragstart="dragSlideStart(${idx})" ondragover="event.preventDefault()" ondrop="dropSlide(${idx})">
+                        <span>☰ <b>${s.name}</b> <span style="font-size:11px;color:var(--muted);">(${buildCleanShareUrl(s.name)})</span></span>
+                        <div style="display:flex;gap:6px;">
+                            <button class="share-mini-btn" style="padding:4px 8px;font-size:11px;" onclick="copyCleanShareLink('${s.name.replace(/'/g, "\\'")}', '', event)">🔗 Copy Link</button>
+                            ${idx>0?`<button class="btn-del-sm" onclick="removeSlide(${idx})">Delete</button>`:'<span style="font-size:12px;padding:4px;">Default</span>'}
+                        </div>
+                    </div>`).join('')}
             </div>`;
     } else if (tab === "footer") {
         content = `
@@ -2073,7 +2174,30 @@ function renderAdminDashboard(tab) {
             </table>`;
     } else if (tab === "design") {
         content = `
-            <h4>1. Manual Visitor Count Editor</h4>
+            <h4>1. Live Members Control (Next to Visitors)</h4>
+            <p style="font-size:12px;color:var(--muted);margin-bottom:8px;">
+                Set base Live Members count, choose whether it auto-fluctuates every few seconds/minutes, and click Save (Auto-saves to GitHub).
+            </p>
+            <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:20px;background:var(--bg);padding:12px;border-radius:8px;border:1px solid var(--border);">
+                <div>
+                    <label style="font-size:11px;font-weight:700;display:block;">Base Live Members:</label>
+                    <input type="number" id="liveBaseInput" class="input-ctrl" style="margin:0;width:130px;" value="${appState.liveMembersBase || 24}">
+                </div>
+                <div>
+                    <label style="font-size:11px;font-weight:700;display:block;">Change Every (Seconds):</label>
+                    <input type="number" id="liveSecInput" class="input-ctrl" style="margin:0;width:130px;" value="${appState.liveMembersIntervalSec || 5}">
+                </div>
+                <div>
+                    <label style="font-size:11px;font-weight:700;display:block;">Auto Live Fluctuation:</label>
+                    <select id="liveAutoSelect" class="input-ctrl" style="margin:0;width:150px;">
+                        <option value="true" ${appState.liveMembersAutoChange !== false ? 'selected' : ''}>🟢 ON (Auto Change)</option>
+                        <option value="false" ${appState.liveMembersAutoChange === false ? 'selected' : ''}>🔴 OFF (Fixed Number)</option>
+                    </select>
+                </div>
+                <button class="btn-green" style="margin-top:14px;" onclick="updateLiveMembersSettings()">💾 Save Live Members</button>
+            </div>
+
+            <h4>2. Manual Total Visitor Count Editor</h4>
             <p style="font-size:12px;color:var(--muted);margin-bottom:8px;">
                 Set initial or manual visitor count (e.g., 1000). After saving, each new unique visitor adds +1 automatically.
             </p>
@@ -2081,13 +2205,18 @@ function renderAdminDashboard(tab) {
                 <input type="number" id="manualVisitorInput" class="input-ctrl" style="margin:0;max-width:200px;" value="${appState.totalRealVisitors || 0}">
                 <button class="btn-green" onclick="updateManualVisitorCount()">💾 Save Visitor Count</button>
             </div>
-            <h4>2. Select Website Theme Color</h4>
+
+            <h4>3. Select Website Theme Color</h4>
             <div style="margin:10px 0;">${TOP_12_THEMES.map((t, i) => `<span class="color-swatch" title="${t.name}" style="background:${t.p};" onclick="setTheme(${i})"></span>`).join('')}</div>`;
     } else if (tab === "security") {
+        const hasToken = Boolean(localStorage.getItem("ssc247_gh_pat"));
         content = `
-            <h4>1. GitHub Global Auto-Sync (Updates Visible to All Users)</h4>
+            <h4>1. GitHub Global Auto-Sync (Updates Visible to ALL Users)</h4>
+            <p style="font-size:12px;color:var(--muted);margin-bottom:8px;">
+                Status: ${hasToken ? '<span class="badge-safe">🟢 Connected & Auto-Syncing to All Users</span>' : '<span class="badge-danger">🔴 Token Not Set (Only Local Browser Sees Changes)</span>'}
+            </p>
             <div style="display:flex;gap:8px;margin-bottom:16px;">
-                <input type="password" id="ghTokenInput" class="input-ctrl" style="margin:0;" placeholder="Paste GitHub Token">
+                <input type="password" id="ghTokenInput" class="input-ctrl" style="margin:0;" placeholder="Paste GitHub Personal Access Token (repo scope)">
                 <button class="btn-green" onclick="saveGitHubToken()">Enable Auto-Sync</button>
             </div>
 
@@ -2148,11 +2277,11 @@ function renderAdminDashboard(tab) {
             <div class="catalog-box">
                 <div class="admin-tabs">
                     <button class="tab-btn ${tab==='ghPosts'?'active':''}" onclick="renderAdminDashboard('ghPosts')">📂 GitHub Posts</button>
-                    <button class="tab-btn ${tab==='privateFolders'?'active':''}" onclick="renderAdminDashboard('privateFolders')">🔒 Private Folders</button>
+                    <button class="tab-btn ${tab==='privateFolders'?'active':''}" onclick="renderAdminDashboard('privateFolders')">🔒 Special Folders (ON/OFF)</button>
                     <button class="tab-btn ${tab==='posts'?'active':''}" onclick="renderAdminDashboard('posts')">Local Posts</button>
                     <button class="tab-btn ${tab==='slides'?'active':''}" onclick="renderAdminDashboard('slides')">Header Slides</button>
                     <button class="tab-btn ${tab==='footer'?'active':''}" onclick="renderAdminDashboard('footer')">Footer Pages</button>
-                    <button class="tab-btn ${tab==='design'?'active':''}" onclick="renderAdminDashboard('design')">Visitors & Theme</button>
+                    <button class="tab-btn ${tab==='design'?'active':''}" onclick="renderAdminDashboard('design')">Live Members & Theme</button>
                     <button class="tab-btn ${tab==='security'?'active':''}" onclick="renderAdminDashboard('security')">Devices & Security</button>
                 </div>
             </div>
@@ -2160,12 +2289,21 @@ function renderAdminDashboard(tab) {
 }
 
 /* ==========================================================================
-   16. ADMIN CRUD HANDLERS (PIN TOGGLES, NESTED FOLDERS & CIPHER LOCKS)
+   17. ADMIN CRUD HANDLERS (AUTO-SAVE TO GITHUB FOR GLOBAL VISIBILITY)
    ========================================================================== */
 function togglePfSlidePicker() {
     const parentVal = document.getElementById("pfParentSelect").value;
     const wrap = document.getElementById("pfSlidePickerWrap");
     if (wrap) wrap.style.display = parentVal ? "none" : "block";
+}
+
+function toggleSpecialFolderStatus(uid) {
+    const i = (appState.privateFolders || []).findIndex(p => p.uid === uid);
+    if (i === -1) return;
+    const curr = appState.privateFolders[i].enabled !== false;
+    appState.privateFolders[i].enabled = !curr;
+    saveState(true); // Auto-saves immediately and syncs to GitHub
+    renderAdminDashboard("privateFolders");
 }
 
 function toggleGitHubPostPin(path) {
@@ -2193,6 +2331,19 @@ function togglePrivateFolderPin(uid) {
     appState.privateFolders[i].pinned = !appState.privateFolders[i].pinned;
     saveState(true);
     renderAdminDashboard("privateFolders");
+}
+
+function updateLiveMembersSettings() {
+    const base = parseInt(document.getElementById("liveBaseInput").value, 10);
+    const sec = parseInt(document.getElementById("liveSecInput").value, 10);
+    const auto = document.getElementById("liveAutoSelect").value === "true";
+    if (isNaN(base) || base < 0) return alert("Enter a valid Live Members number.");
+    appState.liveMembersBase = base;
+    appState.liveMembersIntervalSec = (!isNaN(sec) && sec >= 2) ? sec : 5;
+    appState.liveMembersAutoChange = auto;
+    saveState(true);
+    startLiveMembersEngine();
+    alert(`✅ Live Members updated to ${base} (${auto ? `Auto-changing every ${appState.liveMembersIntervalSec}s` : 'Fixed'})!`);
 }
 
 function updateManualVisitorCount() {
@@ -2240,7 +2391,7 @@ function applyBulkGitHubMapping() {
     });
     saveState(true);
     loadGitHubFolderPosts().then(() => {
-        alert(`✅ Updated ${selected.length} post(s) → Visible in: ${sections.join(', ')}`);
+        alert(`✅ Updated & Auto-Saved ${selected.length} post(s) → Visible in: ${sections.join(', ')}`);
         renderAdminDashboard("ghPosts");
     });
 }
@@ -2280,6 +2431,7 @@ function savePrivateFolder() {
             publicTitle,
             linkedSlides,
             accessSig: rawPass ? computeCipherSignature(rawPass) : "",
+            enabled: true,
             pinned: false,
             htmlContent,
             updatedAt: nowTs
@@ -2287,7 +2439,7 @@ function savePrivateFolder() {
     }
 
     saveState(true);
-    alert(`✅ Saved! Password encrypted as Ciphertext.`);
+    alert(`✅ Special Folder Saved & Synced!`);
     renderAdminDashboard("privateFolders");
 }
 
@@ -2308,7 +2460,7 @@ function editPrivateFolder(uid) {
 }
 
 function deletePrivateFolder(uid) {
-    if (!confirm("Delete this Private Folder (and any inner files inside it)?")) return;
+    if (!confirm("Delete this Special Folder (and any inner files inside it)?")) return;
     appState.privateFolders = (appState.privateFolders || []).filter(x => x.uid !== uid && x.parentUid !== uid);
     saveState(true);
     renderAdminDashboard("privateFolders");
@@ -2339,7 +2491,7 @@ function publishPost() {
         });
     }
     saveState(true);
-    alert("✅ Permanent Local Post Saved!");
+    alert("✅ Permanent Local Post Saved & Synced!");
     renderAdminDashboard("posts");
 }
 

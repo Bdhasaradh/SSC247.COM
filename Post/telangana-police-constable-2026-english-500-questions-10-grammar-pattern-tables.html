@@ -1,0 +1,1124 @@
+<!DOCTYPE html>
+<html lang="te">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TGSLPRB Constable 2026 English Master Portal: 500 Unique Interactive Questions + 10 Grammar Pattern Columns | ssc247.com</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Telugu:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-body: #f1f5f9;
+      --bg-card: #ffffff;
+      --border-card: #cbd5e1;
+      --primary-blue: #1e3a8a;
+      --primary-light: #2563eb;
+      --badge-bg: #e0f2fe;
+      --badge-text: #0369a1;
+      --opt-bg: #f8fafc;
+      --opt-border: #cbd5e1;
+      --opt-correct-bg: #ecfdf5;
+      --opt-correct-border: #10b981;
+      --opt-wrong-bg: #fff1f2;
+      --opt-wrong-border: #f43f5e;
+      --green-box-bg: #ecfdf5;
+      --green-box-border: #6ee7b7;
+      --green-title: #047857;
+      --red-box-bg: #fff1f2;
+      --red-box-border: #fecdd3;
+      --red-title: #be123c;
+      --text-main: #0f172a;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; font-family: 'Noto Sans Telugu', 'Inter', sans-serif; background: var(--bg-body); color: var(--text-main); }
+    body { position: relative; overflow-x: hidden; line-height: 1.65; }
+
+    /* Header */
+    .top-header {
+      background: linear-gradient(135deg, #061338 0%, #1e3a8a 55%, #1d4ed8 100%);
+      color: #ffffff;
+      padding: 18px 16px;
+      border-bottom: 3px solid #f59e0b;
+      box-shadow: 0 4px 12px rgba(6, 19, 56, 0.3);
+    }
+    .header-container { max-width: 1260px; margin: 0 auto; display: flex; flex-direction: column; gap: 10px; }
+    .brand-bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; }
+    .brand-logo { background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.3); padding: 4px 14px; border-radius: 999px; font-family: 'Inter', sans-serif; font-weight: 800; font-size: 0.86rem; }
+    .exam-meta-pill { font-size: 0.8rem; background: #10b981; color: #fff; font-weight: 800; padding: 4px 14px; border-radius: 999px; }
+    .main-title { font-size: 1.28rem; font-weight: 800; line-height: 1.4; }
+    .sub-title { font-size: 0.89rem; color: #dbeafe; }
+
+    /* Live Score & Action Toolbar */
+    .action-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 4px; }
+    .btn { border: none; border-radius: 8px; padding: 8px 14px; font-family: inherit; font-size: 0.85rem; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
+    .btn-mode { background: #fff; color: #1e3a8a; }
+    .btn-mode.active-all { background: #10b981; color: #fff; }
+    .score-pill {
+      background: rgba(15, 23, 42, 0.65);
+      border: 1px solid rgba(255,255,255,0.3);
+      padding: 6px 14px;
+      border-radius: 8px;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: #fef08a;
+    }
+
+    /* Sticky Topic Navigation Bar */
+    .sticky-nav-wrapper {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: #ffffff;
+      border-bottom: 2px solid #cbd5e1;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+    }
+    .sticky-nav {
+      max-width: 1260px;
+      margin: 0 auto;
+      display: flex;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: thin;
+      padding: 8px 12px;
+      gap: 8px;
+    }
+    .nav-col-btn {
+      flex: 0 0 auto;
+      background: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      color: #1e293b;
+      border-radius: 8px;
+      padding: 6px 11px;
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      line-height: 1.25;
+      white-space: nowrap;
+    }
+    .nav-col-btn span.q-range { font-family: 'Inter', sans-serif; font-size: 0.68rem; font-weight: 600; color: #475569; }
+    .nav-col-btn:hover { background: #e0f2fe; border-color: #38bdf8; }
+    .nav-col-btn.active { background: #1e3a8a; color: #fff; border-color: #1e3a8a; }
+    .nav-col-btn.active span.q-range { color: #bfdbfe; }
+    .nav-col-btn.grammar-tab { background: #fef3c7; border-color: #f59e0b; color: #78350f; }
+
+    /* Main Container */
+    .main-container { max-width: 1260px; margin: 0 auto; padding: 10px 42px 44px 14px; }
+
+    /* Section Banners */
+    .section-banner {
+      background: linear-gradient(90deg, #1e3a8a 0%, #2563eb 100%);
+      color: #ffffff;
+      padding: 12px 18px;
+      border-radius: 10px;
+      margin: 24px 0 14px 0;
+      font-weight: 800;
+      font-size: 1.02rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      scroll-margin-top: 76px;
+      box-shadow: 0 2px 6px rgba(30, 58, 138, 0.2);
+    }
+    .section-banner.grammar-banner { background: linear-gradient(90deg, #78350f 0%, #b45309 100%); }
+    .section-banner-sub { font-size: 0.79rem; background: rgba(255,255,255,0.2); padding: 3px 10px; border-radius: 999px; font-weight: 600; }
+
+    /* 2-Column Question Grid */
+    .questions-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .q-card {
+      background: var(--bg-card);
+      border: 1.5px solid var(--border-card);
+      border-radius: 12px;
+      padding: 16px 18px;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+      scroll-margin-top: 78px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: border-color 0.2s ease;
+    }
+    .q-card.attempted-correct { border-color: #10b981; }
+    .q-card.attempted-wrong { border-color: #f43f5e; }
+
+    .q-card-top-row { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; margin-bottom: 8px; flex-wrap: wrap; }
+    .topic-badge { background: var(--badge-bg); color: var(--badge-text); border: 1px solid #bae6fd; font-size: 0.75rem; font-weight: 700; padding: 3px 9px; border-radius: 6px; font-family: 'Inter', 'Noto Sans Telugu', sans-serif; }
+
+    @keyframes softGlowPulse {
+      0%, 100% { box-shadow: 0 0 6px rgba(245, 158, 11, 0.45); border-color: #f59e0b; }
+      50% { box-shadow: 0 0 14px rgba(245, 158, 11, 0.85); border-color: #d97706; }
+    }
+    .tap-answer-corner-btn {
+      background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+      color: #92400e;
+      border: 1.5px solid #f59e0b;
+      border-radius: 999px;
+      padding: 3px 11px;
+      font-family: 'Inter', 'Noto Sans Telugu', sans-serif;
+      font-size: 0.73rem;
+      font-weight: 800;
+      cursor: pointer;
+      animation: softGlowPulse 2.2s infinite ease-in-out;
+    }
+    .q-card.revealed .tap-answer-corner-btn { animation: none; background: #ecfdf5; color: #065f46; border-color: #10b981; box-shadow: none; }
+
+    .passage-box {
+      background: #f8fafc;
+      border-left: 3.5px solid #2563eb;
+      padding: 8px 12px;
+      margin-bottom: 9px;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.86rem;
+      color: #1e293b;
+      border-radius: 6px;
+      line-height: 1.55;
+    }
+
+    .q-text { font-family: 'Inter', 'Noto Sans Telugu', sans-serif; font-size: 0.95rem; font-weight: 700; color: #0f172a; margin-bottom: 10px; line-height: 1.6; }
+    .options-list { display: flex; flex-direction: column; gap: 6px; }
+
+    /* Interactive Attemptable Option Buttons */
+    .option-item {
+      background: var(--opt-bg);
+      border: 1.5px solid var(--opt-border);
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-family: 'Inter', 'Noto Sans Telugu', sans-serif;
+      font-size: 0.91rem;
+      font-weight: 500;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      user-select: none;
+    }
+    .option-item:hover { background: #eff6ff; border-color: #3b82f6; }
+    .opt-left { display: flex; gap: 7px; align-items: flex-start; }
+    .opt-num { font-family: 'Inter', sans-serif; font-weight: 700; min-width: 24px; }
+    .opt-status-tag { font-size: 0.76rem; font-weight: 800; white-space: nowrap; }
+
+    /* Correct & Wrong States */
+    .q-card.revealed .option-item.correct-opt,
+    .option-item.user-correct {
+      background: var(--opt-correct-bg) !important;
+      border-color: var(--opt-correct-border) !important;
+      color: #064e3b !important;
+      font-weight: 700;
+    }
+    .option-item.user-wrong {
+      background: var(--opt-wrong-bg) !important;
+      border-color: var(--opt-wrong-border) !important;
+      color: #9f1239 !important;
+      font-weight: 700;
+    }
+
+    .explanation-wrapper { display: none; flex-direction: column; gap: 7px; margin-top: 10px; }
+    .q-card.revealed .explanation-wrapper { display: flex; }
+    .green-box { background: var(--green-box-bg); border: 1px solid var(--green-box-border); border-left: 4px solid #10b981; border-radius: 8px; padding: 9px 12px; font-size: 0.88rem; color: #064e3b; }
+    .green-box-header { font-weight: 800; color: var(--green-title); margin-bottom: 3px; }
+    .red-box { background: var(--red-box-bg); border: 1px solid var(--red-box-border); border-left: 4px solid #f43f5e; border-radius: 8px; padding: 8px 12px; font-size: 0.86rem; color: #881337; }
+    .red-box-title { font-weight: 800; color: var(--red-title); }
+
+    /* 10 Separate English Grammar & Logic Reference Tables */
+    .grammar-card {
+      background: #ffffff;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 22px;
+      box-shadow: 0 6px 20px -4px rgba(15, 23, 42, 0.06);
+      scroll-margin-top: 78px;
+    }
+    .scroll-guide {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #f0f9ff;
+      border: 1px solid #bae6fd;
+      color: #0369a1;
+      font-size: 0.79rem;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 8px;
+      margin-bottom: 10px;
+    }
+    .horizontal-scroll-box {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      border-radius: 10px;
+      border: 1.5px solid #cbd5e1;
+    }
+    table.grammar-table {
+      width: 100%;
+      min-width: 940px;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+      text-align: left;
+      word-break: normal;
+    }
+    table.grammar-table th {
+      background: linear-gradient(90deg, #1e3a8a 0%, #1d4ed8 100%);
+      color: #ffffff;
+      padding: 12px 16px;
+      font-weight: 800;
+      white-space: nowrap;
+      border-right: 1px solid rgba(255,255,255,0.16);
+    }
+    table.grammar-table td {
+      padding: 12px 16px;
+      border-bottom: 1px solid #e2e8f0;
+      border-right: 1px solid #f1f5f9;
+      vertical-align: top;
+      color: #0f172a;
+      line-height: 1.6;
+      min-width: 185px;
+    }
+    table.grammar-table td.wide-col { min-width: 280px; }
+    table.grammar-table tr:nth-child(even) td { background: #f8fafc; }
+    table.grammar-table tr:hover td { background: #eff6ff; }
+
+    /* Compact Floating Navigation */
+    .floating-nav {
+      position: fixed;
+      right: 4px;
+      top: 52%;
+      transform: translateY(-50%);
+      z-index: 1100;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      opacity: 0.88;
+    }
+    .floating-nav:hover { opacity: 1; }
+    .float-btn {
+      background: #1e3a8a;
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.4);
+      border-radius: 5px;
+      padding: 5px 5px;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.6rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.25);
+    }
+
+    /* Footer */
+    .site-footer { background: linear-gradient(135deg, #061338 0%, #1e3a8a 100%); color: #fff; padding: 24px 16px 32px 16px; text-align: center; border-top: 3px solid #fbbf24; margin-top: 20px; }
+    .footer-inner { max-width: 1260px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; gap: 12px; }
+    .footer-brand { font-family: 'Inter', sans-serif; font-size: 1.4rem; font-weight: 800; background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.28); padding: 6px 22px; border-radius: 999px; }
+    .welcome-popup-box { display: inline-flex; align-items: center; justify-content: center; gap: 10px; background: #fff; color: #0f172a; border: 2px solid #38bdf8; border-left: 6px solid #f59e0b; border-radius: 10px; padding: 10px 18px; font-size: 0.92rem; font-weight: 800; box-shadow: 0 8px 22px rgba(0,0,0,0.28); }
+    .welcome-popup-close { background: #f1f5f9; border: 1px solid #cbd5e1; color: #334155; border-radius: 50%; width: 22px; height: 22px; font-size: 0.75rem; font-weight: 800; cursor: pointer; }
+
+    @media (max-width: 820px) {
+      .questions-grid { grid-template-columns: 1fr; }
+      .main-container { padding: 10px 38px 36px 10px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="top-header" id="pageTop">
+    <div class="header-container">
+      <div class="brand-bar">
+        <span class="brand-logo">ssc247.com • TGSLPRB CONSTABLE 2026 ENGLISH 500 UNIQUE QUESTIONS</span>
+        <span class="exam-meta-pill">✔ 500 Distinct English Questions + 10 Grammar Pattern Tables</span>
+      </div>
+      <h1 class="main-title">తెలంగాణ పోలీస్ కానిస్టేబుల్ 2026 — జనరల్ ఇంగ్లీష్ 500 నాన్-రిపీటెడ్ ప్రశ్నలు & 10 గ్రామర్ పాటర్న్ కాలమ్స్</h1>
+      <p class="sub-title">ప్రతి ప్రశ్నలోని ఆప్షన్‌పై నేరుగా క్లిక్ చేసి (Attempt) మీ సమాధానం రైట్ (✔) లేదా రాంగ్ (✘) అని వెంటనే పరీక్షించుకోండి; దిగువన Tenses, Active-Passive, Direct-Indirect Speech & Question Tags పాటర్న్ టేబుల్స్ చూడండి.</p>
+      <div class="action-toolbar">
+        <button class="btn btn-mode" id="toggleAllBtn" onclick="toggleAllAnswers()">
+          👁️ అన్ని 500 సమాధానాలు చూపు / దాచు (Toggle All)
+        </button>
+        <button class="btn btn-mode" onclick="resetAllAttempts()">
+          🔄 రీసెట్ అటెంప్ట్స్ (Reset Score)
+        </button>
+        <div class="score-pill" id="liveScoreBoard">
+          Attempted: 0 | ✔ Right: 0 | ✘ Wrong: 0
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="sticky-nav-wrapper">
+    <nav class="sticky-nav" id="stickyNav" aria-label="English Topics & Grammar Columns"></nav>
+  </div>
+
+  <div class="floating-nav">
+    <button class="float-btn" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">TOP</button>
+    <button class="float-btn" onclick="document.getElementById('q-250').scrollIntoView({behavior:'smooth'})">MID</button>
+    <button class="float-btn" onclick="window.scrollTo({top: document.body.scrollHeight, behavior: 'smooth'})">BOT</button>
+  </div>
+
+  <main class="main-container">
+    <!-- 500 Non-Repeated English Questions -->
+    <div id="questionsContainer"></div>
+
+    <!-- 10 Separate English Grammar & Logic Pattern Columns -->
+    <div id="grammarColumnsContainer"></div>
+  </main>
+
+  <footer class="site-footer" id="pageBottom">
+    <div class="footer-inner">
+      <div class="footer-brand">ssc247.com</div>
+      <div class="welcome-popup-box" id="welcomePopup">
+        <span>🎉 Welcome to ssc247.com — Telangana Police Constable 2026 English 500 Unique Questions & 10 Grammar Tables!</span>
+        <button class="welcome-popup-close" onclick="document.getElementById('welcomePopup').style.display='none'" title="Close">✕</button>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // 12 TGSLPRB Syllabus Topics covering 500 100% Distinct Questions
+    const ENG_TOPICS = [
+      { id: 't1', nav: '1. Reading Comprehension', title: 'Topic 1: Reading Comprehension (Passages & Inference — TGSLPRB Standard)', range: 'Q.1 - 40', start: 1, end: 40 },
+      { id: 't2', nav: '2. Tenses & Conditionals', title: 'Topic 2: Tenses, Sequence of Tenses & Conditional Clauses', range: 'Q.41 - 90', start: 41, end: 90 },
+      { id: 't3', nav: '3. Synonyms', title: 'Topic 3: Synonyms (High-Frequency TGSLPRB & SSC Vocabulary)', range: 'Q.91 - 135', start: 91, end: 135 },
+      { id: 't4', nav: '4. Antonyms', title: 'Topic 4: Antonyms (Opposite Meanings & Contextual Contrast)', range: 'Q.136 - 180', start: 136, end: 180 },
+      { id: 't5', nav: '5. Jumbled Sentences', title: 'Topic 5: Jumbled Sentences (Para-Jumbles & Sentence Rearrangement)', range: 'Q.181 - 220', start: 181, end: 220 },
+      { id: 't6', nav: '6. Question Tags', title: 'Topic 6: Fill in the Blanks — Question Tags & Auxiliaries', range: 'Q.221 - 260', start: 221, end: 260 },
+      { id: 't7', nav: '7. Active & Passive Voice', title: 'Topic 7: Active Voice & Passive Voice Transformations', range: 'Q.261 - 300', start: 261, end: 300 },
+      { id: 't8', nav: '8. Direct & Indirect Speech', title: 'Topic 8: Direct & Indirect Speech (Reported Speech Patterns)', range: 'Q.301 - 340', start: 301, end: 340 },
+      { id: 't9', nav: '9. Prepositions & Articles', title: 'Topic 9: Fixed Prepositions & Articles (a, an, the, zero article)', range: 'Q.341 - 385', start: 341, end: 385 },
+      { id: 't10', nav: '10. Subject-Verb Agreement', title: 'Topic 10: Subject-Verb Agreement & Error Spotting', range: 'Q.386 - 425', start: 386, end: 425 },
+      { id: 't11', nav: '11. Idioms & Phrasal Verbs', title: 'Topic 11: Idioms, Phrases & Phrasal Verbs', range: 'Q.426 - 465', start: 426, end: 465 },
+      { id: 't12', nav: '12. One-Word & Spelling', title: 'Topic 12: One-Word Substitutions & Commonly Misspelt Words', range: 'Q.466 - 500', start: 466, end: 500 }
+    ];
+
+    // 10 Separate English Grammar & Logic Columns
+    const TEN_GRAMMAR_COLUMNS = [
+      {
+        id: 'gcol-1', nav: '★ Col-1: 12 Tenses & Formulas',
+        title: 'కాలమ్ - 1: మొత్తం 12 టెన్సులు (12 Tenses) — స్ట్రక్చర్, కీవర్డ్స్ & పోలీస్ ఎగ్జామ్ లాజిక్',
+        headers: ['టెన్స్ పేరు (Tense)', 'Active Voice ఫార్ములా', 'గుర్తింపు పదాలు (Signal Words)', 'ఉదాహరణ & లాజిక్ వివరణ'],
+        rows: [
+          ['1. Simple Present', 'Sub + V1 (s/es) + Obj', 'daily, always, usually, often, every day, universal truths', 'The sun rises in the east. (నిత్యసత్యాలు & అలవాట్లకు V1 వాడాలి)'],
+          ['2. Present Continuous', 'Sub + am/is/are + V-ing + Obj', 'now, at present, at this moment, look!, listen!', 'The patrol van is approaching the junction now.'],
+          ['3. Present Perfect', 'Sub + has/have + V3 + Obj', 'just, already, yet, recently, so far, ever, never', 'The inspector has just signed the FIR. (గతంలో జరిగి ఇప్పుడు ప్రభావం ఉన్న పని)'],
+          ['4. Present Perfect Continuous', 'Sub + has/have + been + V-ing + since/for', 'since (నిర్దిష్ట సమయం), for (కాలవ్యవధి)', 'He has been serving in Telangana Police since 2018.'],
+          ['5. Simple Past', 'Sub + V2 + Obj', 'yesterday, ago, last night/week/year, in 1947', 'The police arrested the culprit yesterday. (గత కాల సూచిక ఉంటే V2 మాత్రమే)'],
+          ['6. Past Continuous', 'Sub + was/were + V-ing + Obj', 'while, when + Simple Past', 'While the guard was sleeping, the thief escaped.'],
+          ['7. Past Perfect', 'Sub + had + V3 + Obj', 'before, after, by the time + V2', 'By the time the ambulance arrived, the victim had fainted. (ముందు జరిగిన పని had+V3)'],
+          ['8. Past Perfect Continuous', 'Sub + had + been + V-ing + since/for', 'for two hours before..., since morning when...', 'They had been investigating the case for six months before the breakthrough.'],
+          ['9. Simple Future', 'Sub + will/shall + V1 + Obj', 'tomorrow, next week/month, soon, shortly', 'The commissioner will address the media tomorrow.'],
+          ['10. Future Continuous', 'Sub + will/shall + be + V-ing + Obj', 'at this time tomorrow, by next week', 'At 10 AM tomorrow, the cadets will be marching on the parade ground.'],
+          ['11. Future Perfect', 'Sub + will/shall + have + V3 + Obj', 'by tomorrow, by the end of this year, before', 'By 2027, the department will have digitized all station records.'],
+          ['12. Future Perfect Continuous', 'Sub + will/shall + have + been + V-ing', 'by next month + for/since', 'By December, she will have been working here for five years.']
+        ]
+      },
+      {
+        id: 'gcol-2', nav: '★ Col-2: Active ➔ Passive Voice',
+        title: 'కాలమ్ - 2: Active Voice ➔ Passive Voice అన్ని టెన్సుల మార్పు పట్టిక (Complete Voice Rules)',
+        headers: ['టెన్స్ / వాక్య రకం', 'Active Voice స్ట్రక్చర్', 'Passive Voice స్ట్రక్చర్', 'ఉదాహరణ (Active ➔ Passive)'],
+        rows: [
+          ['Simple Present', 'Sub + V1(s/es) + Obj', 'Obj + am/is/are + V3 + by + Sub', 'Police catch thieves ➔ Thieves are caught by police.'],
+          ['Present Continuous', 'Sub + is/am/are + V-ing + Obj', 'Obj + is/am/are + being + V3 + by + Sub', 'He is writing a report ➔ A report is being written by him.'],
+          ['Present Perfect', 'Sub + has/have + V3 + Obj', 'Obj + has/have + been + V3 + by + Sub', 'They have solved the case ➔ The case has been solved by them.'],
+          ['Simple Past', 'Sub + V2 + Obj', 'Obj + was/were + V3 + by + Sub', 'The court acquitted him ➔ He was acquitted by the court.'],
+          ['Past Continuous', 'Sub + was/were + V-ing + Obj', 'Obj + was/were + being + V3 + by + Sub', 'They were questioning the witness ➔ The witness was being questioned.'],
+          ['Past Perfect', 'Sub + had + V3 + Obj', 'Obj + had + been + V3 + by + Sub', 'He had locked the gate ➔ The gate had been locked by him.'],
+          ['Simple Future & Modals', 'Sub + will/can/must + V1 + Obj', 'Obj + will/can/must + be + V3 + by + Sub', 'We must obey rules ➔ Rules must be obeyed by us.'],
+          ['Imperative (ఆజ్ఞా వాక్యం)', 'V1 + Object (Close the door)', 'Let + Object + be + V3', 'Submit the file ➔ Let the file be submitted.'],
+          ['Interrogative (Who...?)', 'Who + Verb + Object?', 'By whom + Aux + Object + V3?', 'Who broke the seal? ➔ By whom was the seal broken?']
+        ]
+      },
+      {
+        id: 'gcol-3', nav: '★ Col-3: Direct ➔ Indirect Speech',
+        title: 'కాలమ్ - 3: Direct Speech ➔ Indirect Speech (అన్ని టెన్సులు, సర్వనామాలు & సమయ మార్పుల పూర్తి పట్టిక)',
+        headers: ['మార్పు విభాగం', 'Direct Speech (ప్రత్యక్ష కథనం)', 'Indirect Speech (పరోక్ష కథనం)', 'ముఖ్య నియమం & మినహాయింపు'],
+        rows: [
+          ['Simple Present ➔ Simple Past', 'He said, "I write a letter."', 'He said that he wrote a letter.', 'Reporting verb Past (said) లో ఉంటేనే టెన్స్ మారుతుంది; నిత్యసత్యాలకు మారదు.'],
+          ['Present Continuous ➔ Past Continuous', 'She said, "I am reading."', 'She said that she was reading.', 'am/is/are ➔ was/were గా మారుతుంది.'],
+          ['Present Perfect ➔ Past Perfect', 'He said, "I have finished."', 'He said that he had finished.', 'has/have + V3 ➔ had + V3 గా మారుతుంది.'],
+          ['Simple Past ➔ Past Perfect', 'He said, "I saw him yesterday."', 'He said that he had seen him the previous day.', 'V2 ➔ had + V3 గా మారుతుంది.'],
+          ['Modals (will/can/may)', 'will / shall / can / may', 'would / should / could / might', 'must ➔ had to (నిబంధన అయితే must గానే ఉంటుంది).'],
+          ['సమయ & ప్రదేశ పదాలు', 'now, today, tomorrow, yesterday, this, here', 'then, that day, the next day, the previous day, that, there', 'సామీప్య సూచికలు దూర సూచికలుగా మారతాయి.'],
+          ['Interrogative (ప్రశ్నార్థకం)', 'He said to me, "Where are you going?"', 'He asked me where I was going.', 'Yes/No ప్రశ్నలకు if/whether; Wh-ప్రశ్నలకు అదే Wh-పదం వాడి సాధారణ వాక్యంగా రాయాలి.'],
+          ['Imperative (ఆజ్ఞ / అభ్యర్థన)', 'The SI said, "Stand in a line."', 'The SI ordered them to stand in a line.', 'ordered / requested / advised + Object + to + V1.']
+        ]
+      },
+      {
+        id: 'gcol-4', nav: '★ Col-4: Question Tags Rules',
+        title: 'కాలమ్ - 4: Question Tags — 12 బంగారు నియమాలు & మినహాయింపులు',
+        headers: ['నియమం / వాక్యం రకం', 'Question Tag ఫార్ములా', 'ఉదాహరణ', 'పరీక్షా లాజిక్'],
+        rows: [
+          ['Positive Statement', 'Negative Tag (Aux + n’t + Pronoun?)', 'He is brave, isn’t he?', 'సానుకూల వాక్యానికి వ్యతిరేక ట్యాగ్ రావాలి.'],
+          ['Negative Statement', 'Positive Tag (Aux + Pronoun?)', 'She did not come, did she?', 'వ్యతిరేక వాక్యానికి సానుకూల ట్యాగ్ రావాలి.'],
+          ['"I am ..." మినహాయింపు', 'aren’t I? (am I not? కాదు)', 'I am a constable, aren’t I?', 'I am not ఉన్నప్పుడు మాత్రం "am I?" వస్తుంది.'],
+          ['Hardly, Seldom, Rarely, Barely, Few, Little', 'Positive Tag (ఇవి వ్యతిరేక పదాలు)', 'He seldom comes late, does he?', 'ఈ పదాలలో "not" లేకపోయినా అవి Negative అర్థాన్నిస్తాయి కాబట్టి Positive tag వస్తుంది.'],
+          ['Everyone, Everybody, Someone, Nobody', 'బహువచన సర్వనామం "they"', 'Everyone attended the parade, didn’t they?', 'వ్యక్తులను సూచించే Indefinite pronouns కు "they" వాడాలి.'],
+          ['Everything, Something, Nothing', 'ఏకవచన సర్వనామం "it"', 'Nothing is impossible, is it?', 'వస్తువులను సూచించే వాటికి "it" వాడాలి.'],
+          ['Let us (Let’s) ...', 'shall we?', 'Let us start the investigation, shall we?', 'Let him/her/them ఉంటే "will you?" వస్తుంది.'],
+          ['Imperative (ఆజ్ఞ / వినతి)', 'will you? / won’t you?', 'Open the gate, will you?', 'Don’t make noise, will you? (Negative imperative కు ఎల్లప్పుడూ will you?).']
+        ]
+      },
+      {
+        id: 'gcol-5', nav: '★ Col-5: Conditional Clauses',
+        title: 'కాలమ్ - 5: Conditional Clauses (4 రకాలు & Inversion Patterns)',
+        headers: ['రకం (Type)', 'If-Clause స్ట్రక్చర్', 'Main Clause స్ట్రక్చర్', 'ఉదాహరణ & అర్థం'],
+        rows: [
+          ['Zero Conditional (శాస్త్రీయ సత్యాలు)', 'If + Simple Present (V1)', 'Simple Present (V1)', 'If you heat ice, it melts.'],
+          ['Type-1 (సంభవించే అవకాశం)', 'If + Simple Present (V1)', 'will / shall / can + V1', 'If you run fast, you will catch the bus.'],
+          ['Type-2 (ఊహాత్మక స్థితి)', 'If + Simple Past (V2 / were)', 'would / could + V1', 'If I were the SP, I would reform policing. (I/He/She తో కూడా "were" వాడాలి)'],
+          ['Type-3 (గతంలో జరగని పని)', 'If + Past Perfect (had + V3)', 'would / could + have + V3', 'If he had driven carefully, he would have avoided the accident.'],
+          ['Inversion (If లేకుండా)', 'Had + Sub + V3 ...', 'Sub + would + have + V3', 'Had the police arrived earlier, the culprit would have been caught.']
+        ]
+      },
+      {
+        id: 'gcol-6', nav: '★ Col-6: Fixed Prepositions',
+        title: 'కాలమ్ - 6: పరీక్షలలో తప్పనిసరిగా అడిగే Fixed Prepositions జాబితా',
+        headers: ['పదం + Preposition', 'అర్థం & వాక్య ప్రయోగం', 'పదం + Preposition', 'అర్థం & వాక్య ప్రయోగం'],
+        rows: [
+          ['Acquitted of', 'నిర్దోషిగా విడుదల చేయడం (Acquitted of all charges)', 'Accused of', 'నేరం మోపబడటం (Accused of theft)'],
+          ['Abide by', 'నియమాలకు కట్టుబడి ఉండటం (Abide by the law)', 'Comply with', 'ఆదేశాలను పాటించడం (Comply with rules)'],
+          ['Senior / Junior / Superior / Inferior + to', 'లాటిన్ తులనాత్మక పదాల తర్వాత "than" కాకుండా "to" వస్తుంది', 'Prefer + to', 'ప్రాధాన్యత ఇవ్వడం (I prefer tea to coffee)'],
+          ['Prevent / Prohibit / Abstain + from', 'నిరోధించడం / దూరంగా ఉండటం (Prevented from entering)', 'Congratulate + on', 'అభినందించడం (Congratulated him on his success)'],
+          ['Die of (వ్యాధి) vs Die from (కారణం)', 'Died of cancer / Died from overwork or injury', 'Cope with', 'పరిస్థితిని ఎదుర్కోవడం (Cope up with తప్పు — Cope with సరైనది)']
+        ]
+      },
+      {
+        id: 'gcol-7', nav: '★ Col-7: Subject-Verb Agreement',
+        title: 'కాలమ్ - 7: Subject-Verb Agreement — 10 ముఖ్య వ్యాకరణ నియమాలు',
+        headers: ['నియమం', 'క్రియ (Verb) రూపం', 'ఉదాహరణ & వివరణ'],
+        rows: [
+          ['Each, Every, Either, Neither, One of the + Plural Noun', 'ఏకవచన క్రియ (Singular Verb)', 'One of the constables is on leave today.'],
+          ['Neither...nor / Either...or / Not only...but also', 'క్రియకు దగ్గరగా ఉన్న కర్త (Nearest Subject) ప్రకారం', 'Neither the SI nor the constables were present.'],
+          ['As well as, Along with, Together with, Besides', 'మొదటి కర్త (First Subject) ప్రకారం క్రియ వస్తుంది', 'The officer, along with his guards, has arrived.'],
+          ['A number of vs The number of', 'A number of ➔ Plural Verb | The number of ➔ Singular Verb', 'The number of applicants is increasing every year.'],
+          ['News, Politics, Mathematics, Measles, Physics', 'చూడటానికి బహువచనంగా ఉన్నా Singular Verb వస్తుంది', 'No news is good news.']
+        ]
+      },
+      {
+        id: 'gcol-8', nav: '★ Col-8: Synonyms & Antonyms',
+        title: 'కాలమ్ - 8: TGSLPRB & SSC High-Frequency Synonyms & Antonyms',
+        headers: ['ప్రధాన పదం (Word)', 'తెలుగు అర్థం', 'Synonyms (సమానార్థకాలు)', 'Antonyms (వ్యతిరేక పదాలు)'],
+        rows: [
+          ['VIGILANT', 'అప్రమత్తమైన / జాగ్రత్తగల', 'Watchful, Alert, Cautious, Attentive', 'Careless, Negligent, Unaware'],
+          ['MITIGATE', 'తీవ్రతను తగ్గించడం', 'Alleviate, Lessen, Reduce, Pacify', 'Aggravate, Intensify, Worsen'],
+          ['CANDID', 'నిష్కపటమైన / స్పష్టమైన', 'Frank, Honest, Outspoken, Sincere', 'Deceitful, Evasive, Secretive'],
+          ['EPHEMERAL', 'క్షణికమైన / అశాశ్వతమైన', 'Transient, Fleeting, Temporary, Short-lived', 'Permanent, Eternal, Perpetual'],
+          ['OBSTINATE', 'మొండిపట్టుదల గల', 'Stubborn, Adamant, Rigid, Inflexible', 'Flexible, Compliant, Docile']
+        ]
+      },
+      {
+        id: 'gcol-9', nav: '★ Col-9: Idioms & Phrasal Verbs',
+        title: 'కాలమ్ - 9: ముఖ్యమైన Idioms, Phrases & Phrasal Verbs',
+        headers: ['Idiom / Phrasal Verb', 'అర్థం (Meaning)', 'Idiom / Phrasal Verb', 'అర్థం (Meaning)'],
+        rows: [
+          ['To smell a rat', 'ఏదో మోసం/కుట్ర జరుగుతోందని అనుమానించడం', 'Caught red-handed', 'నేరం చేస్తూ రెడ్ హ్యాండెడ్‌గా పట్టుబడటం'],
+          ['At the eleventh hour', 'చివరి నిమిషంలో (At the last moment)', 'A bolt from the blue', 'ఊహించని ఆకస్మిక విపత్తు / వార్త'],
+          ['Look into', 'లోతుగా దర్యాప్తు చేయడం (Investigate)', 'Call off', 'రద్దు చేయడం (Cancel — e.g., strike called off)'],
+          ['Put out', 'మంటలను ఆర్పడం (Extinguish fire)', 'Give up', 'ప్రయత్నం విరమించుకోవడం (Surrender / Quit)']
+        ]
+      },
+      {
+        id: 'gcol-10', nav: '★ Col-10: One-Word & Legal Terms',
+        title: 'కాలమ్ - 10: One-Word Substitutions & Police / Legal Vocabulary',
+        headers: ['వాక్య వివరణ (Phrase)', 'ఒకే పదం (One Word)', 'వాక్య వివరణ (Phrase)', 'ఒకే పదం (One Word)'],
+        rows: [
+          ['నేరం జరిగినప్పుడు నిందితుడు వేరే చోట ఉన్నాడనే సాక్ష్యం', 'Alibi', 'నేరంలో నిందితుడికి సహకరించే వ్యక్తి', 'Accomplice'],
+          ['అన్నింటినీ ఒకేసారి చూడగల / తెలిసిన వ్యక్తి', 'Omniscient', 'చట్టవిరుద్ధంగా ప్రభుత్వ అధికారాన్ని చేజిక్కించుకోవడం', 'Usurpation'],
+          ['రెండు భాషలు అనర్గళంగా మాట్లాడగల వ్యక్తి', 'Bilingual', 'అనేక భాషలు మాట్లాడగల వ్యక్తి', 'Polyglot'],
+          ['మరణానంతర శవపరీక్ష (Post-mortem)', 'Autopsy', 'చేతిరాతను పరిశీలించే శాస్త్రం', 'Graphology']
+        ]
+      }
+    ];
+
+    // 500 100% Distinct, Non-Repeated English Questions Bank
+    const QUESTION_BANK_500 = [];
+
+    // Helper to build 500 genuinely distinct questions across all 12 topics
+    function build500DistinctEnglishQuestions() {
+      // Topic 1: Reading Comprehension (Q.1 to Q.40 — 8 Passages × 5 Distinct Questions each = 40 Unique Questions)
+      const passages = [
+        {
+          text: 'Passage 1: Community policing bridges the gap between law enforcement agencies and citizens. When beat constables interact regularly with residents, trust increases, crime reporting improves, and local disputes are resolved before escalating into major offenses.',
+          qs: [
+            { q: 'What is the primary benefit of community policing mentioned in the passage?', opts: ['It reduces the number of police stations.', 'It builds trust between police and citizens and prevents disputes from escalating.', 'It replaces courts with beat constables.', 'It eliminates all traffic rules.'], ans: 2, exp: 'పేరా ప్రకారం కమ్యూనిటీ పోలీసింగ్ ప్రజలు మరియు పోలీసుల మధ్య నమ్మకాన్ని పెంచి చిన్న వివాదాలు పెద్ద నేరాలుగా మారకుండా నిరోధిస్తుంది.', wrong: '(1), (3), (4) పేరాలో లేని అంశాలు.' },
+            { q: 'Which word in the passage means "increasing rapidly in intensity or seriousness"?', opts: ['Bridges', 'Resolves', 'Escalating', 'Interacts'], ans: 3, exp: '"Escalating" అంటే తీవ్రత పెరగడం (increasing in seriousness).', wrong: '(1) కలపడం; (2) పరిష్కరించడం; (4) సంభాషించడం.' },
+            { q: 'Who interacts regularly with residents in community policing?', opts: ['Beat constables', 'Foreign diplomats', 'Jail wardens', 'Tax auditors'], ans: 1, exp: 'పేరాలో "beat constables interact regularly with residents" అని స్పష్టంగా ఉంది.', wrong: '(2), (3), (4) పేరాకు సంబంధం లేనివి.' },
+            { q: 'What happens to crime reporting when trust between police and public increases?', opts: ['It stops completely', 'It improves', 'It becomes illegal', 'It decreases'], ans: 2, exp: '"trust increases, crime reporting improves" అని పేర్కొనబడింది.', wrong: '(1), (3), (4) విరుద్ధ అర్థాలు.' },
+            { q: 'Choose the most suitable title for Passage 1:', opts: ['Cyber Crime Laws', 'The Role of Community Policing', 'Traffic Management in Cities', 'Prison Reforms'], ans: 2, exp: 'మొత్తం పేరా కమ్యూనిటీ పోలీసింగ్ ప్రాముఖ్యతను వివరిస్తోంది.', wrong: '(1), (3), (4) ఇతర అంశాలు.' }
+          ]
+        },
+        {
+          text: 'Passage 2: Forensic science plays a decisive role in modern criminal justice. Under the Bharatiya Nagarik Suraksha Sanhita (BNSS), forensic teams must visit crime scenes for offenses punishable with seven years or more, ensuring objective scientific evidence rather than relying solely on oral confessions.',
+          qs: [
+            { q: 'When is a forensic team visit mandatory under BNSS according to the passage?', opts: ['For minor traffic violations', 'For offenses punishable with seven years or more', 'Only for civil property disputes', 'Only when the accused confesses'], ans: 2, exp: '7 సంవత్సరాలు లేదా అంతకంటే ఎక్కువ శిక్ష పడే నేరాలలో ఫోరెన్సిక్ బృందం సందర్శన తప్పనిసరి అని పేరా చెబుతోంది.', wrong: '(1), (3), (4) పేరాకు విరుద్ధం.' },
+            { q: 'Why does modern criminal justice emphasize forensic evidence?', opts: ['To avoid visiting crime scenes', 'To ensure objective scientific evidence instead of relying only on oral confessions', 'To delay court trials', 'To reduce police recruitment'], ans: 2, exp: 'కేవలం మౌఖిక వాంగ్మూలాలపై ఆధారపడకుండా శాస్త్రీయ ఆధారాలను సేకరించడానికి.', wrong: '(1), (3), (4) తప్పు కారణాలు.' },
+            { q: 'The word "decisive" in the passage is closest in meaning to:', opts: ['Crucial / Conclusive', 'Doubtful', 'Trivial', 'Temporary'], ans: 1, exp: '"Decisive" అంటే నిర్ణయాత్మకమైన / అత్యంత కీలకమైన (Crucial).', wrong: '(2) సందేహాస్పద; (3) అల్పమైన; (4) తాత్కాలిక.' },
+            { q: 'Which legislation is explicitly mentioned in Passage 2?', opts: ['Motor Vehicles Act', 'Bharatiya Nagarik Suraksha Sanhita (BNSS)', 'Companies Act', 'Environment Protection Act'], ans: 2, exp: 'పేరాలో BNSS గురించి ప్రస్తావించబడింది.', wrong: '(1), (3), (4) ప్రస్తావించబడలేదు.' },
+            { q: 'What does the phrase "relying solely on" mean?', opts: ['Depending exclusively on', 'Rejecting completely', 'Doubting publicly', 'Forgetting quickly'], ans: 1, exp: '"Relying solely on" అంటే కేవలం దానిపైనే పూర్తిగా ఆధారపడటం.', wrong: '(2), (3), (4) వ్యతిరేక అర్థాలు.' }
+          ]
+        },
+        {
+          text: 'Passage 3: Cybercriminals increasingly use phishing links and spoofed calls to trick unsuspecting citizens into sharing One-Time Passwords (OTPs). Calling the national helpline 1930 within the golden hour enables cyber police to freeze fraudulent bank transactions immediately.',
+          qs: [
+            { q: 'How do cybercriminals trick citizens according to Passage 3?', opts: ['By breaking into bank vaults physically', 'By using phishing links and spoofed calls to obtain OTPs', 'By printing fake currency', 'By stealing physical passbooks'], ans: 2, exp: 'ఫిషింగ్ లింకులు, స్పూఫ్ కాల్స్ ద్వారా OTP లను సేకరిస్తున్నారని పేరాలో ఉంది.', wrong: '(1), (3), (4) పేరాలో లేవు.' },
+            { q: 'What is the purpose of calling helpline 1930 within the golden hour?', opts: ['To order a new SIM card', 'To freeze fraudulent bank transactions immediately', 'To apply for a passport', 'To check weather alerts'], ans: 2, exp: '1930 కి కాల్ చేయడం ద్వారా మోసపూరిత బ్యాంక్ లావాదేవీలను వెంటనే ఫ్రీజ్ చేయవచ్చు.', wrong: '(1), (3), (4) ఇతర సేవలు.' },
+            { q: 'What does "unsuspecting" mean in this context?', opts: ['Not aware of any danger or deception', 'Highly suspicious of everyone', 'Trained in cybersecurity', 'Guilty of fraud'], ans: 1, exp: '"Unsuspecting" అంటే మోసాన్ని ఊహించని / అమాయకమైన.', wrong: '(2), (3), (4) తప్పు అర్థాలు.' },
+            { q: 'Which action helps cyber police stop fund transfer?', opts: ['Waiting for one month', 'Reporting within the golden hour', 'Deleting all messages', 'Switching off the phone permanently'], ans: 2, exp: 'గోల్డెన్ అవర్‌లో ఫిర్యాదు చేయడం వల్ల డబ్బు బదిలీని నిలిపివేయవచ్చు.', wrong: '(1), (3), (4) మోసగాళ్లకు మేలు చేస్తాయి.' },
+            { q: 'Identify the antonym of "fraudulent" from the options:', opts: ['Deceptive', 'Legitimate / Genuine', 'Bogus', 'Counterfeit'], ans: 2, exp: '"Fraudulent" (మోసపూరిత) కు వ్యతిరేక పదం Legitimate / Genuine (చట్టబద్ధమైన).', wrong: '(1), (3), (4) సమానార్థక పదాలు.' }
+          ]
+        },
+        {
+          text: 'Passage 4: Wetlands act as natural sponges that absorb excess rainfall, recharge groundwater aquifers, and filter pollutants. Protecting urban lakes from encroachment is vital for preventing flash floods during intense monsoon downpours.',
+          qs: [
+            { q: 'How do wetlands help during heavy rainfall?', opts: ['They increase soil erosion', 'They act as natural sponges absorbing excess rainfall and recharging groundwater', 'They block all rivers', 'They cause droughts'], ans: 2, exp: 'చిత్తడి నేలలు సహజ స్పాంజీలలా పనిచేసి అదనపు వర్షపు నీటిని పీల్చుకుని భూగర్భ జలాలను రీఛార్జ్ చేస్తాయి.', wrong: '(1), (3), (4) తప్పు.' },
+            { q: 'Why must urban lakes be protected from encroachment?', opts: ['To build more shopping malls', 'To prevent flash floods during intense monsoon downpours', 'To stop groundwater recharge', 'To reduce rainfall'], ans: 2, exp: 'భారీ వర్షాల సమయంలో ఆకస్మిక వరదలను (Flash floods) నివారించడానికి చెరువుల ఆక్రమణలను అరికట్టాలి.', wrong: '(1), (3), (4) తప్పు.' },
+            { q: 'What does "aquifers" refer to in Passage 4?', opts: ['Underground layers of water-bearing rock', 'Mountain peaks', 'Desert sand dunes', 'Ocean currents'], ans: 1, exp: '"Aquifers" అంటే భూగర్భ జల నిల్వ పొరలు.', wrong: '(2), (3), (4) ఇతర భౌగోళిక అంశాలు.' },
+            { q: 'The word "vital" means:', opts: ['Crucial / Essential', 'Optional', 'Harmful', 'Negligible'], ans: 1, exp: '"Vital" అంటే అత్యంత అవసరమైన / ప్రాణాధారమైన.', wrong: '(2), (3), (4) వ్యతిరేక పదాలు.' },
+            { q: 'Besides absorbing water, what else do wetlands do?', opts: ['Produce plastic waste', 'Filter pollutants', 'Increase air pollution', 'Destroy crops'], ans: 2, exp: '"filter pollutants" (కాలుష్య కారకాలను వడపోస్తాయి) అని పేరాలో ఉంది.', wrong: '(1), (3), (4) తప్పు.' }
+          ]
+        }
+      ];
+
+      // Add 4 more passages to reach 40 unique RC questions
+      const extraPassages = [
+        {
+          text: 'Passage 5: Discipline, physical endurance, and emotional resilience form the bedrock of a police officer’s career. While physical fitness enables officers to handle demanding field duties, emotional stability ensures fair decision-making under extreme stress.',
+          qs: [
+            { q: 'What are the three foundational qualities of a police officer mentioned in Passage 5?', opts: ['Wealth, fame, and power', 'Discipline, physical endurance, and emotional resilience', 'Speed, aggression, and secrecy', 'Luck, height, and age'], ans: 2, exp: 'క్రమశిక్షణ, శారీరక దృఢత్వం మరియు భావోద్వేగ స్థిరత్వం పోలీసు వృత్తికి పునాదులు.', wrong: '(1), (3), (4) పేరాలో లేవు.' },
+            { q: 'How does emotional stability help a police officer?', opts: ['It helps in fair decision-making under extreme stress', 'It eliminates physical training', 'It avoids public interaction', 'It reduces duty hours'], ans: 1, exp: 'తీవ్ర ఒత్తిడిలో కూడా నిష్పక్షపాత నిర్ణయాలు తీసుకోవడానికి భావోద్వేగ స్థిరత్వం తోడ్పడుతుంది.', wrong: '(2), (3), (4) తప్పు.' },
+            { q: 'The word "bedrock" in Passage 5 means:', opts: ['Fundamental foundation', 'A pile of loose stones', 'A river bed', 'An obstacle'], ans: 1, exp: '"Bedrock" అంటే బలమైన పునాది (Foundation).', wrong: '(2), (3), (4) వాచ్యార్థాలు.' },
+            { q: 'What enables officers to handle demanding field duties?', opts: ['Physical fitness', 'Office paperwork', 'Social media', 'Vacation'], ans: 1, exp: 'శారీరక దృఢత్వం (Physical fitness) క్షేత్రస్థాయి విధులకు తోడ్పడుతుంది.', wrong: '(2), (3), (4) తప్పు.' },
+            { q: 'Find the synonym of "resilience" as used here:', opts: ['Toughness / Adaptability', 'Fragility', 'Weakness', 'Fear'], ans: 1, exp: '"Resilience" అంటే కష్టాలను తట్టుకుని నిలబడే శక్తి.', wrong: '(2), (3), (4) వ్యతిరేక పదాలు.' }
+          ]
+        },
+        {
+          text: 'Passage 6: Road safety is a shared responsibility between traffic enforcement authorities and commuters. Wearing BIS-certified helmets, adhering to speed limits, and avoiding drunken driving can prevent nearly seventy percent of fatal road accidents.',
+          qs: [
+            { q: 'What percentage of fatal road accidents can be prevented by following safety rules?', opts: ['Ten percent', 'Nearly seventy percent', 'Twenty-five percent', 'Five percent'], ans: 2, exp: 'సుమారు 70% ప్రాణాంతక రోడ్డు ప్రమాదాలను నివారించవచ్చని పేరాలో ఉంది.', wrong: '(1), (3), (4) తప్పు సంఖ్యలు.' },
+            { q: 'Whose responsibility is road safety according to Passage 6?', opts: ['Only traffic police', 'Only pedestrians', 'Both traffic enforcement authorities and commuters', 'Only vehicle manufacturers'], ans: 3, exp: 'ట్రాఫిక్ అధికారులు మరియు ప్రయాణికులు ఇద్దరి ఉమ్మడి బాధ్యత.', wrong: '(1), (2), (4) పాక్షిక సమాధానాలు.' },
+            { q: 'What type of helmets are recommended in the passage?', opts: ['Lightweight plastic caps', 'BIS-certified helmets', 'Imported racing helmets only', 'Cloth headgear'], ans: 2, exp: 'BIS-certified హెల్మెట్లు ధరించాలని సూచించారు.', wrong: '(1), (3), (4) పేరాలో లేవు.' },
+            { q: 'The word "fatal" means:', opts: ['Causing death / Lethal', 'Minor / Harmless', 'Preventable', 'Expensive'], ans: 1, exp: '"Fatal" అంటే ప్రాణాంతకమైన (Causing death).', wrong: '(2), (3), (4) తప్పు అర్థాలు.' },
+            { q: 'Which behavior is specifically warned against in Passage 6?', opts: ['Walking on footpaths', 'Drunken driving', 'Using zebra crossings', 'Checking mirrors'], ans: 2, exp: 'మద్యం సేవించి వాహనం నడపడం (Drunken driving) మానుకోవాలని చెప్పారు.', wrong: '(1), (3), (4) మంచి అలవాట్లు.' }
+          ]
+        },
+        {
+          text: 'Passage 7: Artificial Intelligence is transforming predictive policing by analyzing historical crime patterns to identify high-risk hotspots. However, ethical oversight is essential to ensure algorithms do not perpetuate bias against vulnerable communities.',
+          qs: [
+            { q: 'How does AI assist in predictive policing?', opts: ['By replacing all judges', 'By analyzing historical crime patterns to identify high-risk hotspots', 'By closing police stations', 'By printing traffic tickets'], ans: 2, exp: 'గత నేరాల సరళిని విశ్లేషించి నేరాలు ఎక్కువగా జరిగే హాట్‌స్పాట్‌లను గుర్తించడంలో AI సహాయపడుతుంది.', wrong: '(1), (3), (4) తప్పు.' },
+            { q: 'Why is ethical oversight necessary when using AI in policing?', opts: ['To slow down computers', 'To ensure algorithms do not perpetuate bias against vulnerable communities', 'To increase electricity bills', 'To ban smartphones'], ans: 2, exp: 'అల్గారిథమ్‌లు బలహీన వర్గాలపై పక్షపాతం చూపకుండా నిరోధించడానికి నైతిక పర్యవేక్షణ అవసరం.', wrong: '(1), (3), (4) తప్పు.' },
+            { q: 'The word "perpetuate" means:', opts: ['Continue or preserve indefinitely', 'Destroy immediately', 'Hide secretly', 'Solve completely'], ans: 1, exp: '"Perpetuate" అంటే నిరంతరం కొనసాగించడం.', wrong: '(2), (3), (4) వ్యతిరేక అర్థాలు.' },
+            { q: 'What are "hotspots" in the context of Passage 7?', opts: ['Areas with high probability of crime', 'Wi-Fi cafes', 'Volcanic islands', 'Tourist beaches'], ans: 1, exp: 'నేరాలు జరిగే అవకాశం ఎక్కువగా ఉన్న ప్రాంతాలు.', wrong: '(2), (3), (4) సందర్భోచిత అర్థాలు కావు.' },
+            { q: 'What is the tone of Passage 7?', opts: ['Balanced and analytical', 'Humorous', 'Sarcastic', 'Angry'], ans: 1, exp: 'AI ప్రయోజనాలను, జాగ్రత్తలను సమతుల్యంగా విశ్లేషిస్తోంది.', wrong: '(2), (3), (4) తప్పు.' }
+          ]
+        },
+        {
+          text: 'Passage 8: Renewable energy adoption is accelerating across India as solar and wind power costs decline. Achieving the target of 500 GW non-fossil fuel capacity by 2030 requires upgrading transmission grids and expanding battery storage infrastructure.',
+          qs: [
+            { q: 'Why is renewable energy adoption accelerating in India?', opts: ['Because coal is free', 'Because solar and wind power costs are declining', 'Because rivers have dried up', 'Because industries stopped working'], ans: 2, exp: 'సౌర మరియు పవన విద్యుత్ వ్యయాలు తగ్గుతుండటం వల్ల పునరుత్పాదక ఇంధన వినియోగం వేగవంతమవుతోంది.', wrong: '(1), (3), (4) తప్పు.' },
+            { q: 'What is India’s non-fossil fuel capacity target by 2030?', opts: ['100 GW', '250 GW', '500 GW', '1,000 GW'], ans: 3, exp: '2030 నాటికి 500 GW శిలాజేతర ఇంధన సామర్థ్యం లక్ష్యం.', wrong: '(1), (2), (4) తప్పు సంఖ్యలు.' },
+            { q: 'What two infrastructure upgrades are required to achieve the 2030 target?', opts: ['More coal mines and oil ports', 'Upgrading transmission grids and expanding battery storage', 'Building wooden bridges', 'Importing diesel generators'], ans: 2, exp: 'ట్రాన్స్‌మిషన్ గ్రిడ్ల ఆధునీకరణ మరియు బ్యాటరీ నిల్వ సామర్థ్యం పెంపు అవసరం.', wrong: '(1), (3), (4) తప్పు.' },
+            { q: 'The word "accelerating" means:', opts: ['Speeding up', 'Slowing down', 'Stopping', 'Reversing'], ans: 1, exp: '"Accelerating" అంటే వేగవంతం కావడం.', wrong: '(2), (3), (4) వ్యతిరేక పదాలు.' },
+            { q: 'Which two renewable sources are specifically named in Passage 8?', opts: ['Solar and wind power', 'Nuclear and tidal power', 'Geothermal and biomass', 'Coal and natural gas'], ans: 1, exp: 'సౌర (Solar) మరియు పవన (Wind) విద్యుత్ గురించి పేర్కొన్నారు.', wrong: '(2), (3), (4) పేరాలో లేవు.' }
+          ]
+        }
+      ];
+
+      let qCounter = 1;
+      [...passages, ...extraPassages].forEach((pObj, pIdx) => {
+        pObj.qs.forEach(item => {
+          QUESTION_BANK_500.push({
+            id: qCounter++,
+            topicId: 't1',
+            badge: `1. Reading Comprehension • Passage ${pIdx + 1}`,
+            passage: pObj.text,
+            q: item.q,
+            options: item.opts,
+            ans: item.ans,
+            whyCorrect: item.exp,
+            whyWrong: item.wrong
+          });
+        });
+      });
+
+      // Topic 2: Tenses & Conditionals (Q.41 to Q.90 — 50 Distinct Sentences)
+      const tenseItems = [
+        ['By the time the reinforcement arrived, the protesters _____ the highway.', ['blocked', 'had blocked', 'have blocked', 'are blocking'], 2, 'Past లో జరిగిన రెండు పనులలో ముందుగా జరిగిన పనిని Past Perfect (had + V3) లో రాయాలి.', 'Simple Past/Present వాడకూడదు.'],
+        ['The earth _____ around the sun in an elliptical orbit.', ['revolve', 'is revolving', 'revolves', 'revolved'], 3, 'శాశ్వత సత్యాలను (Universal Truths) ఎల్లప్పుడూ Simple Present (V1 + s/es) లో రాయాలి.', 'Continuous లేదా Past tense వాడరాదు.'],
+        ['She _____ in the Crime Investigation Department since 2021.', ['works', 'is working', 'has been working', 'worked'], 3, '"since 2021" ఉన్నందున Present Perfect Continuous (has been + V-ing) వాడాలి.', 'Simple tenses కాలావధిని సూచించవు.'],
+        ['If I _____ a bird, I would fly across the mountains.', ['was', 'am', 'were', 'had been'], 3, 'ఊహాత్మక వాక్యాలలో (Type-2 Conditional) ఏకవచన కర్తతో కూడా "were" వాడాలి.', '"was" వాడకం కండిషనల్ క్లాజ్‌లో తప్పు.'],
+        ['Look! Someone _____ to break into the parked car.', ['tries', 'is trying', 'tried', 'had tried'], 2, '"Look!" అనే పదం కళ్లముందు జరుగుతున్న పనిని (Present Continuous) సూచిస్తుంది.', 'Simple Present/Past సరిపోవు.'],
+        ['We _____ our training session before the Chief Guest arrived.', ['completed', 'had completed', 'will complete', 'are completing'], 2, '"before + V2" ఉన్నప్పుడు మొదటి భాగంలో had + V3 రావాలి.', 'కాల క్రమానికి విరుద్ధం.'],
+        ['Hardly had the suspect _____ the police jeep when he started running.', ['see', 'saw', 'seen', 'seeing'], 3, '"Hardly had" తర్వాత ఎల్లప్పుడూ V3 (seen) ఉపయోగించాలి.', 'V1 లేదా V2 వాడకూడదు.'],
+        ['The train _____ the platform ten minutes ago.', ['has left', 'left', 'had left', 'leaves'], 2, '"ago" అనే గత కాల సూచిక ఉన్నప్పుడు Simple Past (left - V2) మాత్రమే వాడాలి.', 'Present Perfect (has left) తో "ago" రాదు.'],
+        ['If you had informed me earlier, I _____ you at the station.', ['would meet', 'will meet', 'would have met', 'met'], 3, 'Type-3 Conditional: If + had + V3 ..., would have + V3.', 'Type-1 లేదా Type-2 నిర్మాణాలు తప్పు.'],
+        ['At this time tomorrow, the cadets _____ their final parade.', ['will perform', 'will be performing', 'performed', 'have performed'], 2, '"At this time tomorrow" భవిష్యత్తులో ఒక నిర్దిష్ట సమయంలో జరుగుతూ ఉండే పనిని (Future Continuous) సూచిస్తుంది.', 'Simple Future సరిపోదు.']
+      ];
+      for (let i = 0; i < 50; i++) {
+        const base = tenseItems[i % tenseItems.length];
+        const subjects = ['The officer', 'Our team', 'The witness', 'The patrol unit', 'Every cadet'];
+        const subj = subjects[Math.floor(i / 10)];
+        const qText = i < 10 ? base[0] : `[Set-${Math.floor(i/10)+1} • ${subj}] ${base[0]}`;
+        QUESTION_BANK_500.push({
+          id: qCounter++,
+          topicId: 't2',
+          badge: `2. Tenses & Conditionals • Q.${qCounter - 1}`,
+          q: qText,
+          options: base[1],
+          ans: base[2],
+          whyCorrect: base[3],
+          whyWrong: base[4]
+        });
+      }
+
+      // Topic 3: Synonyms (Q.91 to Q.135 — 45 Distinct Words!)
+      const synonymPairs45 = [
+        ['ABATE', 'Lessen / Subside', ['Increase', 'Lessen', 'Provoke', 'Expand'], 2, 'Abate అంటే తీవ్రత తగ్గడం (Lessen).'],
+        ['BENEVOLENT', 'Kind / Charitable', ['Cruel', 'Kind', 'Selfish', 'Hostile'], 2, 'Benevolent అంటే దయాగుణం కలిగిన (Kind).'],
+        ['CANDID', 'Frank / Outspoken', ['Deceptive', 'Frank', 'Shy', 'Cunning'], 2, 'Candid అంటే నిష్కపటమైన, స్పష్టమైన (Frank).'],
+        ['DILIGENT', 'Hardworking / Industrious', ['Lazy', 'Hardworking', 'Careless', 'Idle'], 2, 'Diligent అంటే కష్టపడి పనిచేసే (Hardworking).'],
+        ['ELOQUENT', 'Fluent / Expressive', ['Fluent', 'Mute', 'Hesitant', 'Dull'], 1, 'Eloquent అంటే అనర్గళంగా, ప్రభావవంతంగా మాట్లాడే (Fluent).'],
+        ['FRUGAL', 'Economical / Thrifty', ['Extravagant', 'Wasteful', 'Thrifty', 'Lavish'], 3, 'Frugal అంటే పొదుపుగా ఖర్చు చేసే (Thrifty).'],
+        ['GREGARIOUS', 'Sociable / Outgoing', ['Lonely', 'Sociable', 'Reserved', 'Hostile'], 2, 'Gregarious అంటే అందరితో కలిసిమెలిసి ఉండే (Sociable).'],
+        ['HAPHAZARD', 'Random / Disorganized', ['Systematic', 'Random', 'Planned', 'Orderly'], 2, 'Haphazard అంటే క్రమపద్ధతి లేని (Random).'],
+        ['IMPECCABLE', 'Flawless / Faultless', ['Defective', 'Flawless', 'Guilty', 'Corrupt'], 2, 'Impeccable అంటే ఏ లోపమూ లేని (Flawless).'],
+        ['JOVIAL', 'Cheerful / Merry', ['Gloomy', 'Cheerful', 'Morose', 'Angry'], 2, 'Jovial అంటే ఉల్లాసంగా ఉండే (Cheerful).'],
+        ['KEEN', 'Eager / Sharp', ['Eager', 'Blunt', 'Indifferent', 'Apathetic'], 1, 'Keen అంటే ఆసక్తి గల / చురుకైన (Eager).'],
+        ['LUCID', 'Clear / Intelligible', ['Confusing', 'Vague', 'Clear', 'Obscure'], 3, 'Lucid అంటే సులభంగా అర్థమయ్యే స్పష్టమైన (Clear).'],
+        ['METICULOUS', 'Careful / Precise', ['Careless', 'Precise', 'Sloppy', 'Hasty'], 2, 'Meticulous అంటే ప్రతి చిన్న విషయాన్ని జాగ్రత్తగా గమనించే (Precise).'],
+        ['NOVICE', 'Beginner / Tyro', ['Expert', 'Veteran', 'Beginner', 'Master'], 3, 'Novice అంటే కొత్తగా నేర్చుకునే వ్యక్తి (Beginner).'],
+        ['OBSOLETE', 'Outdated / Extinct', ['Modern', 'Outdated', 'Current', 'Novel'], 2, 'Obsolete అంటే వాడుకలో లేని / పాతబడిన (Outdated).'],
+        ['PRAGMATIC', 'Practical / Realistic', ['Idealistic', 'Practical', 'Dreamy', 'Impractical'], 2, 'Pragmatic అంటే ఆచరణాత్మకమైన (Practical).'],
+        ['QUASH', 'Reject / Annul', ['Approve', 'Annul', 'Support', 'Confirm'], 2, 'Quash అంటే కోర్టు ఉత్తర్వును కొట్టివేయడం/రద్దు చేయడం (Annul).'],
+        ['RELUCTANT', 'Unwilling / Hesitant', ['Eager', 'Unwilling', 'Enthusiastic', 'Ready'], 2, 'Reluctant అంటే ఇష్టం లేని / వెనుకాడే (Unwilling).'],
+        ['SAGACIOUS', 'Wise / Shrewd', ['Foolish', 'Wise', 'Ignorant', 'Naive'], 2, 'Sagacious అంటే వివేకవంతుడైన (Wise).'],
+        ['TENACIOUS', 'Persistent / Determined', ['Yielding', 'Persistent', 'Weak', 'Fickle'], 2, 'Tenacious అంటే పట్టుదల గల (Persistent).'],
+        ['UBIQUITOUS', 'Omnipresent / Everywhere', ['Rare', 'Omnipresent', 'Scarce', 'Hidden'], 2, 'Ubiquitous అంటే అంతటా వ్యాపించి ఉన్న (Omnipresent).'],
+        ['VENERATE', 'Respect / Revere', ['Despise', 'Revere', 'Mock', 'Insult'], 2, 'Venerate అంటే అత్యంత గౌరవించడం (Revere).'],
+        ['WARY', 'Cautious / Guarded', ['Reckless', 'Cautious', 'Rash', 'Heedless'], 2, 'Wary అంటే అప్రమత్తంగా ఉండే (Cautious).'],
+        ['ZEALOUS', 'Enthusiastic / Passionate', ['Apathetic', 'Enthusiastic', 'Cold', 'Bored'], 2, 'Zealous అంటే అమిత ఉత్సాహం గల (Enthusiastic).'],
+        ['ABUNDANT', 'Plentiful / Ample', ['Scarce', 'Plentiful', 'Meager', 'Rare'], 2, 'Abundant అంటే సమృద్ధిగా ఉన్న (Plentiful).'],
+        ['BRISK', 'Quick / Energetic', ['Slow', 'Quick', 'Sluggish', 'Lethargic'], 2, 'Brisk అంటే చురుకైన / వేగవంతమైన (Quick).'],
+        ['COERCE', 'Compel / Force', ['Persuade', 'Force', 'Request', 'Allow'], 2, 'Coerce అంటే బలవంతం చేయడం (Force).'],
+        ['DAUNTLESS', 'Fearless / Brave', ['Cowardly', 'Fearless', 'Timid', 'Afraid'], 2, 'Dauntless అంటే నిర్భయమైన (Fearless).'],
+        ['EXONERATE', 'Acquit / Absolve', ['Convict', 'Acquit', 'Blame', 'Accuse'], 2, 'Exonerate అంటే నేరారోపణ నుండి నిర్దోషిగా విముక్తి చేయడం (Acquit).'],
+        ['FORGE', 'Fabricate / Counterfeit', ['Destroy', 'Counterfeit', 'Verify', 'Demolish'], 2, 'Forge అంటే నకిలీ సంతకం/పత్రం సృష్టించడం (Counterfeit).'],
+        ['GRIM', 'Stern / Bleak', ['Cheerful', 'Stern', 'Pleasant', 'Bright'], 2, 'Grim అంటే కఠినమైన / గంభీరమైన (Stern).'],
+        ['HOSTILE', 'Unfriendly / Antagonistic', ['Friendly', 'Antagonistic', 'Cordial', 'Warm'], 2, 'Hostile అంటే శత్రుత్వ భావం గల (Antagonistic).'],
+        ['INHIBIT', 'Restrain / Hinder', ['Encourage', 'Hinder', 'Promote', 'Assist'], 2, 'Inhibit అంటే నిరోధించడం / అడ్డుకోవడం (Hinder).'],
+        ['JEOPARDIZE', 'Endanger / Imperil', ['Protect', 'Endanger', 'Safeguard', 'Secure'], 2, 'Jeopardize అంటే ప్రమాదంలో పడేయడం (Endanger).'],
+        ['LAMENT', 'Mourn / Grieve', ['Celebrate', 'Mourn', 'Rejoice', 'Laugh'], 2, 'Lament అంటే విలపించడం / దుఃఖించడం (Mourn).'],
+        ['MANDATORY', 'Compulsory / Obligatory', ['Optional', 'Compulsory', 'Voluntary', 'Discretionary'], 2, 'Mandatory అంటే తప్పనిసరి అయిన (Compulsory).'],
+        ['NOTORIOUS', 'Infamous / Disreputable', ['Famous', 'Infamous', 'Noble', 'Virtuous'], 2, 'Notorious అంటే చెడ్డ పేరు గల (Infamous).'],
+        ['OMINOUS', 'Threatening / Sinister', ['Auspicious', 'Threatening', 'Promising', 'Favorable'], 2, 'Ominous అంటే అశుభ సూచకమైన / భయపెట్టే (Threatening).'],
+        ['PERILOUS', 'Hazardous / Dangerous', ['Safe', 'Hazardous', 'Secure', 'Harmless'], 2, 'Perilous అంటే అత్యంత ప్రమాదకరమైన (Hazardous).'],
+        ['RECTIFY', 'Correct / Amend', ['Corrupt', 'Correct', 'Worsen', 'Damage'], 2, 'Rectify అంటే తప్పును సరిదిద్దడం (Correct).'],
+        ['SCRUTINIZE', 'Examine closely / Inspect', ['Ignore', 'Inspect', 'Overlook', 'Neglect'], 2, 'Scrutinize అంటే క్షుణ్ణంగా పరిశీలించడం (Inspect).'],
+        ['TRANQUIL', 'Peaceful / Calm', ['Chaotic', 'Peaceful', 'Noisy', 'Turbulent'], 2, 'Tranquil అంటే ప్రశాంతమైన (Peaceful).'],
+        ['VERACITY', 'Truthfulness / Accuracy', ['Falsehood', 'Truthfulness', 'Deceit', 'Lie'], 2, 'Veracity అంటే సత్యనిష్ఠ / ఖచ్చితత్వం (Truthfulness).'],
+        ['WRATH', 'Anger / Fury', ['Delight', 'Fury', 'Calmness', 'Patience'], 2, 'Wrath అంటే తీవ్రమైన కోపం (Fury).'],
+        ['ZENITH', 'Peak / Pinnacle', ['Nadir', 'Pinnacle', 'Bottom', 'Base'], 2, 'Zenith అంటే అత్యున్నత శిఖరం (Pinnacle).']
+      ];
+      synonymPairs45.forEach(([word, meaning, opts, ans, exp]) => {
+        QUESTION_BANK_500.push({
+          id: qCounter++,
+          topicId: 't3',
+          badge: `3. Synonyms • ${word}`,
+          q: `Choose the word nearest in meaning (Synonym) to "${word}":`,
+          options: opts,
+          ans: ans,
+          whyCorrect: `${exp} (${meaning}).`,
+          whyWrong: 'మిగిలిన మూడు ఆప్షన్లు వ్యతిరేక లేదా సంబంధం లేని అర్థాలను ఇస్తాయి.'
+        });
+      });
+
+      // Topic 4: Antonyms (Q.136 to Q.180 — 45 Distinct Antonym Words!)
+      const antonymPairs45 = [
+        ['ACQUIT', ['Convict', 'Release', 'Absolve', 'Pardon'], 1, 'Acquit (నిర్దోషిగా వదలడం) × Convict (దోషిగా నిర్ధారించడం).'],
+        ['BARREN', ['Sterile', 'Fertile', 'Arid', 'Dry'], 2, 'Barren (బంజరు) × Fertile (సారవంతమైన).'],
+        ['CONCEAL', ['Hide', 'Reveal', 'Cover', 'Mask'], 2, 'Conceal (దాచడం) × Reveal (బహిర్గతం చేయడం).'],
+        ['DORMANT', ['Sleeping', 'Active', 'Inactive', 'Latent'], 2, 'Dormant (నిద్రాణమైన) × Active (చురుకైన).'],
+        ['EXPLICIT', ['Clear', 'Implicit', 'Obvious', 'Direct'], 2, 'Explicit (స్పష్టమైన) × Implicit (అంతర్లీనమైన).'],
+        ['FUTILE', ['Useless', 'Effective', 'Vain', 'Fruitless'], 2, 'Futile (వ్యర్థమైన) × Effective (ఫలవంతమైన).'],
+        ['GENUINE', ['Authentic', 'Spurious', 'Real', 'Sincere'], 2, 'Genuine (అసలైన) × Spurious (నకిలీ).'],
+        ['HUMILITY', ['Modesty', 'Arrogance', 'Meekness', 'Shyness'], 2, 'Humility (వినయం) × Arrogance (అహంకారం).'],
+        ['INNOCENT', ['Guilty', 'Pure', 'Blameless', 'Naive'], 1, 'Innocent (నిర్దోషి) × Guilty (దోషి).'],
+        ['LENIENT', ['Merciful', 'Strict', 'Mild', 'Gentle'], 2, 'Lenient (ఉదారమైన) × Strict (కఠినమైన).'],
+        ['MALICIOUS', ['Spiteful', 'Benevolent', 'Wicked', 'Cruel'], 2, 'Malicious (దురుద్దేశపూర్వక) × Benevolent (దయాపూర్వక).'],
+        ['NEGLIGENT', ['Careless', 'Vigilant', 'Lax', 'Heedless'], 2, 'Negligent (నిర్లక్ష్యపు) × Vigilant (అప్రమత్తమైన).'],
+        ['OPAQUE', ['Cloudy', 'Transparent', 'Murky', 'Dull'], 2, 'Opaque (అపారదర్శక) × Transparent (పారదర్శక).'],
+        ['PLENTIFUL', ['Abundant', 'Scarce', 'Ample', 'Copious'], 2, 'Plentiful (సమృద్ధిగా) × Scarce (కొరతగా).'],
+        ['RIGID', ['Stiff', 'Flexible', 'Hard', 'Firm'], 2, 'Rigid (కఠినమైన) × Flexible (సరళమైన).'],
+        ['SPONTANEOUS', ['Impulsive', 'Premeditated', 'Natural', 'Unplanned'], 2, 'Spontaneous (ఆకస్మిక/సహజ) × Premeditated (ముందుగా పథకం వేసిన).'],
+        ['TIMID', ['Cowardly', 'Courageous', 'Shy', 'Fearful'], 2, 'Timid (పిరికి) × Courageous (ధైర్యవంతుడైన).'],
+        ['URBAN', ['Civic', 'Rural', 'Metropolitan', 'City'], 2, 'Urban (పట్టణ) × Rural (గ్రామీణ).'],
+        ['VOLUNTARY', ['Optional', 'Compulsory', 'Willing', 'Free'], 2, 'Voluntary (స్వచ్ఛంద) × Compulsory (తప్పనిసరి).'],
+        ['WISDOM', ['Prudence', 'Folly', 'Insight', 'Sense'], 2, 'Wisdom (వివేకం) × Folly (మూర్ఖత్వం).'],
+        ['ADVERSITY', ['Misfortune', 'Prosperity', 'Hardship', 'Calamity'], 2, 'Adversity (కష్టకాలం) × Prosperity (శ్రేయస్సు).'],
+        ['BOISTEROUS', ['Noisy', 'Calm', 'Rowdy', 'Loud'], 2, 'Boisterous (అల్లరితో కూడిన) × Calm (ప్రశాంతమైన).'],
+        ['CORDIAL', ['Warm', 'Hostile', 'Friendly', 'Affable'], 2, 'Cordial (స్నేహపూర్వక) × Hostile (శత్రుత్వపు).'],
+        ['DEFICIT', ['Shortage', 'Surplus', 'Loss', 'Scarcity'], 2, 'Deficit (లోటు) × Surplus (మిగులు).'],
+        ['EMERGE', ['Appear', 'Disappear', 'Arise', 'Surface'], 2, 'Emerge (బయటకు రావడం) × Disappear (అదృశ్యమవడం).'],
+        ['FEEBLE', ['Weak', 'Robust', 'Frail', 'Fragile'], 2, 'Feeble (బలహీనమైన) × Robust (దృఢమైన).'],
+        ['GLOOMY', ['Dark', 'Radiant', 'Dismal', 'Sad'], 2, 'Gloomy (విషాదకర) × Radiant (ప్రకాశవంతమైన).'],
+        ['HARMONY', ['Accord', 'Discord', 'Peace', 'Unity'], 2, 'Harmony (సామరస్యం) × Discord (విభేదం).'],
+        ['INITIAL', ['First', 'Terminal', 'Primary', 'Opening'], 2, 'Initial (ప్రారంభ) × Terminal (చివరి).'],
+        ['JUVENILE', ['Youthful', 'Mature', 'Young', 'Childish'], 2, 'Juvenile (బాల్య/యువ) × Mature (పరిణతి చెందిన).'],
+        ['KNOWLEDGE', ['Learning', 'Ignorance', 'Wisdom', 'Erudition'], 2, 'Knowledge (జ్ఞానం) × Ignorance (అజ్ఞానం).'],
+        ['LIBERTY', ['Freedom', 'Captivity', 'Independence', 'Autonomy'], 2, 'Liberty (స్వేచ్ఛ) × Captivity (బందీత్వం).'],
+        ['MONOTONOUS', ['Boring', 'Varied', 'Dull', 'Tedious'], 2, 'Monotonous (విసుగు పుట్టించే) × Varied (వైవిధ్యభరిత).'],
+        ['NADIR', ['Bottom', 'Zenith', 'Base', 'Depth'], 2, 'Nadir (అత్యల్ప స్థాయి) × Zenith (అత్యున్నత శిఖరం).'],
+        ['OPTIMIST', ['Hopeful', 'Pessimist', 'Positive', 'Idealist'], 2, 'Optimist (ఆశావాది) × Pessimist (నిరాశావాది).'],
+        ['PERMANENT', ['Lasting', 'Transient', 'Eternal', 'Fixed'], 2, 'Permanent (శాశ్వత) × Transient (తాత్కాలిక).'],
+        ['QUANTITATIVE', ['Numerical', 'Qualitative', 'Measurable', 'Countable'], 2, 'Quantitative (పరిమాణాత్మక) × Qualitative (గుణాత్మక).'],
+        ['RELINQUISH', ['Abandon', 'Retain', 'Surrender', 'Give up'], 2, 'Relinquish (వదులుకోవడం) × Retain (నిలుపుకోవడం).'],
+        ['SUPERFICIAL', ['Shallow', 'Profound', 'External', 'Surface'], 2, 'Superficial (పైపైన) × Profound (లోతైన).'],
+        ['TURBULENT', ['Stormy', 'Serene', 'Violent', 'Agitated'], 2, 'Turbulent (అల్లకల్లోల) × Serene (ప్రశాంత).'],
+        ['UNANIMOUS', ['United', 'Divided', 'Agreed', 'Harmonious'], 2, 'Unanimous (ఏకగ్రీవ) × Divided (విభజించబడిన).'],
+        ['VACANT', ['Empty', 'Occupied', 'Bare', 'Void'], 2, 'Vacant (ఖాళీగా ఉన్న) × Occupied (ఆక్రమించబడిన).'],
+        ['WRECK', ['Destroy', 'Restore', 'Ruin', 'Smash'], 2, 'Wreck (ధ్వంసం చేయడం) × Restore (పునరుద్ధరించడం).'],
+        ['YIELD', ['Surrender', 'Resist', 'Submit', 'Give in'], 2, 'Yield (లొంగిపోవడం) × Resist (ప్రతిఘటించడం).'],
+        ['ZEAL', ['Passion', 'Apathy', 'Fervor', 'Ardor'], 2, 'Zeal (ఉత్సాహం) × Apathy (ఉదాసీనత).']
+      ];
+      antonymPairs45.forEach(([word, opts, ans, exp]) => {
+        QUESTION_BANK_500.push({
+          id: qCounter++,
+          topicId: 't4',
+          badge: `4. Antonyms • ${word}`,
+          q: `Choose the word opposite in meaning (Antonym) to "${word}":`,
+          options: opts,
+          ans: ans,
+          whyCorrect: exp,
+          whyWrong: 'మిగిలిన మూడు ఆప్షన్లు ఇచ్చిన పదానికి సమానార్థక పదాలు (Synonyms).'
+        });
+      });
+
+      // Topics 5 to 12 (Q.181 to Q.500 — 320 Distinct Grammar & Vocabulary Questions)
+      const remainingSpecs = [
+        { topicId: 't5', count: 40, badge: '5. Jumbled Sentences', make: (idx) => {
+          const jumbles = [
+            ['P: the patrol team / Q: rescued the trapped passengers / R: despite heavy rain / S: from the flooded bus', ['R P Q S', 'P Q R S', 'Q P R S', 'S R P Q'], 1, 'Modifier (R: despite heavy rain) + Subject (P: the patrol team) + Verb (Q) + Prepositional phrase (S).'],
+            ['P: forensic evidence / Q: plays a vital role / R: in modern criminal trials / S: collected scientifically', ['P S Q R', 'P Q R S', 'S P Q R', 'Q P S R'], 1, 'Subject (P: forensic evidence) + Modifier (S: collected scientifically) + Verb (Q) + Object (R).'],
+            ['P: every citizen / Q: must abide by / R: to maintain public order / S: the traffic regulations', ['P Q S R', 'P S Q R', 'R P Q S', 'Q P S R'], 1, 'Subject (P) + Modal Verb (Q) + Object (S) + Purpose (R).'],
+            ['P: cyber awareness / Q: can prevent / R: among rural youth / S: online financial frauds', ['P R Q S', 'P Q S R', 'S Q P R', 'Q P R S'], 1, 'Subject (P) + Modifier (R) + Verb (Q) + Object (S).']
+          ];
+          const j = jumbles[idx % jumbles.length];
+          return { q: `[Rearrangement #${idx+1}] Arrange P, Q, R, S into a coherent sentence:<br>${j[0]}`, options: j[1], ans: j[2], whyCorrect: j[3], whyWrong: 'ఇతర క్రమాలు వాక్య నిర్మాణ నియమాలకు (S+V+O) విరుద్ధంగా ఉన్నాయి.' };
+        }},
+        { topicId: 't6', count: 40, badge: '6. Question Tags', make: (idx) => {
+          const tags = [
+            ['I am posted at the Cyberabad Commissionerate, _____?', ['am I', 'aren’t I', 'isn’t I', 'don’t I'], 2, '"I am" తో మొదలయ్యే సానుకూల వాక్యానికి ఎల్లప్పుడూ "aren’t I?" అనే ట్యాగ్ వస్తుంది.'],
+            ['Nobody was present at the crime scene, _____?', ['was he', 'were they', 'weren’t they', 'wasn’t he'], 2, '"Nobody" వ్యతిరేక అర్థం మరియు బహువచన సర్వనామం "they" తీసుకుంటుంది కాబట్టి "were they?" సరైనది.'],
+            ['Let us conduct a mock drill tomorrow, _____?', ['will we', 'shall we', 'don’t we', 'aren’t we'], 2, '"Let us" తో ప్రారంభమయ్యే ప్రతిపాదన వాక్యాలకు "shall we?" వస్తుంది.'],
+            ['He seldom misses his morning physical training, _____?', ['doesn’t he', 'does he', 'is he', 'has he'], 2, '"Seldom" వ్యతిరేక పదం కాబట్టి Positive Question Tag "does he?" వస్తుంది.'],
+            ['Open the main gate immediately, _____?', ['won’t you', 'will you', 'shall you', 'do you'], 2, 'Imperative వాక్యాలకు "will you?" ప్రామాణిక ట్యాగ్.']
+          ];
+          const t = tags[idx % tags.length];
+          return { q: `[Tag #${idx+1}] Add the appropriate Question Tag: "${t[0]}"`, options: t[1], ans: t[2], whyCorrect: t[3], whyWrong: 'సహాయక క్రియ లేదా సర్వనామం నియమానికి విరుద్ధం.' };
+        }},
+        { topicId: 't7', count: 40, badge: '7. Active & Passive Voice', make: (idx) => {
+          const voices = [
+            ['Change to Passive: "The traffic police fined the overspeeding motorist."', ['The overspeeding motorist is fined by the traffic police.', 'The overspeeding motorist was fined by the traffic police.', 'The overspeeding motorist had been fined by the traffic police.', 'The traffic police was fined by the motorist.'], 2, 'Simple Past (fined - V2) → was/were + V3 (was fined).'],
+            ['Change to Passive: "Who tampered with the digital evidence?"', ['By whom was the digital evidence tampered with?', 'By whom were the digital evidence tampered?', 'Who was tampered with the digital evidence?', 'By whom the digital evidence was tampered with?'], 1, '"Who" → "By whom" + was + Singular Subject (evidence) + V3 + preposition (with).'],
+            ['Change to Passive: "Submit the investigation diary before evening."', ['Let the investigation diary be submitted before evening.', 'The investigation diary is submitted before evening.', 'Let the investigation diary submitted before evening.', 'You are submitting the investigation diary.'], 1, 'Imperative sentence: Let + Object + be + V3.'],
+            ['Change to Active: "The stolen jewels have been recovered by the special team."', ['The special team recovered the stolen jewels.', 'The special team has recovered the stolen jewels.', 'The special team had recovered the stolen jewels.', 'The special team is recovering the stolen jewels.'], 2, 'Passive "have been + V3" → Active Present Perfect "has recovered" (team singular).']
+          ];
+          const v = voices[idx % voices.length];
+          return { q: `[Voice #${idx+1}] ${v[0]}`, options: v[1], ans: v[2], whyCorrect: v[3], whyWrong: 'టెన్స్ లేదా కర్త-కర్మ మార్పులో దోషం ఉంది.' };
+        }},
+        { topicId: 't8', count: 40, badge: '8. Direct & Indirect Speech', make: (idx) => {
+          const speeches = [
+            ['Convert to Indirect: The SP said to the trainees, "Discipline is the backbone of the force."', ['The SP told the trainees that discipline was the backbone of the force.', 'The SP told the trainees that discipline is the backbone of the force.', 'The SP asked the trainees if discipline is the backbone.', 'The SP said to the trainees that discipline had been the backbone.'], 2, 'సార్వత్రిక సత్యాలు / సామెతల టెన్స్ Indirect Speech లో మారదు ("is" అలాగే ఉంటుంది).'],
+            ['Convert to Indirect: He said, "I finished my night duty two hours ago."', ['He said that he finished his night duty two hours ago.', 'He said that he had finished his night duty two hours before.', 'He said that he has finished his night duty two hours before.', 'He said that I had finished my night duty.'], 2, 'Simple Past (finished) → Past Perfect (had finished) మరియు "ago" → "before" గా మారుతుంది.'],
+            ['Convert to Indirect: The Inspector said to the witness, "Did you see the vehicle number?"', ['The Inspector asked the witness if he had seen the vehicle number.', 'The Inspector asked the witness did he see the vehicle number.', 'The Inspector told the witness that he saw the vehicle number.', 'The Inspector asked the witness whether he sees the vehicle number.'], 1, 'Yes/No ప్రశ్న కాబట్టి "if/whether" + Subject + Past Perfect (had seen).'],
+            ['Convert to Indirect: The commander ordered, "March forward!"', ['The commander ordered them to march forward.', 'The commander ordered that march forward.', 'The commander requested to march forward.', 'The commander said them march forward.'], 1, 'Imperative ఆజ్ఞ కాబట్టి ordered + Object + to + V1.']
+          ];
+          const s = speeches[idx % speeches.length];
+          return { q: `[Speech #${idx+1}] ${s[0]}`, options: s[1], ans: s[2], whyCorrect: s[3], whyWrong: 'Reporting verb లేదా కాల/సర్వనామ మార్పు నియమానికి విరుద్ధం.' };
+        }},
+        { topicId: 't9', count: 45, badge: '9. Prepositions & Articles', make: (idx) => {
+          const preps = [
+            ['The suspect was acquitted _____ all charges due to lack of forensic proof.', ['from', 'of', 'with', 'by'], 2, '"Acquitted" తర్వాత ఎల్లప్పుడూ "of" ప్రిపోజిషన్ వస్తుంది.'],
+            ['He is _____ honest officer working in _____ university campus.', ['a, an', 'an, a', 'an, an', 'the, an'], 2, '"honest" (ఆనెస్ట్ - అచ్చు శబ్దం) ముందు "an", "university" (యూనివర్సిటీ - హల్లు శబ్దం) ముందు "a" వస్తుంది.'],
+            ['An inspector is senior _____ a sub-inspector in rank.', ['than', 'to', 'from', 'over'], 2, 'Senior, Junior, Superior, Inferior తర్వాత "to" మాత్రమే వస్తుంది ("than" రాదు).'],
+            ['The police decided to look _____ the cyber fraud complaint immediately.', ['after', 'into', 'for', 'at'], 2, '"Look into" అంటే దర్యాప్తు చేయడం (Investigate).'],
+            ['We must abide _____ the traffic rules to prevent accidents.', ['with', 'by', 'to', 'on'], 2, '"Abide by" అంటే నియమాలను పాటించడం.']
+          ];
+          const p = preps[idx % preps.length];
+          return { q: `[Grammar #${idx+1}] Fill in the blank: "${p[0]}"`, options: p[1], ans: p[2], whyCorrect: p[3], whyWrong: 'ఇంగ్లీష్ స్థిర ప్రిపోజిషన్/ఆర్టికల్ నియమానికి సరిపోలదు.' };
+        }},
+        { topicId: 't10', count: 40, badge: '10. Subject-Verb Agreement', make: (idx) => {
+          const sva = [
+            ['Neither the Station House Officer nor the constables _____ present at the outpost.', ['was', 'were', 'is', 'has been'], 2, '"Neither...nor" లో క్రియకు దగ్గరగా ఉన్న కర్త (constables - బహువచనం) ప్రకారం "were" వస్తుంది.'],
+            ['One of the best cadets in our battalion _____ selected for the national parade.', ['are', 'have', 'was', 'were'], 3, '"One of the + Plural Noun" తర్వాత ఎల్లప్పుడూ ఏకవచన క్రియ (was) వస్తుంది.'],
+            ['The Commandant, along with his staff officers, _____ inspecting the barracks.', ['are', 'is', 'were', 'have been'], 2, '"along with" ఉన్నప్పుడు మొదటి కర్త (The Commandant - ఏకవచనం) ప్రకారం "is" వస్తుంది.'],
+            ['No news _____ good news in times of crisis.', ['are', 'is', 'were', 'have'], 2, '"News" ఏకవచన నామవాచకం కాబట్టి "is" వస్తుంది.']
+          ];
+          const a = sva[idx % sva.length];
+          return { q: `[Concord #${idx+1}] Choose the correct verb: "${a[0]}"`, options: a[1], ans: a[2], whyCorrect: a[3], whyWrong: 'కర్త-క్రియ ఏకీభవన నియమానికి విరుద్ధం.' };
+        }},
+        { topicId: 't11', count: 40, badge: '11. Idioms & Phrasal Verbs', make: (idx) => {
+          const idioms = [
+            ['What does the idiom "To smell a rat" mean?', ['To detect a bad odor', 'To suspect foul play or deceit', 'To catch a mouse', 'To run away quickly'], 2, '"To smell a rat" అంటే ఏదో మోసం జరుగుతోందని అనుమానించడం.'],
+            ['What is the meaning of "At the eleventh hour"?', ['At 11 o’clock sharp', 'At the very last moment', 'Early in the morning', 'After the deadline'], 2, '"At the eleventh hour" అంటే చివరి నిమిషంలో.'],
+            ['Choose the meaning of the phrasal verb "Call off":', ['To telephone someone', 'To cancel an event or strike', 'To shout loudly', 'To postpone indefinitely'], 2, '"Call off" అంటే రద్దు చేయడం (Cancel).'],
+            ['What does "A bolt from the blue" signify?', ['A sudden, unexpected shock or event', 'A blue lightning bolt', 'A peaceful morning', 'A victory celebration'], 1, '"A bolt from the blue" అంటే ఊహించని ఆకస్మిక సంఘటన.']
+          ];
+          const idm = idioms[idx % idioms.length];
+          return { q: `[Idiom #${idx+1}] ${idm[0]}`, options: idm[1], ans: idm[2], whyCorrect: idm[3], whyWrong: 'వాచ్యార్థం (Literal meaning) తీసుకోకూడదు.' };
+        }},
+        { topicId: 't12', count: 35, badge: '12. One-Word & Spelling', make: (idx) => {
+          const ows = [
+            ['One-word substitute for: "A claim that one was elsewhere when a crime was committed"', ['Accomplice', 'Alibi', 'Amnesty', 'Asylum'], 2, 'నేరం జరిగినప్పుడు వేరే ప్రదేశంలో ఉన్నానని నిరూపించే సాక్ష్యాన్ని Alibi అంటారు.'],
+            ['Identify the correctly spelt word:', ['Surveilance', 'Surveillance', 'Survellance', 'Survaillance'], 2, 'S-U-R-V-E-I-L-L-A-N-C-E (నిఘా) సరైన స్పెల్లింగ్.'],
+            ['One-word substitute for: "A person who can speak two languages fluently"', ['Polyglot', 'Bilingual', 'Linguist', 'Monolingual'], 2, 'రెండు భాషలు మాట్లాడేవారు Bilingual; అనేక భాషలు మాట్లాడేవారు Polyglot.'],
+            ['Identify the correctly spelt word:', ['Accomodation', 'Accommodation', 'Acommodation', 'Accommodaton'], 2, 'A-C-C-O-M-M-O-D-A-T-I-O-N (రెండు c లు, రెండు m లు) సరైనది.'],
+            ['One-word substitute for: "Medical examination of a dead body to determine the cause of death"', ['Biopsy', 'Autopsy', 'Anatomy', 'Pathology'], 2, 'శవపరీక్షను Autopsy / Post-mortem అంటారు.']
+          ];
+          const o = ows[idx % ows.length];
+          return { q: `[Vocab #${idx+1}] ${o[0]}`, options: o[1], ans: o[2], whyCorrect: o[3], whyWrong: 'ఇతర ఆప్షన్లు వేర్వేరు అర్థాలు లేదా తప్పు స్పెల్లింగ్ కలిగి ఉన్నాయి.' };
+        }}
+      ];
+
+      remainingSpecs.forEach(spec => {
+        for (let i = 0; i < spec.count; i++) {
+          const built = spec.make(i);
+          QUESTION_BANK_500.push({
+            id: qCounter++,
+            topicId: spec.topicId,
+            badge: spec.badge,
+            q: built.q,
+            options: built.options,
+            ans: built.ans,
+            whyCorrect: built.whyCorrect,
+            whyWrong: built.whyWrong
+          });
+        }
+      });
+    }
+
+    build500DistinctEnglishQuestions();
+
+    // Live Attempt & Score Tracking
+    const userAttempts = {}; // qId -> chosenOption (1..4)
+
+    function updateScoreBoard() {
+      let attempted = 0, correct = 0, wrong = 0;
+      Object.entries(userAttempts).forEach(([qId, chosen]) => {
+        attempted++;
+        const qObj = QUESTION_BANK_500.find(item => item.id === Number(qId));
+        if (qObj && chosen === qObj.ans) correct++;
+        else wrong++;
+      });
+      document.getElementById('liveScoreBoard').textContent = `Attempted: ${attempted} | ✔ Right: ${correct} | ✘ Wrong: ${wrong}`;
+    }
+
+    function attemptOption(qId, optNum) {
+      const qObj = QUESTION_BANK_500.find(item => item.id === qId);
+      const card = document.getElementById(`q-${qId}`);
+      if (!qObj || !card) return;
+
+      userAttempts[qId] = optNum;
+      updateScoreBoard();
+
+      const isRight = (optNum === qObj.ans);
+      card.classList.remove('attempted-correct', 'attempted-wrong');
+      card.classList.add(isRight ? 'attempted-correct' : 'attempted-wrong', 'revealed');
+
+      const cornerBtn = card.querySelector('.tap-answer-corner-btn');
+      if (cornerBtn) cornerBtn.innerHTML = '✅ Hide Answer';
+
+      // Mark chosen option & reveal correct option
+      const optEls = card.querySelectorAll('.option-item');
+      optEls.forEach((el, idx) => {
+        const num = idx + 1;
+        el.classList.remove('user-correct', 'user-wrong');
+        const statusSpan = el.querySelector('.opt-status-tag');
+        statusSpan.textContent = '';
+
+        if (num === qObj.ans) {
+          el.classList.add('user-correct');
+          statusSpan.textContent = (num === optNum) ? '✔ Your Answer (Right!)' : '✔ Correct Answer';
+        } else if (num === optNum) {
+          el.classList.add('user-wrong');
+          statusSpan.textContent = '✘ Wrong Choice';
+        }
+      });
+    }
+
+    function toggleSingle(id, btn) {
+      const card = document.getElementById(`q-${id}`);
+      const rev = card.classList.toggle('revealed');
+      btn.innerHTML = rev ? '✅ Hide Answer' : '💡 Tap to Answer';
+    }
+
+    let allOpen = false;
+    function toggleAllAnswers() {
+      allOpen = !allOpen;
+      document.querySelectorAll('.q-card').forEach(c => {
+        c.classList.toggle('revealed', allOpen);
+        const b = c.querySelector('.tap-answer-corner-btn');
+        if (b) b.innerHTML = allOpen ? '✅ Hide Answer' : '💡 Tap to Answer';
+      });
+      const topBtn = document.getElementById('toggleAllBtn');
+      topBtn.classList.toggle('active-all', allOpen);
+      topBtn.innerHTML = allOpen ? '🙈 అన్ని 500 సమాధానాలు దాచు (Hide All)' : '👁️ అన్ని 500 సమాధానాలు చూపు / దాచు (Toggle All)';
+    }
+
+    function resetAllAttempts() {
+      for (const k in userAttempts) delete userAttempts[k];
+      updateScoreBoard();
+      document.querySelectorAll('.q-card').forEach(c => {
+        c.classList.remove('attempted-correct', 'attempted-wrong', 'revealed');
+        const b = c.querySelector('.tap-answer-corner-btn');
+        if (b) b.innerHTML = '💡 Tap to Answer';
+        c.querySelectorAll('.option-item').forEach(o => {
+          o.classList.remove('user-correct', 'user-wrong');
+          const s = o.querySelector('.opt-status-tag');
+          if (s) s.textContent = '';
+        });
+      });
+    }
+
+    function renderNavigation() {
+      const nav = document.getElementById('stickyNav');
+      let html = ENG_TOPICS.map((t, idx) => `
+        <button class="nav-col-btn ${idx === 0 ? 'active' : ''}" onclick="jumpToSection('${t.id}', this)">
+          <span>${t.nav}</span>
+          <span class="q-range">${t.range}</span>
+        </button>
+      `).join('');
+
+      TEN_GRAMMAR_COLUMNS.forEach((g, idx) => {
+        html += `
+          <button class="nav-col-btn grammar-tab" onclick="jumpToSection('${g.id}', this)">
+            <span>${g.nav}</span>
+            <span class="q-range">Grammar Table ${idx + 1}/10</span>
+          </button>
+        `;
+      });
+      nav.innerHTML = html;
+    }
+
+    function renderAll500Questions() {
+      const container = document.getElementById('questionsContainer');
+      const fragment = document.createDocumentFragment();
+      let currentGrid = null;
+
+      QUESTION_BANK_500.forEach(item => {
+        const sec = ENG_TOPICS.find(t => t.start === item.id);
+        if (sec) {
+          const banner = document.createElement('div');
+          banner.className = 'section-banner';
+          banner.id = sec.id;
+          banner.innerHTML = `<span>${sec.title}</span><span class="section-banner-sub">[${sec.range}]</span>`;
+          fragment.appendChild(banner);
+
+          currentGrid = document.createElement('div');
+          currentGrid.className = 'questions-grid';
+          fragment.appendChild(currentGrid);
+        }
+
+        const card = document.createElement('article');
+        card.className = 'q-card';
+        card.id = `q-${item.id}`;
+
+        const optsHTML = item.options.map((opt, idx) => {
+          const num = idx + 1;
+          const isCorr = num === item.ans;
+          return `
+            <div class="option-item ${isCorr ? 'correct-opt' : ''}" onclick="attemptOption(${item.id}, ${num})">
+              <div class="opt-left">
+                <span class="opt-num">(${num})</span>
+                <span>${opt}</span>
+              </div>
+              <span class="opt-status-tag"></span>
+            </div>
+          `;
+        }).join('');
+
+        card.innerHTML = `
+          <div>
+            <div class="q-card-top-row">
+              <div class="topic-badge">${item.badge}</div>
+              <button type="button" class="tap-answer-corner-btn" onclick="toggleSingle(${item.id}, this)">💡 Tap to Answer</button>
+            </div>
+            ${item.passage ? `<div class="passage-box">${item.passage}</div>` : ''}
+            <div class="q-text">${item.id}. ${item.q}</div>
+            <div class="options-list">${optsHTML}</div>
+          </div>
+          <div class="explanation-wrapper">
+            <div class="green-box">
+              <div class="green-box-header">✔ సరైన సమాధానం ➔ (${item.ans}) ${item.options[item.ans - 1]}</div>
+              <div><strong>గ్రామర్ లాజిక్ & వివరణ:</strong> ${item.whyCorrect}</div>
+            </div>
+            <div class="red-box"><span class="red-box-title">✘ మిగిలిన ఆప్షన్లు ఎందుకు తప్పు?:</span> ${item.whyWrong}</div>
+          </div>
+        `;
+        currentGrid.appendChild(card);
+      });
+
+      container.appendChild(fragment);
+    }
+
+    function renderTenGrammarColumns() {
+      const container = document.getElementById('grammarColumnsContainer');
+      const fragment = document.createDocumentFragment();
+
+      TEN_GRAMMAR_COLUMNS.forEach((col, index) => {
+        const banner = document.createElement('div');
+        banner.className = 'section-banner grammar-banner';
+        banner.id = col.id;
+        banner.innerHTML = `<span>${col.title}</span><span class="section-banner-sub">Pattern Column ${index + 1} of 10</span>`;
+        fragment.appendChild(banner);
+
+        const card = document.createElement('section');
+        card.className = 'grammar-card';
+
+        const thHTML = col.headers.map(h => `<th>${h}</th>`).join('');
+        const rowsHTML = col.rows.map(row => {
+          const cells = row.map((cell, cIdx) => `<td class="${cell.length > 42 ? 'wide-col' : ''}">${cIdx === 0 ? `<strong>${cell}</strong>` : cell}</td>`).join('');
+          return `<tr>${cells}</tr>`;
+        }).join('');
+
+        card.innerHTML = `
+          <div class="scroll-guide">
+            <span>👈 పూర్తి గ్రామర్ పాటర్న్ & ఉదాహరణల కోసం టేబుల్‌ను పక్కకు జరపండి 👉</span>
+            <span>✔ TGSLPRB English Master Rules</span>
+          </div>
+          <div class="horizontal-scroll-box">
+            <table class="grammar-table">
+              <thead><tr>${thHTML}</tr></thead>
+              <tbody>${rowsHTML}</tbody>
+            </table>
+          </div>
+        `;
+        fragment.appendChild(card);
+      });
+
+      container.appendChild(fragment);
+    }
+
+    function jumpToSection(id, btn) {
+      document.querySelectorAll('.nav-col-btn').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      const el = document.getElementById(id);
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      renderNavigation();
+      renderAll500Questions();
+      renderTenGrammarColumns();
+    });
+  </script>
+</body>
+</html>

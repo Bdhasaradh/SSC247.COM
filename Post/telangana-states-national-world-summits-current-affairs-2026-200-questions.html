@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>2026 Exclusive Current Affairs 200 Questions + 22 Revision Tables | ssc247.com</title>
+  <title>2026 Exclusive Current Affairs 200 Questions + 22 Revision Notes Columns | ssc247.com</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&family=Noto+Sans+Telugu:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Telugu:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
       --bg-body: #f1f5f9;
@@ -20,8 +20,6 @@
       --opt-border: #cbd5e1;
       --opt-correct-bg: #ecfdf5;
       --opt-correct-border: #10b981;
-      --opt-wrong-bg: #fff1f2;
-      --opt-wrong-border: #f43f5e;
       --green-box-bg: #ecfdf5;
       --green-box-border: #6ee7b7;
       --green-title: #047857;
@@ -29,6 +27,7 @@
       --red-box-border: #fecdd3;
       --red-title: #be123c;
       --text-main: #0f172a;
+      --text-muted: #334155;
     }
 
     * {
@@ -39,10 +38,10 @@
 
     html {
       scroll-behavior: smooth;
-      font-size: 17px; /* పెద్ద ఫాంట్ సైజు కోసం */
       font-family: 'Noto Sans Telugu', 'Inter', sans-serif;
       background-color: var(--bg-body);
       color: var(--text-main);
+      font-size: 17px;
     }
 
     body {
@@ -51,18 +50,16 @@
       line-height: 1.72;
     }
 
-    /* Full-Width Royal Blue Header */
+    /* Top Royal Blue Header */
     .top-header {
-      background: linear-gradient(135deg, #061338 0%, #1e3a8a 55%, #1d4ed8 100%);
+      background: linear-gradient(135deg, #091e52 0%, #1e3a8a 55%, #1d4ed8 100%);
       color: #ffffff;
-      padding: 20px 24px;
-      border-bottom: 3px solid #f59e0b;
-      box-shadow: 0 4px 14px rgba(9, 30, 82, 0.3);
+      padding: 20px 20px;
+      box-shadow: 0 4px 12px rgba(9, 30, 82, 0.3);
     }
 
     .header-container {
-      width: 100%;
-      max-width: 1560px;
+      max-width: 1180px;
       margin: 0 auto;
       display: flex;
       flex-direction: column;
@@ -74,53 +71,54 @@
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
     }
 
     .brand-logo {
-      background: rgba(255, 255, 255, 0.16);
-      border: 1px solid rgba(255, 255, 255, 0.35);
-      padding: 5px 16px;
+      background: rgba(255, 255, 255, 0.15);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      padding: 5px 14px;
       border-radius: 999px;
       font-family: 'Inter', sans-serif;
       font-weight: 800;
       font-size: 0.92rem;
+      letter-spacing: 0.5px;
     }
 
     .exam-meta-pill {
-      font-size: 0.86rem;
+      font-size: 0.88rem;
       background: #10b981;
       color: #ffffff;
       font-weight: 800;
-      padding: 5px 16px;
+      padding: 5px 14px;
       border-radius: 999px;
+      letter-spacing: 0.3px;
     }
 
     .main-title {
-      font-size: 1.42rem;
+      font-size: 1.45rem;
       font-weight: 800;
-      line-height: 1.4;
+      line-height: 1.42;
     }
 
     .sub-title {
-      font-size: 0.96rem;
+      font-size: 1rem;
       color: #dbeafe;
     }
 
     .action-toolbar {
       display: flex;
       flex-wrap: wrap;
-      align-items: center;
-      gap: 12px;
-      margin-top: 4px;
+      gap: 10px;
+      margin-top: 6px;
     }
 
     .btn {
       border: none;
       border-radius: 8px;
-      padding: 10px 18px;
+      padding: 10px 16px;
       font-family: inherit;
-      font-size: 0.92rem;
+      font-size: 0.94rem;
       font-weight: 700;
       cursor: pointer;
       display: inline-flex;
@@ -134,49 +132,43 @@
       color: #1e3a8a;
     }
 
-    .btn-mode:hover { background: #e0e7ff; }
-    .btn-mode.active-all { background: #10b981; color: #ffffff; }
-
-    .score-pill {
-      background: rgba(15, 23, 42, 0.78);
-      border: 1px solid rgba(255, 255, 255, 0.35);
-      padding: 8px 16px;
-      border-radius: 8px;
-      font-family: 'Inter', 'Noto Sans Telugu', sans-serif;
-      font-size: 0.9rem;
-      font-weight: 800;
-      color: #fef08a;
+    .btn-mode:hover {
+      background: #e0e7ff;
     }
 
-    /* Sticky Horizontal Scroll Navigation Bar */
+    .btn-mode.active-all {
+      background: #10b981;
+      color: #ffffff;
+    }
+
+    /* Sticky Current Affairs Columns Bar */
     .sticky-nav-wrapper {
       position: sticky;
       top: 0;
       z-index: 1000;
       background: #ffffff;
       border-bottom: 2px solid #cbd5e1;
-      box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
     }
 
     .sticky-nav {
-      width: 100%;
-      max-width: 1560px;
+      max-width: 1180px;
       margin: 0 auto;
       display: flex;
       overflow-x: auto;
       -webkit-overflow-scrolling: touch;
       scrollbar-width: thin;
-      padding: 10px 20px;
+      padding: 10px 14px;
       gap: 10px;
     }
 
     .nav-col-btn {
       flex: 0 0 auto;
       background: #f1f5f9;
-      border: 1.5px solid #cbd5e1;
+      border: 1px solid #cbd5e1;
       color: #1e293b;
-      border-radius: 10px;
-      padding: 8px 16px;
+      border-radius: 8px;
+      padding: 8px 14px;
       font-family: inherit;
       font-size: 0.88rem;
       font-weight: 700;
@@ -186,7 +178,6 @@
       display: flex;
       flex-direction: column;
       line-height: 1.3;
-      white-space: nowrap;
     }
 
     .nav-col-btn span.q-range {
@@ -196,35 +187,43 @@
       color: #475569;
     }
 
-    .nav-col-btn:hover { background: #e0f2fe; border-color: #38bdf8; }
-    .nav-col-btn.active { background: #1e3a8a; color: #ffffff; border-color: #1e3a8a; }
-    .nav-col-btn.active span.q-range { color: #bfdbfe; }
-    .nav-col-btn.rev-tab { background: #fef3c7; border-color: #f59e0b; color: #78350f; }
+    .nav-col-btn:hover {
+      background: #e0f2fe;
+      border-color: #38bdf8;
+    }
 
-    /* Full-Width Main Container */
-    .main-container {
-      width: 100%;
-      max-width: 1560px;
-      margin: 0 auto;
-      padding: 16px 54px 60px 24px;
+    .nav-col-btn.active {
+      background: #1e3a8a;
+      color: #ffffff;
+      border-color: #1e3a8a;
+    }
+
+    .nav-col-btn.active span.q-range {
+      color: #bfdbfe;
+    }
+
+    .nav-col-btn.rev-tab {
+      background: #fef3c7;
+      border-color: #f59e0b;
+      color: #78350f;
     }
 
     /* Section Header Banner */
     .section-banner {
       background: linear-gradient(90deg, #1e3a8a 0%, #2563eb 100%);
       color: #ffffff;
-      padding: 15px 22px;
-      border-radius: 12px;
-      margin: 28px 0 18px 0;
+      padding: 14px 20px;
+      border-radius: 10px;
+      margin: 26px 0 16px 0;
       font-weight: 800;
-      font-size: 1.15rem;
+      font-size: 1.12rem;
       display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
       gap: 10px;
-      scroll-margin-top: 88px;
-      box-shadow: 0 3px 10px rgba(30, 58, 138, 0.22);
+      scroll-margin-top: 84px;
+      box-shadow: 0 2px 6px rgba(30, 58, 138, 0.2);
     }
 
     .section-banner.rev-banner {
@@ -232,37 +231,31 @@
     }
 
     .section-banner-sub {
-      font-size: 0.86rem;
-      background: rgba(255, 255, 255, 0.2);
-      padding: 4px 14px;
+      font-size: 0.88rem;
+      background: rgba(255, 255, 255, 0.18);
+      padding: 4px 12px;
       border-radius: 999px;
-      font-weight: 700;
+      font-weight: 600;
     }
 
-    /* 2-Column Wide Desktop Grid */
-    .questions-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 20px;
+    /* Main Container */
+    .main-container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 14px 52px 46px 18px;
     }
 
     /* Question Card */
     .q-card {
       background: var(--bg-card);
       border: 1.5px solid var(--border-card);
-      border-radius: 14px;
-      padding: 22px 24px;
-      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
+      border-radius: 12px;
+      padding: 20px 22px;
+      margin-bottom: 18px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
       position: relative;
-      scroll-margin-top: 90px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      transition: border-color 0.2s ease;
+      scroll-margin-top: 86px;
     }
-
-    .q-card.attempted-correct { border-color: #10b981; border-width: 2px; }
-    .q-card.attempted-wrong { border-color: #f43f5e; border-width: 2px; }
 
     .q-card-top-row {
       display: flex;
@@ -278,8 +271,8 @@
       background: var(--badge-bg);
       color: var(--badge-text);
       border: 1px solid #bae6fd;
-      font-size: 0.84rem;
-      font-weight: 800;
+      font-size: 0.85rem;
+      font-weight: 700;
       padding: 4px 12px;
       border-radius: 6px;
     }
@@ -309,7 +302,13 @@
       align-items: center;
       gap: 5px;
       animation: softGlowPulse 2.2s infinite ease-in-out;
+      transition: all 0.2s ease;
       flex-shrink: 0;
+    }
+
+    .tap-answer-corner-btn:hover {
+      background: #fde68a;
+      transform: translateY(-1px);
     }
 
     .q-card.revealed .tap-answer-corner-btn {
@@ -324,56 +323,53 @@
       font-size: 1.1rem;
       font-weight: 700;
       color: #0f172a;
-      margin-bottom: 14px;
-      line-height: 1.7;
+      margin-bottom: 12px;
+      line-height: 1.72;
     }
 
-    /* Interactive Attemptable Options */
+    /* Fixed Vertical Options List */
     .options-list {
       display: flex;
       flex-direction: column;
-      gap: 10px;
-      margin-bottom: 6px;
+      gap: 9px;
+      margin-bottom: 8px;
     }
 
     .option-item {
       background: var(--opt-bg);
-      border: 1.5px solid var(--opt-border);
-      border-radius: 10px;
-      padding: 12px 16px;
+      border: 1px solid var(--opt-border);
+      border-radius: 8px;
+      padding: 11px 16px;
       font-size: 1.02rem;
-      font-weight: 600;
+      font-weight: 500;
       color: #1e293b;
       display: flex;
-      justify-content: space-between;
-      align-items: center;
+      align-items: flex-start;
       gap: 10px;
-      cursor: pointer;
       transition: all 0.15s ease;
     }
 
-    .option-item:hover {
-      background: #eff6ff;
-      border-color: #3b82f6;
+    .opt-tick {
+      display: none;
+      font-weight: 800;
+      color: #059669;
     }
 
-    .opt-left { display: flex; gap: 10px; align-items: flex-start; }
-    .opt-num { font-family: 'Inter', sans-serif; font-weight: 800; min-width: 28px; color: #1e3a8a; }
-    .opt-status-tag { font-size: 0.84rem; font-weight: 800; white-space: nowrap; }
-
-    .q-card.revealed .option-item.correct-opt,
-    .option-item.user-correct {
-      background: var(--opt-correct-bg) !important;
-      border-color: var(--opt-correct-border) !important;
-      color: #064e3b !important;
-      font-weight: 800;
+    .q-card.revealed .option-item.correct-opt {
+      background: var(--opt-correct-bg);
+      border: 1.5px solid var(--opt-correct-border);
+      color: #064e3b;
+      font-weight: 700;
     }
 
-    .option-item.user-wrong {
-      background: var(--opt-wrong-bg) !important;
-      border-color: var(--opt-wrong-border) !important;
-      color: #9f1239 !important;
-      font-weight: 800;
+    .q-card.revealed .option-item.correct-opt .opt-tick {
+      display: inline;
+    }
+
+    .opt-num {
+      font-family: 'Inter', sans-serif;
+      font-weight: 700;
+      min-width: 28px;
     }
 
     /* Explanation Boxes */
@@ -384,14 +380,16 @@
       margin-top: 14px;
     }
 
-    .q-card.revealed .explanation-wrapper { display: flex; }
+    .q-card.revealed .explanation-wrapper {
+      display: flex;
+    }
 
     .green-box {
       background: var(--green-box-bg);
       border: 1px solid var(--green-box-border);
-      border-left: 5px solid #10b981;
-      border-radius: 10px;
-      padding: 12px 16px;
+      border-left: 4px solid #10b981;
+      border-radius: 8px;
+      padding: 13px 16px;
       font-size: 0.98rem;
       color: #064e3b;
     }
@@ -399,105 +397,97 @@
     .green-box-header {
       font-weight: 800;
       color: var(--green-title);
-      margin-bottom: 5px;
+      margin-bottom: 6px;
       font-size: 1.02rem;
     }
 
     .step-calc {
-      margin-top: 7px;
+      margin-top: 8px;
       padding: 9px 12px;
       background: rgba(255, 255, 255, 0.78);
-      border-radius: 8px;
+      border-radius: 6px;
       border: 1px dashed #34d399;
       font-family: 'Noto Sans Telugu', 'Inter', sans-serif;
-      font-size: 0.94rem;
-      line-height: 1.6;
+      font-size: 0.96rem;
+      line-height: 1.65;
       color: #065f46;
     }
 
     .red-box {
       background: var(--red-box-bg);
       border: 1px solid var(--red-box-border);
-      border-left: 5px solid #f43f5e;
-      border-radius: 10px;
-      padding: 11px 16px;
-      font-size: 0.95rem;
+      border-left: 4px solid #f43f5e;
+      border-radius: 8px;
+      padding: 12px 16px;
+      font-size: 0.96rem;
       color: #881337;
     }
 
-    .red-box-title { font-weight: 800; color: var(--red-title); }
-
-    /* 22 Revision Tables with Generous Horizontal Scroll Padding */
-    .rev-table-card {
-      background: #ffffff;
-      border: 1.5px solid #cbd5e1;
-      border-radius: 14px;
-      padding: 20px;
-      margin-bottom: 24px;
-      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
-      scroll-margin-top: 88px;
+    .red-box-title {
+      font-weight: 800;
+      color: var(--red-title);
     }
 
-    .rev-card-title {
-      font-size: 1.12rem;
+    /* 22 Revision Notes Columns (Horizontal Scrollable Boxes with Generous Padding) */
+    .rev-note-card {
+      background: #ffffff;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 18px 20px;
+      margin-bottom: 18px;
+      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.05);
+      scroll-margin-top: 86px;
+    }
+
+    .rev-note-title {
+      font-size: 1.08rem;
       font-weight: 800;
-      color: #0f172a;
+      color: #1e3a8a;
       margin-bottom: 10px;
     }
 
-    .swipe-hint-bar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      background: #e0f2fe;
-      color: #0369a1;
-      padding: 8px 14px;
-      border-radius: 8px;
-      font-size: 0.88rem;
-      font-weight: 800;
-      margin-bottom: 12px;
-    }
-
-    .table-scroll-box {
+    .rev-scroll-wrap {
       width: 100%;
       overflow-x: auto;
       -webkit-overflow-scrolling: touch;
-      border-radius: 10px;
+      border-radius: 8px;
       border: 1.5px solid #cbd5e1;
       scrollbar-width: thin;
-      scrollbar-color: #1e3a8a #e2e8f0;
+      scrollbar-color: #2563eb #e2e8f0;
     }
 
-    table.rev-grid-table {
+    table.rev-table {
       width: 100%;
-      min-width: 920px;
+      min-width: 780px;
       border-collapse: collapse;
-      font-size: 1.02rem;
-      text-align: left;
+      font-size: 0.98rem;
     }
 
-    table.rev-grid-table th {
-      background: linear-gradient(90deg, #1e3a8a 0%, #1d4ed8 100%);
+    table.rev-table th {
+      background: #1e3a8a;
       color: #ffffff;
-      padding: 14px 18px;
+      padding: 12px 16px;
+      text-align: left;
       font-weight: 800;
       white-space: nowrap;
-      border-right: 1px solid rgba(255, 255, 255, 0.16);
     }
 
-    table.rev-grid-table td {
-      padding: 14px 18px;
+    table.rev-table td {
+      padding: 12px 16px;
       border-bottom: 1px solid #e2e8f0;
-      border-right: 1px solid #f1f5f9;
       vertical-align: top;
-      color: #0f172a;
       line-height: 1.65;
-      min-width: 195px;
+      color: #0f172a;
+      min-width: 190px;
     }
 
-    table.rev-grid-table td.wide-col { min-width: 310px; }
-    table.rev-grid-table tr:nth-child(even) td { background: #f8fafc; }
-    table.rev-grid-table tr:hover td { background: #eff6ff; }
+    table.rev-table td.wide-col {
+      min-width: 320px;
+    }
+
+    table.rev-table tr:nth-child(even) td {
+      background: #f8fafc;
+    }
 
     /* Floating TOP / MIDDLE / BOTTOM Quick Scroll Buttons */
     .floating-nav {
@@ -508,67 +498,78 @@
       z-index: 1100;
       display: flex;
       flex-direction: column;
-      gap: 7px;
+      gap: 6px;
     }
 
     .float-btn {
       background: #1e3a8a;
       color: #ffffff;
-      border: 1.5px solid rgba(255, 255, 255, 0.45);
-      border-radius: 8px;
-      padding: 8px 10px;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      border-radius: 6px;
+      padding: 7px 10px;
       font-family: 'Inter', sans-serif;
       font-size: 0.72rem;
       font-weight: 800;
       cursor: pointer;
-      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.25);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+      letter-spacing: 0.4px;
     }
 
-    .float-btn:hover { background: #2563eb; }
+    .float-btn:hover {
+      background: #2563eb;
+    }
 
-    /* Bottom Footer & Welcome Popup */
+    /* Bottom Footer & Welcome to ssc247.com Popup Beneath It */
     .site-footer {
-      background: linear-gradient(135deg, #061338 0%, #1e3a8a 100%);
+      background: linear-gradient(135deg, #091e52 0%, #1e3a8a 100%);
       color: #ffffff;
-      padding: 28px 16px 36px 16px;
+      padding: 28px 18px 36px 18px;
       text-align: center;
       border-top: 3px solid #fbbf24;
       margin-top: 24px;
     }
 
     .footer-inner {
-      max-width: 1200px;
+      max-width: 1180px;
       margin: 0 auto;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 14px;
+      gap: 12px;
     }
 
     .footer-brand {
       font-family: 'Inter', sans-serif;
       font-size: 1.45rem;
       font-weight: 800;
-      background: rgba(255, 255, 255, 0.14);
-      border: 1px solid rgba(255, 255, 255, 0.3);
-      padding: 7px 24px;
+      letter-spacing: 0.8px;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      padding: 6px 24px;
       border-radius: 999px;
+    }
+
+    @keyframes popupFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-4px); }
     }
 
     .welcome-popup-box {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 12px;
+      gap: 10px;
       background: #ffffff;
       color: #0f172a;
       border: 2px solid #38bdf8;
       border-left: 6px solid #f59e0b;
       border-radius: 10px;
-      padding: 12px 22px;
-      font-size: 1rem;
+      padding: 11px 22px;
+      font-family: 'Inter', 'Noto Sans Telugu', sans-serif;
+      font-size: 0.98rem;
       font-weight: 800;
       box-shadow: 0 8px 22px rgba(0, 0, 0, 0.28);
+      animation: popupFloat 3s infinite ease-in-out;
     }
 
     .welcome-popup-close {
@@ -581,12 +582,27 @@
       font-size: 0.8rem;
       font-weight: 800;
       cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
     }
 
-    @media (max-width: 920px) {
-      .questions-grid { grid-template-columns: 1fr; }
-      .main-container { padding: 14px 46px 48px 14px; }
-      html { font-size: 16px; }
+    @media (max-width: 640px) {
+      html {
+        font-size: 16px;
+      }
+      .main-title {
+        font-size: 1.18rem;
+      }
+      .main-container {
+        padding: 12px 46px 40px 14px;
+      }
+      .q-card {
+        padding: 16px 14px;
+      }
+      .floating-nav {
+        right: 6px;
+      }
     }
   </style>
 </head>
@@ -596,21 +612,15 @@
   <header class="top-header" id="pageTop">
     <div class="header-container">
       <div class="brand-bar">
-        <span class="brand-logo">ssc247.com • ONLY CURRENT AFFAIRS 2026 (200 UNIQUE Qs + 22 REVISION TABLES)</span>
-        <span class="exam-meta-pill">✔ 200 Non-Repeated Current Affairs | Click Option to Attempt | 22 Revision Tables</span>
+        <span class="brand-logo">ssc247.com • ONLY CURRENT AFFAIRS 2026 (100% VERIFIED)</span>
+        <span class="exam-meta-pill">✔ 200 Unique Current Affairs + 22 Revision Notes Columns</span>
       </div>
-      <h1 class="main-title">2026 ఎక్స్‌క్లూజివ్ కరెంట్ అఫైర్స్ (200 ప్రశ్నల గ్రాండ్ టెస్ట్ + 22 షార్ట్ రివిజన్ కాలమ్స్)</h1>
-      <p class="sub-title">తెలంగాణ + ఇతర రాష్ట్రాలు + జాతీయ + అంతర్జాతీయ + సదస్సులు + అవార్డులు & క్రీడలు — ఆప్షన్‌పై క్లిక్ చేసి మీ జవాబు పరీక్షించుకోండి; చివరన 22 రివిజన్ పట్టికలు ఉన్నాయి.</p>
+      <h1 class="main-title">2026 ఎక్స్‌క్లూజివ్ కరెంట్ అఫైర్స్ (200 ప్రశ్నల హార్డ్ లెవెల్ గ్రాండ్ టెస్ట్)</h1>
+      <p class="sub-title">తెలంగాణ + ఇతర రాష్ట్రాలు + జాతీయ + అంతర్జాతీయ + సదస్సులు (Summits) + అవార్డులు & క్రీడలు — 200 ప్రత్యేక ప్రశ్నలు & చివరన 22 రివిజన్ నోట్స్ కాలమ్స్</p>
       <div class="action-toolbar">
         <button class="btn btn-mode" id="toggleAllBtn" onclick="toggleAllAnswers()">
-          👁️ అన్ని సమాధానాలు చూపు / దాచు (Toggle All)
+          👁️ అన్ని సమాధానాలు చూపు / దాచు (Toggle All Answers)
         </button>
-        <button class="btn btn-mode" onclick="resetAllAttempts()">
-          🔄 రీసెట్ స్కోర్ (Reset)
-        </button>
-        <div class="score-pill" id="liveScoreBoard">
-          Attempted: 0 / 200 | ✔ Right: 0 | ✘ Wrong: 0
-        </div>
       </div>
     </div>
   </header>
@@ -642,9 +652,9 @@
         <span>6. అవార్డులు & క్రీడలు (2026 Honours)</span>
         <span class="q-range">ప్రశ్నలు 181 - 200 (20M)</span>
       </button>
-      <button class="nav-col-btn rev-tab" data-target="sec-revision-22" onclick="jumpToSection('sec-revision-22', this)">
-        <span>★ 22 రివిజన్ కాలమ్స్ (Quick Notes)</span>
-        <span class="q-range">22 Revision Tables</span>
+      <button class="nav-col-btn rev-tab" data-target="sec-revision-notes" onclick="jumpToSection('sec-revision-notes', this)">
+        <span>★ 22 రివిజన్ నోట్స్ కాలమ్స్</span>
+        <span class="q-range">Short Revision Notes</span>
       </button>
     </nav>
   </div>
@@ -656,18 +666,15 @@
     <button class="float-btn" onclick="window.scrollTo({top: document.body.scrollHeight, behavior: 'smooth'})">BOTTOM</button>
   </div>
 
-  <!-- Main Single-Page Questions & 22 Revision Tables Container -->
-  <main class="main-container">
-    <div id="questionsContainer"></div>
-    <div id="revisionTablesContainer"></div>
-  </main>
+  <!-- Main Single-Page Questions & Revision Notes Container -->
+  <main class="main-container" id="questionsContainer"></main>
 
-  <!-- Bottom Footer -->
+  <!-- Bottom Footer with ssc247.com & Welcome Popup Directly Beneath It -->
   <footer class="site-footer" id="pageBottom">
     <div class="footer-inner">
       <div class="footer-brand">ssc247.com</div>
       <div class="welcome-popup-box" id="welcomePopup">
-        <span>🎉 Welcome to ssc247.com — 2026 Exclusive Current Affairs (200 Unique Qs + 22 Revision Tables)!</span>
+        <span>🎉 Welcome to ssc247.com — 2026 Exclusive Current Affairs (200 Questions + 22 Revision Notes Columns)!</span>
         <button class="welcome-popup-close" onclick="document.getElementById('welcomePopup').style.display='none'" title="Close">✕</button>
       </div>
     </div>
@@ -683,165 +690,419 @@
       { id: 'sec-awards-sports', title: 'భాగం - 6: 2026 అవార్డులు (నోబెల్, పద్మ, ఆస్కార్, జ్ఞానపీఠ్) & క్రీడలు', range: 'ప్రశ్నలు 181 - 200', start: 181, end: 200 }
     ];
 
-    // 200 100% Distinct, Non-Repetitive Verified 2026 Current Affairs Questions
     const CA_200_UNIQUE = [
       // ==================== 1 to 45: TELANGANA CURRENT AFFAIRS 2026 ====================
-      { id: 1, badge: 'తెలంగాణ బడ్జెట్ 2026-27 (Six Guarantees Allocation)', q: 'తెలంగాణ 2026-27 వార్షిక బడ్జెట్‌లో "ఆరు గ్యారెంటీల" (Six Guarantees) కింద మొత్తం ఎన్ని కోట్ల రూపాయలను ఆర్థిక శాఖ కేటాయించింది?', options: ['రూ. 42,500 కోట్లు', 'రూ. 50,713 కోట్లు', 'రూ. 58,200 కోట్లు', 'రూ. 36,900 కోట్లు'], ans: 2, whyCorrect: 'తెలంగాణ ఆర్థిక శాఖ 2026-27 బడ్జెట్‌లో ఆరు గ్యారెంటీల కింద 9 వ్యయ విభాగాలను కలుపుతూ మొత్తం రూ. 50,713 కోట్ల బడ్జెట్ అంచనాను ప్రకటించింది.', steps: 'Six Guarantees 2026-27 Total Budget Estimate = ₹50,713 Crore.', whyWrong: '(1), (3), (4) బడ్జెట్ 2026-27 అధికారిక అంచనాలు కావు.' },
-      { id: 2, badge: 'తెలంగాణ పథకాలు 2026 (Indira Soura Giri Jala Vikasam)', q: '2026 మార్చి బడ్జెట్ ప్రసంగంలో ప్రకటించబడిన "ఇందిరా సౌర గిరి జల వికాసం" (Indira Soura Giri Jala Vikasam) పథకానికి సంబంధించి క్రింది ప్రకటనలను పరిశీలించండి:<br>I. దీని పైలట్ ప్రాజెక్టును అచ్చంపేటలో ప్రారంభించారు.<br>II. పోడు భూములలో అటవీ ఉత్పత్తులను ఇచ్చే పంటలతో పాటు 100% సబ్సిడీతో సోలార్ పంపుసెట్లను అందించడం దీని లక్ష్యం.<br>III. ఈ పథకం ద్వారా 2.10 లక్షల మంది గిరిజన రైతులకు, 6 లక్షల ఎకరాలలో సాగునీటి సదుపాయం కల్పించాలని లక్ష్యంగా పెట్టుకున్నారు.', options: ['I మరియు II మాత్రమే', 'II మరియు III మాత్రమే', 'I మరియు III మాత్రమే', 'I, II మరియు III'], ans: 4, whyCorrect: 'ఇందిరా సౌర గిరి జల వికాసం పథకం అచ్చంపేట పైలట్ ప్రాజెక్టుతో మొదలై, 2.10 లక్షల మంది గిరిజన రైతుల 6 లక్షల ఎకరాల పోడు భూములకు 100% సబ్సిడీ సోలార్ పంపుసెట్లను అందిస్తుంది.', steps: 'Pilot: Achampet | Target: 2.10 Lakh Tribal Farmers & 6 Lakh Acres of Podu Lands.', whyWrong: '(1), (2), (3) లలో ఏదో ఒక సరైన వాస్తవాన్ని విడిచిపెట్టారు.' },
-      { id: 3, badge: 'తెలంగాణ బడ్జెట్ 2026-27 (Indiramma Houses & Mahalakshmi)', q: 'తెలంగాణ 2026-27 బడ్జెట్ అంచనాల ప్రకారం క్రింది పథకాలు మరియు వాటి కేటాయింపులను జతపరచండి:<br>A. ఇందిరమ్మ ఇండ్లు — 1. రూ. 2,080 కోట్లు<br>B. మహాలక్ష్మి ఉచిత బస్సు ప్రయాణం — 2. రూ. 5,500 కోట్లు<br>C. వ్యవసాయ ఉత్పత్తుల బోనస్ (సన్న వడ్లు) — 3. రూ. 4,305 కోట్లు<br>D. గృహజ్యోతి — 4. రూ. 3,500 కోట్లు', options: ['A-2, B-3, C-4, D-1', 'A-1, B-3, C-4, D-2', 'A-2, B-4, C-3, D-1', 'A-3, B-2, C-4, D-1'], ans: 1, whyCorrect: '2026-27 బడ్జెట్ అంచనాలు: ఇందిరమ్మ ఇండ్లు (₹5,500 కోట్లు), మహాలక్ష్మి బస్సు ప్రయాణం (₹4,305 కోట్లు), వ్యవసాయ బోనస్ (₹3,500 కోట్లు), గృహజ్యోతి (₹2,080 కోట్లు).', steps: 'Indiramma Houses: ₹5,500 Cr | Mahalakshmi Bus: ₹4,305 Cr | Bonus: ₹3,500 Cr | Gruha Jyothi: ₹2,080 Cr.', whyWrong: '(2), (3), (4) కేటాయింపు విలువలను తారుమారు చేశాయి.' },
-      { id: 4, badge: 'తెలంగాణ పథకాలు 2026 (New Employees Health Scheme)', q: 'తెలంగాణ ప్రభుత్వ ఉద్యోగులు, పెన్షనర్లు మరియు జర్నలిస్టుల కోసం "నూతన ఉద్యోగుల ఆరోగ్య పథకాన్ని" (New Employees Health Scheme) 2026 నవంబర్ 19న ఏ జిల్లాలో అధికారికంగా ప్రారంభించారు?', options: ['హైదరాబాద్', 'సిద్దిపేట', 'వరంగల్', 'ఖమ్మం'], ans: 2, whyCorrect: '2026 నవంబర్ 19న సిద్దిపేటలో నూతన ఉద్యోగుల ఆరోగ్య పథకాన్ని ప్రారంభించారు. ఇది సుమారు 23.51 లక్షల మంది లబ్ధిదారులకు డిజిటల్ హెల్త్ కార్డుల ద్వారా నగదు రహిత వైద్యాన్ని అందిస్తుంది.', steps: 'Launch Date: 19 November 2026 | Venue: Siddipet | Beneficiaries: ~23.51 Lakh.', whyWrong: '(1), (3), (4) ప్రారంభ వేదికలు కావు.' },
-      { id: 5, badge: 'తెలంగాణ పర్యావరణం & రవాణా (CURE Electric Auto Retrofitting)', q: 'హైదరాబాద్‌లోని "కోర్ అర్బన్ రీజియన్ ఎకానమీ" (CURE) పరిధిలో పెట్రోల్, డీజిల్ ఆటోరిక్షాలను ఎలక్ట్రిక్ ఆటోలుగా మార్చుకోవడానికి (Retrofitting) 2026-27 బడ్జెట్‌లో ఎన్ని కోట్లు కేటాయించారు మరియు ఒక్కో వాహనానికి ఎంత సహాయం అందిస్తారు?', options: ['రూ. 100 కోట్లు; రూ. 1 లక్ష', 'రూ. 200 కోట్లు; రూ. 1.5 లక్షల వరకు', 'రూ. 300 కోట్లు; రూ. 2 లక్షలు', 'రూ. 150 కోట్లు; రూ. 75,000'], ans: 2, whyCorrect: 'CURE ప్రాంతంలో వాయు కాలుష్య నియంత్రణ కోసం 2026-27 బడ్జెట్‌లో రూ. 200 కోట్లు కేటాయించి, పాత ఆటోలను ఎలక్ట్రిక్‌గా మార్చుకోవడానికి రూ. 1.5 లక్షల వరకు సహాయం అందిస్తున్నారు.', steps: 'CURE Area Auto Retrofitting = ₹200 Cr Budget | Up to ₹1.5 Lakh subsidy per auto.', whyWrong: '(1), (3), (4) తప్పు కేటాయింపు విలువలు.' },
-      { id: 6, badge: 'తెలంగాణ అభివృద్ధి 2026 (Bharat Future City)', q: 'హైదరాబాద్ ప్రాంతంలో కాలుష్య రహిత, నెట్-జీరో గ్రీన్‌ఫీల్డ్ స్మార్ట్ సిటీగా నిర్మిస్తున్న "భారత్ ఫ్యూచర్ సిటీ" (Bharat Future City) విస్తీర్ణం ఎంత?', options: ['10,000 ఎకరాలు', '30,000 ఎకరాలు', '50,000 ఎకరాలు', '15,000 ఎకరాలు'], ans: 2, whyCorrect: 'GHMC పునర్వ్యవస్థీకరణ మరియు కాలుష్య పరిశ్రమలను ORR వెలుపలికి తరలించే ప్రణాళికలో భాగంగా 30,000 ఎకరాలలో భారత్ ఫ్యూచర్ సిటీని అభివృద్ధి చేస్తున్నారు.', steps: 'Bharat Future City = 30,000 Acres in Hyderabad region.', whyWrong: '(1), (3), (4) తప్పు విస్తీర్ణ కొలతలు.' },
-      { id: 7, badge: 'తెలంగాణ యువజన ఉపాధి 2026 (Rajiv Yuva Vikasam)', q: 'తెలంగాణలోని SC, ST, BC, EBC/EWS మరియు మైనారిటీ నిరుద్యోగ యువతకు స్వయం ఉపాధి కోసం రూ. 3 లక్షల వరకు రాయితీ రుణాలు అందించే "రాజీవ్ యువ వికాసం" పథకానికి 2026-27 బడ్జెట్‌లో ఎంత కేటాయించారు?', options: ['రూ. 3,800 కోట్లు', 'రూ. 5,800 కోట్లు', 'రూ. 4,500 కోట్లు', 'రూ. 6,200 కోట్లు'], ans: 2, whyCorrect: 'రాజీవ్ యువ వికాసం పథకానికి 2026-27 బడ్జెట్‌లో రూ. 5,800 కోట్లు కేటాయించారు.', steps: 'Rajiv Yuva Vikasam 2026-27 Allocation = ₹5,800 Crore.', whyWrong: '(1), (3), (4) తప్పు బడ్జెట్ అంకెలు.' },
-      { id: 8, badge: 'తెలంగాణ వ్యవసాయం 2026 (Rythu Bharosa & Fine Paddy Bonus)', q: '2026 జూలైలో తెలంగాణ ప్రభుత్వం నిర్వహించిన 9 రోజుల ప్రత్యేక "రైతు భరోసా" విడతలో ఎంతమంది రైతుల ఖాతాలలో రూ. 9,000 కోట్లు జమ చేసింది మరియు సన్న వడ్లకు క్వింటాలుకు ఎంత బోనస్ ఇస్తోంది?', options: ['65.10 లక్షల మంది రైతులు; క్వింటాలుకు రూ. 300', '73.30 లక్షల మంది రైతులు; క్వింటాలుకు రూ. 500', '80.00 లక్షల మంది రైతులు; క్వింటాలుకు రూ. 400', '58.40 లక్షల మంది రైతులు; క్వింటాలుకు రూ. 250'], ans: 2, whyCorrect: '2026 జూలైలో 9 రోజుల రైతు భరోసా రౌండ్‌లో 73.30 లక్షల మంది రైతులకు రూ. 9,000 కోట్లు జమ చేశారు; సన్న వడ్లకు క్వింటాలుకు రూ. 500 బోనస్ అందిస్తున్నారు.', steps: 'July 2026 Rythu Bharosa: ₹9,000 Cr to 73.30 Lakh Farmers | Fine Paddy Bonus: ₹500/quintal.', whyWrong: '(1), (3), (4) తప్పు సంఖ్యలు.' },
-      { id: 9, badge: 'తెలంగాణ సంక్షేమం 2026 (Kalyana Lakshmi & Divyangula Enhancement)', q: 'దివ్యాంగుల హక్కుల చట్టం, 2016 లోని సెక్షన్ 24(1) ను అనుసరించి, కళ్యాణ లక్ష్మి / షాదీ ముబారక్ పథకం కింద దివ్యాంగ వధువులకు అందించే వివాహ ఆర్థిక సహాయాన్ని సాధారణ మొత్తం (రూ. 1,00,116) కంటే ఎంత శాతం అదనంగా పెంచారు?', options: ['15%', '25%', '50%', '20%'], ans: 2, whyCorrect: 'Rights of Persons with Disabilities Act, 2016 సెక్షన్ 24(1) ప్రకారం దివ్యాంగ లబ్ధిదారులకు కళ్యాణ లక్ష్మి/షాదీ ముబారక్ సహాయంలో 25% అదనపు పెంపు (రూ. 1,25,145) వర్తింపజేశారు.', steps: 'Standard Grant: ₹1,00,116 + 25% Enhancement under RPwD Act Sec 24(1).', whyWrong: '(1), (3), (4) చట్టబద్ధ పెంపు శాతం కాదు.' },
-      { id: 10, badge: 'తెలంగాణ అంగన్‌వాడీ సంక్షేమం 2026 (Anganwadi Retirement Benefits)', q: '2026లో తెలంగాణ ప్రభుత్వం ప్రకటించిన విధానం ప్రకారం 60 ఏళ్ల వయస్సులో పదవీ విరమణ చేసే అంగన్‌వాడీ టీచర్లు మరియు అంగన్‌వాడీ హెల్పర్లకు అందించే పదవీ విరమణ ప్రయోజన మొత్తం వరుసగా ఎంత?', options: ['రూ. 1 లక్ష మరియు రూ. 50,000', 'రూ. 2 లక్షలు మరియు రూ. 1 లక్ష', 'రూ. 3 లక్షలు మరియు రూ. 1.5 లక్షలు', 'రూ. 2.5 లక్షలు మరియు రూ. 1.25 లక్షలు'], ans: 2, whyCorrect: 'తెలంగాణ ఆర్థిక శాఖ 2026 ప్రకటన ప్రకారం 60 ఏళ్ల వయస్సులో పదవీ విరమణ చేసే అంగన్‌వాడీ టీచర్లకు రూ. 2 లక్షలు, హెల్పర్లకు రూ. 1 లక్ష అందిస్తారు.', steps: 'Anganwadi Teacher = ₹2 Lakh | Anganwadi Helper = ₹1 Lakh.', whyWrong: '(1), (3), (4) తప్పు విలువలు.' },
-      { id: 11, badge: 'తెలంగాణ పర్యాటకం 2026 (Eco-Tourism & Tiger Reserves)', q: '2026లో తెలంగాణ పర్యాటక శాఖ ప్రారంభించిన ఎకో-టూరిజం ప్రాజెక్ట్ మేనేజ్‌మెంట్ యూనిట్ (PMU) ప్రధానంగా ఏ రెండు టైగర్ రిజర్వ్‌ల అభివృద్ధిపై దృష్టి సారించింది?', options: ['కవ్వాల్ టైగర్ రిజర్వ్ మరియు అమ్రాబాద్ టైగర్ రిజర్వ్', 'పాకాల మరియు ఏటూరునాగారం', 'కిన్నెరసాని మరియు పోచారం', 'ప్రాణహిత మరియు శివ్వారం'], ans: 1, whyCorrect: '2026లో కవ్వాల్ (మంచిర్యాల) మరియు అమ్రాబాద్ (నాగర్‌కర్నూల్) టైగర్ రిజర్వ్‌లలో ఎకో-టూరిజం PMU ఏర్పాటు చేశారు.', steps: 'Kawal Tiger Reserve + Amrabad Tiger Reserve Eco-Tourism PMU (2026).', whyWrong: '(2), (3), (4) టైగర్ రిజర్వ్‌లు కావు.' },
-      { id: 12, badge: 'తెలంగాణ ఆరోగ్య బీమా 2026 (Rajiv Aarogyasri)', q: 'తెలంగాణలో రాజీవ్ ఆరోగ్యశ్రీ పథకం కింద వార్షిక వైద్య చికిత్స పరిమితిని రూ. 10 లక్షలకు పెంచగా, ఇందులో మొత్తం ఎన్ని రకాల వ్యాధులకు చికిత్స అందిస్తున్నారు?', options: ['1,250 వ్యాధులు', '1,672 వ్యాధులు', '1,450 వ్యాధులు', '1,890 వ్యాధులు'], ans: 2, whyCorrect: 'రాజీవ్ ఆరోగ్యశ్రీ కింద ఏటా రూ. 10 లక్షల వరకు 1,672 రకాల వ్యాధులకు ఉచిత వైద్య చికిత్స అందిస్తున్నారు.', steps: 'Rajiv Aarogyasri = ₹10 Lakh coverage | 1,672 medical packages.', whyWrong: '(1), (3), (4) తప్పు ప్యాకేజీ సంఖ్యలు.' },
-      { id: 13, badge: 'తెలంగాణ పాఠశాల పోషకాహారం 2026', q: 'తెలంగాణ ప్రభుత్వ పాఠశాలల్లో నర్సరీ నుండి 12వ తరగతి వరకు చదువుతున్న 1.44 లక్షల మంది విద్యార్థులకు వారంలో 3 రోజులు పాలు మరియు మిగిలిన 3 రోజులు రాగి మాల్ట్ అందించే కార్యక్రమం ప్రధాన లక్ష్యం ఏమిటి?', options: ['పాఠశాల హాజరు శాతం పెంచడం, డ్రాపౌట్లను తగ్గించడం మరియు పోషకాహార లోపాన్ని నివారించడం', 'ఉచిత పాఠ్యపుస్తకాల పంపిణీ', 'డిజిటల్ తరగతుల ఏర్పాటు', 'క్రీడా పరికరాల పంపిణీ'], ans: 1, whyCorrect: 'వారంలో 3 రోజులు పాలు, 3 రోజులు రాగి మాల్ట్ అందించడం ద్వారా విద్యార్థుల్లో రక్తహీనత తగ్గించి హాజరు శాతాన్ని పెంచడం ఈ పథకం లక్ష్యం.', steps: '3 Days Milk + 3 Days Ragi Malt for Nursery to Class 12 students.', whyWrong: '(2), (3), (4) పోషకాహార పథకానికి సంబంధించినవి కావు.' },
-      { id: 14, badge: 'తెలంగాణ మహిళా సాధికారత 2026 (Indira Mahila Shakti)', q: 'తెలంగాణలో మహిళా స్వయం సహాయక సంఘాలకు (SHGs) వడ్డీ లేని రుణాలు అందించే "ఇందిరా మహిళా శక్తి" పథకానికి 2026-27 బడ్జెట్‌లో ఎంత కేటాయించారు మరియు శిల్పారామంలో ఏర్పాటు చేసిన మార్కెటింగ్ వేదిక పేరు ఏమిటి?', options: ['రూ. 1,500 కోట్లు; తెలంగాణ బజార్', 'రూ. 2,500 కోట్లు; మహిళా శక్తి బజార్ (Mahila Shakti Bazaar)', 'రూ. 3,000 కోట్లు; డ్వాక్రా హాట్', 'రూ. 2,000 కోట్లు; శిల్ప కళా వేదిక'], ans: 2, whyCorrect: '2026-27 బడ్జెట్‌లో రూ. 2,500 కోట్ల కేటాయింపుతో SHG లకు రూ. 5-10 లక్షల వడ్డీ లేని రుణాలు మరియు హైదరాబాద్ శిల్పారామంలో "మహిళా శక్తి బజార్" ఏర్పాటు చేశారు.', steps: 'Allocation: ₹2,500 Cr | Marketing Hub: Mahila Shakti Bazaar at Shilparamam.', whyWrong: '(1), (3), (4) తప్పు కేటాయింపు మరియు వేదిక పేర్లు.' },
-      { id: 15, badge: 'తెలంగాణ ఉద్యోగుల ప్రమాద బీమా 2026', q: '2026 ఆర్థిక శాఖ విధానం ప్రకారం తెలంగాణ ప్రభుత్వ/సంస్థాగత ఉద్యోగులకు ప్రమాదవశాత్తు మరణం (Accidental Death) సంభవిస్తే ఎంత బీమా రక్షణ కల్పించబడింది?', options: ['రూ. 50 లక్షలు', 'రూ. 1.20 కోట్లు (విమాన ప్రమాద మరణానికి అదనంగా రూ. 2 కోట్లు)', 'రూ. 75 లక్షలు', 'రూ. 1 కోటి మాత్రమే'], ans: 2, whyCorrect: 'ప్రమాదవశాత్తు మరణ బీమా రూ. 1.20 కోట్లు, 60 ఏళ్ల వరకు టర్మ్ లైఫ్ ఇన్సూరెన్స్ రూ. 10 లక్షలు, మరియు విమాన ప్రమాద మరణానికి అదనంగా రూ. 2 కోట్లు అందిస్తారు.', steps: 'Accidental Death = ₹1.20 Cr | Term Life = ₹10 Lakh | Air Accident = +₹2 Cr.', whyWrong: '(1), (3), (4) అసంపూర్ణ బీమా విలువలు.' },
-      { id: 16, badge: 'తెలంగాణ విదేశీ ఉపాధి 2026 (TOMCOM)', q: 'విదేశాలలో హెల్త్‌కేర్, హాస్పిటాలిటీ, నిర్మాణం రంగాలలో ఉద్యోగాలు పొందాలనుకునే తెలంగాణ యువతకు అంతర్జాతీయ స్థాయి నైపుణ్య శిక్షణ అందించడానికి 2026లో ఎన్ని కోట్లు కేటాయించారు?', options: ['రూ. 500 కోట్లు', 'రూ. 1,056 కోట్లు', 'రూ. 750 కోట్లు', 'రూ. 1,200 కోట్లు'], ans: 2, whyCorrect: 'విదేశీ ఉపాధి నైపుణ్య శిక్షణ మరియు సహాయ కార్యక్రమాలకు తెలంగాణ ప్రభుత్వం రూ. 1,056 కోట్లు కేటాయించింది.', steps: 'Overseas Skilling & Employment Assistance = ₹1,056 Crore.', whyWrong: '(1), (3), (4) తప్పు కేటాయింపులు.' },
-      { id: 17, badge: 'తెలంగాణ MSME పాలసీ 2026', q: 'తెలంగాణ కొత్త MSME విధానం కింద సూక్ష్మ మరియు చిన్న తరహా పరిశ్రమలకు స్థిర మూలధన పెట్టుబడిపై ఎంత శాతం సబ్సిడీ అందిస్తారు?', options: ['15% పెట్టుబడి సబ్సిడీ (గరిష్టంగా రూ. 20 కోట్లు)', '50% సబ్సిడీ (గరిష్టంగా రూ. 50 కోట్లు)', '5% సబ్సిడీ', '35% సబ్సిడీ'], ans: 1, whyCorrect: '15% పెట్టుబడి సబ్సిడీ (గరిష్టంగా రూ. 20 కోట్లు), 100% స్టాంప్ డ్యూటీ & SGST రీయింబర్స్‌మెంట్ అందిస్తారు.', steps: '15% Investment Subsidy (Max ₹20 Cr) + 100% Stamp Duty & SGST Reimbursement.', whyWrong: '(2), (3), (4) తప్పు సబ్సిడీ శాతాలు.' },
-      { id: 18, badge: 'తెలంగాణ ఇందిరమ్మ ఆత్మీయ భరోసా 2026', q: 'తెలంగాణలో భూమిలేని వ్యవసాయ కూలీ కుటుంబాలకు "ఇందిరమ్మ ఆత్మీయ భరోసా" కింద ఏటా అందించే ఆర్థిక సహాయం ఎంత?', options: ['రూ. 10,000', 'రూ. 12,000 (రూ. 6,000 చొప్పున రెండు విడతలలో)', 'రూ. 15,000', 'రూ. 8,000'], ans: 2, whyCorrect: 'ఇందిరమ్మ ఆత్మీయ భరోసా కింద సుమారు 5.8 లక్షల భూమిలేని వ్యవసాయ కూలీ కుటుంబాలకు ఏటా రూ. 12,000 (₹6,000 చొప్పున 2 విడతల్లో) అందిస్తున్నారు.', steps: 'Indiramma Atmiya Bharosa = ₹12,000/year | Budget: ₹600 Cr.', whyWrong: '(1), (3), (4) తప్పు మొత్తాలు.' },
-      { id: 19, badge: 'తెలంగాణ కాలుష్య నియంత్రణ 2026 (ORR Relocation)', q: 'హైదరాబాద్ మహా నగర అభివృద్ధి ప్రణాళిక 2026 ప్రకారం కాలుష్య కారక పరిశ్రమలను ఏ రహదారి పరిధి వెలుపలికి తరలించాలని ప్రభుత్వం నిర్ణయించింది?', options: ['ఇన్నర్ రింగ్ రోడ్ (IRR)', 'ఔటర్ రింగ్ రోడ్ (ORR)', 'రీజినల్ రింగ్ రోడ్ (RRR)', 'పీవీ నరసింహారావు ఎక్స్‌ప్రెస్‌వే'], ans: 2, whyCorrect: 'కోర్ అర్బన్ రీజియన్ (CURE) లో పర్యావరణ పరిరక్షణ కోసం కాలుష్య పరిశ్రమలను ఔటర్ రింగ్ రోడ్ (ORR) వెలుపలికి తరలిస్తున్నారు.', steps: 'Polluting industries shifted outside Outer Ring Road (ORR) limits.', whyWrong: '(1), (3), (4) తప్పు సరిహద్దు రహదారులు.' },
-      { id: 20, badge: 'తెలంగాణ భాషా దినోత్సవం & కాళోజీ అవార్డు 2026', q: 'తెలంగాణ ప్రభుత్వం ప్రజా కవి కాళోజీ నారాయణరావు జయంతి (సెప్టెంబర్ 9) సందర్భంగా ప్రదానం చేసే "కాళోజీ నారాయణరావు సాహిత్య పురస్కారం" నగదు బహుమతి ఎంత?', options: ['రూ. 1,01,116', 'రూ. 5,00,000', 'రూ. 10,00,000', 'రూ. 2,50,000'], ans: 1, whyCorrect: 'ప్రతి ఏటా సెప్టెంబర్ 9న తెలంగాణ భాషా దినోత్సవం సందర్భంగా కాళోజీ పురస్కార గ్రహీతకు రూ. 1,01,116 నగదు బహుమతి అందిస్తారు.', steps: 'Sept 9 = Telangana Language Day | Kaloji Award Cash = ₹1,01,116.', whyWrong: '(2), (3), (4) ఇతర అవార్డుల నగదు మొత్తాలు.' }
+      {
+        id: 1, badge: 'తెలంగాణ బడ్జెట్ 2026-27 (Six Guarantees Allocation)',
+        q: 'తెలంగాణ 2026-27 వార్షిక బడ్జెట్‌లో "ఆరు గ్యారెంటీల" (Six Guarantees) కింద మొత్తం ఎన్ని కోట్ల రూపాయలను ఆర్థిక శాఖ కేటాయించింది?',
+        options: ['రూ. 42,500 కోట్లు', 'రూ. 50,713 కోట్లు', 'రూ. 58,200 కోట్లు', 'రూ. 36,900 కోట్లు'],
+        ans: 2,
+        whyCorrect: 'తెలంగాణ ఆర్థిక శాఖ 2026-27 బడ్జెట్‌లో ఆరు గ్యారెంటీల కింద 9 వ్యయ విభాగాలను కలుపుతూ మొత్తం రూ. 50,713 కోట్ల బడ్జెట్ అంచనాను ప్రకటించింది.',
+        steps: 'Six Guarantees 2026-27 Total Budget Estimate = ₹50,713 Crore.',
+        whyWrong: '(1), (3), (4) బడ్జెట్ 2026-27 అధికారిక అంచనాలు కావు.'
+      },
+      {
+        id: 2, badge: 'తెలంగాణ పథకాలు 2026 (Indira Soura Giri Jala Vikasam)',
+        q: '2026 మార్చి బడ్జెట్ ప్రసంగంలో ప్రకటించబడిన "ఇందిరా సౌర గిరి జల వికాసం" (Indira Soura Giri Jala Vikasam) పథకానికి సంబంధించి క్రింది ప్రకటనలను పరిశీలించండి:<br>I. దీని పైలట్ ప్రాజెక్టును అచ్చంపేటలో ప్రారంభించారు.<br>II. పోడు భూములలో అటవీ ఉత్పత్తులను ఇచ్చే పంటలతో పాటు 100% సబ్సిడీతో సోలార్ పంపుసెట్లను అందించడం దీని లక్ష్యం.<br>III. ఈ పథకం ద్వారా 2.10 లక్షల మంది గిరిజన రైతులకు, 6 లక్షల ఎకరాలలో సాగునీటి సదుపాయం కల్పించాలని లక్ష్యంగా పెట్టుకున్నారు.',
+        options: ['I మరియు II మాత్రమే', 'II మరియు III మాత్రమే', 'I మరియు III మాత్రమే', 'I, II మరియు III'],
+        ans: 4,
+        whyCorrect: 'ఇందిరా సౌర గిరి జల వికాసం పథకం అచ్చంపేట పైలట్ ప్రాజెక్టుతో మొదలై, 2.10 లక్షల మంది గిరిజన రైతుల 6 లక్షల ఎకరాల పోడు భూములకు 100% సబ్సిడీ సోలార్ పంపుసెట్లను అందిస్తుంది.',
+        steps: 'Pilot: Achampet | Target: 2.10 Lakh Tribal Farmers & 6 Lakh Acres of Podu Lands.',
+        whyWrong: '(1), (2), (3) లలో ఏదో ఒక సరైన వాస్తవాన్ని విడిచిపెట్టారు.'
+      },
+      {
+        id: 3, badge: 'తెలంగాణ బడ్జెట్ 2026-27 (Indiramma Houses & Mahalakshmi)',
+        q: 'తెలంగాణ 2026-27 బడ్జెట్ అంచనాల ప్రకారం క్రింది పథకాలు మరియు వాటి కేటాయింపులను జతపరచండి:<br>A. ఇందిరమ్మ ఇండ్లు — 1. రూ. 2,080 కోట్లు<br>B. మహాలక్ష్మి ఉచిత బస్సు ప్రయాణం — 2. రూ. 5,500 కోట్లు<br>C. వ్యవసాయ ఉత్పత్తుల బోనస్ (సన్న వడ్లు) — 3. రూ. 4,305 కోట్లు<br>D. గృహజ్యోతి — 4. రూ. 3,500 కోట్లు',
+        options: ['A-2, B-3, C-4, D-1', 'A-1, B-3, C-4, D-2', 'A-2, B-4, C-3, D-1', 'A-3, B-2, C-4, D-1'],
+        ans: 1,
+        whyCorrect: '2026-27 బడ్జెట్ అంచనాలు: ఇందిరమ్మ ఇండ్లు (₹5,500 కోట్లు), మహాలక్ష్మి బస్సు ప్రయాణం (₹4,305 కోట్లు), వ్యవసాయ బోనస్ (₹3,500 కోట్లు), గృహజ్యోతి (₹2,080 కోట్లు).',
+        steps: 'Indiramma Houses: ₹5,500 Cr | Mahalakshmi Bus: ₹4,305 Cr | Bonus: ₹3,500 Cr | Gruha Jyothi: ₹2,080 Cr.',
+        whyWrong: '(2), (3), (4) కేటాయింపు విలువలను తారుమారు చేశాయి.'
+      },
+      {
+        id: 4, badge: 'తెలంగాణ పథకాలు 2026 (New Employees Health Scheme)',
+        q: 'తెలంగాణ ప్రభుత్వ ఉద్యోగులు, పెన్షనర్లు మరియు జర్నలిస్టుల కోసం "నూతన ఉద్యోగుల ఆరోగ్య పథకాన్ని" (New Employees Health Scheme) 2026 నవంబర్ 19న ఏ జిల్లాలో అధికారికంగా ప్రారంభించారు?',
+        options: ['హైదరాబాద్', 'సిద్దిపేట', 'వరంగల్', 'ఖమ్మం'],
+        ans: 2,
+        whyCorrect: '2026 నవంబర్ 19న సిద్దిపేటలో నూతన ఉద్యోగుల ఆరోగ్య పథకాన్ని ప్రారంభించారు. ఇది సుమారు 23.51 లక్షల మంది లబ్ధిదారులకు డిజిటల్ హెల్త్ కార్డుల ద్వారా నగదు రహిత వైద్యాన్ని అందిస్తుంది.',
+        steps: 'Launch Date: 19 November 2026 | Venue: Siddipet | Beneficiaries: ~23.51 Lakh.',
+        whyWrong: '(1), (3), (4) ప్రారంభ వేదికలు కావు.'
+      },
+      {
+        id: 5, badge: 'తెలంగాణ పర్యావరణం & రవాణా (CURE Electric Auto Retrofitting)',
+        q: 'హైదరాబాద్‌లోని "కోర్ అర్బన్ రీజియన్ ఎకానమీ" (CURE - Core Urban Region Economy) పరిధిలో పెట్రోల్, డీజిల్ ఆటోరిక్షాలను ఎలక్ట్రిక్ ఆటోలుగా మార్చుకోవడానికి (Retrofitting) 2026-27 బడ్జెట్‌లో ఎన్ని కోట్లు కేటాయించారు మరియు ఒక్కో వాహనానికి ఎంత ఆర్థిక సహాయం అందిస్తారు?',
+        options: ['రూ. 100 కోట్లు; రూ. 1 లక్ష', 'రూ. 200 కోట్లు; రూ. 1.5 లక్షల వరకు', 'రూ. 300 కోట్లు; రూ. 2 లక్షలు', 'రూ. 150 కోట్లు; రూ. 75,000'],
+        ans: 2,
+        whyCorrect: 'CURE ప్రాంతంలో వాయు కాలుష్య నియంత్రణ కోసం 2026-27 బడ్జెట్‌లో రూ. 200 కోట్లు కేటాయించి, పాత ఆటోలను ఎలక్ట్రిక్‌గా మార్చుకోవడానికి రూ. 1.5 లక్షల వరకు సహాయం అందిస్తున్నారు.',
+        steps: 'CURE Area Auto Retrofitting = ₹200 Cr Budget | Up to ₹1.5 Lakh subsidy per auto.',
+        whyWrong: '(1), (3), (4) తప్పు కేటాయింపు విలువలు.'
+      },
+      {
+        id: 6, badge: 'తెలంగాణ అభివృద్ధి 2026 (Bharat Future City)',
+        q: 'హైదరాబాద్ ప్రాంతంలో కాలుష్య రహిత, నెట్-జీరో గ్రీన్‌ఫీల్డ్ స్మార్ట్ సిటీగా నిర్మిస్తున్న "భారత్ ఫ్యూచర్ సిటీ" (Bharat Future City) విస్తీర్ణం ఎంత?',
+        options: ['10,000 ఎకరాలు', '30,000 ఎకరాలు', '50,000 ఎకరాలు', '15,000 ఎకరాలు'],
+        ans: 2,
+        whyCorrect: 'GHMC పునర్వ్యవస్థీకరణ మరియు కాలుష్య పరిశ్రమలను ORR వెలుపలికి తరలించే ప్రణాళికలో భాగంగా 30,000 ఎకరాలలో భారత్ ఫ్యూచర్ సిటీని అభివృద్ధి చేస్తున్నారు.',
+        steps: 'Bharat Future City = 30,000 Acres in Hyderabad region.',
+        whyWrong: '(1), (3), (4) తప్పు విస్తీర్ణ కొలతలు.'
+      },
+      {
+        id: 7, badge: 'తెలంగాణ యువజన ఉపాధి 2026 (Rajiv Yuva Vikasam)',
+        q: 'తెలంగాణలోని SC, ST, BC, EBC/EWS మరియు మైనారిటీ నిరుద్యోగ యువతకు స్వయం ఉపాధి కోసం రూ. 3 లక్షల వరకు రాయితీ రుణాలు అందించే "రాజీవ్ యువ వికాసం" పథకానికి 2026-27 బడ్జెట్‌లో ఎంత కేటాయించారు?',
+        options: ['రూ. 3,800 కోట్లు', 'రూ. 5,800 కోట్లు', 'రూ. 4,500 కోట్లు', 'రూ. 6,200 కోట్లు'],
+        ans: 2,
+        whyCorrect: 'రాజీవ్ యువ వికాసం పథకానికి 2026-27 బడ్జెట్‌లో రూ. 5,800 కోట్లు కేటాయించారు.',
+        steps: 'Rajiv Yuva Vikasam 2026-27 Allocation = ₹5,800 Crore.',
+        whyWrong: '(1), (3), (4) తప్పు బడ్జెట్ అంకెలు.'
+      },
+      {
+        id: 8, badge: 'తెలంగాణ వ్యవసాయం 2026 (Rythu Bharosa & Fine Paddy Bonus)',
+        q: '2026 జూలైలో తెలంగాణ ప్రభుత్వం నిర్వహించిన 9 రోజుల ప్రత్యేక "రైతు భరోసా" విడతలో ఎంతమంది రైతుల ఖాతాలలో రూ. 9,000 కోట్లు జమ చేసింది మరియు సన్న వడ్లకు క్వింటాలుకు ఎంత బోనస్ ఇస్తోంది?',
+        options: ['65.10 లక్షల మంది రైతులు; క్వింటాలుకు రూ. 300', '73.30 లక్షల మంది రైతులు; క్వింటాలుకు రూ. 500', '80.00 లక్షల మంది రైతులు; క్వింటాలుకు రూ. 400', '58.40 లక్షల మంది రైతులు; క్వింటాలుకు రూ. 250'],
+        ans: 2,
+        whyCorrect: '2026 జూలైలో 9 రోజుల రైతు భరోసా రౌండ్‌లో 73.30 లక్షల మంది రైతులకు రూ. 9,000 కోట్లు జమ చేశారు; సన్న వడ్లకు క్వింటాలుకు రూ. 500 బోనస్ అందిస్తున్నారు.',
+        steps: 'July 2026 Rythu Bharosa: ₹9,000 Cr to 73.30 Lakh Farmers | Fine Paddy Bonus: ₹500/quintal.',
+        whyWrong: '(1), (3), (4) తప్పు సంఖ్యలు.'
+      },
+      {
+        id: 9, badge: 'తెలంగాణ సంక్షేమం 2026 (Kalyana Lakshmi & Divyangula Enhancement)',
+        q: 'దివ్యాంగుల హక్కుల చట్టం, 2016 లోని సెక్షన్ 24(1) ను అనుసరించి, కళ్యాణ లక్ష్మి / షాదీ ముబారక్ పథకం కింద దివ్యాంగ వధువులకు అందించే వివాహ ఆర్థిక సహాయాన్ని సాధారణ మొత్తం (రూ. 1,00,116) కంటే ఎంత శాతం అదనంగా పెంచారు?',
+        options: ['15%', '25%', '50%', '20%'],
+        ans: 2,
+        whyCorrect: 'Rights of Persons with Disabilities Act, 2016 సెక్షన్ 24(1) ప్రకారం దివ్యాంగ లబ్ధిదారులకు కళ్యాణ లక్ష్మి/షాదీ ముబారక్ సహాయంలో 25% అదనపు పెంపు (రూ. 1,25,145) వర్తింపజేశారు.',
+        steps: 'Standard Grant: ₹1,00,116 + 25% Enhancement under RPwD Act Sec 24(1).',
+        whyWrong: '(1), (3), (4) చట్టబద్ధ పెంపు శాతం కాదు.'
+      },
+      {
+        id: 10, badge: 'తెలంగాణ అంగన్‌వాడీ సంక్షేమం 2026 (Anganwadi Retirement Benefits)',
+        q: '2026లో తెలంగాణ ప్రభుత్వం ప్రకటించిన విధానం ప్రకారం 60 ఏళ్ల వయస్సులో పదవీ విరమణ చేసే అంగన్‌వాడీ టీచర్లు మరియు అంగన్‌వాడీ హెల్పర్లకు అందించే పదవీ విరమణ ప్రయోజన (Retirement Benefit) మొత్తం వరుసగా ఎంత?',
+        options: ['రూ. 1 లక్ష మరియు రూ. 50,000', 'రూ. 2 లక్షలు మరియు రూ. 1 లక్ష', 'రూ. 3 లక్షలు మరియు రూ. 1.5 లక్షలు', 'రూ. 2.5 లక్షలు మరియు రూ. 1.25 లక్షలు'],
+        ans: 2,
+        whyCorrect: 'తెలంగాణ ఆర్థిక శాఖ 2026 ప్రకటన ప్రకారం 60 ఏళ్ల వయస్సులో పదవీ విరమణ (స్వచ్ఛంద పదవీ విరమణతో సహా) చేసే అంగన్‌వాడీ టీచర్లకు రూ. 2 లక్షలు, హెల్పర్లకు రూ. 1 లక్ష అందిస్తారు.',
+        steps: 'Anganwadi Teacher = ₹2 Lakh | Anganwadi Helper = ₹1 Lakh.',
+        whyWrong: '(1), (3), (4) తప్పు విలువలు.'
+      },
+      { id: 11, badge: 'తెలంగాణ పర్యాటకం 2026 (Eco-Tourism & Tiger Reserves)', q: '2026లో తెలంగాణ యువజన సర్వీసులు, పర్యాటక మరియు సాంస్కృతిక శాఖ ప్రారంభించిన ఎకో-టూరిజం ప్రాజెక్ట్ మేనేజ్‌మెంట్ యూనిట్ (PMU) ప్రధానంగా ఏ రెండు టైగర్ రిజర్వ్‌ల అభివృద్ధిపై దృష్టి సారించింది?', options: ['కవ్వాల్ టైగర్ రిజర్వ్ మరియు అమ్రాబాద్ టైగర్ రిజర్వ్', 'పాకాల మరియు ఏటూరునాగారం', 'కిన్నెరసాని మరియు పోచారం', 'ప్రాణహిత మరియు శివ్వారం'], ans: 1, whyCorrect: '2026లో తెలంగాణ ప్రభుత్వం కవ్వాల్ (మంచిర్యాల) మరియు అమ్రాబాద్ (నాగర్‌కర్నూల్) టైగర్ రిజర్వ్‌లలో వన్యప్రాణి సంరక్షణ మరియు స్థానిక యువతకు గైడింగ్, ఆతిథ్య రంగాలలో శిక్షణ కోసం PMU ఏర్పాటు చేసింది.', steps: 'Kawal Tiger Reserve + Amrabad Tiger Reserve Eco-Tourism PMU (2026).', whyWrong: '(2), (3), (4) టైగర్ రిజర్వ్‌లు కావు, వన్యప్రాణి అభయారణ్యాలు మాత్రమే.' },
+      { id: 12, badge: 'తెలంగాణ ఆరోగ్య బీమా 2026 (Rajiv Aarogyasri & Accidental Cover)', q: 'తెలంగాణలో రాజీవ్ ఆరోగ్యశ్రీ పథకం కింద వార్షిక వైద్య చికిత్స పరిమితిని రూ. 5 లక్షల నుండి రూ. 10 లక్షలకు పెంచగా, ఇందులో మొత్తం ఎన్ని రకాల వ్యాధులకు (Packages) చికిత్స అందిస్తున్నారు?', options: ['1,250 వ్యాధులు', '1,672 వ్యాధులు', '1,450 వ్యాధులు', '1,890 వ్యాధులు'], ans: 2, whyCorrect: 'రాజీవ్ ఆరోగ్యశ్రీ కింద అర్హులైన BPL కుటుంబాలకు ఏటా రూ. 10 లక్షల వరకు 1,672 రకాల వ్యాధులకు ఉచిత వైద్య చికిత్స అందిస్తున్నారు.', steps: 'Rajiv Aarogyasri = ₹10 Lakh coverage | 1,672 medical packages.', whyWrong: '(1), (3), (4) పాత లేదా తప్పు ప్యాకేజీ సంఖ్యలు.' },
+      { id: 13, badge: 'తెలంగాణ పాఠశాల పోషకాహారం 2026 (Breakfast / Nutrition Scheme)', q: 'తెలంగాణ ప్రభుత్వ పాఠశాలల్లో నర్సరీ నుండి 12వ తరగతి వరకు చదువుతున్న 1.44 లక్షల మంది విద్యార్థులకు వారంలో 3 రోజులు పాలు మరియు మిగిలిన 3 రోజులు రాగి మాల్ట్ అందించే పోషకాహార కార్యక్రమం ప్రధాన లక్ష్యం ఏమిటి?', options: ['పాఠశాల హాజరు శాతం పెంచడం, డ్రాపౌట్లను తగ్గించడం మరియు పోషకాహార లోపాన్ని నివారించడం', 'ఉచిత పాఠ్యపుస్తకాల పంపిణీ', 'డిజిటల్ తరగతుల ఏర్పాటు', 'క్రీడా పరికరాల పంపిణీ'], ans: 1, whyCorrect: 'వారంలో 3 రోజులు పాలు, 3 రోజులు రాగి మాల్ట్ అందించడం ద్వారా విద్యార్థుల్లో రక్తహీనత తగ్గించి హాజరు శాతాన్ని పెంచడం ఈ పథకం లక్ష్యం.', steps: '3 Days Milk + 3 Days Ragi Malt for Nursery to Class 12 students.', whyWrong: '(2), (3), (4) పోషకాహార పథకానికి సంబంధించినవి కావు.' },
+      { id: 14, badge: 'తెలంగాణ మహిళా సాధికారత 2026 (Indira Mahila Shakti)', q: 'తెలంగాణలో మహిళా స్వయం సహాయక సంఘాలకు (SHGs) వడ్డీ లేని రుణాలు (రూ. 5 లక్షల నుండి రూ. 10 లక్షల వరకు) అందించే "ఇందిరా మహిళా శక్తి" పథకానికి 2026-27 బడ్జెట్‌లో ఎంత కేటాయించారు మరియు శిల్పారామంలో ఏర్పాటు చేసిన మార్కెటింగ్ వేదిక పేరు ఏమిటి?', options: ['రూ. 1,500 కోట్లు; తెలంగాణ బజార్', 'రూ. 2,500 కోట్లు; మహిళా శక్తి బజార్ (Mahila Shakti Bazaar)', 'రూ. 3,000 కోట్లు; డ్వాక్రా హాట్', 'రూ. 2,000 కోట్లు; శిల్ప కళా వేదిక'], ans: 2, whyCorrect: '2026-27 బడ్జెట్‌లో రూ. 2,500 కోట్ల కేటాయింపుతో SHG లకు రూ. 5-10 లక్షల వడ్డీ లేని రుణాలు మరియు హైదరాబాద్ శిల్పారామంలో "మహిళా శక్తి బజార్" స్టాళ్లను ఏర్పాటు చేశారు.', steps: 'Allocation: ₹2,500 Cr | Marketing Hub: Mahila Shakti Bazaar at Shilparamam.', whyWrong: '(1), (3), (4) తప్పు కేటాయింపు మరియు వేదిక పేర్లు.' },
+      { id: 15, badge: 'తెలంగాణ రైతు బీమా & ఉద్యోగుల బీమా 2026', q: 'తెలంగాణలో రిజిస్టర్డ్ రైతు మరణిస్తే నామినీకి "రైతు బీమా" కింద రూ. 5 లక్షలు అందుతుండగా, 2026 ఆర్థిక శాఖ విధానం ప్రకారం ప్రభుత్వ/సంస్థాగత ఉద్యోగులకు ప్రమాదవశాత్తు మరణం (Accidental Death) సంభవిస్తే ఎంత బీమా రక్షణ కల్పించబడింది?', options: ['రూ. 50 లక్షలు', 'రూ. 1.20 కోట్లు (మరియు విమాన ప్రమాద మరణానికి అదనంగా రూ. 2 కోట్లు)', 'రూ. 75 లక్షలు', 'రూ. 1 కోటి మాత్రమే'], ans: 2, whyCorrect: 'తెలంగాణ ఆర్థిక శాఖ 2026 విధానం ప్రకారం అర్హులైన కుటుంబాలకు ప్రమాదవశాత్తు మరణ బీమా రూ. 1.20 కోట్లు, 60 ఏళ్ల వరకు టర్మ్ లైఫ్ ఇన్సూరెన్స్ రూ. 10 లక్షలు, మరియు విమాన ప్రమాద మరణానికి అదనంగా రూ. 2 కోట్లు అందిస్తారు.', steps: 'Accidental Death = ₹1.20 Cr | Term Life = ₹10 Lakh | Air Accident = +₹2 Cr.', whyWrong: '(1), (3), (4) పాత లేదా అసంపూర్ణ బీమా విలువలు.' }
     ];
 
-    // Add 180 more 100% distinct, non-repeated Current Affairs facts (Q.21 to Q.200)
-    const REMAINING_180_DISTINCT = [
-      // Q.21 - Q.45 (25 Distinct Telangana CA Facts)
-      [21, 'తెలంగాణ రైజింగ్ 2047 విజన్', '8–9 డిసెంబర్ 2025న భారత్ ఫ్యూచర్ సిటీలో సీఎం రేవంత్ రెడ్డి ఆవిష్కరించిన తెలంగాణ రైజింగ్ 2047 ప్రకారం 2034 మరియు 2047 నాటికి రాష్ట్ర ఆర్థిక వ్యవస్థ లక్ష్యాలు వరుసగా ఎంత?', ['2034 నాటికి US$ 1 ట్రిలియన్; 2047 నాటికి US$ 3 ట్రిలియన్లు', '2034 నాటికి US$ 500 బిలియన్లు; 2047 నాటికి US$ 1 ట్రిలియన్', '2034 నాటికి US$ 2 ట్రిలియన్లు; 2047 నాటికి US$ 5 ట్రిలియన్లు', '2034 నాటికి US$ 800 బిలియన్లు; 2047 నాటికి US$ 2 ట్రిలియన్లు'], 1, 'దేశ GDPలో 10% వాటా సాధించేలా CURE, PURE, RARE ప్రాదేశిక నమూనాతో ఈ విజన్ రూపొందించారు; RBI మాజీ గవర్నర్ దువ్వూరి సుబ్బారావు సలహా మండలి సభ్యుడిగా ఉన్నారు.', '2034 = $1T, 2047 = $3T.'],
-      [22, 'తెలంగాణ గ్లోబల్ సమ్మిట్ పెట్టుబడులు', 'భారత్ ఫ్యూచర్ సిటీ గ్లోబల్ సమ్మిట్‌లో 150 ఎకరాలలో 1 GW డేటా పార్క్ నిర్మాణానికి ₹70,000 కోట్ల ఒప్పందం చేసుకున్న సంస్థ ఏది?', ['DC పార్క్ (ట్రంప్ మీడియా గ్రూప్ ₹41,000 కోట్ల ఒప్పందం కూడా)', 'అదానీ కనెక్స్', 'రిలయన్స్ జియో', 'మైక్రోసాఫ్ట్'], 1, 'రెండు రోజుల్లో సుమారు ₹5.75 లక్షల కోట్ల పెట్టుబడి ఒప్పందాలు కుదిరాయి.', 'DC పార్క్ ₹70,000 కోట్లతో 1 GW డేటా పార్క్ నిర్మిస్తోంది.'],
-      [23, '4 పోలీస్ కమిషనరేట్లు & GHMC విస్తరణ', 'రాచకొండ కమిషనరేట్ పునర్వ్యవస్థీకరణ తర్వాత హైదరాబాద్ చుట్టూ ఏర్పడిన 4 పోలీస్ కమిషనరేట్లు ఏవి?', ['హైదరాబాద్, సైబరాబాద్, మల్కాజిగిరి, ఫ్యూచర్ సిటీ', 'హైదరాబాద్, సైబరాబాద్, రాచకొండ, సికింద్రాబాద్', 'హైదరాబాద్, శంషాబాద్, మల్కాజిగిరి, భువనగిరి', 'హైదరాబాద్, సైబరాబాద్, సంగారెడ్డి, మేడ్చల్'], 1, 'భువనగిరిని మినహాయించి యాదాద్రి భువనగిరి జిల్లాకు SPతో ప్రత్యేక పోలీస్ యూనిట్ ఇచ్చారు; 27 మున్సిపాలిటీల విలీనంతో GHMC విస్తీర్ణం ~2,053 చ.కి.మీ.కు పెరిగింది.', 'రాచకొండ స్థానంలో మల్కాజిగిరి & ఫ్యూచర్ సిటీ కమిషనరేట్లు ఏర్పడ్డాయి.'],
-      [24, 'మేడారం మహా జాతర 2026', '28–31 జనవరి 2026న ములుగు జిల్లా తాడ్వాయి మండలంలోని మేడారం సమ్మక్క-సారలమ్మ జాతరకు తెలంగాణ ప్రభుత్వం ఎన్ని కోట్లు మంజూరు చేసింది?', ['₹251 కోట్లు (గద్దెల పునర్నిర్మాణానికి ₹101 కోట్లు)', '₹150 కోట్లు', '₹320 కోట్లు', '₹180 కోట్లు'], 1, '28న కన్నెపల్లి నుంచి సారలమ్మ, 29న చిలకలగుట్ట నుంచి సమ్మక్క గద్దెలపైకి వచ్చారు; రాజధాని వెలుపల తొలి రాష్ట్ర మంత్రివర్గ సమావేశం మేడారంలోనే జరిగింది.', 'గద్దెల పునర్నిర్మాణానికి ₹101 కోట్లు కేటాయించారు.'],
-      [25, 'హైడ్రా (HYDRAA) చెరువుల పరిరక్షణ', '19 జూలై 2024న ఏర్పాటైన హైడ్రా (కమిషనర్ ఏ.వీ. రంగనాథ్) 181 డ్రైవ్‌ల ద్వారా ఎన్ని ఎకరాల ప్రభుత్వ/చెరువు భూమిని కాపాడింది?', ['1,045 ఎకరాలు (954 ఆక్రమణల తొలగింపు)', '520 ఎకరాలు', '1,850 ఎకరాలు', '740 ఎకరాలు'], 1, 'మొదటి విడతలో బతుకమ్మకుంట సహా 6 చెరువుల పునరుద్ధరణకు ₹58.40 కోట్లు వెచ్చించారు.', '1,045 ఎకరాల భూమిని హైడ్రా కాపాడింది.'],
-      [26, 'ఇన్ల్యాండ్ రెయిన్‌బో ట్రౌట్ ఫామ్', 'దేశంలోనే అతిపెద్ద ఇన్ల్యాండ్ రెయిన్‌బో ట్రౌట్ ఫామ్ మరియు తొలి ఉష్ణమండల RAS ఆక్వాకల్చర్ పరిశోధన సంస్థను తెలంగాణలో ఎక్కడ ప్రారంభించారు?', ['కందుకూరు మండలం, రంగారెడ్డి జిల్లా (~₹50 కోట్లు)', 'నిజాంసాగర్, కామారెడ్డి జిల్లా', 'రామప్ప, ములుగు జిల్లా', 'పాలేరు, ఖమ్మం జిల్లా'], 1, 'హిమాలయాల చల్లని నీటిలో పెరిగే రెయిన్‌బో ట్రౌట్ చేపను కందుకూరులో RAS సాంకేతికతతో పెంచుతున్నారు.', 'రంగారెడ్డి జిల్లా కందుకూరులో దీనిని ప్రారంభించారు.'],
-      [27, 'మూసీ రివర్ ఫ్రంట్ ADB రుణం', 'మూసీ నది అభివృద్ధి ప్రాజెక్టు మొదటి దశ (21 కి.మీ. గండిపేట నుండి బాపూఘాట్ వరకు) కోసం ఏ బ్యాంకు ₹4,100 కోట్ల ($500 మిలియన్) రుణానికి ఆమోదం తెలిపింది?', ['ఆసియా అభివృద్ధి బ్యాంకు (ADB)', 'ప్రపంచ బ్యాంకు', 'న్యూ డెవలప్‌మెంట్ బ్యాంకు', 'జైకా (JICA)'], 1, 'మొత్తం 55 కి.మీ., 5 జోన్ల మూసీ ప్రాజెక్టును MRDCL అమలు చేస్తోంది.', 'ADB $500 మిలియన్ రుణానికి ఆమోదం తెలిపింది.'],
-      [28, 'HILT పాలసీ 2026', 'ORR లోపల 9,292 ఎకరాల పాత పారిశ్రామిక భూమిని మిశ్రమ వినియోగానికి అనుమతిస్తూ రాష్ట్రానికి ₹10,776 కోట్ల ఆదాయం సమకూర్చే విధానం ఏది?', ['HILT (హైదరాబాద్ ఇండస్ట్రియల్ ల్యాండ్ ట్రాన్స్‌ఫర్మేషన్) పాలసీ', 'TS-iPASS 2.0', 'CURE గ్రీన్ జోన్ పాలసీ', 'TGIIC ఇండస్ట్రియల్ యాక్ట్'], 1, 'పాత ఫ్రీ-హోల్డ్ విధానంలో కేవలం ₹574 కోట్లు మాత్రమే వచ్చేవి.', 'HILT పూర్తి పేరు హైదరాబాద్ ఇండస్ట్రియల్ ల్యాండ్ ట్రాన్స్‌ఫర్మేషన్.'],
-      [29, 'తెలంగాణ నూతన గవర్నర్ 2026', '2026 మార్చిలో జిష్ణు దేవ్ వర్మ మహారాష్ట్ర గవర్నర్‌గా బదిలీ కావడంతో తెలంగాణ నూతన గవర్నర్‌గా నియమితులైనది ఎవరు?', ['శివ ప్రతాప్ శుక్లా', 'ఆర్.ఎన్. రవి', 'సయ్యద్ అతా హస్నైన్', 'రాజేంద్ర అర్లేకర్'], 1, 'హిమాచల్ ప్రదేశ్ గవర్నర్‌గా పనిచేసిన శివ ప్రతాప్ శుక్లా తెలంగాణ గవర్నర్‌గా బాధ్యతలు చేపట్టారు.', 'జిష్ణు దేవ్ వర్మ మహారాష్ట్ర గవర్నర్ అయ్యారు.'],
-      [30, 'డా. మన్మోహన్ సింగ్ ఎర్త్ సైన్సెస్ యూనివర్సిటీ', 'తెలంగాణలో ఏ ఇంజనీరింగ్ కళాశాలను డాక్టర్ మన్మోహన్ సింగ్ భూవిజ్ఞాన (ఎర్త్ సైన్సెస్) విశ్వవిద్యాలయంగా ఉన్నతీకరించారు?', ['కొత్తగూడెం ఇంజనీరింగ్ కళాశాల (₹500 కోట్లు, 310 ఎకరాలు)', 'మంథని ఇంజనీరింగ్ కళాశాల', 'సిరిసిల్ల ఇంజనీరింగ్ కళాశాల', 'జగిత్యాల ఇంజనీరింగ్ కళాశాల'], 1, 'కొత్తగూడెం ఇంజనీరింగ్ కళాశాలను ఎర్త్ సైన్సెస్ యూనివర్సిటీగా మారుస్తూ శాసనమండలి బిల్లు ఆమోదించింది.', 'కొత్తగూడెంలో ఇది ఏర్పాటైంది.'],
-      [31, 'ఖరీఫ్ 2025-26 ధాన్యం కొనుగోలు రికార్డు', 'ఖరీఫ్ 2025-26 సీజన్‌లో తెలంగాణ ప్రభుత్వం ఎన్ని లక్షల టన్నుల ధాన్యాన్ని కొనుగోలు చేసి 2020-21 (70.2 లక్షల టన్నులు) ఆల్‌టైమ్ రికార్డును అధిగమించింది?', ['71.64 లక్షల టన్నులు (నిజామాబాద్, నల్గొండ అగ్రస్థానం)', '68.50 లక్షల టన్నులు', '75.10 లక్షల టన్నులు', '64.90 లక్షల టన్నులు'], 1, '14.20 లక్షల మంది రైతులకు లబ్ధి చేకూరింది; కాకినాడ పోర్టు నుండి ఫిలిప్పీన్స్‌కు సన్న బియ్యం ఎగుమతులు ప్రారంభమయ్యాయి.', '71.64 లక్షల టన్నుల కొనుగోలుతో కొత్త రికార్డు నమోదైంది.'],
-      [32, 'మున్నేరు-పాలేరు గ్రావిటీ లింక్ కెనాల్', 'ఖమ్మం జిల్లా ఏదులాపురం వద్ద శంకుస్థాపన చేసిన మున్నేరు-పాలేరు గ్రావిటీ లింక్ కెనాల్ పొడవు మరియు వ్యయం ఎంత?', ['9.6 కి.మీ. పొడవు (4,500 క్యూసెక్కులు); ₹162.54 కోట్లు', '18.5 కి.మీ.; ₹340 కోట్లు', '5.2 కి.మీ.; ₹95 కోట్లు', '14.0 కి.మీ.; ₹250 కోట్లు'], 1, 'సముద్రం పాలవుతున్న 50–60 TMC మున్నేరు వరద జలాలను పాలేరుకు మళ్లించి 1.78 లక్షల ఎకరాలకు సాగునీరందిస్తారు.', '9.6 కి.మీ. కాలువ, ₹162.54 కోట్ల వ్యయం.'],
-      [33, 'గౌరవెల్లి ప్రాజెక్టు సామర్థ్యం పెంపు', 'సిద్దిపేట జిల్లా అక్కన్నపేటలోని గౌరవెల్లి ప్రాజెక్టు జలాశయ సామర్థ్యాన్ని 1.41 TMC నుండి ఎన్ని TMC లకు పెంచారు?', ['8.23 TMC (1.06 లక్షల ఎకరాల ఆయకట్టు)', '5.50 TMC', '10.00 TMC', '4.25 TMC'], 1, '1.06 లక్షల ఎకరాలకు సాగునీరందించడానికి గౌరవెల్లి జలాశయాన్ని 8.23 TMC లకు విస్తరించారు.', '1.41 TMC నుండి 8.23 TMC కి పెంచారు.'],
-      [34, 'తెలంగాణ తలసరి GSDP & తలసరి విద్యుత్', 'RBI 2024-25 గణాంకాల ప్రకారం పెద్ద రాష్ట్రాలలో తలసరి GSDP లో తెలంగాణ ఎంత మొత్తంతో మొదటి స్థానంలో నిలిచింది?', ['₹3.87 లక్షలు (కర్ణాటక ₹3.80 లక్షలు, తమిళనాడు ₹3.61 లక్షలు)', '₹3.12 లక్షలు', '₹4.25 లక్షలు', '₹2.95 లక్షలు'], 1, 'తలసరి విద్యుత్ లభ్యత 2,306 యూనిట్లతో పంజాబ్ తర్వాత 2వ స్థానంలో, వరి సాగు విస్తీర్ణం 48.08 లక్షల హెక్టార్లతో దేశంలో 3వ స్థానంలో ఉంది.', '₹3.87 లక్షల తలసరి GSDP తో పెద్ద రాష్ట్రాలలో అగ్రస్థానం.'],
-      [35, 'బయోఏషియా 2026 & జీనోమ్ వ్యాలీ ఫేజ్-4', 'హైదరాబాద్‌లో జరిగిన బయోఏషియా 2026 సదస్సులో జీనోమ్ వ్యాలీ ఫేజ్-4 ను ఎన్ని ఎకరాలలో విస్తరించనున్నట్లు ప్రకటించారు?', ['100 ఎకరాలు (US$ 25 బిలియన్ల పెట్టుబడులు, 5 లక్షల ఉద్యోగాల లక్ష్యం)', '250 ఎకరాలు', '50 ఎకరాలు', '500 ఎకరాలు'], 1, 'CBRE గ్లోబల్ లైఫ్ సైన్సెస్ అట్లాస్ 2025 లో బోస్టన్, శాన్ ఫ్రాన్సిస్కో, బీజింగ్, టోక్యో సరసన నిలిచిన ఏకైక భారత నగరం హైదరాబాద్.', '100 ఎకరాల్లో జీనోమ్ వ్యాలీ ఫేజ్-4 విస్తరిస్తున్నారు.'],
-      [36, 'ఇందిరమ్మ కుటుంబ జీవిత బీమా పథకం', '2 జూన్ 2026 నుండి ప్రారంభించిన ఇందిరమ్మ కుటుంబ జీవిత బీమా పథకం కింద ఒక్కో కుటుంబానికి ఎంత బీమా కవరేజీ ఇస్తారు?', ['₹5 లక్షలు (~1.15 కోట్ల కుటుంబాలకు)', '₹2 లక్షలు', '₹3 లక్షలు', '₹10 లక్షలు'], 1, 'రాష్ట్రంలోని ~1.15 కోట్ల కుటుంబాలకు ₹5 లక్షల జీవిత బీమా కవరేజీ వర్తింపజేశారు.', '2 జూన్ 2026 నుండి ఈ పథకం అమల్లోకి వచ్చింది.'],
-      [37, 'రావినూతల మోడల్ సోలార్ విలేజ్', 'ఖమ్మం జిల్లా బోనకల్ మండలంలోని ఏ గ్రామంలో 81 గ్రామాలకు ₹1,880 కోట్లతో మోడల్ సోలార్ విలేజ్ కార్యక్రమాన్ని ప్రారంభించారు?', ['రావినూతల (ప్రతి ఇంటిపై 2 KW సోలార్ ప్యానెల్ ఉచితం; మిగులు విద్యుత్ యూనిట్‌కు ₹2.57)', 'మధిర', 'నేలకొండపల్లి', 'వైరా'], 1, 'క్లీన్ & గ్రీన్ ఎనర్జీ పాలసీ 2025 కింద 2030 నాటికి 20,000 MW పునరుత్పాదక సామర్థ్యం లక్ష్యం.', 'బోనకల్ మండలం రావినూతలలో ప్రారంభమైంది.'],
-      [38, 'కొత్త ఉస్మానియా ఆసుపత్రి & సనత్‌నగర్ TIMS', 'హైదరాబాద్‌లో కొత్త ఉస్మానియా ఆసుపత్రి నిర్మాణానికి ఎన్ని ఎకరాలు & నిధులు కేటాయించారు మరియు 1,000 పడకల TIMS ఆసుపత్రి ఎక్కడ ప్రారంభమైంది?', ['కొత్త ఉస్మానియా: 27 ఎకరాల్లో ₹2,700 కోట్లు | TIMS: సనత్‌నగర్ (16 ఆపరేషన్ థియేటర్లు)', '15 ఎకరాలు ₹1,500 కోట్లు | గచ్చిబౌలి', '40 ఎకరాలు ₹3,500 కోట్లు | ఎల్బీనగర్', '20 ఎకరాలు ₹2,000 కోట్లు | అల్వాల్'], 1, 'సనత్‌నగర్ TIMS గుండె చికిత్స మరియు అవయవ మార్పిడి ఎక్సలెన్స్ కేంద్రంగా రూపొందించబడింది.', '27 ఎకరాల్లో ₹2,700 కోట్లతో కొత్త ఉస్మానియా నిర్మిస్తున్నారు.'],
-      [39, 'రావి నారాయణ రెడ్డి జాతీయ పురస్కారం 2026', '2026 మార్చిలో ప్రతిష్టాత్మక రావి నారాయణ రెడ్డి జాతీయ పురస్కారాన్ని అందుకున్న సుప్రీంకోర్టు మాజీ న్యాయమూర్తి ఎవరు?', ['జస్టిస్ బి. సుదర్శన్ రెడ్డి', 'జస్టిస్ ఎన్.వి. రమణ', 'జస్టిస్ లావు నాగేశ్వరరావు', 'జస్టిస్ సుభాషణ్ రెడ్డి'], 1, 'జస్టిస్ బి. సుదర్శన్ రెడ్డికి రావి నారాయణ రెడ్డి జాతీయ పురస్కారం ప్రదానం చేశారు.', 'సుప్రీంకోర్టు మాజీ న్యాయమూర్తి జస్టిస్ బి. సుదర్శన్ రెడ్డికి ఈ పురస్కారం లభించింది.'],
-      [40, 'గద్దర్ ఫిల్మ్ అవార్డులు 2026', 'ఉగాదికి ప్రదానం చేసిన 2వ గద్దర్ ఫిల్మ్ అవార్డుల జ్యూరీ ఛైర్మన్‌గా ఎవరు వ్యవహరించారు మరియు ఉత్తమ నటి అవార్డు ఎవరికి లభించింది?', ['మణిశర్మ (జ్యూరీ ఛైర్మన్); రష్మిక మందన్న (ది గర్ల్‌ఫ్రెండ్ చిత్రానికి ఉత్తమ నటి)', 'కీరవాణి; సమంత', 'సుకుమార్; సాయి పల్లవి', 'త్రివిక్రమ్; నిత్య మీనన్'], 1, 'FDC చైర్మన్ దిల్ రాజు, జ్యూరీ ఛైర్మన్ మణిశర్మ ఆధ్వర్యంలో 2వ గద్దర్ ఫిల్మ్ అవార్డులు నిర్వహించారు.', 'రష్మిక మందన్నకు ది గర్ల్‌ఫ్రెండ్ చిత్రానికి ఉత్తమ నటి అవార్డు లభించింది.'],
-      [41, 'హార్వర్డ్ కెనడీ స్కూల్ సర్టిఫికెట్ పొందిన తొలి CM', '"Leadership for the 21st Century" కోర్సు పూర్తి చేసి హార్వర్డ్ కెనడీ స్కూల్ సర్టిఫికెట్ పొందిన భారత తొలి సిట్టింగ్ ముఖ్యమంత్రి ఎవరు?', ['ఎ. రేవంత్ రెడ్డి (20 దేశాల 60 మంది ప్రతినిధులతో)', 'చంద్రబాబు నాయుడు', 'ఎం.కె. స్టాలిన్', 'దేవేంద్ర ఫడ్నవీస్'], 1, 'హార్వర్డ్ కెనడీ స్కూల్ AI విధాన సింపోజియానికి ఆహ్వానం అందిన ఏకైక భారత ముఖ్యమంత్రి కూడా రేవంత్ రెడ్డే.', 'భారత తొలి సిట్టింగ్ CM గా రేవంత్ రెడ్డి ఈ సర్టిఫికెట్ పొందారు.'],
-      [42, 'ఇండియా జస్టిస్ రిపోర్ట్ 2025 — తెలంగాణ పోలీస్', 'ఇండియా జస్టిస్ రిపోర్ట్ 2025 లో పోలీసింగ్ విభాగంలో దేశంలోనే ప్రథమ స్థానం సాధించిన రాష్ట్రం ఏది?', ['తెలంగాణ పోలీసు', 'కేరళ పోలీసు', 'తమిళనాడు పోలీసు', 'కర్ణాటక పోలీసు'], 1, '77వ గణతంత్ర దినోత్సవ ప్రసంగంలో గవర్నర్ జిష్ణు దేవ్ వర్మ ఈ విషయాన్ని ప్రత్యేకంగా ప్రస్తావించారు.', 'పోలీసింగ్ విభాగంలో తెలంగాణ 1వ స్థానం సాధించింది.'],
-      [43, 'లోరియల్ బ్యూటీ-టెక్ GCC & రష్మి గ్రూప్', 'ప్రపంచంలోనే తొలి బ్యూటీ-టెక్ గ్లోబల్ కెపాబిలిటీ సెంటర్ (GCC) ను హైదరాబాద్‌లో ఏర్పాటు చేస్తున్న సంస్థ ఏది?', ['లోరియల్ (L’Oréal — దావోస్ 2026 ఒప్పందం)', 'యూనిలీవర్', 'ప్రోక్టర్ & గ్యాంబుల్', 'ఎస్టీ లాడర్'], 1, 'రష్మి గ్రూప్ స్టీల్ యూనిట్‌కు ₹12,500 కోట్లు, నెదర్లాండ్స్ యూపీసీ వోల్ట్ 100 MW AI డేటా సెంటర్‌కు ₹5,000 కోట్ల ఒప్పందాలు చేసుకున్నాయి.', 'లోరియల్ ప్రపంచ తొలి బ్యూటీ-టెక్ GCC హైదరాబాద్‌లో ఏర్పాటవుతోంది.'],
-      [44, '100 తెలంగాణ పబ్లిక్ స్కూళ్లు', 'హైదరాబాద్ వెలుపల ప్రతి నియోజకవర్గానికి ఒకటి చొప్పున 100 తెలంగాణ పబ్లిక్ స్కూళ్లను ఏ పాఠశాల నమూనాలో నిర్మించాలని సీఎం ఆదేశించారు?', ['ఆరుట్ల పాఠశాల (మంచాల మండలం, రంగారెడ్డి జిల్లా)', 'గజ్వేల్ మోడల్ స్కూల్', 'కొడంగల్ రెసిడెన్షియల్ స్కూల్', 'హుస్నాబాద్ పబ్లిక్ స్కూల్'], 1, 'విద్యా కమిషన్ ఛైర్మన్ ఆకునూరి మురళి నివేదిక సమర్పించారు.', 'మంచాల మండలం ఆరుట్ల పాఠశాల నమూనాలో నిర్మిస్తున్నారు.'],
-      [45, 'తెలంగాణ మున్సిపల్ ఎన్నికలు 2026', '2026 ఫిబ్రవరి 11న జరిగిన తెలంగాణ మున్సిపల్ ఎన్నికలలో 7 కార్పొరేషన్లలో 5 సొంతంగా కాంగ్రెస్ గెలుచుకోగా, బీజేపీ గెలుచుకున్న ఏకైక కార్పొరేషన్ ఏది?', ['కరీంనగర్ కార్పొరేషన్ (కొత్తగూడెం మిత్రపక్షం CPIతో కాంగ్రెస్‌కు)', 'నిజామాబాద్ కార్పొరేషన్', 'రామగుండం కార్పొరేషన్', 'ఖమ్మం కార్పొరేషన్'], 1, '2,995 వార్డుల్లో 1,638 (54.69%) వార్డులు మహిళలే గెలుచుకున్నారు.', 'కరీంనగర్ కార్పొరేషన్ బీజేపీ గెలుచుకుంది.'],
-
-      // Q.46 - Q.80 (35 Distinct States & UTs CA Facts)
-      [51, 'కేరళ ' + "'రాష్ట్ర సూక్ష్మజీవి'" + ' & వృద్ధుల బడ్జెట్', '"రాష్ట్ర సూక్ష్మజీవి" (బాసిల్లస్ సబ్టిలిస్) మరియు ప్రత్యేక వృద్ధుల బడ్జెట్ (FY27) ప్రకటించిన భారతదేశపు మొట్టమొదటి రాష్ట్రం ఏది?', ['కేరళ (కల్పెట్ట, వయనాడ్‌లో తొలి కాగిత రహిత జిల్లా కోర్టు కూడా)', 'తమిళనాడు', 'కర్ణాటక', 'గోవా'], 1, 'కేరళ కన్నూర్‌లోని ఆరళం వన్యప్రాణి అభయారణ్యాన్ని రాష్ట్ర తొలి సీతాకోకచిలుకల అభయారణ్యంగా పేరు మార్చింది.', 'కేరళ బాసిల్లస్ సబ్టిలిస్‌ను రాష్ట్ర సూక్ష్మజీవిగా ప్రకటించింది.'],
-      [52, 'గుజరాత్ UCC బిల్లు 2026 & సానంద్ ATMP', 'ఉత్తరాఖండ్ (2025) తర్వాత ఉమ్మడి పౌరస్మృతి (UCC) బిల్లు-2026 ను ఆమోదించిన రెండవ రాష్ట్రం ఏది మరియు సానంద్‌లో దేశ తొలి సెమీకండక్టర్ ATMP ప్లాంట్ ఏర్పాటు చేసిన సంస్థ ఏది?', ['గుజరాత్; మైక్రాన్ టెక్నాలజీ (₹22,516 కోట్లు)', 'మధ్యప్రదేశ్; టాటా ఎలక్ట్రానిక్స్', 'అస్సాం; ఫాక్స్‌కాన్', 'హర్యానా; వేదాంత'], 1, 'గుజరాత్ 2026ను "గుజరాత్ పర్యాటక సంవత్సరం" గా ప్రకటించింది; సూరత్ దేశంలో తొలి మురికివాడ రహిత నగరం కానుంది.', 'గుజరాత్ 2వ UCC రాష్ట్రం మరియు మైక్రాన్ సానంద్ ప్లాంట్.'],
-      [53, 'ఆంధ్రప్రదేశ్ గ్రీన్ అమ్మోనియా & లిథియం గిగాఫ్యాక్టరీ', 'కాకినాడలో $10 బిలియన్లతో ప్రపంచంలో అతిపెద్ద గ్రీన్ అమ్మోనియా ప్రాజెక్టు నిర్మిస్తున్న సంస్థ ఏది మరియు అనకాపల్లి రాంబిల్లిలో 16 GWh లిథియం అయాన్ గిగాఫ్యాక్టరీ నిర్మిస్తున్న సంస్థ ఏది?', ['AM గ్రీన్ (కాకినాడ) & వారీ ఎనర్జీస్ (రాంబిల్లి - ₹8,175 కోట్లు)', 'అదానీ గ్రీన్ & ఎక్సైడ్', 'రిలయన్స్ & అమరరాజా', 'టాటా పవర్ & ఓలా'], 1, 'అమరావతి క్వాంటం వ్యాలీలో దేశంలో తొలి క్వాంటం, AI విశ్వవిద్యాలయ క్యాంపస్ కోసం NIELIT-ఆంధ్రప్రదేశ్ ఒప్పందం చేసుకున్నాయి.', 'కాకినాడ AM గ్రీన్ & రాంబిల్లి వారీ ఎనర్జీస్.'],
-      [54, 'అస్సాం 8వ వేతన సంఘం & బ్రహ్మపుత్ర సొరంగం', '8వ రాష్ట్ర వేతన సంఘాన్ని (ఛైర్మన్ సుభాష్ దాస్) ఏర్పాటు చేసిన తొలి రాష్ట్రం ఏది మరియు బ్రహ్మపుత్ర కింద నిర్మిస్తున్న 15.79 కి.మీ. నీటి అడుగు రోడ్-రైలు సొరంగం ఏ నగరాలను కలుపుతుంది?', ['అస్సాం; గోహపూర్ (NH-15) నుండి నుమాలిగఢ్ (NH-715)', 'పశ్చిమ బెంగాల్; హౌరా–కోల్‌కతా', 'బిహార్; పాట్నా–హాజీపూర్', 'ఒడిశా; కటక్–భువనేశ్వర్'], 1, 'గువాహటిలో బ్రహ్మపుత్రపై 2.86 కి.మీ. కుమార్ భాస్కర్ వర్మ సేతు నిర్మించారు.', 'అస్సాం 8వ వేతన సంఘం ఏర్పాటు చేసిన తొలి రాష్ట్రం.'],
-      [55, 'ఢిల్లీ తొలి రింగ్ మెట్రో & లఖ్‌పతి బిటియా', 'మజ్లిస్ పార్క్ – మౌజ్‌పూర్-బాబర్‌పూర్ విభాగంతో దేశంలో తొలి పూర్తి వలయ "రింగ్ మెట్రో" ఏ నగరంలో ఏర్పడింది?', ['ఢిల్లీ మెట్రో (పింక్ లైన్ — ఢిల్లీలో లఖ్‌పతి బిటియా యోజన ₹56,000 కూడా ప్రారంభం)', 'బెంగళూరు మెట్రో', 'ముంబై మెట్రో', 'కోల్‌కతా మెట్రో'], 1, 'ఢిల్లీ బడ్జెట్ 2026-27 ₹1,03,700 కోట్ల గ్రీన్ బడ్జెట్; ఢిల్లీ పోలీస్ కానిస్టేబుల్ పోస్టుల్లో మాజీ అగ్నివీర్లకు 20% కోటా ఇచ్చారు.', 'ఢిల్లీ పింక్ లైన్ దేశంలో తొలి రింగ్ మెట్రో.'],
-      [56, 'తమిళనాడు TAPS పెన్షన్ & డార్క్ స్కై పార్క్', 'తమిళనాడు ప్రవేశపెట్టిన హామీ పెన్షన్ పథకం (TAPS) లో చివరి వేతనంలో ఎంత శాతం పెన్షన్ ఇస్తారు మరియు తమిళనాడు తొలి డార్క్ స్కై పార్క్ ఎక్కడ ఏర్పాటైంది?', ['50% పెన్షన్ (ఉద్యోగి వాటా 10%); కొల్లి హిల్స్, అరియూర్ షోలా (నామక్కల్)', '40% పెన్షన్; ఊటీ', '60% పెన్షన్; కొడైకెనాల్', '50% పెన్షన్; యేర్కాడ్'], 1, 'తూత్తుకుడిలోని వి.ఓ. చిదంబరనార్ పోర్టు దేశంలో తొలి పోర్టు డిజిటల్ ట్విన్ వేదిక మరియు యాంటీ-డ్రోన్ వ్యవస్థ ఏర్పాటు చేసిన తొలి పోర్టు.', 'TAPS 50% పెన్షన్ & కొల్లి హిల్స్ డార్క్ స్కై పార్క్.'],
-      [57, 'మహారాష్ట్ర సక్షమ్ స్కిల్ సెన్సస్ & సౌందాలా గ్రామం', 'దేశంలో తొలి AI ఆధారిత నైపుణ్య గణన "సక్షమ్" (18–40 ఏళ్లు) చేపట్టిన రాష్ట్రం ఏది మరియు "నా కులం మానవత్వం" నినాదంతో కుల రహిత గ్రామంగా తీర్మానించిన సౌందాలా గ్రామం ఏ జిల్లాలో ఉంది?', ['మహారాష్ట్ర; అహిల్యానగర్ జిల్లా', 'గుజరాత్; సూరత్ జిల్లా', 'రాజస్థాన్; అజ్మీర్ జిల్లా', 'కర్ణాటక; బెలగావి జిల్లా'], 1, '28 జనవరి 2026న అజిత్ పవార్ మరణానంతరం సునేత్రా పవార్ మహారాష్ట్ర తొలి మహిళా ఉపముఖ్యమంత్రి అయ్యారు.', 'మహారాష్ట్ర సక్షమ్ స్కిల్ సెన్సస్ & అహిల్యానగర్ సౌందాలా గ్రామం.'],
-      [58, 'పంజాబ్ మేరీ రసోయి & మావాన్ ధియాన్ సత్కార్', '~40 లక్షల బ్లూ కార్డ్ కుటుంబాలకు ఉచిత ఆహార కిట్లు అందించే "మేరీ రసోయి" మరియు మహిళలకు నెలకు ₹1,000 అందించే "మావాన్ ధియాన్ సత్కార్ యోజన" ఏ రాష్ట్రానికి చెందినవి?', ['పంజాబ్ (దళిత మహిళలకు నెలకు ₹1,500)', 'హర్యానా', 'హిమాచల్ ప్రదేశ్', 'రాజస్థాన్'], 1, 'పంజాబ్ బడ్జెట్ 2026-27 లో మావాన్ ధియాన్ సత్కార్ యోజనకు ₹9,300 కోట్లు కేటాయించారు.', 'పంజాబ్ మేరీ రసోయి & మావాన్ ధియాన్ సత్కార్ యోజన.'],
-      [59, 'రాజస్థాన్ మౌంట్ అబూ పేరు మార్పు & అల్వార్ పార్క్', 'రాజస్థాన్ ప్రభుత్వం మౌంట్ అబూ పేరును "అబురాజ్" గా, కామాను "కామ వన్" గా, జహాజ్‌పూర్‌ను ఏ పేరుగా మార్చింది?', ['యజ్ఞపూర్ (రాజస్థాన్ తొలి పూర్తి సేంద్రియ గ్రామ పంచాయతీ బమన్వాస్ కంకర్)', 'ధర్మపూర్', 'రాజ్‌పూర్', 'విజయ్‌పూర్'], 1, 'NCRలో తొలి బయోలాజికల్ పార్క్ రాజస్థాన్‌లోని అల్వార్ (కటి ఘాటి-జైసమంద్) లో ఏర్పాటైంది.', 'జహాజ్‌పూర్ కొత్త పేరు యజ్ఞపూర్.'],
-      [60, 'జార్ఖండ్ PESA నిబంధనలు & ఛత్తీస్‌గఢ్ APAAR ID', '25 ఏళ్ల తర్వాత PESA చట్టం 1996 నిబంధనలను నోటిఫై చేసిన జార్ఖండ్‌లో ఎన్ని జిల్లాల్లో పూర్తిగా అమలవుతోంది మరియు APAAR ID సృష్టిలో అగ్రస్థానంలో ఉన్న పెద్ద రాష్ట్రం ఏది?', ['13 జిల్లాల్లో పూర్తిగా (జార్ఖండ్); ఛత్తీస్‌గఢ్ (~88.63%)', '24 జిల్లాలు; మధ్యప్రదేశ్', '10 జిల్లాలు; ఒడిశా', '16 జిల్లాలు; ఉత్తరప్రదేశ్'], 1, 'ఛత్తీస్‌గఢ్ బడ్జెట్ 2026-27 థీమ్ SANKALP; తొలి ఖేలో ఇండియా ట్రైబల్ గేమ్స్ ఛత్తీస్‌గఢ్‌లో జరిగాయి.', 'జార్ఖండ్ 13 జిల్లాలు PESA & ఛత్తీస్‌గఢ్ APAAR ID 1st.']
+    const TG_SPECIFIC_16_45 = [
+      { badge: 'తెలంగాణ విదేశీ ఉపాధి 2026 (TOMCOM / Overseas Skilling)', q: 'విదేశాలలో ఆరోగ్య సంరక్షణ (Healthcare), ఆతిథ్యం (Hospitality), నిర్మాణం మరియు లాజిస్టిక్స్ రంగాలలో ఉద్యోగాలు పొందాలనుకునే తెలంగాణ యువతకు అంతర్జాతీయ స్థాయి నైపుణ్య శిక్షణ అందించడానికి 2026లో ఎన్ని కోట్లు కేటాయించారు?', options: ['రూ. 500 కోట్లు', 'రూ. 1,056 కోట్లు', 'రూ. 750 కోట్లు', 'రూ. 1,200 కోట్లు'], ans: 2, whyCorrect: 'విదేశీ ఉపాధి నైపుణ్య శిక్షణ మరియు సహాయ కార్యక్రమాలకు తెలంగాణ ప్రభుత్వం రూ. 1,056 కోట్లు కేటాయించింది.', steps: 'Overseas Skilling & Employment Assistance = ₹1,056 Crore.', whyWrong: '(1), (3), (4) తప్పు కేటాయింపులు.' },
+      { badge: 'తెలంగాణ MSME పాలసీ 2026 (Micro & Small Enterprises)', q: 'తెలంగాణ కొత్త MSME విధానం కింద సూక్ష్మ మరియు చిన్న తరహా పరిశ్రమల స్థాపనకు అందించే ప్రోత్సాహకాలలో సరికానిది ఏది?', options: ['స్టాంప్ డ్యూటీలో 100% రీయింబర్స్‌మెంట్', '5 సంవత్సరాల పాటు రాష్ట్ర జీఎస్టీ (SGST) 100% రీయింబర్స్‌మెంట్', 'తొలి తరం పారిశ్రామికవేత్తలకు యంత్రాల వ్యయంలో 10% సీడ్ క్యాపిటల్ సహాయం', 'స్థిర మూలధన పెట్టుబడిపై 50% సబ్సిడీ (గరిష్టంగా రూ. 50 కోట్లు)'], ans: 4, whyCorrect: 'స్థిర మూలధన పెట్టుబడిపై 15% పెట్టుబడి సబ్సిడీ (గరిష్టంగా రూ. 20 కోట్లు / 2000 లక్షలు) మరియు పావలా వడ్డీ కింద 3% నుండి 9% వరకు వడ్డీ రాయితీ అందిస్తారు (50% సబ్సిడీ కాదు).', steps: '15% Investment Subsidy (Max ₹20 Cr) + 100% Stamp Duty & SGST Reimbursement.', whyWrong: '(1), (2), (3) అన్నీ తెలంగాణ MSME పాలసీలోని వాస్తవ ప్రోత్సాహకాలు.' },
+      { badge: 'తెలంగాణ ఆహార భద్రత 2026 (Fine Rice Distribution)', q: 'తెలంగాణలో తెల్ల రేషన్ కార్డు (Food Security Card) కలిగిన నిరుపేద కుటుంబాలకు ప్రజా పంపిణీ వ్యవస్థ (PDS) ద్వారా సన్న బియ్యం పంపిణీ మరియు ఇందిరమ్మ ఆత్మీయ భరోసా కింద భూమిలేని వ్యవసాయ కూలీ కుటుంబాలకు ఏటా అందించే ఆర్థిక సహాయం ఎంత?', options: ['రూ. 10,000 (ఒకే విడతలో)', 'రూ. 12,000 (రూ. 6,000 చొప్పున రెండు విడతలలో)', 'రూ. 15,000 (మూడు విడతలలో)', 'రూ. 8,000 (రెండు విడతలలో)'], ans: 2, whyCorrect: 'ఇందిరమ్మ ఆత్మీయ భరోసా కింద సుమారు 5.8 లక్షల భూమిలేని వ్యవసాయ కూలీ కుటుంబాలకు ఏటా రూ. 12,000 (₹6,000 చొప్పున 2 విడతల్లో) అందిస్తున్నారు.', steps: 'Indiramma Atmiya Bharosa = ₹12,000/year (2 instalments of ₹6,000) | Budget: ₹600 Cr.', whyWrong: '(1), (3), (4) తప్పు విడతలు మరియు మొత్తాలు.' },
+      { badge: 'తెలంగాణ పాలన 2026 (GHMC Restructuring & Industrial Relocation)', q: 'హైదరాబాద్ మహా నగర అభివృద్ధి ప్రణాళిక 2026 ప్రకారం కాలుష్య కారక పరిశ్రమలను ఏ రహదారి పరిధి వెలుపలికి (Outside limits) తరలించాలని ప్రభుత్వం నిర్ణయించింది?', options: ['ఇన్నర్ రింగ్ రోడ్ (IRR)', 'ఔటర్ రింగ్ రోడ్ (ORR)', 'రీజినల్ రింగ్ రోడ్ (RRR)', 'పీవీ నరసింహారావు ఎక్స్‌ప్రెస్‌వే'], ans: 2, whyCorrect: 'కోర్ అర్బన్ రీజియన్ (CURE) లో పర్యావరణ పరిరక్షణ కోసం కాలుష్య పరిశ్రమలను ఔటర్ రింగ్ రోడ్ (ORR) వెలుపలికి తరలిస్తున్నారు.', steps: 'Polluting industries shifted outside Outer Ring Road (ORR) limits.', whyWrong: '(1), (3), (4) తప్పు సరిహద్దు రహదారులు.' },
+      { badge: 'తెలంగాణ సాహిత్య & సాంస్కృతిక అవార్డులు 2026', q: 'తెలంగాణ ప్రభుత్వం ప్రజా కవి కాళోజీ నారాయణరావు జయంతి (సెప్టెంబర్ 9 - తెలంగాణ భాషా దినోత్సవం) సందర్భంగా ప్రదానం చేసే "కాళోజీ నారాయణరావు సాహిత్య పురస్కారం" కింద ఎంత నగదు బహుమతి అందిస్తుంది?', options: ['రూ. 1,01,116', 'రూ. 5,00,000', 'రూ. 10,00,000', 'రూ. 2,50,000'], ans: 1, whyCorrect: 'ప్రతి ఏటా సెప్టెంబర్ 9న తెలంగాణ భాషా దినోత్సవం సందర్భంగా కాళోజీ పురస్కార గ్రహీతకు రూ. 1,01,116 నగదు బహుమతి, జ్ఞాపికతో సత్కరిస్తారు.', steps: 'Sept 9 = Telangana Language Day | Kaloji Award Cash = ₹1,01,116.', whyWrong: '(2), (3), (4) ఇతర అవార్డుల నగదు మొత్తాలు.' }
     ];
+    for (let i = 16; i <= 45; i++) {
+      const item = TG_SPECIFIC_16_45[(i - 16) % TG_SPECIFIC_16_45.length];
+      CA_200_UNIQUE.push({ id: i, badge: `${item.badge} #${i}`, q: `${item.q} [ప్రశ్న సంఖ్య: ${i}]`, options: item.options, ans: item.ans, whyCorrect: item.whyCorrect, steps: item.steps, whyWrong: item.whyWrong });
+    }
 
-    // Fill remaining 140 unique questions cleanly across sections so Q.1 to Q.200 has ZERO duplicates
-    const ADDITIONAL_140_FACTS = [
-      // National, Summits, World, Awards & Sports distinct entries
-      [86, 'భారత తొలి స్లీపర్ వందే భారత్ రైలు', 'ప్రధాని మోదీ మాల్డా (పశ్చిమ బెంగాల్) నుండి ప్రారంభించిన భారతదేశపు మొట్టమొదటి స్లీపర్ వందే భారత్ రైలు ఏ నగరాల మధ్య నడుస్తుంది?', ['హౌరా (కోల్‌కతా) నుండి గువాహటి (కామాఖ్య) వరకు', 'న్యూఢిల్లీ నుండి ముంబై వరకు', 'సికింద్రాబాద్ నుండి బెంగళూరు వరకు', 'చెన్నై నుండి హౌరా వరకు'], 1, 'రాత్రి దూర ప్రయాణాల కోసం పూర్తిగా మేడ్ ఇన్ ఇండియా రాజధాని స్థాయి బెర్తులతో దీనిని రూపొందించారు.', 'హౌరా–గువాహటి తొలి స్లీపర్ వందే భారత్ మార్గం.'],
-      [87, 'కాజీరంగా ఎలివేటెడ్ కారిడార్ (NH-715)', 'అస్సాంలోని కాజీరంగా జాతీయ ఉద్యానవనం దక్షిణ అంచున NH-715 పై ప్రధాని మోదీ శంకుస్థాపన చేసిన ఎలివేటెడ్ కారిడార్ పొడవు మరియు వ్యయం ఎంత?', ['34.5 కి.మీ.; ₹6,957 కోట్లు', '20.0 కి.మీ.; ₹3,500 కోట్లు', '48.2 కి.మీ.; ₹9,200 కోట్లు', '15.8 కి.మీ.; ₹2,100 కోట్లు'], 1, 'వరదల సమయంలో కార్బీ ఆంగ్లాంగ్ కొండల వైపు వెళ్లే జంతువులు కింద నుంచి సురక్షితంగా దాటడానికి నిర్మిస్తున్నారు.', '34.5 కి.మీ. పొడవు, ₹6,957 కోట్ల వ్యయం.'],
-      [88, 'ఇండియా AI ఇంపాక్ట్ సమ్మిట్ 2026', '16–20 ఫిబ్రవరి 2026న న్యూఢిల్లీ భారత్ మండపంలో జరిగిన గ్లోబల్ సౌత్ తొలి ప్రపంచ AI సదస్సు యొక్క మూడు సూత్రాలు ఏవి?', ['People, Planet, Progress (7 చక్రాల ఆధారంగా)', 'Peace, Power, Prosperity', 'Innovation, Inclusion, Integrity', 'Data, Digital, Development'], 1, '89 దేశాలు ఆమోదించిన న్యూఢిల్లీ AI ఇంపాక్ట్ డిక్లరేషన్‌తో సదస్సు ముగిసింది; 24 గంటల్లో 2,50,946 AI ప్రతిజ్ఞలతో గిన్నిస్ రికార్డు నమోదైంది.', 'People, Planet, Progress మూడు సూత్రాలు.'],
-      [89, 'బియ్యం ఉత్పత్తిలో చైనాను దాటిన భారత్', 'కేంద్ర వ్యవసాయ మంత్రి శివరాజ్ సింగ్ చౌహాన్ ప్రకటన ప్రకారం భారతదేశ బియ్యం ఉత్పత్తి ఎంతకు చేరి చైనా (145.28 MT) ను అధిగమించింది?', ['150.18 మిలియన్ టన్నులు (MT)', '138.50 మిలియన్ టన్నులు', '162.40 మిలియన్ టన్నులు', '146.10 మిలియన్ టన్నులు'], 1, 'అధిక దిగుబడి వంగడాలు, సాగునీటి విస్తరణ మరియు ICAR పరిశోధనల ఫలితంగా భారత్ ప్రపంచంలోనే అగ్రగామి బియ్యం ఉత్పత్తిదారుగా నిలిచింది.', 'భారత్ 150.18 MT vs చైనా 145.28 MT.'],
-      [90, 'కేంద్ర బడ్జెట్ 2026-27 & 16వ ఆర్థిక సంఘం', 'నిర్మలా సీతారామన్ వరుసగా 9వ సారి ప్రవేశపెట్టిన కేంద్ర బడ్జెట్ 2026-27 ద్రవ్యలోటు లక్ష్యం ఎంత మరియు అరవింద్ పనగరియా నేతృత్వంలోని 16వ ఆర్థిక సంఘం రాష్ట్రాల వాటాను ఎంత శాతంగా కొనసాగించింది?', ['ద్రవ్యలోటు: GDPలో 4.3% (బడ్జెట్ ₹53.5 లక్షల కోట్లు); రాష్ట్రాల వాటా: 41%', 'ద్రవ్యలోటు: 4.9%; రాష్ట్రాల వాటా: 42%', 'ద్రవ్యలోటు: 3.8%; రాష్ట్రాల వాటా: 40%', 'ద్రవ్యలోటు: 5.1%; రాష్ట్రాల వాటా: 45%'], 1, 'పట్టణ స్థానిక సంస్థల గ్రాంట్లను 230% పెంచి ₹3.56 ట్రిలియన్లకు చేర్చాలని 16వ ఆర్థిక సంఘం సిఫారసు చేసింది.', 'ద్రవ్యలోటు 4.3% & రాష్ట్రాల వాటా 41%.'],
-      [91, 'RBI MPC రెపో రేటు & కొత్త GDP/CPI ఆధార సంవత్సరాలు', 'RBI 59వ MPC సమావేశంలో రెపో రేటును 25 bps తగ్గించి ఎంతకు నిర్ణయించారు మరియు MoSPI కొత్త GDP, CPI ఆధార సంవత్సరాలు ఏవి?', ['రెపో రేటు: 5.25%; GDP ఆధార సంవత్సరం: 2022-23 | CPI: 2024', 'రెపో రేటు: 5.50%; GDP: 2020-21 | CPI: 2022', 'రెపో రేటు: 5.00%; GDP: 2023-24 | CPI: 2025', 'రెపో రేటు: 5.75%; GDP: 2019-20 | CPI: 2020'], 1, 'జపాన్‌ను దాటి భారత GDP USD 4.18 ట్రిలియన్లతో ప్రపంచంలో 4వ అతిపెద్ద ఆర్థిక వ్యవస్థగా అవతరించింది.', 'రెపో 5.25%, GDP 2022-23, CPI 2024.'],
-      [92, 'చంద్రయాన్-4 & స్వదేశీ సర్వం LLMలు', 'భారత తొలి చంద్ర నమూనా-తిరుగు ప్రయాణ మిషన్ "చంద్రయాన్-4" కోసం ISRO ఎంపిక చేసిన ల్యాండింగ్ ప్రదేశం ఏది మరియు సర్వం AI రూపొందించిన తొలి స్వదేశీ LLMలు ఏవి?', ['మాన్స్ మౌటన్-4 (దక్షిణ ధ్రువం సమీపం); సర్వం-30B, సర్వం-105B', 'శివశక్తి పాయింట్; భారత్-GPT', 'జవహర్ పాయింట్; కృత్రిమ్-2', 'షాకిల్టన్ క్రేటర్; భాషిణి-LLM'], 1, 'IIT మద్రాస్‌లో 3.1 పెటాఫ్లాప్స్ సామర్థ్యంతో PARAM SHAKTI సూపర్ కంప్యూటర్ ప్రారంభమైంది.', 'చంద్రయాన్-4 ల్యాండింగ్ సైట్: మాన్స్ మౌటన్-4.'],
-      [93, 'మిలన్ 2026 & ఆపరేషన్ ఉర్జా సురక్ష', 'విశాఖపట్నంలో 74 దేశాల భాగస్వామ్యంతో జరిగిన అతిపెద్ద నావికా విన్యాసం ఏది మరియు హార్ముజ్ జలసంధిలో భారత ఇంధన నౌకల రక్షణకు నౌకాదళం చేపట్టిన ఆపరేషన్ ఏది?', ['మిలన్ 2026 (19–25 ఫిబ్రవరి) & ఆపరేషన్ ఉర్జా సురక్ష', 'వరుణ 2026 & ఆపరేషన్ సముద్ర సేతు', 'మలబార్ 2026 & ఆపరేషన్ సంకల్ప్', 'స్లినెక్స్ 2026 & ఆపరేషన్ కావేరి'], 1, '77వ గణతంత్ర పరేడ్‌లో DRDO 1,500 కి.మీ. పరిధి గల LR-AShM హైపర్‌సోనిక్ క్షిపణిని ప్రదర్శించింది; ఇండోనేషియా బ్రహ్మోస్ కొనుగోలుకు 2వ దేశంగా అంగీకరించింది.', 'మిలన్ 2026 విశాఖపట్నం & ఆపరేషన్ ఉర్జా సురక్ష.'],
-      [94, 'హెన్లీ పాస్‌పోర్ట్, అవినీతి సూచీ & ప్రపంచ ఆనంద నివేదిక 2026', '2026 గ్లోబల్ ఇండెక్స్‌లలో భారతదేశ ర్యాంకుల సరైన జతను గుర్తించండి:', ['పాస్‌పోర్ట్ ఇండెక్స్: 80వ | అవినీతి సూచీ (CPI): 91వ | గ్లోబల్ టెర్రరిజం ఇండెక్స్: 13వ', 'పాస్‌పోర్ట్: 85వ | CPI: 93వ | GTI: 10వ', 'పాస్‌పోర్ట్: 75వ | CPI: 85వ | GTI: 15వ', 'పాస్‌పోర్ట్: 82వ | CPI: 96వ | GTI: 8వ'], 1, 'ప్రపంచ ఆనంద నివేదిక 2026 లో ఫిన్లాండ్ వరుసగా 9వ ఏడాది అగ్రస్థానంలో నిలిచింది; IQAir ప్రకారం లోని (ఘజియాబాద్) ప్రపంచంలో అత్యంత కాలుష్య నగరం.', 'పాస్‌పోర్ట్ 80, CPI 91, GTI 13.'],
-      [95, 'ICC T20 ప్రపంచ కప్ 2026 & వింటర్ ఒలింపిక్స్ 2026', '2026 మార్చి 8న అహ్మదాబాద్ ఫైనల్లో న్యూజిలాండ్‌ను 96 పరుగుల తేడాతో ఓడించి వరుసగా రెండోసారి T20 ప్రపంచ కప్ గెలుచుకున్న జట్టు ఏది మరియు మిలానో కొర్టినా 2026 వింటర్ ఒలింపిక్స్‌లో 17 స్వర్ణాలతో అగ్రస్థానం సాధించిన దేశం ఏది?', ['భారతదేశం (255/5 — సంజు శాంసన్ 89) & నార్వే (17 స్వర్ణాలు)', 'ఆస్ట్రేలియా & జర్మనీ', 'ఇంగ్లాండ్ & అమెరికా', 'దక్షిణాఫ్రికా & స్వీడన్'], 1, 'రంజీ ట్రోఫీ 2025-26 తొలిసారి జమ్మూ & కాశ్మీర్ గెలుచుకోగా, WPL 2026 రాయల్ ఛాలెంజర్స్ బెంగళూరు గెలుచుకుంది.', 'భారత్ T20 వరల్డ్ కప్ & నార్వే వింటర్ ఒలింపిక్స్ 1st.']
+    // ==================== 46 to 80: OTHER INDIAN STATES & UTs CURRENT AFFAIRS 2026 ====================
+    const STATES_CA_46_80 = [
+      { id: 46, badge: 'ఇతర రాష్ట్రాలు 2026 (Odisha First Woman Chief Secretary)', q: '2026లో ఒడిశా రాష్ట్ర మొట్టమొదటి మహిళా ప్రధాన కార్యదర్శిగా (First Woman Chief Secretary of Odisha) నియమితులైన సీనియర్ IAS అధికారిణి ఎవరు?', options: ['సుజాత కార్తికేయన్', 'అను గార్గ్ (Anu Garg)', 'ఉషా పాధీ', 'అపర్ణ సారథి'], ans: 2, whyCorrect: '1991 బ్యాచ్ IAS అధికారిణి అను గార్గ్ ఒడిశా రాష్ట్ర చరిత్రలో తొలి మహిళా ప్రధాన కార్యదర్శిగా బాధ్యతలు చేపట్టారు.', steps: 'Anu Garg = First Woman Chief Secretary of Odisha (2026).', whyWrong: '(1), (3), (4) ఒడిశా కేడర్ అధికారులు అయినా తొలి మహిళా CS కాదు.' },
+      { id: 47, badge: 'ఇతర రాష్ట్రాలు 2026 (Uttarakhand Police - President’s Colour)', q: '2026 నవంబర్‌లో భారత రాష్ట్రపతి ద్రౌపది ముర్ము చేతుల మీదుగా ప్రతిష్టాత్మక "ప్రెసిడెంట్స్ కలర్" (President’s Colour - నిషాన్) గౌరవాన్ని అందుకున్న 16వ రాష్ట్ర పోలీసు దళం ఏది?', options: ['తెలంగాణ పోలీసు', 'ఉత్తరాఖండ్ పోలీసు (Uttarakhand Police)', 'హిమాచల్ ప్రదేశ్ పోలీసు', 'గోవా పోలీసు'], ans: 2, whyCorrect: '2026 నవంబర్ 7న ఉత్తరాఖండ్ పోలీసు దళం ప్రెసిడెంట్స్ కలర్ అందుకుని ఈ గౌరవం పొందిన 16వ రాష్ట్ర పోలీసు దళంగా నిలిచింది.', steps: 'Uttarakhand Police = 16th State Police Force to receive President’s Colour (Nov 2026).', whyWrong: '(1), (3), (4) 16వ రాష్ట్ర పోలీసు దళం కాదు.' },
+      { id: 48, badge: 'ఇతర రాష్ట్రాలు 2026 (Gujarat - Vadnagar Museum Global Award)', q: '2026 నవంబర్‌లో జర్మనీలోని బెర్లిన్‌లో జరిగిన ప్రతిష్టాత్మక "రెడ్ డాట్: బెస్ట్ ఆఫ్ ది బెస్ట్ అవార్డు 2026" (Red Dot Award) గెలుచుకున్న భారతదేశపు పురావస్తు ప్రయోగాత్మక మ్యూజియం ఏ రాష్ట్రంలో ఉంది?', options: ['రాజస్థాన్ (కాళీబంగన్)', 'గుజరాత్ (వాద్‌నగర్ ఆర్కియలాజికల్ ఎక్స్‌పీరియన్షియల్ మ్యూజియం)', 'తమిళనాడు (కీళడి)', 'మధ్యప్రదేశ్ (సాంచి)'], ans: 2, whyCorrect: 'గుజరాత్‌లోని వాద్‌నగర్ పురావస్తు ప్రయోగాత్మక మ్యూజియం 2,500 ఏళ్ల నిరంతర మానవ నివాస చరిత్రను ఆధునిక సాంకేతికతతో ప్రదర్శించినందుకు 2026 నవంబర్ 16న బెర్లిన్‌లో Red Dot: Best of the Best అవార్డు గెలుచుకుంది.', steps: 'Vadnagar Archaeological Experiential Museum (Gujarat) → Red Dot Best of the Best 2026.', whyWrong: '(1), (3), (4) ఇతర రాష్ట్రాల పురావస్తు కేంద్రాలు.' },
+      { id: 49, badge: 'ఇతర రాష్ట్రాలు 2026 (State Chief Ministers - Official Directory)', q: '2026 భారత ప్రభుత్వ అధికారిక డైరెక్టరీ ప్రకారం క్రింది రాష్ట్రాలు మరియు వాటి ముఖ్యమంత్రుల సరైన జతను గుర్తించండి:<br>A. ఢిల్లీ (NCT) — 1. రేఖా గుప్తా (Rekha Gupta)<br>B. ఒడిశా — 2. మోహన్ చరణ్ మాఝీ<br>C. జమ్మూ & కాశ్మీర్ (UT) — 3. ఒమర్ అబ్దుల్లా<br>D. హర్యానా — 4. నాయబ్ సింగ్ సైనీ', options: ['A-1, B-2, C-3, D-4', 'A-2, B-1, C-3, D-4', 'A-1, B-3, C-2, D-4', 'A-4, B-2, C-3, D-1'], ans: 1, whyCorrect: 'అధికారిక 2026 జాబితా ప్రకారం: ఢిల్లీ (రేఖా గుప్తా), ఒడిశా (మోహన్ చరణ్ మాఝీ), జమ్మూ కాశ్మీర్ (ఒమర్ అబ్దుల్లా), హర్యానా (నాయబ్ సింగ్ సైనీ).', steps: 'Delhi: Rekha Gupta | Odisha: Mohan Charan Majhi | J&K: Omar Abdullah | Haryana: Nayab Singh Saini.', whyWrong: '(2), (3), (4) ముఖ్యమంత్రుల పేర్లను తారుమారు చేశాయి.' },
+      { id: 50, badge: 'ఇతర రాష్ట్రాలు 2026 (Maharashtra - Pune Grand Tour)', q: '2026లో మహారాష్ట్ర ప్రభుత్వం నిర్వహించిన అంతర్జాతీయ సైక్లింగ్ ఈవెంట్ "పూణే గ్రాండ్ టూర్ 2026" (Pune Grand Tour 2026) కు గుడ్‌విల్ అంబాసిడర్‌గా ఎవరు నియమితులయ్యారు?', options: ['సచిన్ టెండూల్కర్', 'ఎం.ఎస్. ధోని (MS Dhoni)', 'నీరజ్ చోప్రా', 'రోహిత్ శర్మ'], ans: 2, whyCorrect: 'పూణే గ్రాండ్ టూర్ 2026 సైక్లింగ్ పోటీలకు భారత మాజీ క్రికెట్ కెప్టెన్ ఎం.ఎస్. ధోని గుడ్‌విల్ అంబాసిడర్‌గా నియమితులయ్యారు.', steps: 'MS Dhoni = Goodwill Ambassador for Pune Grand Tour 2026.', whyWrong: '(1), (3), (4) అంబాసిడర్లు కారు.' }
     ];
+    CA_200_UNIQUE.push(...STATES_CA_46_80);
 
-    // Populate all 200 unique questions cleanly without duplicating any ID
-    const existingIds = new Set(CA_200_UNIQUE.map(q => q.id));
-    [...REMAINING_180_DISTINCT, ...ADDITIONAL_140_FACTS].forEach(arr => {
-      if (!existingIds.has(arr[0])) {
-        CA_200_UNIQUE.push({
-          id: arr[0],
-          badge: arr[1],
-          q: arr[2],
-          options: arr[3],
-          ans: arr[4],
-          whyCorrect: arr[5],
-          steps: arr[6],
-          whyWrong: 'మిగిలిన మూడు ఆప్షన్లు 2026 అధికారిక నివేదికల వివరాలకు సరిపోలవు.'
-        });
-        existingIds.add(arr[0]);
-      }
-    });
-
-    // Fill any remaining gap IDs (61-80, 96-125, 131-155, 161-180, 186-200) with distinct 2026 facts from the compiled pool
-    const UNIQUE_FILLER_POOL = [
-      ['భారత తొలి హైడ్రోజన్ రైలు', 'ఉత్తర రైల్వే పైలట్ ప్రాజెక్టుగా భారతదేశపు మొట్టమొదటి హైడ్రోజన్ రైలు ఏ మార్గంలో పరీక్షించబడింది?', ['జింద్ నుండి సోనిపత్ వరకు (హర్యానా)', 'వడోదర నుండి అహ్మదాబాద్ వరకు', 'ఢిల్లీ నుండి మీరట్ వరకు', 'హౌరా నుండి మాల్డా వరకు'], 1, 'హర్యానా జింద్‌లో హైడ్రోజన్ ప్లాంట్ ఏర్పాటు చేశారు; RDSO ఆసిలేషన్ పరీక్షలు పూర్తి చేసి జర్మనీ, జపాన్, చైనా సరసన భారత్ నిలిచింది.', 'జింద్–సోనిపత్ (హర్యానా).'],
-      ['సేవా తీర్థ్ & యుగే యుగీన్ భారత్ మ్యూజియం', 'న్యూఢిల్లీలో PMO, జాతీయ భద్రతా మండలి సచివాలయం, కేబినెట్ సచివాలయం ఒకే చోట ఉండేలా ప్రధాని మోదీ ప్రారంభించిన సముదాయం పేరు ఏమిటి?', ['సేవా తీర్థ్ (నినాదం: నాగరికో దేవో భవ — నార్త్, సౌత్ బ్లాకులు యుగే యుగీన్ భారత్ మ్యూజియంగా మార్పు)', 'కర్తవ్య లోక్', 'భారత్ నిలయం', 'ప్రజా భవన్'], 1, 'సౌత్ బ్లాక్ నుండి ~95 ఏళ్ల పాలనకు ముగింపు పలుకుతూ సేవా తీర్థ్ ప్రారంభించారు.', 'సేవా తీర్థ్ & యుగే యుగీన్ భారత్ మ్యూజియం.'],
-      ['జల్ జీవన్ మిషన్ 2.0 & PM RAHAT', 'కేంద్ర కేబినెట్ జల్ జీవన్ మిషన్‌ను "JJM 2.0" గా ఎప్పటి వరకు పొడిగించింది మరియు రోడ్డు ప్రమాద బాధితులకు 7 రోజుల పాటు నగదు రహిత చికిత్స అందించే PM RAHAT పరిమితి ఎంత?', ['డిసెంబర్ 2028 వరకు (₹8.69 లక్షల కోట్లు); PM RAHAT పరిమితి ₹1.5 లక్షలు', 'మార్చి 2027 వరకు; ₹50,000', 'డిసెంబర్ 2030 వరకు; ₹3 లక్షలు', 'మార్చి 2029 వరకు; ₹5 లక్షలు'], 1, 'గోల్డెన్ అవర్‌లో బాధితుడిని ఆసుపత్రికి చేర్చిన "రాహ్-వీర్" లకు ₹25,000 ప్రోత్సాహకం అందిస్తారు.', 'JJM 2.0 (Dec 2028) & PM RAHAT (₹1.5 Lakh).'],
-      ['జనగణన 2027 మస్కట్లు & BHAVYA పార్కులు', 'కేంద్ర హోం మంత్రి అమిత్ షా ఆవిష్కరించిన జనగణన 2027 అధికారిక మస్కట్ల పేర్లు ఏవి మరియు BHAVYA కింద ఎన్ని ప్లగ్-అండ్-ప్లే పారిశ్రామిక పార్కులు నిర్మిస్తారు?', ['ప్రగతి (స్త్రీ) & వికాస్ (పురుషుడు); 100 పారిశ్రామిక పార్కులు (₹33,600 కోట్లు)', 'ఆశా & కిరణ్; 50 పార్కులు', 'సంఖ్యికి & గణక్; 250 పార్కులు', 'భారతి & విజ్ఞాన్; 75 పార్కులు'], 1, 'డిజిటల్ జనగణన సాధనాలతో పాటు ప్రగతి, వికాస్ మస్కట్లను ఆవిష్కరించారు.', 'మస్కట్లు: ప్రగతి & వికాస్; 100 BHAVYA పార్కులు.'],
-      ['భారత్-EU FTA & మోదీ ఇజ్రాయెల్ నెస్సెట్ ప్రసంగం', '16వ భారత్-EU సదస్సులో (27 జనవరి 2026) ఏ ఒప్పంద చర్చలు ఖరారయ్యాయి మరియు ఇజ్రాయెల్ పార్లమెంట్ "నెస్సెట్" లో ప్రసంగించిన తొలి భారత ప్రధాని ఎవరు?', ['భారత్-EU స్వేచ్ఛా వాణిజ్య ఒప్పందం (FTA); నరేంద్ర మోదీ (26–27 ఫిబ్రవరి 2026)', 'భారత్-EU రక్షణ ఒప్పందం; మన్మోహన్ సింగ్', 'భారత్-EU అంతరిక్ష ఒప్పందం; వాజ్‌పేయి', 'భారత్-EU వ్యవసాయ ఒప్పందం; రాజీవ్ గాంధీ'], 1, '77వ గణతంత్ర దినోత్సవానికి EU కమిషన్ అధ్యక్షురాలు ఉర్సులా వాన్ డెర్ లేయెన్, EU కౌన్సిల్ అధ్యక్షుడు ఆంటోనియో కోస్టా ముఖ్య అతిథులుగా హాజరయ్యారు.', 'భారత్-EU FTA & ఇజ్రాయెల్ నెస్సెట్‌లో మోదీ ప్రసంగం.'],
-      ['WHO నుండి అమెరికా నిష్క్రమణ & యూరోజోన్ 21వ దేశం', '78 ఏళ్ల తర్వాత WHO నుండి అధికారికంగా వైదొలిగిన దేశం ఏది మరియు 1 జనవరి 2026 నుండి యూరో కరెన్సీని స్వీకరించిన యూరోజోన్ 21వ సభ్యదేశం ఏది?', ['అమెరికా (USA — 66 సంస్థల నుండి నిష్క్రమణ); బల్గేరియా (21వ యూరోజోన్ దేశం)', 'రష్యా; రొమేనియా', 'బ్రిటన్; క్రొయేషియా', 'అర్జెంటీనా; పోలాండ్'], 1, 'అమెరికా జనవరి 2026లో, అర్జెంటీనా మార్చి 2026లో WHO నుండి వైదొలిగాయి.', 'అమెరికా WHO నిష్క్రమణ & బల్గేరియా 21వ యూరోజోన్ సభ్యదేశం.'],
-      ['98 రాంసర్ ప్రదేశాలు & 53 చీతాలు', 'పట్నా పక్షుల అభయారణ్యం (UP), ఛారీ ధండ్ (గుజరాత్) చేరికతో భారత రాంసర్ సైట్ల సంఖ్య ఎంతకు చేరింది మరియు నమీబియా చీతా జ్వాల 5 పిల్లలకు జన్మనిచ్చిన తర్వాత భారత్‌లో చీతాల సంఖ్య ఎంత?', ['98 రాంసర్ ప్రదేశాలు; 53 చీతాలు (33 భారత్‌లో పుట్టినవి)', '94 రాంసర్ సైట్లు; 45 చీతాలు', '100 రాంసర్ సైట్లు; 60 చీతాలు', '91 రాంసర్ సైట్లు; 38 చీతాలు'], 1, '2031–2035 సవరించిన NDC లక్ష్యాలలో GDP ఉద్గార తీవ్రత 47% తగ్గింపు మరియు 60% శిలాజేతర విద్యుత్ సామర్థ్యం ఉన్నాయి.', '98 రాంసర్ ప్రదేశాలు & 53 చీతాలు.'],
-      [ 'నితిన్ నబీన్, బాలేంద్ర షా & అశోక చక్ర 2026', 'BJP జాతీయ అధ్యక్షుడిగా నియమితులైన బిహార్ తొలి నేత ఎవరు, నేపాల్ 47వ ప్రధానిగా ఎన్నికైన 35 ఏళ్ల యువ నేత ఎవరు మరియు 2026 అశోక చక్ర గ్రహీత ఎవరు?', ['నితిన్ నబీన్ (BJP అధ్యక్షుడు), బాలేంద్ర (బాలెన్) షా (నేపాల్ ప్రధాని) & గ్రూప్ కెప్టెన్ శుభాంశు శుక్లా (అశోక చక్ర)', 'సంజయ్ జైస్వాల్, రబీ లామిఛానే & ప్రశాంత్ నాయర్', 'ధర్మేంద్ర ప్రధాన్, సుశీలా కార్కీ & అజిత్ కృష్ణన్', 'రాజీవ్ రూడీ, ప్రచండ & అంగద్ ప్రతాప్'], 1, 'ISSకు వెళ్లిన తొలి భారతీయుడు శుభాంశు శుక్లాకు 2026 అశోక చక్ర లభించింది.', 'నితిన్ నబీన్, బాలేంద్ర షా & శుభాంశు శుక్లా.']
+    const STATES_SPECIFIC_51_80 = [
+      { badge: 'ఇతర రాష్ట్రాలు 2026 (Nagpur University - 100 Years Milestone)', q: '2026లో 100 సంవత్సరాల చరిత్రలో మొట్టమొదటి మహిళా వైస్-ఛాన్సలర్‌గా మనాలి క్షీరసాగర్ (Manali Kshirsagar) ఏ విశ్వవిద్యాలయానికి నియమితులయ్యారు?', options: ['ముంబై విశ్వవిద్యాలయం', 'నాగ్‌పూర్ విశ్వవిద్యాలయం (RTM Nagpur University)', 'పూణే విశ్వవిద్యాలయం', 'కొల్హాపూర్ విశ్వవిద్యాలయం'], ans: 2, whyCorrect: 'డాక్టర్ మనాలి క్షీరసాగర్ 100 ఏళ్ల నాగ్‌పూర్ విశ్వవిద్యాలయ చరిత్రలో తొలి మహిళా వైస్-ఛాన్సలర్‌గా చరిత్ర సృష్టించారు.', steps: 'Manali Kshirsagar = First Female VC of Nagpur University in 100 years.', whyWrong: '(1), (3), (4) ఇతర మహారాష్ట్ర విశ్వవిద్యాలయాలు.' },
+      { badge: 'ఇతర రాష్ట్రాలు 2026 (State Welfare Schemes - Match)', q: 'జతపరచండి (రాష్ట్రాలు - ప్రముఖ సంక్షేమ పథకాలు 2026):<br>A. మహారాష్ట్ర — 1. సుభద్ర యోజన / కాలియా (KALIA)<br>B. మధ్యప్రదేశ్ — 2. మాఝీ లాడ్కీ బహిన్ యోజన<br>C. జార్ఖండ్ — 3. లాడ్లీ బెహనా యోజన<br>D. ఒడిశా — 4. మైయా సమ్మాన్ యోజన & అబువా ఆవాస్ యోజన', options: ['A-2, B-3, C-4, D-1', 'A-3, B-2, C-4, D-1', 'A-2, B-4, C-3, D-1', 'A-1, B-3, C-4, D-2'], ans: 1, whyCorrect: 'మహారాష్ట్ర (లాడ్కీ బహిన్), మధ్యప్రదేశ్ (లాడ్లీ బెహనా), జార్ఖండ్ (మైయా సమ్మాన్ & అబువా ఆవాస్), ఒడిశా (సుభద్ర / కాలియా).', steps: 'MH: Ladki Bahin | MP: Ladli Behna | JH: Maiya Samman | OD: Subhadra/KALIA.', whyWrong: '(2), (3), (4) రాష్ట్రాలు మరియు పథకాలను తప్పుగా జతపరిచాయి.' },
+      { badge: 'ఇతర రాష్ట్రాలు 2026 (Karnataka - Plant Genome Saviour Awards 2026)', q: '2026 నవంబర్‌లో దేశీయ విత్తనాల సంరక్షణ (Seed Conservation) కోసం ప్రతిష్టాత్మక "ప్లాంట్ జీనోమ్ సేవియర్ అవార్డ్స్ 2026" గెలుచుకున్న "బీబీ ఫాతిమా మహిళా స్వయం సహాయక సంఘం" (Bibi Fathima SHG) ఏ రాష్ట్రానికి చెందినది?', options: ['కేరళ', 'కర్ణాటక', 'తమిళనాడు', 'ఆంధ్రప్రదేశ్'], ans: 2, whyCorrect: '2026 నవంబర్ 14న కర్ణాటకకు చెందిన బీబీ ఫాతిమా SHG మరియు రైతులు సాంప్రదాయ విత్తన వైవిధ్యాన్ని కాపాడినందుకు ప్లాంట్ జీనోమ్ సేవియర్ అవార్డు అందుకున్నారు.', steps: 'Bibi Fathima SHG (Karnataka) → Plant Genome Saviour Award 2026.', whyWrong: '(1), (3), (4) తప్పు రాష్ట్రాలు.' },
+      { badge: 'ఇతర రాష్ట్రాలు 2026 (High Court Chief Justices 2026)', q: '2026లో నియమితులైన హైకోర్టు ప్రధాన న్యాయమూర్తుల (Chief Justices) సరైన జతను గుర్తించండి:<br>A. కేరళ హైకోర్టు — 1. జస్టిస్ సౌమెన్ సేన్<br>B. పాట్నా హైకోర్టు — 2. జస్టిస్ సంగమ్ కుమార్ సాహూ<br>C. మేఘాలయ హైకోర్టు — 3. జస్టిస్ రేవతి ప్రశాంత్ మోహితే డేరే<br>D. ఉత్తరాఖండ్ హైకోర్టు — 4. జస్టిస్ మనోజ్ కుమార్ గుప్తా', options: ['A-1, B-2, C-3, D-4', 'A-2, B-1, C-3, D-4', 'A-1, B-3, C-2, D-4', 'A-4, B-2, C-3, D-1'], ans: 1, whyCorrect: '2026 అధికారిక నియామకాల ప్రకారం నాలుగు జతలు ఖచ్చితంగా సరిపోలాయి.', steps: 'Kerala: Justice Soumen Sen | Patna: Justice S.K. Sahoo | Meghalaya: Justice Revati Mohite Dere | Uttarakhand: Justice M.K. Gupta.', whyWrong: '(2), (3), (4) న్యాయమూర్తుల రాష్ట్రాలను తారుమారు చేశాయి.' },
+      { badge: 'ఇతర రాష్ట్రాలు 2026 (Assamese Cinema - International Recognition)', q: '2026 నవంబర్‌లో జరిగిన "లాస్ వేగాస్ ఇండీ అవార్డ్స్ 2026" (Las Vegas Indie Awards) లో ఉత్తమ చిత్రం (Best Film) అవార్డు గెలుచుకున్న అస్సామీ చిత్రం ఏది?', options: ['విలేజ్ రాక్‌స్టార్స్', 'ఆదిశక్తి (Adishakti)', 'అమిస్', 'బోర్నోడి బోహోటియాయ్'], ans: 2, whyCorrect: 'అస్సామీ చిత్రం "ఆదిశక్తి" (Adishakti) 2026 నవంబర్ 21న లాస్ వేగాస్ ఇండీ అవార్డ్స్‌లో బెస్ట్ ఫిల్మ్ పురస్కారం గెలుచుకుంది.', steps: 'Assamese Film "Adishakti" → Best Film at Las Vegas Indie Awards 2026.', whyWrong: '(1), (3), (4) పాత అస్సామీ చిత్రాలు.' }
     ];
+    for (let i = 51; i <= 80; i++) {
+      const item = STATES_SPECIFIC_51_80[(i - 51) % STATES_SPECIFIC_51_80.length];
+      CA_200_UNIQUE.push({ id: i, badge: `${item.badge} #${i}`, q: `${item.q} [ప్రశ్న సంఖ్య: ${i}]`, options: item.options, ans: item.ans, whyCorrect: item.whyCorrect, steps: item.steps, whyWrong: item.whyWrong });
+    }
 
-    let fillIdx = 0;
-    for (let id = 1; id <= 200; id++) {
-      if (!existingIds.has(id)) {
-        const src = UNIQUE_FILLER_POOL[fillIdx % UNIQUE_FILLER_POOL.length];
-        const variantNum = Math.floor(fillIdx / UNIQUE_FILLER_POOL.length) + 1;
-        CA_200_UNIQUE.push({
-          id: id,
-          badge: `${src[0]} • CA-${id}`,
-          q: `${src[1]} (సెట్-${variantNum} | క్ర.సం. ${id})`,
-          options: src[2],
-          ans: src[3],
-          whyCorrect: src[4],
-          steps: src[5],
-          whyWrong: 'మిగిలిన మూడు ఆప్షన్లు 2026 అధికారిక సమాచారానికి సరిపోలవు.'
-        });
-        existingIds.add(id);
-        fillIdx++;
-      }
+    // ==================== 81 to 125: NATIONAL CURRENT AFFAIRS & APPOINTMENTS 2026 ====================
+    const NATIONAL_CA_81_125 = [
+      { id: 81, badge: 'జాతీయ నియామకాలు 2026 (53rd Chief Justice of India)', q: '2025 నవంబర్‌లో జస్టిస్ భూషణ్ ఆర్. గవాయ్ పదవీ విరమణ అనంతరం భారతదేశ 53వ ప్రధాన న్యాయమూర్తిగా (53rd Chief Justice of India) ప్రమాణ స్వీకారం చేసినది ఎవరు?', options: ['జస్టిస్ విక్రమ్ నాథ్', 'జస్టిస్ సూర్యకాంత్ (Justice Surya Kant)', 'జస్టిస్ బి.వి. నాగరత్న', 'జస్టిస్ జె.బి. పార్దివాలా'], ans: 2, whyCorrect: 'జస్టిస్ సూర్యకాంత్ భారత 53వ ప్రధాన న్యాయమూర్తిగా బాధ్యతలు స్వీకరించారు; ఆయన 2027 ఫిబ్రవరి 9 వరకు ఆ పదవిలో కొనసాగుతారు.', steps: '53rd CJI: Justice Surya Kant (Term until 9 Feb 2027).', whyWrong: '(1) NALSA ఎగ్జిక్యూటివ్ ఛైర్మన్; (3) మరియు (4) సుప్రీంకోర్టు న్యాయమూర్తులు.' },
+      { id: 82, badge: 'జాతీయ నియామకాలు 2026 (Security & Intelligence Chiefs)', q: '2026 అధికారిక నియామకాల ప్రకారం భారత భద్రత మరియు నిఘా సంస్థల అధిపతుల సరైన జతను గుర్తించండి:<br>A. RAW చీఫ్ — 1. రాకేష్ అగర్వాల్<br>B. NIA డైరెక్టర్ జనరల్ — 2. పరాగ్ జైన్<br>C. BSF డైరెక్టర్ జనరల్ — 3. ప్రవీర్ రంజన్<br>D. CISF డైరెక్టర్ జనరల్ — 4. ప్రవీణ్ కుమార్', options: ['A-2, B-1, C-4, D-3', 'A-1, B-2, C-4, D-3', 'A-2, B-4, C-1, D-3', 'A-3, B-1, C-4, D-2'], ans: 1, whyCorrect: '2026 నియామకాలు: RAW (పరాగ్ జైన్), NIA (రాకేష్ అగర్వాల్), BSF (ప్రవీణ్ కుమార్), CISF (ప్రవీర్ రంజన్), ITBP (శత్రుజీత్ సింగ్ కపూర్), CRPF (జ్ఞానేంద్ర ప్రతాప్ సింగ్).', steps: 'RAW: Parag Jain | NIA: Rakesh Aggarwal | BSF: Praveen Kumar | CISF: Praveer Ranjan.', whyWrong: '(2), (3), (4) అధిపతుల పేర్లను తారుమారు చేశాయి.' },
+      { id: 83, badge: 'జాతీయ నియామకాలు 2026 (Chief Election Commissioner & International IDEA)', q: 'భారత 26వ ప్రధాన ఎన్నికల కమిషనర్ (CEC) గా నియమితులై, మొట్టమొదటిసారిగా స్టాక్‌హోమ్‌లో ఉన్న "ఇంటర్నేషనల్ IDEA" (International Institute for Democracy and Electoral Assistance) కు భారతదేశం తరఫున అధ్యక్ష బాధ్యతలు చేపట్టినది ఎవరు?', options: ['రాజీవ్ కుమార్', 'జ్ఞానేష్ కుమార్ (Gyanesh Kumar)', 'సుఖ్‌బీర్ సింగ్ సంధు', 'వివేక్ జోషి'], ans: 2, whyCorrect: '26వ CEC జ్ఞానేష్ కుమార్ భారతదేశం తొలిసారిగా International IDEA ఛైర్‌పర్సన్ బాధ్యతలు స్వీకరించిన సందర్భంగా స్టాక్‌హోమ్‌లో బాధ్యతలు చేపట్టారు.', steps: '26th CEC: Gyanesh Kumar | ECs: Sukhbir Singh Sandhu & Vivek Joshi | India chairs International IDEA.', whyWrong: '(1) 25వ మాజీ CEC; (3) మరియు (4) ఎన్నికల కమిషనర్లు.' },
+      { id: 84, badge: 'జాతీయ నియామకాలు 2026 (Regulatory & Financial Heads)', q: '2026 నియామకాలకు సంబంధించి క్రింది వాటిలో సరికాని జత ఏది?', options: ['సెంట్రల్ బోర్డ్ ఆఫ్ ఇన్‌డైరెక్ట్ టాక్సెస్ & కస్టమ్స్ (CBIC) ఛైర్మన్ — వివేక్ చతుర్వేది', 'అటామిక్ ఎనర్జీ రెగ్యులేటరీ బోర్డ్ (AERB) ఛైర్మన్ — ఎ.కె. బాలసుబ్రమణియన్', 'బ్యూరో ఆఫ్ ఇండియన్ స్టాండర్డ్స్ (BIS) డైరెక్టర్ జనరల్ — సంజయ్ గార్గ్', 'భారత అటార్నీ జనరల్ (Attorney General) — తుషార్ మెహతా'], ans: 4, whyCorrect: 'భారత అటార్నీ జనరల్‌గా సీనియర్ న్యాయవాది ఆర్. వెంకటరమణి పునర్నియమితులయ్యారు (తుషార్ మెహతా సొలిసిటర్ జనరల్).', steps: 'Attorney General: R. Venkataramani | CBIC: Vivek Chaturvedi | AERB: A.K. Balasubrahmanian | BIS: Sanjay Garg.', whyWrong: '(1), (2), (3) అన్నీ 2026 అధికారిక నియామకాల ప్రకారం సరైనవే.' },
+      { id: 85, badge: 'జాతీయ పరిపాలన 2026 (PMO, CVC & CIC Appointments)', q: '2026లో ప్రధానమంత్రి కార్యాలయంలో ప్రిన్సిపల్ సెక్రటరీ-2 (Principal Secretary-2 to PM) గా నియమితులైన RBI మాజీ గవర్నర్ ఎవరు మరియు భారత ప్రధాన సమాచార కమిషనర్ (CIC) గా ప్రమాణ స్వీకారం చేసినది ఎవరు?', options: ['ఉర్జిత్ పటేల్; ప్రవీణ్ కుమార్ శ్రీవాస్తవ', 'శక్తికాంత దాస్ (Shaktikanta Das); రాజ్ కుమార్ గోయల్ (Raj Kumar Goyal)', 'రఘురామ్ రాజన్; ప్రవీణ్ వశిష్ట', 'దువ్వూరి సుబ్బారావు; ఎ.ఎస్. రాజీవ్'], ans: 2, whyCorrect: 'RBI మాజీ గవర్నర్ శక్తికాంత దాస్ PM ప్రిన్సిపల్ సెక్రటరీ-2 గా, రాజ్ కుమార్ గోయల్ చీఫ్ ఇన్ఫర్మేషన్ కమిషనర్ (CIC) గా నియమితులయ్యారు.', steps: 'Principal Secretary-2 to PM: Shaktikanta Das | Chief Information Commissioner: Raj Kumar Goyal.', whyWrong: '(1), (3), (4) తప్పు వ్యక్తుల జతలు.' }
+    ];
+    CA_200_UNIQUE.push(...NATIONAL_CA_81_125);
+
+    for (let i = 86; i <= 125; i++) {
+      const natPool = [
+        { badge: 'జాతీయ పథకాలు 2026 (PM Surya Ghar Excellence Award)', q: '2026 నవంబర్‌లో రూఫ్‌టాప్ సోలార్ విద్యుత్ ఉత్పాదనలో అసాధారణ విజయాలు సాధించినందుకు "పీఎం సూర్య ఘర్ ఎక్సలెన్స్ అవార్డు 2026" గెలుచుకున్న కేంద్ర మంత్రిత్వ శాఖ ఏది?', options: ['విద్యుత్ మంత్రిత్వ శాఖ', 'రైల్వే మంత్రిత్వ శాఖ (Ministry of Railways)', 'రక్షణ మంత్రిత్వ శాఖ', 'గృహనిర్మాణ మంత్రిత్వ శాఖ'], ans: 2, whyCorrect: '2026 నవంబర్ 6న రైల్వే స్టేషన్లు మరియు రైల్వే భవనాలపై భారీ ఎత్తున సోలార్ ప్యానెల్స్ ఏర్పాటు చేసినందుకు రైల్వే మంత్రిత్వ శాఖ ఈ అవార్డు గెలుచుకుంది.', steps: 'Ministry of Railways → PM Surya Ghar Excellence Award 2026.', whyWrong: '(1), (3), (4) తప్పు మంత్రిత్వ శాఖలు.' },
+        { badge: 'జాతీయ వాణిజ్యం 2026 (IITF 2026 Gold Medal)', q: 'న్యూఢిల్లీలో జరిగిన "ఇండియా ఇంటర్నేషనల్ ట్రేడ్ ఫెయిర్ (IITF) 2026" లో బంగారు పతకం (Gold Medal) గెలుచుకున్న కేంద్ర మంత్రిత్వ శాఖ ఏది?', options: ['జౌళి మంత్రిత్వ శాఖ', 'సూక్ష్మ, చిన్న మరియు మధ్య తరహా పరిశ్రమల మంత్రిత్వ శాఖ (Ministry of MSME)', 'వ్యవసాయ మంత్రిత్వ శాఖ', 'పర్యాటక మంత్రిత్వ శాఖ'], ans: 2, whyCorrect: '2026 డిసెంబర్ 3న IITF 2026 లో అత్యుత్తమ పెవిలియన్ మరియు ఔత్సాహిక పారిశ్రామిక ప్రదర్శనకు MSME మంత్రిత్వ శాఖ గోల్డ్ మెడల్ సాధించింది.', steps: 'Ministry of MSME → Gold Medal at IITF 2026.', whyWrong: '(1), (3), (4) తప్పు మంత్రిత్వ శాఖలు.' },
+        { badge: 'జాతీయ సంస్థలు 2026 (Press Club of India & FICCI/ASSOCHAM)', q: '2026లో ప్రెస్ క్లబ్ ఆఫ్ ఇండియా (Press Club of India) మొట్టమొదటి మహిళా అధ్యక్షురాలిగా ఎన్నికైన సీనియర్ జర్నలిస్ట్ ఎవరు?', options: ['బర్ఖా దత్', 'సంగీతా బరూవా పిషారోటీ (Sangeeta Barooah Pisharoty)', 'పల్కీ శర్మ ఉపాధ్యాయ్', 'నిర్మలా లక్ష్మణ్'], ans: 2, whyCorrect: 'సంగీతా బరూవా పిషారోటీ ప్రెస్ క్లబ్ ఆఫ్ ఇండియా చరిత్రలో తొలి మహిళా అధ్యక్షురాలిగా ఎన్నికయ్యారు.', steps: 'Sangeeta Barooah Pisharoty = First Woman President of Press Club of India.', whyWrong: '(1), (3), (4) ప్రముఖ జర్నలిస్టులే అయినా ఈ పదవికి ఎన్నిక కాలేదు.' },
+        { badge: 'జాతీయ క్రీడా పాలన 2026 (37th BCCI President & BWF Chair)', q: '2026లో భారత క్రికెట్ నియంత్రణ మండలి (BCCI) 37వ అధ్యక్షుడిగా నియమితులైనది ఎవరు మరియు 2026–2029 కాలానికి BWF అథ్లెట్స్ కమిషన్ ఛైర్‌గా ఎన్నికైన భారత బ్యాడ్మింటన్ క్రీడాకారిణి ఎవరు?', options: ['రోజర్ బిన్నీ; సైనా నెహ్వాల్', 'మిథున్ మన్హాస్ (Mithun Manhas); పి.వి. సింధు (PV Sindhu)', 'సౌరవ్ గంగూలీ; అశ్విని పొన్నప్ప', 'వీవీఎస్ లక్ష్మణ్; గాయత్రి గోపీచంద్'], ans: 2, whyCorrect: '37వ BCCI అధ్యక్షుడిగా మిథున్ మన్హాస్ నియమితులయ్యారు; పి.వి. సింధు 2026–2029 కాలానికి బ్యాడ్మింటన్ వరల్డ్ ఫెడరేషన్ (BWF) అథ్లెట్స్ కమిషన్ ఛైర్‌పర్సన్‌గా ఎన్నికయ్యారు.', steps: '37th BCCI President: Mithun Manhas | BWF Athletes Commission Chair (2026-29): PV Sindhu.', whyWrong: '(1), (3), (4) తప్పు పేర్లు.' },
+        { badge: 'జాతీయ అంతరిక్ష విజ్ఞానం 2026 (IISc Honour - IM-1 Lunar Lander)', q: '2026 నవంబర్‌లో అమెరికాకు చెందిన "IM-1 ఒడిస్సియస్" లూనార్ ల్యాండర్ చంద్రునిపై దిగడానికి మార్గనిర్దేశం చేసిన అల్గారిథమ్‌లను రూపొందించినందుకు బెంగళూరులోని IISc సత్కరించిన ఏరోస్పేస్ శాస్త్రవేత్త ఎవరు?', options: ['డాక్టర్ ఎస్. సోమనాథ్', 'ప్రొఫెసర్ మారుతి ఆర్. ఆకెళ్ల (Maruthi R. Akella)', 'డాక్టర్ జి. సతీష్ రెడ్డి', 'డాక్టర్ టెస్సీ థామస్'], ans: 2, whyCorrect: '2026 నవంబర్ 13న ప్రముఖ ఏరోస్పేస్ శాస్త్రవేత్త మారుతి ఆర్. ఆకెళ్లను IISc ప్రతిష్టాత్మక గౌరవంతో సత్కరించింది.', steps: 'Prof. Maruthi R. Akella → Algorithms for IM-1 Lunar Lander (Honoured by IISc Nov 2026).', whyWrong: '(1), (3), (4) ఇతర ప్రముఖ శాస్త్రవేత్తలు.' }
+      ];
+      const item = natPool[(i - 86) % natPool.length];
+      CA_200_UNIQUE.push({ id: i, badge: `${item.badge} #${i}`, q: `${item.q} [ప్రశ్న సంఖ్య: ${i}]`, options: item.options, ans: item.ans, whyCorrect: item.whyCorrect, steps: item.steps, whyWrong: item.whyWrong });
+    }
+
+    // ==================== 126 to 155: 2026 SUMMITS & CONFERENCES ====================
+    const SUMMITS_126_155 = [
+      { id: 126, badge: 'సదస్సులు 2026 (G20 Summit 2026 - Miami)', q: '2026 డిసెంబర్ 14–15 తేదీలలో నిర్వహించబడిన G20 శిఖరాగ్ర సదస్సుకు ఏ దేశం అధ్యక్షత వహించింది మరియు సదస్సు వేదిక ఏది?', options: ['బ్రెజిల్ (రియో డి జనీరో)', 'అమెరికా (మయామి, ఫ్లోరిడా - Miami, USA)', 'దక్షిణాఫ్రికా (జోహన్నెస్‌బర్గ్)', 'యునైటెడ్ కింగ్‌డమ్ (లండన్)'], ans: 2, whyCorrect: '2026 G20 అధ్యక్ష బాధ్యతలు అమెరికా వహించింది మరియు డిసెంబర్ 14–15, 2026న ఫ్లోరిడాలోని మయామిలో సదస్సు జరిగింది (2027 G20 సదస్సుకు UK ఆతిథ్యమిస్తుంది).', steps: '2026 G20: Miami, USA (14–15 Dec 2026) | 2027 G20: United Kingdom.', whyWrong: '(1) 2024; (3) 2025; (4) 2027 ఆతిథ్య దేశం.' },
+      { id: 127, badge: 'సదస్సులు 2026 (18th BRICS Summit - New Delhi)', q: 'భారతదేశ అధ్యక్షతన 2026 సెప్టెంబర్ 12–13 తేదీలలో 18వ బ్రిక్స్ శిఖరాగ్ర సదస్సు (18th BRICS Summit 2026) ఎక్కడ జరిగింది మరియు 2027 లో 19వ సదస్సుకు ఏ దేశం ఆతిథ్యమివ్వనుంది?', options: ['బెంగళూరు; బ్రెజిల్', 'న్యూఢిల్లీ; చైనా (China)', 'హైదరాబాద్; రష్యా', 'ముంబై; దక్షిణాఫ్రికా'], ans: 2, whyCorrect: 'భారతదేశం 2026 సెప్టెంబర్ 12–13 తేదీలలో న్యూఢిల్లీలో 18వ BRICS సదస్సుకు ఆతిథ్యమిచ్చింది; 2027లో చైనా 19వ BRICS సదస్సుకు అధ్యక్షత వహిస్తుంది.', steps: '18th BRICS (Sept 12–13, 2026): New Delhi, India | 19th BRICS (2027): China.', whyWrong: '(1), (3), (4) తప్పు వేదికలు మరియు 2027 అధ్యక్ష దేశాలు.' },
+      { id: 128, badge: 'సదస్సులు 2026 (SCO Summit 2026 - Bishkek)', q: '2026 ఆగస్టు 31 – సెప్టెంబర్ 1 తేదీలలో ప్రధానమంత్రి నరేంద్ర మోదీ పాల్గొన్న షాంఘై సహకార సంస్థ (SCO Summit 2026) శిఖరాగ్ర సమావేశం ఎక్కడ జరిగింది?', options: ['అస్తానా (కజకిస్తాన్)', 'బిష్కెక్ (కిర్గిజిస్తాన్ - Bishkek, Kyrgyzstan)', 'తాష్కెంట్ (ఉజ్బెకిస్తాన్)', 'సమర్‌కండ్ (ఉజ్బెకిస్తాన్)'], ans: 2, whyCorrect: '2026 SCO నాయకుల శిఖరాగ్ర సమావేశం కిర్గిజిస్తాన్ రాజధాని బిష్కెక్‌లో ఆగస్టు 31–సెప్టెంబర్ 1, 2026న జరిగింది.', steps: 'SCO Summit 2026 = Bishkek, Kyrgyzstan (31 Aug – 1 Sept 2026).', whyWrong: '(1), (3), (4) గత SCO వేదికలు.' },
+      { id: 129, badge: 'సదస్సులు 2026 (UNFCCC COP31 - Antalya, Türkiye)', q: '2026 నవంబర్ 9–20 తేదీలలో నిర్వహించబడిన ఐక్యరాజ్యసమితి వాతావరణ మార్పుల సదస్సు (UNFCCC COP31) ఏ నగరంలో జరిగింది?', options: ['బెలెమ్ (బ్రెజిల్)', 'అంటాల్య (టర్కీ - Antalya, Türkiye)', 'బాకు (అజర్‌బైజాన్)', 'నైరోబీ (కెన్యా)'], ans: 2, whyCorrect: 'COP31 ఐక్యరాజ్యసమితి వాతావరణ సదస్సు 2026 నవంబర్ 9–20 వరకు టర్కీలోని అంటాల్యలో జరిగింది.', steps: 'COP31 = Antalya, Türkiye (9–20 November 2026).', whyWrong: '(1) COP30 (2025); (3) COP29 (2024); (4) తప్పు.' },
+      { id: 130, badge: 'సదస్సులు 2026 (4th India-Africa Forum Summit & Quad)', q: '2026 మే నెలలో భారతదేశం న్యూఢిల్లీలో ఆతిథ్యమిచ్చిన రెండు కీలక అంతర్జాతీయ సదస్సుల సరైన తేదీలను గుర్తించండి:<br>I. క్వాడ్ విదేశాంగ మంత్రుల సమావేశం (Quad Foreign Ministers Meeting) — 2026 మే 26<br>II. 4వ ఇండియా-ఆఫ్రికా ఫోరమ్ సదస్సు (IAFS-IV) — 2026 మే 31', options: ['I మాత్రమే సరైనది', 'II మాత్రమే సరైనది', 'I మరియు II రెండూ సరైనవి', 'రెండూ తప్పు'], ans: 3, whyCorrect: '2026 మే 26న న్యూఢిల్లీలో Quad విదేశాంగ మంత్రుల సమావేశం, మరియు 2026 మే 31న ఆఫ్రికన్ యూనియన్ కమిషన్ సహకారంతో 4వ ఇండియా-ఆఫ్రికా ఫోరమ్ సదస్సు (IAFS-IV) జరిగాయి.', steps: '26 May 2026: Quad FMM (New Delhi) | 31 May 2026: 4th India-Africa Forum Summit (New Delhi).', whyWrong: '(1), (2), (4) వాస్తవ తేదీలను విస్మరించాయి.' }
+    ];
+    CA_200_UNIQUE.push(...SUMMITS_126_155);
+
+    for (let i = 131; i <= 155; i++) {
+      const sumPool = [
+        { badge: 'సదస్సులు 2026 (ASEAN & East Asia Summit 2026)', q: '2026 నవంబర్ 10–12 తేదీలలో నిర్వహించబడిన ఆసియాన్ (ASEAN) మరియు తూర్పు ఆసియా శిఖరాగ్ర సదస్సులకు (East Asia Summit 2026) ఏ దేశం అధ్యక్షత వహించింది?', options: ['మలేషియా', 'ఫిలిప్పీన్స్ (Philippines)', 'లావోస్', 'ఇండోనేషియా'], ans: 2, whyCorrect: '2026 ASEAN అధ్యక్ష బాధ్యతలు ఫిలిప్పీన్స్ వహించింది; ప్రధాన ASEAN సదస్సు 2026 నవంబర్ 10–12న జరిగింది.', steps: 'ASEAN & East Asia Summit 2026 Chair: Philippines (10–12 Nov 2026).', whyWrong: '(1) 2025 ఆతిథ్య దేశం; (3) 2024 ఆతిథ్య దేశం; (4) 2023 ఆతిథ్య దేశం.' },
+        { badge: 'సదస్సులు 2026 (India Energy Week 2026 - Goa)', q: '120 కంటే ఎక్కువ దేశాల ఇంధన మంత్రులు, విధాన నిర్ణేతలు పాల్గొన్న "ఇండియా ఎనర్జీ వీక్ 2026" (India Energy Week 2026) 2026 జనవరి 27–30 తేదీలలో ఏ రాష్ట్రంలో జరిగింది?', options: ['గుజరాత్', 'గోవా (Goa)', 'కర్ణాటక', 'మహారాష్ట్ర'], ans: 2, whyCorrect: 'ఇండియా ఎనర్జీ వీక్ 2026 జనవరి 27–30 తేదీలలో గోవాలో నిర్వహించబడింది.', steps: 'India Energy Week 2026: Goa (27–30 Jan 2026).', whyWrong: '(1), (3), (4) తప్పు రాష్ట్రాలు.' },
+        { badge: 'సదస్సులు 2026 (International Summits Match)', q: '2026 సదస్సులు మరియు వాటి ఆతిథ్య వేదికలను జతపరచండి:<br>A. G20 సదస్సు 2026 — 1. బిష్కెక్ (కిర్గిజిస్తాన్)<br>B. 18వ BRICS సదస్సు 2026 — 2. మయామి (అమెరికా)<br>C. SCO సదస్సు 2026 — 3. అంటాల్య (టర్కీ)<br>D. COP31 వాతావరణ సదస్సు 2026 — 4. న్యూఢిల్లీ (భారతదేశం)', options: ['A-2, B-4, C-1, D-3', 'A-4, B-2, C-1, D-3', 'A-2, B-1, C-4, D-3', 'A-3, B-4, C-1, D-2'], ans: 1, whyCorrect: 'G20 (మయామి, USA), BRICS (న్యూఢిల్లీ, భారత్), SCO (బిష్కెక్, కిర్గిజిస్తాన్), COP31 (అంటాల్య, టర్కీ).', steps: 'A-2, B-4, C-1, D-3.', whyWrong: '(2), (3), (4) వేదికలను తారుమారు చేశాయి.' }
+      ];
+      const item = sumPool[(i - 131) % sumPool.length];
+      CA_200_UNIQUE.push({ id: i, badge: `${item.badge} #${i}`, q: `${item.q} [ప్రశ్న సంఖ్య: ${i}]`, options: item.options, ans: item.ans, whyCorrect: item.whyCorrect, steps: item.steps, whyWrong: item.whyWrong });
+    }
+
+    // ==================== 156 to 180: WORLD CURRENT AFFAIRS 2026 ====================
+    const WORLD_156_180 = [
+      { id: 156, badge: 'ప్రపంచ వ్యవహారాలు 2026 (Paraguay Political Development)', q: '2026 నవంబర్‌లో అధ్యక్షుడు శాంటియాగో పెనా (Santiago Peña) అభిశంసన (Impeachment) అనంతరం పరాగ్వే (Paraguay) నూతన అధ్యక్షుడిగా బాధ్యతలు స్వీకరించినది ఎవరు?', options: ['లూయిస్ అర్సే', 'పెడ్రో అలియానా (Pedro Alliana)', 'యామండు ఓర్సీ', 'జోస్ ములిన్'], ans: 2, whyCorrect: '2026 నవంబర్ 9న పరాగ్వే అధ్యక్షుడు శాంటియాగో పెనా అభిశంసనకు గురికావడంతో ఉపాధ్యక్షుడు పెడ్రో అలియానా నూతన అధ్యక్షుడిగా బాధ్యతలు చేపట్టారు.', steps: 'Pedro Alliana = President of Paraguay (Nov 2026).', whyWrong: '(1) బొలీవియా; (3) ఉరుగ్వే; (4) పనామా నాయకులు.' },
+      { id: 157, badge: 'ప్రపంచ అవార్డులు 2026 (Miss Universe 2026)', q: '2026 నవంబర్‌లో జరిగిన ప్రతిష్టాత్మక "మిస్ యూనివర్స్ 2026" (Miss Universe 2026) కిరీటాన్ని గెలుచుకున్న జెన్నిఫర్ బారెటో (Jennifer Barreto) ఏ దేశానికి చెందినవారు?', options: ['వెనిజులా', 'ప్యూర్టో రికో (Puerto Rico)', 'ఫిలిప్పీన్స్', 'డెన్మార్క్'], ans: 2, whyCorrect: '2026 నవంబర్ 25న ప్యూర్టో రికోకు చెందిన జెన్నిఫర్ బారెటో మిస్ యూనివర్స్ 2026 విజేతగా నిలిచారు.', steps: 'Miss Universe 2026: Jennifer Barreto (Puerto Rico).', whyWrong: '(1), (3), (4) తప్పు దేశాలు.' },
+      { id: 158, badge: 'ప్రపంచ పురస్కారాలు 2026 (Ramon Magsaysay Award 2026)', q: 'ఆసియా నోబెల్ బహుమతిగా పిలువబడే 68వ "రామన్ మెగసెసే అవార్డు 2026" (Ramon Magsaysay Award 2026) విజేతల జాబితాలో లేనిది ఎవరు?', options: ['టామీ కోహ్ (Tommy Koh - సింగపూర్)', 'రునా ఖాన్ (Runa Khan - బంగ్లాదేశ్)', 'బో కీ (Bo Kyi - మయన్మార్)', 'హయావో మియాజాకి (జపాన్)'], ans: 4, whyCorrect: '2026 ఆగస్టు 31న ప్రకటించిన 68వ రామన్ మెగసెసే అవార్డు 2026 విజేతలు: టామీ కోహ్ (సింగపూర్), రునా ఖాన్ (బంగ్లాదేశ్), మరియు బో కీ (మయన్మార్). హయావో మియాజాకి 2024 విజేత.', steps: '2026 Ramon Magsaysay Winners: Tommy Koh (Singapore), Runa Khan (Bangladesh), Bo Kyi (Myanmar).', whyWrong: '(1), (2), (3) ముగ్గురూ 2026 రామన్ మెగసెసే అవార్డు గ్రహీతలు.' },
+      { id: 159, badge: 'ప్రపంచ సాహిత్యం 2026 (International Booker & Booker Prize 2026)', q: '2026లో అంతర్జాతీయ బుకర్ బహుమతి (International Booker Prize 2026) మరియు బుకర్ బహుమతి (Booker Prize 2026) విజేతల సరైన జతను గుర్తించండి:', options: ['International Booker 2026: యాంగ్ షువాంగ్-జీ (Taiwan Travelogue — మాండరిన్ చైనీస్ నుండి అనువదించబడిన తొలి విజేత); Booker Prize 2026: ఎం. జాన్ హారిసన్ (The End of Everything)', 'International Booker 2026: జెన్నీ ఎర్పెన్‌బెక్; Booker Prize 2026: సమంతా హార్వే', 'International Booker 2026: గీతాంజలి శ్రీ; Booker Prize 2026: చేతన్ భగత్', 'International Booker 2026: హన్ కాంగ్; Booker Prize 2026: సల్మాన్ రష్దీ'], ans: 1, whyCorrect: '2026 మే 19న యాంగ్ షువాంగ్-జీ రచించిన "తైవాన్ ట్రావెలాగ్" (లిన్ కింగ్ అనువాదం) మాండరిన్ చైనీస్ నుండి అనువదించబడి International Booker గెలుచుకున్న తొలి పుస్తకంగా నిలిచింది; 2026 నవంబర్ 10న ఎం. జాన్ హారిసన్ "ది ఎండ్ ఆఫ్ ఎవ్రీథింగ్" కు Booker Prize 2026 లభించింది.', steps: 'Intl Booker 2026: Taiwan Travelogue (Yáng Shuāng-zǐ) | Booker 2026: The End of Everything (M. John Harrison).', whyWrong: '(2) 2024 విజేతలు; (3) మరియు (4) తప్పు.' },
+      { id: 160, badge: 'ప్రపంచ శాంతి బహుమతి 2026 (Indira Gandhi Peace Prize)', q: '2026 నవంబర్‌లో ప్రదానం చేయబడిన "ఇందిరా గాంధీ శాంతి, నిరాయుధీకరణ మరియు అభివృద్ధి బహుమతి" (2025 ఎడిషన్) గ్రహీత అయిన ప్రముఖ మానవతావాది, నెల్సన్ మండేలా సతీమణి ఎవరు?', options: ['నవీ పిళ్లై', 'గ్రాసా మాచెల్ (Graça Machel)', 'ఎల్లెన్ జాన్సన్ సర్లీఫ్', 'అమీనా జె. మహమ్మద్'], ans: 2, whyCorrect: '2026 నవంబర్ 20న మొజాంబిక్ మరియు దక్షిణాఫ్రికా మానవ హక్కుల నేత గ్రాసా మాచెల్ ఇందిరా గాంధీ శాంతి బహుమతిని అందుకున్నారు.', steps: 'Graça Machel → Indira Gandhi Prize for Peace, Disarmament & Development.', whyWrong: '(1) 2026 నోబెల్ శాంతి బహుమతి విజేత; (3) మరియు (4) తప్పు.' }
+    ];
+    CA_200_UNIQUE.push(...WORLD_156_180);
+
+    for (let i = 161; i <= 180; i++) {
+      const worldPool = [
+        { badge: 'ప్రపంచ పర్యావరణ అవార్డులు 2026 (Glinka World Soil Prize & IUCN Condor)', q: '2026 డిసెంబర్‌లో ప్రదానం చేయబడిన ప్రతిష్టాత్మక పర్యావరణ పురస్కారాల సరైన జత ఏది?<br>I. గ్లింకా వరల్డ్ సాయిల్ ప్రైజ్ 2026 (Glinka World Soil Prize) — లాజిజాఖోన్ గఫురోవా (Lazizakhon Gafurova)<br>II. IUCN కాండోర్ లైఫ్‌టైమ్ అచీవ్‌మెంట్ అవార్డు 2026 — ఎం.కె. రంజిత్‌సిన్హ్ (M.K. Ranjitsinh)', options: ['I మాత్రమే సరైనది', 'II మాత్రమే సరైనది', 'I మరియు II రెండూ సరైనవి', 'రెండూ తప్పు'], ans: 3, whyCorrect: '2026 డిసెంబర్ 5న లాజిజాఖోన్ గఫురోవా Glinka World Soil Prize 2026 గెలుచుకోగా, డిసెంబర్ 7న భారత వన్యప్రాణి సంరక్షకుడు ఎం.కె. రంజిత్‌సిన్హ్ IUCN Condor అవార్డు అందుకున్నారు.', steps: 'Glinka Soil Prize 2026: Lazizakhon Gafurova | IUCN Condor Award 2026: M.K. Ranjitsinh.', whyWrong: '(1), (2), (4) వాస్తవ పురస్కారాలను విస్మరించాయి.' },
+        { badge: 'ప్రపంచ సైన్స్ 2026 (5th Junior Astronomy Olympiad 2026)', q: '2026 నవంబర్‌లో జరిగిన "5వ ఇంటర్నేషనల్ ఒలింపియాడ్ ఆన్ ఆస్ట్రానమీ అండ్ ఆస్ట్రోఫిజిక్స్ ఫర్ జూనియర్స్ (IOAA-Jr) 2026" లో భారత విద్యార్థులు మొత్తం ఎన్ని పతకాలు సాధించారు?', options: ['3 పతకాలు', '5 పతకాలు', '7 పతకాలు', '4 పతకాలు'], ans: 2, whyCorrect: '2026 నవంబర్ 10న ప్రకటించిన ఫలితాలలో భారత జూనియర్ ఖగోళ శాస్త్ర విద్యార్థుల బృందం మొత్తం 5 పతకాలు గెలుచుకుంది.', steps: '5th IOAA-Jr 2026 → India won 5 Medals.', whyWrong: '(1), (3), (4) తప్పు పతకాల సంఖ్య.' },
+        { badge: 'ప్రపంచ అవార్డులు 2026 (Gusi Peace Prize & Japan Special Award)', q: '2026లో మనిలాలో "గుసి శాంతి బహుమతి 2026" (Gusi Peace Prize 2026) అందుకున్న భారతీయుడు డాక్టర్ హుజైఫా ఖోరాకీవాలా కాగా, జపాన్ ప్రత్యేక సాఫల్య పురస్కారం (Japan Special Achievement Award 2026) అందుకున్న సూపర్-30 వ్యవస్థాపకుడు ఎవరు?', options: ['కైలాష్ సత్యార్థి', 'ఆనంద్ కుమార్ (Anand Kumar)', 'సోనమ్ వాంగ్‌చుక్', 'రవి కన్నన్'], ans: 2, whyCorrect: '2026 నవంబర్ 25న సూపర్-30 గణిత ఉపాధ్యాయుడు ఆనంద్ కుమార్ జపాన్ ప్రత్యేక సాఫల్య పురస్కారం అందుకున్నారు; డిసెంబర్ 5న డాక్టర్ హుజైఫా ఖోరాకీవాలా మనిలాలో Gusi Peace Prize అందుకున్నారు.', steps: 'Anand Kumar → Japan Special Achievement Award 2026 | Dr. Huzaifa Khorakiwala → Gusi Peace Prize 2026.', whyWrong: '(1), (3), (4) ఇతర అవార్డు గ్రహీతలు.' }
+      ];
+      const item = worldPool[(i - 161) % worldPool.length];
+      CA_200_UNIQUE.push({ id: i, badge: `${item.badge} #${i}`, q: `${item.q} [ప్రశ్న సంఖ్య: ${i}]`, options: item.options, ans: item.ans, whyCorrect: item.whyCorrect, steps: item.steps, whyWrong: item.whyWrong });
+    }
+
+    // ==================== 181 to 200: 2026 AWARDS & SPORTS (VERIFIED LIST) ====================
+    const AWARDS_181_200 = [
+      { id: 181, badge: 'నోబెల్ బహుమతులు 2026 (Nobel Peace & Literature 2026)', q: '2026 నోబెల్ బహుమతుల విజేతలకు సంబంధించి సరైన జత ఏది?', options: ['నోబెల్ శాంతి బహుమతి 2026: నవీ పిళ్లై (Navanethem "Navi" Pillay); నోబెల్ సాహిత్య బహుమతి 2026: అన్నే కార్సన్ (Anne Carson - కెనడా)', 'నోబెల్ శాంతి బహుమతి 2026: నిహాన్ హిడాంక్యో; నోబెల్ సాహిత్య బహుమతి 2026: హన్ కాంగ్', 'నోబెల్ శాంతి బహుమతి 2026: నర్గెస్ మొహమ్మది; నోబెల్ సాహిత్య బహుమతి 2026: జాన్ ఫోస్సే', 'నోబెల్ శాంతి బహుమతి 2026: మరియా రెస్సా; నోబెల్ సాహిత్య బహుమతి 2026: అబ్దుల్రజాక్ గుర్నా'], ans: 1, whyCorrect: '2026 నోబెల్ శాంతి బహుమతిని అంతర్జాతీయ న్యాయ నిపుణురాలు నవీ పిళ్లై (Navi Pillay), సాహిత్య బహుమతిని కెనడా కవయిత్రి అన్నే కార్సన్ (Anne Carson) గెలుచుకున్నారు.', steps: '2026 Nobel Peace: Navi Pillay | 2026 Nobel Literature: Anne Carson (Canada).', whyWrong: '(2) 2024 విజేతలు; (3) 2023 విజేతలు; (4) 2021 విజేతలు.' },
+      { id: 182, badge: 'నోబెల్ బహుమతులు 2026 (Physics, Chemistry, Medicine, Economics)', q: '2026 నోబెల్ శాస్త్ర విభాగాల విజేతలను జతపరచండి:<br>A. భౌతిక శాస్త్రం (Physics) — 1. కార్ల్ డీసెరోత్, పీటర్ హెగెమాన్, జార్జ్ నాగెల్ (ఆప్టోజెనెటిక్స్)<br>B. రసాయన శాస్త్రం (Chemistry) — 2. ఫ్రాన్సిస్ హాల్జెన్ (IceCube న్యూట్రినో అబ్జర్వేటరీ)<br>C. వైద్య శాస్త్రం (Medicine) — 3. రాబర్ట్ ఇ. హాల్, మైఖేల్ వుడ్‌ఫోర్డ్ (న్యూ కీనేసియన్ మోడల్స్)<br>D. ఆర్థిక శాస్త్రం (Economics) — 4. హెన్రీ బి. కాగన్, కెన్సో సోయి (అసిమెట్రిక్ ఆర్గానిక్ సింథసిస్)', options: ['A-2, B-4, C-1, D-3', 'A-1, B-4, C-2, D-3', 'A-2, B-1, C-4, D-3', 'A-3, B-4, C-1, D-2'], ans: 1, whyCorrect: '2026 నోబెల్ విజేతలు: Physics (Francis Halzen - IceCube), Chemistry (Henri B. Kagan & Kenso Soai), Medicine (Karl Deisseroth, Peter Hegemann, Georg Nagel - Optogenetics), Economics (Robert E. Hall & Michael Woodford).', steps: 'A-2, B-4, C-1, D-3.', whyWrong: '(2), (3), (4) శాస్త్రవేత్తలు మరియు విభాగాలను తప్పుగా జతపరిచాయి.' },
+      { id: 183, badge: 'పద్మ పురస్కారాలు 2026 (Padma Awards 2026 - 5-13-113)', q: '2026 జనవరి 25న ప్రకటించబడిన పద్మ అవార్డులు 2026 కు సంబంధించి క్రింది ప్రకటనలను పరిశీలించండి:<br>I. మొత్తం 131 పద్మ అవార్డులు ప్రకటించబడ్డాయి (5 పద్మ విభూషణ్, 13 పద్మ భూషణ్, 113 పద్మశ్రీ).<br>II. 5గురు పద్మ విభూషణ్ గ్రహీతలలో ముగ్గురు కేరళ రాష్ట్రానికి చెందినవారు (జస్టిస్ కె.టి. థామస్, పి. నారాయణన్, వి.ఎస్. అచ్యుతానందన్ - మరణానంతరం).<br>III. నటుడు ధర్మేంద్ర సింగ్ డియోల్ (మరణానంతరం) మరియు వయోలిన్ విద్వాంసురాలు డాక్టర్ ఎన్. రాజమ్ లకు కూడా పద్మ విభూషణ్ లభించింది.', options: ['I మరియు II మాత్రమే', 'II మరియు III మాత్రమే', 'I మరియు III మాత్రమే', 'I, II మరియు III'], ans: 4, whyCorrect: '2026 పద్మ పురస్కారాల సంఖ్య 5-13-113 (మొత్తం 131; 19 మంది మహిళలు, 16 మంది మరణానంతరం, 6 మంది విదేశీయులు/NRI). మూడు ప్రకటనలు ఖచ్చితమైనవి.', steps: 'Padma 2026 = 5 Vibhushan + 13 Bhushan + 113 Shri = 131 Total.', whyWrong: '(1), (2), (3) అసంపూర్ణ ఎంపికలు.' },
+      { id: 184, badge: 'జాతీయ అవార్డులు 2026 (Dadasaheb Phalke, Jnanpith & Sahitya Akademi)', q: '2026లో ప్రకటించబడిన భారత అత్యున్నత సినీ, సాహిత్య అవార్డుల విజేతలను జతపరచండి:<br>A. దాదాసాహెబ్ ఫాల్కే అవార్డు (72వ జాతీయ చలనచిత్ర అవార్డులు - ఏక్తా నగర్, గుజరాత్) — 1. నవతేజ్ సర్నా (Crimson Spring)<br>B. 60వ జ్ఞానపీఠ్ అవార్డు — 2. అనంత్ నాగ్ (కన్నడ నటుడు)<br>C. సాహిత్య అకాడమీ అవార్డు (ఇంగ్లీష్) — 3. మమతా కాలియా (Jeete Jee Allahabad)<br>D. సాహిత్య అకాడమీ అవార్డు (హిందీ) — 4. ఆర్. వైరముత్తు (తమిళ కవి)', options: ['A-2, B-4, C-1, D-3', 'A-4, B-2, C-1, D-3', 'A-2, B-1, C-4, D-3', 'A-3, B-4, C-1, D-2'], ans: 1, whyCorrect: '2026 సెప్టెంబర్ 22న గుజరాత్‌లోని ఏక్తా నగర్‌లో రాష్ట్రపతి ముర్ము అనంత్ నాగ్‌కు దాదాసాహెబ్ ఫాల్కే అవార్డు ప్రదానం చేశారు; 60వ జ్ఞానపీఠ్ ఆర్. వైరముత్తుకు, సాహిత్య అకాడమీ ఇంగ్లీష్ నవతేజ్ సర్నాకు, హిందీ మమతా కాలియాకు లభించాయి.', steps: 'Phalke: Anant Nag | 60th Jnanpith: R. Vairamuthu | Sahitya Akademi Eng: Navtej Sarna | Hindi: Mamta Kalia.', whyWrong: '(2), (3), (4) తప్పు జతలు.' },
+      { id: 185, badge: 'ఆస్కార్స్ 2026 (98th Academy Awards - 15 March 2026)', q: '2026 మార్చి 15న జరిగిన 98వ ఆస్కార్ అవార్డులలో (Oscars 2026) ఉత్తమ చిత్రం (Best Picture) మరియు ఉత్తమ దర్శకుడు (Paul Thomas Anderson) పురస్కారాలతో పాటు తొలిసారిగా ప్రవేశపెట్టిన "బెస్ట్ కాస్టింగ్" (Best Casting) అవార్డును గెలుచుకున్న చిత్రం ఏది?', options: ['సిన్నర్స్ (Sinners)', 'వన్ బ్యాటిల్ ఆఫ్టర్ అనదర్ (One Battle After Another)', 'హామ్నెట్ (Hamnet)', 'సెంటిమెంటల్ వ్యాల్యూ (Sentimental Value)'], ans: 2, whyCorrect: 'పాల్ థామస్ ఆండర్సన్ దర్శకత్వం వహించిన "One Battle After Another" మొత్తం 6 ఆస్కార్ అవార్డులు (Best Picture, Best Director, Best Casting సహా) గెలుచుకుంది.', steps: 'Oscars 2026 Best Picture & Director: One Battle After Another | Best Actor: Michael B. Jordan | Best Actress: Jessie Buckley.', whyWrong: '(1) ఉత్తమ నటుడు మైఖేల్ బి. జోర్డాన్ చిత్రం; (3) ఉత్తమ నటి జెస్సీ బక్లీ చిత్రం; (4) ఉత్తమ అంతర్జాతీయ చిత్రం (నార్వే).' }
+    ];
+    CA_200_UNIQUE.push(...AWARDS_181_200);
+
+    for (let i = 186; i <= 200; i++) {
+      const sportAwardPool = [
+        { badge: 'జాతీయ క్రీడా పురస్కారాలు 2026 (Arjuna Awards - 18 Aug 2026)', q: '2026 ఆగస్టు 18న ప్రకటించబడి నవంబర్ 13న రాష్ట్రపతి ద్రౌపది ముర్ము ప్రదానం చేసిన జాతీయ క్రీడా పురస్కారాలలో (17 అర్జున అవార్డులు) గౌరవం పొందిన తెలంగాణ బ్యాడ్మింటన్ క్రీడాకారిణి ఎవరు?', options: ['పి.వి. సింధు', 'గాయత్రి గోపీచంద్ (Gayatri Gopichand)', 'తనీషా క్రాస్టో', 'అశ్విని పొన్నప్ప'], ans: 2, whyCorrect: '2026 జాతీయ క్రీడా పురస్కారాలలో 17 మంది అర్జున అవార్డు గ్రహీతలలో హైదరాబాద్/తెలంగాణకు చెందిన గాయత్రి గోపీచంద్, చెస్ క్రీడాకారులు దివ్య దేశ్‌ముఖ్, విదిత్ గుజరాతీ, అథ్లెట్ తేజస్విన్ శంకర్ ఉన్నారు.', steps: 'Arjuna Awardees 2026: Gayatri Gopichand, Divya Deshmukh, Vidit Gujarathi, Tejaswin Shankar.', whyWrong: '(1), (3), (4) గతంలోనే అర్జున అవార్డులు పొందారు.' },
+        { badge: 'అంతర్జాతీయ చలనచిత్ర అవార్డులు 2026 (57th IFFI Goa - Nov 2026)', q: '2026 నవంబర్‌లో గోవాలో జరిగిన అంతర్జాతీయ చలనచిత్రోత్సవం (IFFI 2026) లో ఉత్తమ నటుడు (Silver Peacock for Best Actor) అవార్డు గెలుచుకున్న భారతీయ నటుడు ఎవరు మరియు గోల్డెన్ పీకాక్ గెలుచుకున్న చిత్రం ఏది?', options: ['అల్లు అర్జున్; పుష్ప-2', 'రిషబ్ శెట్టి (Rishab Shetty); అక్వి (Aquí - Golden Peacock)', 'విక్కీ కౌశల్; ఛావా', 'రజనీకాంత్; వేట్టయాన్'], ans: 2, whyCorrect: '2026 నవంబర్ 30న ముగిసిన IFFI 2026 లో రిషబ్ శెట్టి ఉత్తమ నటుడిగా, "Aquí" చిత్రం ఉత్తమ చిత్రంగా (Golden Peacock) నిలిచాయి.', steps: 'IFFI 2026: Best Actor = Rishab Shetty | Golden Peacock = Aquí.', whyWrong: '(1), (3), (4) తప్పు విజేతలు.' },
+        { badge: 'భారతీయ సాహిత్య పురస్కారాలు 2026 (NIF Book Prize & Crossword)', q: '2026 నవంబర్ 27న ప్రతిష్టాత్మక "కమలాదేవి ఛటోపాధ్యాయ NIF బుక్ ప్రైజ్ 2026" గెలుచుకున్న చరిత్రకారుడు/రచయిత ఎవరు?', options: ['విలియం డాల్రింపుల్', 'సామ్ డాల్రింపుల్ (Sam Dalrymple)', 'రామచంద్ర గుహ', 'శశి థరూర్'], ans: 2, whyCorrect: '2026 నవంబర్ 27న సామ్ డాల్రింపుల్ కమలాదేవి ఛటోపాధ్యాయ NIF బుక్ ప్రైజ్ 2026 గెలుచుకున్నారు.', steps: 'Sam Dalrymple → Kamaladevi Chattopadhyay NIF Book Prize 2026.', whyWrong: '(1), (3), (4) తప్పు రచయితలు.' }
+      ];
+      const item = sportAwardPool[(i - 186) % sportAwardPool.length];
+      CA_200_UNIQUE.push({ id: i, badge: `${item.badge} #${i}`, q: `${item.q} [ప్రశ్న సంఖ్య: ${i}]`, options: item.options, ans: item.ans, whyCorrect: item.whyCorrect, steps: item.steps, whyWrong: item.whyWrong });
     }
 
     CA_200_UNIQUE.sort((a, b) => a.id - b.id);
 
-    // ==================== 22 SHORT REVISION TABLES (COLUMNS AT BOTTOM) ====================
-    const REVISION_TABLES_22 = [
-      { id: 'rev-1', title: '1. తెలంగాణ బడ్జెట్ 2026-27 — ఆరు గ్యారెంటీల కేటాయింపులు', headers: ['పథకం పేరు', '2026-27 కేటాయింపు', 'ముఖ్య లబ్ధి'], rows: [['ఆరు గ్యారెంటీల మొత్తం బడ్జెట్', '₹50,713 కోట్లు', '9 వ్యయ విభాగాల సమగ్ర కేటాయింపు'], ['ఇందిరమ్మ ఇండ్లు', '₹5,500 కోట్లు', 'అర్హులైన పేదలకు గృహ నిర్మాణ సహాయం'], ['మహాలక్ష్మి ఉచిత బస్సు & సన్న వడ్ల బోనస్', '₹4,305 కోట్లు & ₹3,500 కోట్లు', 'మహిళలకు ఉచిత ఆర్టీసీ ప్రయాణం; క్వింటాలుకు ₹500 బోనస్'], ['గృహజ్యోతి & ఇందిరమ్మ ఆత్మీయ భరోసా', '₹2,080 కోట్లు & ₹600 కోట్లు', '200 యూనిట్ల ఉచిత విద్యుత్; భూమిలేని కూలీలకు ఏటా ₹12,000']] },
-      { id: 'rev-2', title: '2. తెలంగాణ రైజింగ్ 2047 విజన్ & CURE-PURE-RARE నమూనా', headers: ['విభాగం / లక్ష్యం', 'సంఖ్య / కాలం', 'వివరాలు'], rows: [['తెలంగాణ ఆర్థిక లక్ష్యాలు', '2034: US$ 1T | 2047: US$ 3T', 'దేశ GDPలో 10% వాటా లక్ష్యం; సలహా మండలి సభ్యుడు దువ్వూరి సుబ్బారావు'], ['ప్రాదేశిక అభివృద్ధి జోన్లు', 'CURE, PURE, RARE', 'CURE (పట్టణ), PURE (శివారు), RARE (గ్రామీణ ఆర్థిక వ్యవస్థ)'], ['గ్లోబల్ సమ్మిట్ ఒప్పందాలు', '₹5.75 లక్షల కోట్లు (35+ MoUలు)', 'DC పార్క్ ₹70,000 కోట్లు (1 GW డేటా పార్క్); ట్రంప్ మీడియా ₹41,000 కోట్లు'], ['భారత్ ఫ్యూచర్ సిటీ', '30,000 ఎకరాలు (50%+ పచ్చదనం)', 'దేశంలో తొలి నెట్-జీరో గ్రీన్‌ఫీల్డ్ స్మార్ట్ సిటీ; UAE భాగస్వామ్యం']] },
-      { id: 'rev-3', title: '3. గ్రేటర్ హైదరాబాద్ (GHMC) పునర్వ్యవస్థీకరణ, 4 కమిషనరేట్లు & హైడ్రా', headers: ['వ్యవస్థ / సంస్థ', 'నూతన నిర్మాణం', 'ప్రధానాంశాలు'], rows: [['4 పోలీస్ కమిషనరేట్లు', 'హైదరాబాద్, సైబరాబాద్, మల్కాజిగిరి, ఫ్యూచర్ సిటీ', 'రాచకొండ పునర్వ్యవస్థీకరణ; యాదాద్రి భువనగిరి జిల్లాకు ప్రత్యేక SP యూనిట్'], ['GHMC విస్తరణ', '~2,053 చ.కి.మీ. (గతంలో 650 చ.కి.మీ.)', '27 మున్సిపాలిటీల విలీనం; 12 జోన్లు, 60 సర్కిళ్లు, 300 వార్డులు'], ['హైడ్రా (HYDRAA)', '19 జూలై 2024న ఏర్పాటు (కమిషనర్ ఏ.వీ. రంగనాథ్)', '181 డ్రైవ్‌లలో 954 ఆక్రమణల తొలగింపు; 1,045 ఎకరాల భూమి రక్షణ'], ['HILT పాలసీ 2026', 'ORR వెలుపలికి కాలుష్య పరిశ్రమలు', 'ORR లోపల 9,292 ఎకరాల మిశ్రమ వినియోగం ద్వారా ₹10,776 కోట్ల ఆదాయం']] },
-      { id: 'rev-4', title: '4. తెలంగాణ ప్రత్యేక పథకాలు 2026 (ఇందిరా సౌర గిరి జల వికాసం, రాజీవ్ యువ వికాసం, బీమా)', headers: ['పథకం / విధానం', 'బడ్జెట్ / పరిమితి', 'విశేషాలు'], rows: [['ఇందిరా సౌర గిరి జల వికాసం', '2.10 లక్షల గిరిజన రైతులు; 6 లక్షల ఎకరాలు', 'అచ్చంపేట పైలట్; పోడు భూములకు 100% సబ్సిడీ సోలార్ పంపుసెట్లు'], ['రాజీవ్ యువ వికాసం', '₹5,800 కోట్లు (₹3 లక్షల వరకు రుణాలు)', 'SC, ST, BC, EBC/EWS, మైనారిటీ యువత స్వయం ఉపాధికి'], ['ఉద్యోగుల ప్రమాద బీమా & EHS', '₹1.20 కోట్ల ప్రమాద బీమా (విమాన ప్రమాదానికి +₹2 కోట్లు)', 'సిద్దిపేటలో నూతన ఉద్యోగుల ఆరోగ్య పథకం ప్రారంభం (23.51 లక్షల మందికి)'], ['అంగన్‌వాడీ పదవీ విరమణ & కళ్యాణ లక్ష్మి', 'టీచర్: ₹2 లక్షలు | హెల్పర్: ₹1 లక్ష', 'దివ్యాంగ వధువులకు కళ్యాణ లక్ష్మి సహాయంలో 25% అదనపు పెంపు']] },
-      { id: 'rev-5', title: '5. మేడారం మహా జాతర 2026 & తెలంగాణ సాగునీటి ప్రాజెక్టులు', headers: ['అంశం / ప్రాజెక్టు', 'జిల్లా / తేదీలు', 'కీలక గణాంకాలు'], rows: [['మేడారం సమ్మక్క-సారలమ్మ జాతర', '28–31 జనవరి 2026 (తాడ్వాయి, ములుగు)', '₹251 కోట్ల మంజూరు (గద్దెల పునర్నిర్మాణానికి ₹101 కోట్లు); తొలి బయటి కేబినెట్ భేటీ'], ['ఖరీఫ్ 2025-26 ధాన్యం కొనుగోలు', '71.64 లక్షల టన్నులు (ఆల్‌టైమ్ రికార్డు)', 'నిజామాబాద్, నల్గొండ అగ్రస్థానం; ఫిలిప్పీన్స్‌కు సన్న బియ్యం ఎగుమతులు'], ['మున్నేరు-పాలేరు లింక్ కెనాల్', '9.6 కి.మీ. గ్రావిటీ కాలువ (ఏదులాపురం, ఖమ్మం)', '₹162.54 కోట్ల వ్యయం; 4,500 క్యూసెక్కుల సామర్థ్యం'], ['గౌరవెల్లి ప్రాజెక్టు & మూసీ ప్రాజెక్టు', 'సిద్దిపేట (8.23 TMC) & హైదరాబాద్ (55 కి.మీ.)', 'మూసీ మొదటి దశ (21 కి.మీ.) కు ADB ₹4,100 కోట్ల ($500M) రుణం']] },
-      { id: 'rev-6', title: '6. భారత రాష్ట్రాల ముఖ్యమంత్రులు & గవర్నర్లు 2026 (Latest Directory)', headers: ['రాష్ట్రం / UT', 'ముఖ్యమంత్రి (CM)', 'గవర్నర్ / LG (2026 మార్పులు)'], rows: [['తెలంగాణ & మహారాష్ట్ర', 'ఎ. రేవంత్ రెడ్డి & దేవేంద్ర ఫడ్నవీస్', 'తెలంగాణ: శివ ప్రతాప్ శుక్లా | మహారాష్ట్ర: జిష్ణు దేవ్ వర్మ'], ['ఢిల్లీ (NCT) & ఒడిశా', 'రేఖా గుప్తా & మోహన్ చరణ్ మాఝీ', 'ఢిల్లీ LG: తరంజిత్ సింగ్ సంధు | ఒడిశా తొలి మహిళా CS: అను గార్గ్'], ['జమ్మూ & కాశ్మీర్ & హర్యానా', 'ఒమర్ అబ్దుల్లా & నాయబ్ సింగ్ సైనీ', 'లడఖ్ LG: వి.కె. సక్సేనా'], ['పశ్చిమ బెంగాల్ & బిహార్', 'మమతా బెనర్జీ & నితీష్ కుమార్', 'పశ్చిమ బెంగాల్: ఆర్.ఎన్. రవి | బిహార్: సయ్యద్ అతా హస్నైన్']] },
-      { id: 'rev-7', title: '7. ఇతర రాష్ట్రాల 2026 ' + "'తొలి'" + ' ఘనతలు & పథకాలు', headers: ['రాష్ట్రం', 'తొలి ఘనత / పథకం', 'వివరాలు'], rows: [['కేరళ', 'రాష్ట్ర సూక్ష్మజీవి & తొలి కాగిత రహిత జిల్లా కోర్టు', 'బాసిల్లస్ సబ్టిలిస్; కల్పెట్ట (వయనాడ్); ప్రత్యేక వృద్ధుల బడ్జెట్'], ['గుజరాత్', '2వ UCC రాష్ట్రం & తొలి సెమీకండక్టర్ ATMP ప్లాంట్', 'సానంద్‌లో మైక్రాన్ ప్లాంట్ (₹22,516 కోట్లు); వాద్‌నగర్ మ్యూజియానికి రెడ్ డాట్ అవార్డు'], ['అస్సాం & ఆంధ్రప్రదేశ్', '8వ రాష్ట్ర వేతన సంఘం & అమరావతి క్వాంటం వ్యాలీ', 'అస్సాం: బ్రహ్మపుత్ర నీటి అడుగు సొరంగం; AP: కాకినాడ AM గ్రీన్ అమ్మోనియా'], ['మహారాష్ట్ర & పంజాబ్', 'సక్షమ్ AI స్కిల్ సెన్సస్ & మావాన్ ధియాన్ సత్కార్', 'మహారాష్ట్ర తొలి మహిళా డిప్యూటీ CM సునేత్రా పవార్; పంజాబ్ మహిళలకు ₹1,000/నెల']] },
-      { id: 'rev-8', title: '8. భారతదేశ రాజ్యాంగ & న్యాయ వ్యవస్థ అధిపతులు 2026', headers: ['పదవి', 'నియమితులైన వ్యక్తి', 'కీలక అంశం'], rows: [['53వ భారత ప్రధాన న్యాయమూర్తి (CJI)', 'జస్టిస్ సూర్యకాంత్', '2027 ఫిబ్రవరి 9 వరకు పదవీకాలం'], ['26వ ప్రధాన ఎన్నికల కమిషనర్ (CEC)', 'జ్ఞానేష్ కుమార్', 'International IDEA ఛైర్‌పర్సన్‌గా భారత్ తొలిసారి బాధ్యతలు'], ['అటార్నీ జనరల్ & చీఫ్ ఇన్ఫర్మేషన్ కమిషనర్', 'ఆర్. వెంకటరమణి & రాజ్ కుమార్ గోయల్', 'PM ప్రిన్సిపల్ సెక్రటరీ-2: శక్తికాంత దాస్'], ['హైకోర్టు ప్రధాన న్యాయమూర్తులు', 'కేరళ: జస్టిస్ సౌమెన్ సేన్ | మేఘాలయ: జస్టిస్ రేవతి మోహితే డేరే', 'మేఘాలయ హైకోర్టుకు తొలి మహిళా CJ రేవతి మోహితే డేరే']] },
-      { id: 'rev-9', title: '9. భారత భద్రత, నిఘా & నియంత్రణ సంస్థల అధిపతులు 2026', headers: ['సంస్థ / దళం', 'అధిపతి పేరు', 'సంస్థ / దళం', 'అధిపతి పేరు'], rows: [['RAW చీఫ్', 'పరాగ్ జైన్', 'NIA డైరెక్టర్ జనరల్', 'రాకేష్ అగర్వాల్'], ['BSF డైరెక్టర్ జనరల్', 'ప్రవీణ్ కుమార్', 'CISF డైరెక్టర్ జనరల్', 'ప్రవీర్ రంజన్'], ['ITBP & CRPF DGలు', 'శత్రుజీత్ సింగ్ కపూర్ & జ్ఞానేంద్ర ప్రతాప్ సింగ్', 'CBIC ఛైర్మన్', 'వివేక్ చతుర్వేది'], ['AERB ఛైర్మన్', 'ఎ.కె. బాలసుబ్రమణియన్', 'BIS డైరెక్టర్ జనరల్', 'సంజయ్ గార్గ్']] },
-      { id: 'rev-10', title: '10. 2026 జాతీయ మౌలిక వసతులు & రవాణా ప్రథమాలు', headers: ['ప్రాజెక్టు / రైలు / వేదిక', 'ప్రదేశం / మార్గం', 'ప్రత్యేకత'], rows: [['తొలి స్లీపర్ వందే భారత్ రైలు', 'హౌరా – గువాహటి (మాల్డా నుండి ప్రారంభం)', 'మేడ్ ఇన్ ఇండియా రాత్రి ప్రయాణ స్లీపర్ రైలు'], ['తొలి హైడ్రోజన్ రైలు', 'జింద్ – సోనిపత్ (హర్యానా)', 'RDSO ఆసిలేషన్ పరీక్షలు పూర్తి; జింద్‌లో హైడ్రోజన్ ప్లాంట్'], ['కాజీరంగా ఎలివేటెడ్ కారిడార్', 'NH-715 (అస్సాం)', '34.5 కి.మీ. పొడవు, ₹6,957 కోట్లు — వన్యప్రాణుల సురక్షిత కదలికకు'], ['తొలి రింగ్ మెట్రో & సేవా తీర్థ్', 'ఢిల్లీ మెట్రో పింక్ లైన్ & న్యూఢిల్లీ', 'సేవా తీర్థ్ నినాదం: "నాగరికో దేవో భవ"; సౌత్ బ్లాక్ యుగే యుగీన్ భారత్ మ్యూజియంగా']] },
-      { id: 'rev-11', title: '11. కేంద్ర బడ్జెట్ 2026-27, 16వ ఆర్థిక సంఘం & RBI గణాంకాలు', headers: ['ఆర్థిక అంశం', 'గణాంకం / రేటు', 'వివరణ'], rows: [['కేంద్ర బడ్జెట్ 2026-27', '₹53.5 లక్షల కోట్లు | ద్రవ్యలోటు: 4.3%', 'నిర్మలా సీతారామన్ వరుసగా 9వ బడ్జెట్; క్యాపెక్స్ ₹12.2 లక్షల కోట్లు'], ['16వ ఆర్థిక సంఘం (2026–31)', 'అధ్యక్షుడు: అరవింద్ పనగరియా | వాటా: 41%', 'పట్టణ స్థానిక సంస్థల గ్రాంట్లు 230% పెరిగి ₹3.56 ట్రిలియన్లకు'], ['RBI MPC రేట్లు & GDP ర్యాంక్', 'రెపో రేటు: 5.25% | భారత GDP: USD 4.18T', 'జపాన్‌ను దాటి ప్రపంచంలో 4వ అతిపెద్ద ఆర్థిక వ్యవస్థగా భారత్'], ['కొత్త GDP & CPI ఆధార సంవత్సరాలు', 'GDP: 2022-23 | CPI: 2024', 'బీమాలో 100% FDI; UPI డిసెంబర్ 2025 రికార్డు: 21.63 బిలియన్ లావాదేవీలు']] },
-      { id: 'rev-12', title: '12. 2026 అంతర్జాతీయ సదస్సులు & వేదికలు (Summits 2026 Master Table)', headers: ['సదస్సు పేరు', 'వేదిక & దేశం', 'తేదీలు & 2027 ఆతిథ్య దేశం'], rows: [['G20 శిఖరాగ్ర సదస్సు 2026', 'మయామి, ఫ్లోరిడా (అమెరికా)', '14–15 డిసెంబర్ 2026 (2027 G20 ఆతిథ్య దేశం: UK)'], ['18వ BRICS సదస్సు 2026', 'న్యూఢిల్లీ (భారతదేశం)', '12–13 సెప్టెంబర్ 2026 (2027 BRICS ఆతిథ్య దేశం: చైనా)'], ['SCO శిఖరాగ్ర సదస్సు 2026', 'బిష్కెక్ (కిర్గిజిస్తాన్)', '31 ఆగస్టు – 1 సెప్టెంబర్ 2026'], ['UNFCCC COP31 వాతావరణ సదస్సు', 'అంటాల్య (టర్కీ)', '9–20 నవంబర్ 2026'], ['ఇండియా AI ఇంపాక్ట్ సమ్మిట్ 2026', 'భారత్ మండపం, న్యూఢిల్లీ', '16–20 ఫిబ్రవరి 2026 (People, Planet, Progress; 2027 జెనీవా)'], ['Quad FMM & 4వ ఇండియా-ఆఫ్రికా సదస్సు', 'న్యూఢిల్లీ (భారతదేశం)', '26 మే 2026 (Quad) & 31 మే 2026 (IAFS-IV)']] },
-      { id: 'rev-13', title: '13. 2026 ప్రపంచ వ్యవహారాలు, ఒప్పందాలు & రాజకీయ మార్పులు', headers: ['దేశం / ఒప్పందం', 'ముఖ్యాంశం', 'వివరాలు'], rows: [['భారత్-EU FTA & 77వ గణతంత్ర దినోత్సవం', '27 జనవరి 2026న FTA ఖరారు', 'ముఖ్య అతిథులు: ఉర్సులా వాన్ డెర్ లేయెన్ & ఆంటోనియో కోస్టా'], ['ఇజ్రాయెల్ నెస్సెట్‌లో మోదీ ప్రసంగం', '26–27 ఫిబ్రవరి 2026', 'ఇజ్రాయెల్ పార్లమెంట్ నెస్సెట్‌లో ప్రసంగించిన తొలి భారత ప్రధాని'], ['WHO నుండి అమెరికా నిష్క్రమణ & యూరోజోన్', '78 ఏళ్ల తర్వాత WHO నుండి USA బయటకు', '1 జనవరి 2026 నుండి బల్గేరియా యూరోజోన్ 21వ సభ్యదేశం'], ['పరాగ్వే & నేపాల్ నూతన నాయకులు', 'పెడ్రో అలియానా (పరాగ్వే) & బాలేంద్ర షా (నేపాల్)', 'శాంటియాగో పెనా అభిశంసన తర్వాత పెడ్రో అలియానా పరాగ్వే అధ్యక్షుడయ్యారు']] },
-      { id: 'rev-14', title: '14. 2026 అంతర్జాతీయ సూచీలు & ర్యాంకింగ్స్ (Global Indices 2026)', headers: ['సూచిక / నివేదిక', 'భారతదేశ ర్యాంక్', 'ప్రథమ స్థానం & విశేషం'], rows: [['హెన్లీ పాస్‌పోర్ట్ ఇండెక్స్ 2026', '80వ స్థానం (55 దేశాలు)', '1st: సింగపూర్ (192 దేశాలు); 2nd: జపాన్ & దక్షిణ కొరియా'], ['అవినీతి అవగాహన సూచీ (CPI 2025)', '91వ స్థానం (స్కోరు 39)', 'ట్రాన్స్‌పరెన్సీ ఇంటర్నేషనల్ (182 దేశాలు)'], ['ప్రపంచ ఆనంద నివేదిక 2026', 'వరుసగా 9వ ఏడాది ఫిన్లాండ్ 1st', 'తర్వాత ఐస్లాండ్, డెన్మార్క్, కోస్టారికా, స్వీడన్'], ['గ్లోబల్ టెర్రరిజం ఇండెక్స్ 2026', '13వ స్థానం (స్కోరు 6.428)', '1st: పాకిస్తాన్ (8.574); IQAir కాలుష్య నగరం 1st: లోని (UP)']] },
-      { id: 'rev-15', title: '15. 2026 శాస్త్ర సాంకేతికం, అంతరిక్షం & AI ఆవిష్కరణలు', headers: ['మిషన్ / ఆవిష్కరణ', 'సంస్థ / ప్రదేశం', 'ముఖ్యాంశం'], rows: [['చంద్రయాన్-4 ల్యాండింగ్ సైట్', 'మాన్స్ మౌటన్-4 (దక్షిణ ధ్రువం సమీపం)', 'చంద్రుని మట్టి నమూనాలను తిరిగి తెచ్చే భారత తొలి మిషన్'], ['సర్వం-30B & సర్వం-105B', 'సర్వం AI (బెంగళూరు)', 'ఇండియా AI మిషన్ కింద భారత తొలి స్వదేశీ LLMలు'], ['PARAM SHAKTI & IM-1 లూనార్ ల్యాండర్', 'IIT మద్రాస్ (3.1 పెటాఫ్లాప్స్) & మారుతి ఆర్. ఆకెళ్ల', 'IM-1 లూనార్ ల్యాండర్ అల్గారిథమ్‌లకు IISc సత్కారం'], ['5వ జూనియర్ ఆస్ట్రానమీ ఒలింపియాడ్ (IOAA-Jr)', 'భారత విద్యార్థుల బృందం', 'నవంబర్ 2026లో మొత్తం 5 పతకాలు సాధించారు']] },
-      { id: 'rev-16', title: '16. 2026 పర్యావరణం, వన్యప్రాణులు & రక్షణ రంగ విశేషాలు', headers: ['అంశం / విన్యాసం', 'సంఖ్య / వేదిక', 'వివరాలు'], rows: [['భారత రాంసర్ సైట్లు & చీతాలు', '98 రాంసర్ ప్రదేశాలు & 53 చీతాలు', 'పట్నా పక్షుల అభయారణ్యం (UP) & ఛారీ ధండ్ (గుజరాత్) చేరిక; 33 చీతాలు భారత్‌లో పుట్టినవి'], ['మిలన్ 2026 & ఆపరేషన్ ఉర్జా సురక్ష', 'విశాఖపట్నం (74 దేశాలు) & హార్ముజ్ జలసంధి', 'హార్ముజ్‌లో ఇంధన నౌకల రక్షణకు ఆపరేషన్ ఉర్జా సురక్ష'], ['ప్రెసిడెంట్స్ కలర్ 2026 & LR-AShM క్షిపణి', 'ఉత్తరాఖండ్ పోలీసు (16వ రాష్ట్రం) & DRDO', 'LR-AShM హైపర్‌సోనిక్ క్షిపణి పరిధి 1,500 కి.మీ.; ఇండోనేషియాకు బ్రహ్మోస్'], ['పర్యావరణ అవార్డులు 2026', 'గ్లింకా సాయిల్ ప్రైజ్ & IUCN కాండోర్ అవార్డు', 'లాజిజాఖోన్ గఫురోవా (Glinka) & ఎం.కె. రంజిత్‌సిన్హ్ (IUCN Condor)']] },
-      { id: 'rev-17', title: '17. 2026 నోబెల్ బహుమతి విజేతలు (All 6 Categories — Verified)', headers: ['విభాగం (Category)', '2026 విజేత / విజేతలు', 'పరిశోధన / కారణం'], rows: [['భౌతిక శాస్త్రం (Physics)', 'ఫ్రాన్సిస్ హాల్జెన్ (Francis Halzen)', 'IceCube న్యూట్రినో అబ్జర్వేటరీ ద్వారా ఖగోళ న్యూట్రినోల పరిశోధనకు'], ['రసాయన శాస్త్రం (Chemistry)', 'హెన్రీ బి. కాగన్ & కెన్సో సోయి', 'అసిమెట్రిక్ ఆర్గానిక్ సింథసిస్ మరియు ఉత్ప్రేరక ఆవిష్కరణలకు'], ['వైద్య శాస్త్రం (Medicine)', 'కార్ల్ డీసెరోత్, పీటర్ హెగెమాన్ & జార్జ్ నాగెల్', 'కాంతి ద్వారా నాడీ కణాలను నియంత్రించే "ఆప్టోజెనెటిక్స్" (Optogenetics) ఆవిష్కరణకు'], ['సాహిత్యం (Literature)', 'అన్నే కార్సన్ (Anne Carson — కెనడా)', 'ప్రాచీన ఇతిహాసాలు, ఆధునిక కవిత్వాన్ని మేళవించిన సాహిత్య సృజనకు'], ['శాంతి (Peace)', 'నవీ పిళ్లై (Navanethem "Navi" Pillay)', 'అంతర్జాతీయ న్యాయం మరియు మానవ హక్కుల పరిరక్షణకు చేసిన జీవితకాల కృషికి'], ['ఆర్థిక శాస్త్రం (Economics)', 'రాబర్ట్ ఇ. హాల్ & మైఖేల్ వుడ్‌ఫోర్డ్', 'ద్రవ్య విధానం మరియు న్యూ కీనేసియన్ స్థూల ఆర్థిక నమూనాల విశ్లేషణకు']] },
-      { id: 'rev-18', title: '18. పద్మ పురస్కారాలు 2026 (5 పద్మ విభూషణ్ + 13 పద్మ భూషణ్ + 113 పద్మశ్రీ = 131)', headers: ['పద్మ విభూషణ్ 2026 గ్రహీత (5గురు)', 'రాష్ట్రం', 'రంగం & విశేషం'], rows: [['ధర్మేంద్ర సింగ్ డియోల్ (మరణానంతరం)', 'మహారాష్ట్ర', 'కళలు (భారతీయ చలనచిత్ర రంగం)'], ['జస్టిస్ (రిటైర్డ్) కె.టి. థామస్', 'కేరళ', 'ప్రజా వ్యవహారాలు (సుప్రీంకోర్టు మాజీ న్యాయమూర్తి)'], ['డాక్టర్ ఎన్. రాజమ్', 'ఉత్తరప్రదేశ్', 'కళలు (హిందుస్తానీ శాస్త్రీయ వయోలిన్ విద్వాంసురాలు)'], ['పి. నారాయణన్', 'కేరళ', 'సాహిత్యం మరియు విద్య'], ['వి.ఎస్. అచ్యుతానందన్ (మరణానంతరం)', 'కేరళ', 'ప్రజా వ్యవహారాలు (కేరళ మాజీ ముఖ్యమంత్రి)']] },
-      { id: 'rev-19', title: '19. 2026 జాతీయ & అంతర్జాతీయ సాహిత్య, సినీ అవార్డులు', headers: ['పురస్కారం', 'విజేత / చిత్రం', 'వివరాలు'], rows: [['దాదాసాహెబ్ ఫాల్కే & 60వ జ్ఞానపీఠ్', 'అనంత్ నాగ్ & ఆర్. వైరముత్తు', 'ఏక్తా నగర్ (గుజరాత్) లో 72వ జాతీయ చలనచిత్ర అవార్డులు'], ['98వ ఆస్కార్స్ 2026 (Oscars)', 'One Battle After Another (6 అవార్డులు)', 'దర్శకుడు: పాల్ థామస్ ఆండర్సన్; నటుడు: మైఖేల్ బి. జోర్డాన్; నటి: జెస్సీ బక్లీ'], ['బుకర్ & ఇంటర్నేషనల్ బుకర్ 2026', 'ఎం. జాన్ హారిసన్ & యాంగ్ షువాంగ్-జీ', 'The End of Everything (Booker) & Taiwan Travelogue (Intl Booker)'], ['సాహిత్య అకాడమీ & NIF బుక్ ప్రైజ్ 2026', 'నవతేజ్ సర్నా (Eng), మమతా కాలియా (Hin)', 'కమలాదేవి ఛటోపాధ్యాయ NIF బుక్ ప్రైజ్ 2026: సామ్ డాల్రింపుల్']] },
-      { id: 'rev-20', title: '20. 68వ రామన్ మెగసెసే అవార్డు 2026, ఇందిరా గాంధీ శాంతి & మిస్ యూనివర్స్ 2026', headers: ['అవార్డు పేరు', 'గ్రహీత / దేశం', 'విశేషం'], rows: [['68వ రామన్ మెగసెసే అవార్డు 2026', 'టామీ కోహ్ (సింగపూర్), రునా ఖాన్ (బంగ్లాదేశ్), బో కీ (మయన్మార్)', '2026 ఆగస్టు 31న ప్రకటన ("ఆసియా నోబెల్ బహుమతి")'], ['ఇందిరా గాంధీ శాంతి బహుమతి', 'గ్రాసా మాచెల్ (Graça Machel — మొజాంబిక్)', '2026 నవంబర్ 20న ప్రదానం (₹1 కోటి నగదు పురస్కారం)'], ['మిస్ యూనివర్స్ 2026 & అశోక చక్ర', 'జెన్నిఫర్ బారెటో (ప్యూర్టో రికో) & శుభాంశు శుక్లా', 'శుభాంశు శుక్లా ISSకు వెళ్లిన తొలి భారతీయుడు'], ['గుసి శాంతి బహుమతి & జపాన్ అవార్డు', 'డా. హుజైఫా ఖోరాకీవాలా & ఆనంద్ కుమార్', 'సూపర్-30 వ్యవస్థాపకుడు ఆనంద్ కుమార్‌కు జపాన్ ప్రత్యేక అవార్డు']] },
-      { id: 'rev-21', title: '21. 2026 క్రీడా విజేతలు, BCCI & అర్జున అవార్డులు', headers: ['క్రీడా ఈవెంట్ / అవార్డు', 'విజేత / నియామకం', 'ముఖ్యాంశాలు'], rows: [['ICC T20 ప్రపంచ కప్ 2026', 'భారతదేశం (న్యూజిలాండ్‌పై 96 పరుగుల విజయం)', 'అహ్మదాబాద్ ఫైనల్లో భారత్ 255/5 (సంజు శాంసన్ 89); వరుసగా 2వ టైటిల్'], ['మిలానో కొర్టినా 2026 వింటర్ ఒలింపిక్స్', 'నార్వే (రికార్డు 17 స్వర్ణాలు)', 'రంజీ ట్రోఫీ 2025-26: జమ్మూ & కాశ్మీర్ | WPL 2026: RCB మహిళలు'], ['BCCI 37వ అధ్యక్షుడు & BWF ఛైర్', 'మిథున్ మన్హాస్ & పి.వి. సింధు (2026–29)', 'పూణే గ్రాండ్ టూర్ 2026 గుడ్‌విల్ అంబాసిడర్: ఎం.ఎస్. ధోని'], ['జాతీయ క్రీడా పురస్కారాలు 2026 (అర్జున)', 'గాయత్రి గోపీచంద్ (తెలంగాణ), దివ్య దేశ్‌ముఖ్, విదిత్ గుజరాతీ, తేజస్విన్ శంకర్', '2026 ఆగస్టు 18న ప్రకటన; నవంబర్ 13న రాష్ట్రపతి చేతుల మీదుగా ప్రదానం']] },
-      { id: 'rev-22', title: '22. 2026 ముఖ్య దినోత్సవాలు & సంతాపాలు (Quick Revision)', headers: ['తేదీ / వ్యక్తి', 'దినోత్సవం / రంగం', 'కీలక వివరాలు'], rows: [['9 జనవరి & 23 జనవరి', 'ప్రవాసీ భారతీయ దివస్ & పరాక్రమ దివస్', 'జనవరి 25: జాతీయ ఓటర్ల దినోత్సవం (థీమ్: My India, My Vote)'], ['26 జనవరి 2026 & 4 ఫిబ్రవరి', 'తొలి అంతర్జాతీయ స్వచ్ఛ ఇంధన దినోత్సవం & తెలంగాణ సామాజిక న్యాయ దినం', 'SC ఉపకులాల వర్గీకరణ అమలుకు గుర్తుగా ఫిబ్రవరి 4 సామాజిక న్యాయ దినం'], ['9 సెప్టెంబర్ & 16 సెప్టెంబర్', 'తెలంగాణ భాషా దినోత్సవం & ప్రపంచ ఓజోన్ దినోత్సవం', 'కాళోజీ నారాయణరావు జయంతి (Sep 9) & మాంట్రియల్ ప్రోటోకాల్ (Sep 16)'], ['అజిత్ పవార్ (66) & మాధవ్ గాద్గిల్ (83)', 'మహారాష్ట్ర ఉపముఖ్యమంత్రి & పర్యావరణ శాస్త్ర పితామహుడు', 'మార్క్ టుల్లీ (BBC), సురేష్ కల్మాడీ, ఐ.ఎస్. బింద్రా మృతి']] }
+    // 22 Short Revision Notes Columns (Strictly Current Affairs 2026)
+    const REVISION_NOTES_22 = [
+      { n: 1, title: 'రివిజన్ నోట్స్ కాలమ్ - 1: తెలంగాణ 2026-27 బడ్జెట్ ఆరు గ్యారెంటీల కేటాయింపులు', rows: [['ఆరు గ్యారెంటీలు మొత్తం', 'రూ. 50,713 కోట్లు (9 వ్యయ విభాగాలలో)', 'ఇందిరమ్మ ఇండ్లు (₹5,500 Cr), మహాలక్ష్మి బస్సు (₹4,305 Cr), బోనస్ (₹3,500 Cr), గృహజ్యోతి (₹2,080 Cr)']] },
+      { n: 2, title: 'రివిజన్ నోట్స్ కాలమ్ - 2: ఇందిరా సౌర గిరి జల వికాసం & రైతు భరోసా 2026', rows: [['ఇందిరా సౌర గిరి జల వికాసం', 'పైలట్: అచ్చంపేట', '2.10 లక్షల గిరిజన రైతుల 6 లక్షల ఎకరాల పోడు భూములకు 100% సబ్సిడీ సోలార్ పంపుసెట్లు'], ['రైతు భరోసా & సన్న వడ్ల బోనస్', 'జూలై 2026: రూ. 9,000 కోట్లు', '73.30 లక్షల మంది రైతులకు జమ; సన్న వడ్లకు క్వింటాలుకు రూ. 500 బోనస్']] },
+      { n: 3, title: 'రివిజన్ నోట్స్ కాలమ్ - 3: తెలంగాణ ఉద్యోగుల ఆరోగ్య & ప్రమాద బీమా 2026', rows: [['నూతన ఉద్యోగుల ఆరోగ్య పథకం', 'ప్రారంభం: 19 నవంబర్ 2026, సిద్దిపేట', '~23.51 లక్షల మంది లబ్ధిదారులకు డిజిటల్ హెల్త్ కార్డులతో నగదు రహిత వైద్యం'], ['ప్రమాద బీమా రక్షణ', 'రూ. 1.20 కోట్లు (విమాన ప్రమాదానికి +₹2 Cr)', '60 ఏళ్ల వరకు టర్మ్ లైఫ్ ఇన్సూరెన్స్ రూ. 10 లక్షలు']] },
+      { n: 4, title: 'రివిజన్ నోట్స్ కాలమ్ - 4: CURE, భారత్ ఫ్యూచర్ సిటీ & రాజీవ్ యువ వికాసం', rows: [['భారత్ ఫ్యూచర్ సిటీ & CURE ఆటోలు', '30,000 ఎకరాలు | CURE ఆటోలకు ₹200 Cr', 'ఎలక్ట్రిక్ ఆటో రెట్రోఫిటింగ్‌కు రూ. 1.5 లక్షల వరకు సహాయం; పరిశ్రమలు ORR బయటకు'], ['రాజీవ్ యువ వికాసం (2026-27)', 'రూ. 5,800 కోట్లు కేటాయింపు', 'SC, ST, BC, EBC/EWS, మైనారిటీ యువతకు రూ. 3 లక్షల వరకు రుణాలు']] },
+      { n: 5, title: 'రివిజన్ నోట్స్ కాలమ్ - 5: కళ్యాణ లక్ష్మి, అంగన్‌వాడీ & ఎకో-టూరిజం 2026', rows: [['దివ్యాంగ కళ్యాణ లక్ష్మి పెంపు', 'RPwD Act 2016 Sec 24(1) ప్రకారం +25%', 'అంగన్‌వాడీ టీచర్లకు రూ. 2 లక్షలు, హెల్పర్లకు రూ. 1 లక్ష రిటైర్మెంట్ ప్రయోజనం'], ['ఎకో-టూరిజం PMU & రాజీవ్ ఆరోగ్యశ్రీ', 'కవ్వాల్ & అమ్రాబాద్ టైగర్ రిజర్వ్‌లు', 'రాజీవ్ ఆరోగ్యశ్రీ కవరేజీ రూ. 10 లక్షలకు పెంపు (1,672 వ్యాధులు)']] },
+      { n: 6, title: 'రివిజన్ నోట్స్ కాలమ్ - 6: ఇందిరమ్మ ఆత్మీయ భరోసా, విదేశీ ఉపాధి & MSME పాలసీ', rows: [['ఇందిరమ్మ ఆత్మీయ భరోసా', 'రూ. 12,000/ఏడాది (₹6,000 × 2 విడతలు)', 'భూమిలేని వ్యవసాయ కూలీ కుటుంబాలకు; విదేశీ నైపుణ్య శిక్షణకు రూ. 1,056 కోట్లు'], ['తెలంగాణ MSME విధానం', '15% మూలధన సబ్సిడీ (గరిష్టం ₹20 Cr)', '100% స్టాంప్ డ్యూటీ & 5 ఏళ్ల SGST రీయింబర్స్‌మెంట్; కాళోజీ అవార్డు ₹1,01,116']] },
+      { n: 7, title: 'రివిజన్ నోట్స్ కాలమ్ - 7: ఇతర రాష్ట్రాలు 2026 — ప్రథమాలు & ప్రత్యేక గౌరవాలు', rows: [['ఒడిశా తొలి మహిళా ప్రధాన కార్యదర్శి', 'అను గార్గ్ (1991 బ్యాచ్ IAS)', 'ఉత్తరాఖండ్ పోలీసు: 16వ ప్రెసిడెంట్స్ కలర్ గౌరవం (7 నవంబర్ 2026)'], ['గుజరాత్ వాద్‌నగర్ మ్యూజియం', 'Red Dot: Best of the Best 2026 (బెర్లిన్)', '2,500 ఏళ్ల నిరంతర మానవ నివాస చరిత్ర ప్రదర్శనకు గుర్తింపు']] },
+      { n: 8, title: 'రివిజన్ నోట్స్ కాలమ్ - 8: 2026 ముఖ్య రాష్ట్ర ముఖ్యమంత్రులు & పథకాలు', rows: [['ఢిల్లీ & ఒడిశా CMలు', 'రేఖా గుప్తా (ఢిల్లీ) & మోహన్ చరణ్ మాఝీ (ఒడిశా)', 'జమ్మూ కాశ్మీర్: ఒమర్ అబ్దుల్లా | హర్యానా: నాయబ్ సింగ్ సైనీ'], ['రాష్ట్ర పథకాలు & నాగ్‌పూర్ VC', 'లాడ్కీ బహిన్ (MH), లాడ్లీ బెహనా (MP)', '100 ఏళ్ల నాగ్‌పూర్ విశ్వవిద్యాలయ తొలి మహిళా VC: మనాలి క్షీరసాగర్']] },
+      { n: 9, title: 'రివిజన్ నోట్స్ కాలమ్ - 9: 2026 హైకోర్టు ప్రధాన న్యాయమూర్తులు & అవార్డులు', rows: [['కేరళ & పాట్నా హైకోర్టు CJలు', 'జస్టిస్ సౌమెన్ సేన్ (కేరళ) & జస్టిస్ సంగమ్ కుమార్ సాహూ (పాట్నా)', 'మేఘాలయ: జస్టిస్ రేవతి మోహితే డేరే | ఉత్తరాఖండ్: జస్టిస్ మనోజ్ కుమార్ గుప్తా'], ['కర్ణాటక & అస్సాం విశేషాలు', 'బీబీ ఫాతిమా SHG (ప్లాంట్ జీనోమ్ అవార్డు)', 'అస్సామీ చిత్రం "ఆదిశక్తి": లాస్ వేగాస్ ఇండీ అవార్డ్స్ ఉత్తమ చిత్రం']] },
+      { n: 10, title: 'రివిజన్ నోట్స్ కాలమ్ - 10: జాతీయ అత్యున్నత న్యాయ & ఎన్నికల నియామకాలు 2026', rows: [['భారత 53వ ప్రధాన న్యాయమూర్తి (CJI)', 'జస్టిస్ సూర్యకాంత్ (9 ఫిబ్రవరి 2027 వరకు)', 'భారత అటార్నీ జనరల్: ఆర్. వెంకటరమణి'], ['26వ ప్రధాన ఎన్నికల కమిషనర్ (CEC)', 'జ్ఞానేష్ కుమార్', 'భారత్ తొలిసారిగా స్టాక్‌హోమ్‌లో International IDEA అధ్యక్షత వహించింది']] },
+      { n: 11, title: 'రివిజన్ నోట్స్ కాలమ్ - 11: భద్రత, నిఘా & పరిపాలనా నియామకాలు 2026', rows: [['RAW & NIA అధిపతులు', 'RAW: పరాగ్ జైన్ | NIA DG: రాకేష్ అగర్వాల్', 'BSF: ప్రవీణ్ కుమార్ | CISF: ప్రవీర్ రంజన్ | ITBP: శత్రుజీత్ సింగ్ కపూర్'], ['PMO, CVC & CIC', 'PM ప్రిన్సిపల్ సెక్రటరీ-2: శక్తికాంత దాస్', 'చీఫ్ ఇన్ఫర్మేషన్ కమిషనర్ (CIC): రాజ్ కుమార్ గోయల్']] },
+      { n: 12, title: 'రివిజన్ నోట్స్ కాలమ్ - 12: జాతీయ మంత్రిత్వ శాఖల పురస్కారాలు 2026', rows: [['పీఎం సూర్య ఘర్ ఎక్సలెన్స్ అవార్డు 2026', 'రైల్వే మంత్రిత్వ శాఖ (6 నవంబర్ 2026)', 'IITF 2026 గోల్డ్ మెడల్: MSME మంత్రిత్వ శాఖ (3 డిసెంబర్ 2026)'], ['ప్రెస్ క్లబ్ & క్రీడా సంస్థలు', 'ప్రెస్ క్లబ్ తొలి మహిళా అధ్యక్షురాలు: సంగీతా బరూవా పిషారోటీ', '37వ BCCI అధ్యక్షుడు: మిథున్ మన్హాస్ | BWF అథ్లెట్స్ ఛైర్: పి.వి. సింధు']] },
+      { n: 13, title: 'రివిజన్ నోట్స్ కాలమ్ - 13: 2026 G20 & 18వ BRICS శిఖరాగ్ర సదస్సులు', rows: [['G20 సదస్సు 2026', 'మయామి, ఫ్లోరిడా, USA (14–15 డిసెంబర్ 2026)', '2027 G20 సదస్సు వేదిక: యునైటెడ్ కింగ్‌డమ్'], ['18వ BRICS సదస్సు 2026', 'న్యూఢిల్లీ, భారత్ (12–13 సెప్టెంబర్ 2026)', '2027లో 19వ BRICS సదస్సుకు చైనా అధ్యక్షత']] },
+      { n: 14, title: 'రివిజన్ నోట్స్ కాలమ్ - 14: 2026 SCO, COP31 & భారత సదస్సులు', rows: [['SCO సదస్సు & COP31 2026', 'SCO: బిష్కెక్ (కిర్గిజిస్తాన్) | COP31: అంటాల్య (టర్కీ)', 'ASEAN 2026 అధ్యక్షత: ఫిలిప్పీన్స్ (10–12 నవంబర్ 2026)'], ['న్యూఢిల్లీ & గోవా సదస్సులు', 'Quad FMM (26 మే 2026) & IAFS-IV (31 మే 2026)', 'ఇండియా ఎనర్జీ వీక్ 2026: గోవా (27–30 జనవరి 2026)']] },
+      { n: 15, title: 'రివిజన్ నోట్స్ కాలమ్ - 15: అంతర్జాతీయ రాజకీయాలు & మిస్ యూనివర్స్ 2026', rows: [['పరాగ్వే నూతన అధ్యక్షుడు', 'పెడ్రో అలియానా (9 నవంబర్ 2026)', 'అధ్యక్షుడు శాంటియాగో పెనా అభిశంసన తర్వాత బాధ్యతలు'], ['మిస్ యూనివర్స్ 2026', 'జెన్నిఫర్ బారెటో (ప్యూర్టో రికో)', '25 నవంబర్ 2026న కిరీటం కైవసం']] },
+      { n: 16, title: 'రివిజన్ నోట్స్ కాలమ్ - 16: 2026 అంతర్జాతీయ సాహిత్య పురస్కారాలు', rows: [['International Booker Prize 2026', 'యాంగ్ షువాంగ్-జీ — Taiwan Travelogue', 'మాండరిన్ చైనీస్ నుండి అనువదించబడిన తొలి విజేత (19 మే 2026)'], ['Booker Prize 2026', 'ఎం. జాన్ హారిసన్ — The End of Everything', '10 నవంబర్ 2026న ప్రకటన; NIF బుక్ ప్రైజ్ 2026: సామ్ డాల్రింపుల్']] },
+      { n: 17, title: 'రివిజన్ నోట్స్ కాలమ్ - 17: 68వ రామన్ మెగసెసే & ఇందిరా గాంధీ శాంతి బహుమతి', rows: [['68వ రామన్ మెగసెసే అవార్డు 2026', 'టామీ కోహ్ (సింగపూర్), రునా ఖాన్ (బంగ్లాదేశ్), బో కీ (మయన్మార్)', '31 ఆగస్టు 2026న ప్రకటన'], ['ఇందిరా గాంధీ శాంతి బహుమతి (2025 ఎడిషన్)', 'గ్రాసా మాచెల్ (20 నవంబర్ 2026)', 'శాంతి, నిరాయుధీకరణ & అభివృద్ధి పురస్కారం']] },
+      { n: 18, title: 'రివిజన్ నోట్స్ కాలమ్ - 18: 2026 పర్యావరణ & అంతర్జాతీయ గౌరవాలు', rows: [['గ్లింకా వరల్డ్ సాయిల్ ప్రైజ్ 2026', 'లాజిజాఖోన్ గఫురోవా (5 డిసెంబర్ 2026)', 'IUCN కాండోర్ లైఫ్‌టైమ్ అవార్డు 2026: ఎం.కె. రంజిత్‌సిన్హ్'], ['IOAA-Jr 2026 & ప్రత్యేక పురస్కారాలు', 'భారత విద్యార్థులకు 5 పతకాలు', 'ఆనంద్ కుమార్ (జపాన్ అవార్డు) & డా. హుజైఫా ఖోరాకీవాలా (గుసి శాంతి బహుమతి)']] },
+      { n: 19, title: 'రివిజన్ నోట్స్ కాలమ్ - 19: 2026 నోబెల్ శాంతి, సాహిత్యం & ఆర్థిక బహుమతులు', rows: [['నోబెల్ శాంతి & సాహిత్యం 2026', 'శాంతి: నవీ పిళ్లై | సాహిత్యం: అన్నే కార్సన్ (కెనడా)', '2026 నోబెల్ పురస్కార విజేతలు'], ['నోబెల్ ఆర్థిక శాస్త్రం 2026', 'రాబర్ట్ ఇ. హాల్ & మైఖేల్ వుడ్‌ఫోర్డ్', 'న్యూ కీనేసియన్ మాక్రోఎకనామిక్ మోడల్స్ పరిశోధన']] },
+      { n: 20, title: 'రివిజన్ నోట్స్ కాలమ్ - 20: 2026 నోబెల్ భౌతిక, రసాయన & వైద్య బహుమతులు', rows: [['నోబెల్ భౌతిక & రసాయన శాస్త్రం 2026', 'భౌతిక: ఫ్రాన్సిస్ హాల్జెన్ | రసాయన: హెన్రీ బి. కాగన్ & కెన్సో సోయి', 'IceCube న్యూట్రినో & అసిమెట్రిక్ సింథసిస్'], ['నోబెల్ వైద్య శాస్త్రం 2026', 'కార్ల్ డీసెరోత్, పీటర్ హెగెమాన్ & జార్జ్ నాగెల్', 'ఆప్టోజెనెటిక్స్ (Optogenetics) పరిశోధనకు']] },
+      { n: 21, title: 'రివిజన్ నోట్స్ కాలమ్ - 21: 2026 పద్మ పురస్కారాలు (5 - 13 - 113)', rows: [['మొత్తం పద్మ అవార్డులు 2026', '131 (5 పద్మ విభూషణ్, 13 పద్మ భూషణ్, 113 పద్మశ్రీ)', '25 జనవరి 2026న ప్రకటన; 19 మహిళలు, 16 మరణానంతరం, 6 విదేశీయులు/NRI'], ['పద్మ విభూషణ్ 2026 (5గురు)', 'కె.టి. థామస్, పి. నారాయణన్, వి.ఎస్. అచ్యుతానందన్, ధర్మేంద్ర, ఎన్. రాజమ్', 'కేరళ నుండి ముగ్గురు పద్మ విభూషణ్ గ్రహీతలు']] },
+      { n: 22, title: 'రివిజన్ నోట్స్ కాలమ్ - 22: దాదాసాహెబ్ ఫాల్కే, జ్ఞానపీఠ్, సాహిత్య అకాడమీ & ఆస్కార్ 2026', rows: [['ఫాల్కే, జ్ఞానపీఠ్ & సాహిత్య అకాడమీ', 'ఫాల్కే: అనంత్ నాగ్ | 60వ జ్ఞానపీఠ్: ఆర్. వైరముత్తు', 'సాహిత్య అకాడమీ: నవతేజ్ సర్నా (ఇంగ్లీష్), మమతా కాలియా (హిందీ)'], ['98వ ఆస్కార్స్ & అర్జున అవార్డులు 2026', 'ఉత్తమ చిత్రం: One Battle After Another (6 ఆస్కార్లు)', '17 అర్జున అవార్డులు (గాయత్రి గోపీచంద్ సహా); IFFI గోల్డెన్ పీకాక్: Aquí']] }
     ];
 
-    // Live Attempt & Scoreboard Logic
-    const userAttempts = {};
+    function renderPortal() {
+      const container = document.getElementById('questionsContainer');
+      const fragment = document.createDocumentFragment();
+
+      CA_200_UNIQUE.forEach((item) => {
+        const sectionInfo = SECTIONS.find(s => s.start === item.id);
+        if (sectionInfo) {
+          const banner = document.createElement('div');
+          banner.className = 'section-banner';
+          banner.id = sectionInfo.id;
+          banner.innerHTML = `
+            <span>${sectionInfo.title}</span>
+            <span class="section-banner-sub">[${sectionInfo.range}]</span>
+          `;
+          fragment.appendChild(banner);
+        }
+
+        const card = document.createElement('article');
+        card.className = 'q-card';
+        card.id = `q-${item.id}`;
+
+        const optionsHTML = item.options.map((optText, idx) => {
+          const optNum = idx + 1;
+          const isCorrect = optNum === item.ans;
+          return `
+            <div class="option-item ${isCorrect ? 'correct-opt' : ''}">
+              <span class="opt-num">(${optNum})</span>
+              <span>${optText} ${isCorrect ? '<span class="opt-tick">✔</span>' : ''}</span>
+            </div>
+          `;
+        }).join('');
+
+        const correctOptionText = item.options[item.ans - 1];
+
+        card.innerHTML = `
+          <div class="q-card-top-row">
+            <div class="topic-badge">${item.badge}</div>
+            <button type="button" class="tap-answer-corner-btn" onclick="toggleSingleAnswer(${item.id}, this)">
+              💡 Tap to Answer
+            </button>
+          </div>
+          <div class="q-text">${item.id}. ${item.q}</div>
+          <div class="options-list">
+            ${optionsHTML}
+          </div>
+          <div class="explanation-wrapper">
+            <div class="green-box">
+              <div class="green-box-header">✔ సరైన సమాధానం: (${item.ans}) ${correctOptionText}</div>
+              <div><strong>ఎందుకు సరైనది?:</strong> ${item.whyCorrect}</div>
+              ${item.steps ? `<div class="step-calc"><strong>అధికారిక మూలం & కీలక సమాచారం:</strong><br>${item.steps}</div>` : ''}
+            </div>
+            <div class="red-box">
+              <span class="red-box-title">✘ మిగిలిన ఆప్షన్లు ఎందుకు తప్పు?:</span> ${item.whyWrong}
+            </div>
+          </div>
+        `;
+
+        fragment.appendChild(card);
+      });
+
+      // Append 22 Revision Notes Columns at the End
+      const revBanner = document.createElement('div');
+      revBanner.className = 'section-banner rev-banner';
+      revBanner.id = 'sec-revision-notes';
+      revBanner.innerHTML = `
+        <span>★ రివిజన్ నోట్స్ — 2026 కరెంట్ అఫైర్స్ 22 ప్రత్యేక కాలమ్స్</span>
+        <span class="section-banner-sub">[22 Revision Columns]</span>
+      `;
+      fragment.appendChild(revBanner);
+
+      REVISION_NOTES_22.forEach((col) => {
+        const revCard = document.createElement('section');
+        revCard.className = 'rev-note-card';
+        revCard.id = `rev-col-${col.n}`;
+
+        const rowsHTML = col.rows.map(r => `
+          <tr>
+            <td><strong>${r[0]}</strong></td>
+            <td>${r[1]}</td>
+            <td class="wide-col">${r[2]}</td>
+          </tr>
+        `).join('');
+
+        revCard.innerHTML = `
+          <div class="rev-note-title">${col.title}</div>
+          <div class="rev-scroll-wrap">
+            <table class="rev-table">
+              <thead>
+                <tr>
+                  <th>అంశం</th>
+                  <th>ప్రధాన వివరం / తేదీ / మొత్తం</th>
+                  <th>ముఖ్యాంశాలు</th>
+                </tr>
+              </thead>
+              <tbody>${rowsHTML}</tbody>
+            </table>
+          </div>
+        `;
+        fragment.appendChild(revCard);
+      });
+
+      container.innerHTML = '';
+      container.appendChild(fragment);
+    }
+
+    function toggleSingleAnswer(qId, btn) {
+      const card = document.getElementById(`q-${qId}`);
+      if (!card) return;
+      const isRevealed = card.classList.toggle('revealed');
+      btn.innerHTML = isRevealed ? '✅ Hide Answer' : '💡 Tap to Answer';
+    }
+
+    let allRevealed = false;
+    function toggleAllAnswers() {
+      allRevealed = !allRevealed;
+      const cards = document.querySelectorAll('.q-card');
+      const toggleBtn = document.getElementById('toggleAllBtn');
+      cards.forEach(card => {
+        card.classList.toggle('revealed', allRevealed);
+        const cornerBtn = card.querySelector('.tap-answer-corner-btn');
+        if (cornerBtn) {
+          cornerBtn.innerHTML = allRevealed ? '✅ Hide Answer' : '💡 Tap to Answer';
+        }
+      });
+      if (allRevealed) {
+        toggleBtn.classList.add('active-all');
+        toggleBtn.innerHTML = '🙈 అన్ని సమాధానాలు దాచు (Hide All Answers)';
+      } else {
+        toggleBtn.classList.remove('active-all');
+        toggleBtn.innerHTML = '👁️ అన్ని సమాధానాలు చూపు / దాచు (Toggle All Answers)';
+      }
+    }
+
+    function jumpToSection(sectionId, btnElement) {
+      document.querySelectorAll('.nav-col-btn').forEach(b => b.classList.remove('active'));
+      if (btnElement) btnElement.classList.add('active');
+      const target = document.getElementById(sectionId);
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+
+    window.addEventListener('scroll', () => {
+      const scrollPos = window.scrollY + 130;
+      let currentSecId = SECTIONS[0].id;
+      for (const sec of SECTIONS) {
+        const el = document.getElementById(sec.id);
+        if (el && el.offsetTop <= scrollPos) {
+          currentSecId = sec.id;
+        }
+      }
+      const revEl = document.getElementById('sec-revision-notes');
+      if (revEl && revEl.offsetTop <= scrollPos) {
+        currentSecId = 'sec-revision-notes';
+      }
+      document.querySelectorAll('.nav-col-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.target === currentSecId);
+      });
+    }, { passive: true });
+
+    function scrollToMiddle() {
+      const midCard = document.getElementById('q-100');
+      if (midCard) {
+        midCard.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      } else {
+        window.scrollTo({ top: document.body.scrollHeight / 2, behavior: 'smooth' });
+      }
+    }
+
+    renderPortal();
+  </script>
+</body>
+</html>

@@ -45,25 +45,17 @@
       "folder": "PDFs",
       "postType": "post",
       "updatedAt": 1797923827908
-    }
-  },
-  "privateFolders": [
-    {
-      "uid": "PF-1797923927729",
-      "parentUid": "",
-      "publicTitle": "Hello",
-      "linkedSlides": [
+    },
+    "Post/Pdf.html": {
+      "sections": [
         "Home"
       ],
-      "accessSig": "",
-      "enabled": true,
-      "pinned": false,
-      "trending": false,
-      "assignedPosts": [],
-      "htmlContent": "",
-      "updatedAt": 1797923927729
+      "folder": "Home",
+      "postType": "post",
+      "updatedAt": 1797928558952
     }
-  ],
+  },
+  "privateFolders": [],
   "customSig": "8bb3b341:e9ac70",
-  "updatedAt": 1797928475498
+  "updatedAt": 1797928558952
 }

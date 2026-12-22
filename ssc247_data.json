@@ -18,25 +18,7 @@
       "customHtml": ""
     }
   ],
-  "posts": [
-    {
-      "uid": "SSC-1797925346952",
-      "title": "Ntpc",
-      "folder": "PDFs",
-      "sections": [
-        "Home",
-        "PDFs"
-      ],
-      "type": "html",
-      "postType": "post",
-      "visibility": "public",
-      "pinned": false,
-      "trending": false,
-      "durationMins": 15,
-      "htmlContent": "",
-      "updatedAt": 1797925346953
-    }
-  ],
+  "posts": [],
   "ghPostMeta": {
     "Post/Aso.html": {
       "sections": [
@@ -67,5 +49,5 @@
   },
   "privateFolders": [],
   "customSig": "8bb3b341:e9ac70",
-  "updatedAt": 1797959914274
+  "updatedAt": 1797959961124
 }

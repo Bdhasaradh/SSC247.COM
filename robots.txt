@@ -1,7 +1,0 @@
-User-agent: *
-Allow: /
-Disallow: /admin.html
-Disallow: /admin.js
-Disallow: /ssc247_data.json
-
-Sitemap: https://ssc247.com/sitemap.xml

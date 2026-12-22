@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title id="pageTitle">Document Viewer</title>
+<style>
+* {
+box-sizing: border-box;
+}
+html, body {
+margin: 0;
+padding: 0;
+width: 100%;
+height: 100%;
+font-family: Arial, sans-serif;
+background-color: #f4f4f9;
+overflow: hidden;
+}
+.header {
+background-color: #0056b3;
+color: #ffffff;
+padding: 12px 16px;
+display: flex;
+justify-content: space-between;
+align-items: center;
+height: 60px;
+box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+gap: 10px;
+}
+.header h1 {
+margin: 0;
+font-size: 16px;
+white-space: nowrap;
+overflow: hidden;
+text-overflow: ellipsis;
+}
+.actions {
+display: flex;
+gap: 8px;
+flex-shrink: 0;
+}
+.btn {
+color: #ffffff;
+padding: 8px 12px;
+text-decoration: none;
+border-radius: 5px;
+font-size: 13px;
+font-weight: bold;
+border: none;
+cursor: pointer;
+}
+.btn-download {
+background-color: #28a745;
+}
+.btn-download:hover {
+background-color: #218838;
+}
+.btn-admin {
+background-color: #ffc107;
+color: #000000;
+}
+.btn-admin:hover {
+background-color: #e0a800;
+}
+.admin-panel {
+display: none;
+background-color: #ffffff;
+padding: 12px 16px;
+border-bottom: 2px solid #0056b3;
+gap: 8px;
+flex-wrap: wrap;
+align-items: center;
+}
+.admin-panel input {
+padding: 8px;
+border: 1px solid #cccccc;
+border-radius: 4px;
+font-size: 14px;
+flex: 1;
+min-width: 160px;
+}
+.btn-save {
+background-color: #007bff;
+}
+.btn-cancel {
+background-color: #6c757d;
+}
+.pdf-container {
+width: 100%;
+height: calc(100vh - 60px);
+position: relative;
+background-color: #e9ecef;
+}
+.pdf-container iframe {
+width: 100%;
+height: 100%;
+border: none;
+display: block;
+}
+.fallback-bar {
+position: absolute;
+bottom: 0;
+left: 0;
+right: 0;
+background: rgba(0, 0, 0, 0.75);
+color: #ffffff;
+text-align: center;
+padding: 8px;
+font-size: 13px;
+}
+.fallback-bar a {
+color: #ffc107;
+font-weight: bold;
+text-decoration: underline;
+}
+</style>
+</head>
+<body>
+​<div class="header">
+<h1 id="docTitleDisplay">Document Viewer</h1>
+<div class="actions">
+<button id="adminToggleBtn" class="btn btn-admin">Admin Edit</button>
+<a id="downloadBtn" href="#" download class="btn btn-download">Download PDF</a>
+</div>
+</div>
+​<div id="adminPanel" class="admin-panel">
+<input type="text" id="editTitleInput" placeholder="Enter Document Title">
+<input type="text" id="editFileInput" placeholder="Enter PDF file name (e.g., NTPC.pdf)">
+<button id="saveBtn" class="btn btn-save">Save and Load</button>
+<button id="cancelBtn" class="btn btn-cancel">Cancel</button>
+</div>
+​<div class="pdf-container">
+<iframe id="pdfFrame" src="" title="PDF Document Viewer"></iframe>
+<div class="fallback-bar">
+If the PDF does not load, <a id="directOpenLink" href="#" target="_blank">open it directly here</a>.
+</div>
+</div>
+​<script>
+// Default settings (Change these directly if needed)
+const DEFAULT_TITLE = "Document Viewer";
+const DEFAULT_PDF_FILE = "sample.pdf";
+const ADMIN_PIN = "1234";
+​let currentTitle = localStorage.getItem("custom_pdf_title") || DEFAULT_TITLE;
+let currentPdfFile = localStorage.getItem("custom_pdf_file") || DEFAULT_PDF_FILE;
+​function buildPdfUrl(fileName) {
+// If user enters a full https:// link, use it directly
+if (fileName.startsWith("http://") || fileName.startsWith("https://")) {
+return fileName;
+}
+// Fix for ?route=Post/Pdf.html routing on ssc247.com
+const origin = window.location.origin;
+return origin + "/Post/" + fileName.replace(/^/+/, "");
+}
+​function loadDocument(title, fileName) {
+document.getElementById("pageTitle").textContent = title;
+document.getElementById("docTitleDisplay").textContent = title;
+​const fullPdfUrl = buildPdfUrl(fileName);
+​document.getElementById("downloadBtn").href = fullPdfUrl;
+document.getElementById("directOpenLink").href = fullPdfUrl;
+​const viewerUrl = "https://docs.google.com/viewer?url=" + encodeURIComponent(fullPdfUrl) + "&embedded=true";
+document.getElementById("pdfFrame").src = viewerUrl;
+}
+​loadDocument(currentTitle, currentPdfFile);
+​document.getElementById("adminToggleBtn").addEventListener("click", function () {
+const isTrusted = localStorage.getItem("trusted_admin_device") === "true";
+​if (!isTrusted) {
+const enteredPin = prompt("Enter Admin PIN to verify trusted device:");
+if (enteredPin === ADMIN_PIN) {
+localStorage.setItem("trusted_admin_device", "true");
+} else {
+alert("Invalid PIN. Access denied.");
+return;
+}
+}
+​document.getElementById("editTitleInput").value = currentTitle;
+document.getElementById("editFileInput").value = currentPdfFile;
+document.getElementById("adminPanel").style.display = "flex";
+});
+​document.getElementById("saveBtn").addEventListener("click", function () {
+const newTitle = document.getElementById("editTitleInput").value.trim();
+const newFile = document.getElementById("editFileInput").value.trim();
+​if (!newFile) {
+alert("Please enter a valid PDF file name.");
+return;
+}
+​currentTitle = newTitle || DEFAULT_TITLE;
+currentPdfFile = newFile;
+​localStorage.setItem("custom_pdf_title", currentTitle);
+localStorage.setItem("custom_pdf_file", currentPdfFile);
+​loadDocument(currentTitle, currentPdfFile);
+document.getElementById("adminPanel").style.display = "none";
+});
+​document.getElementById("cancelBtn").addEventListener("click", function () {
+document.getElementById("adminPanel").style.display = "none";
+});
+</script>
+​</body>
+</html>

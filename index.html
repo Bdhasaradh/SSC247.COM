@@ -2,96 +2,95 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
-    <meta http-equiv="Pragma" content="no-cache">
-    <meta http-equiv="Expires" content="0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>SSC247.com — Free Independent Education Platform | Mock Tests & PDFs</title>
-    <meta name="description" content="SSC247.com is a Free Independent Education Platform offering Free Mock Tests, Study Notes, Previous Papers & PDFs.">
+    <meta name="description" content="SSC247.com is a free independent education platform offering competitive exam mock tests, Telugu & English study notes, practice papers, and revision guides for TSLPRB, TGPSC, SSC & RRB.">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://ssc247.com/">
     <meta property="og:site_name" content="SSC247.com">
     <meta property="og:type" content="website">
     <meta property="og:title" content="SSC247.com — Free Independent Education Platform">
-    <meta property="og:description" content="Free Mock Tests, Study Notes & Exam PDFs on SSC247.com — An Independent Free Education Platform.">
-    <meta name="x-cipher-stream" id="cipherStream" content="sitarifotw⁹52⁹525#{(•306₹&(₹{°{×&!=&#{6×a7z9k3m8p1q4w0e">
+    <meta property="og:description" content="Free Mock Tests, Study Notes & Exam Practice Material for Telangana Police, TGPSC, SSC & RRB aspirants.">
+    <meta property="og:url" content="https://ssc247.com/">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Telugu:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="/style.css">
+    <!-- Google AdSense Verification Code: అప్రూవల్ కోసం అప్లై చేసేటప్పుడు Google ఇచ్చే స్క్రిప్ట్‌ను ఇక్కడ పేస్ట్ చేయండి -->
 </head>
 <body>
 
-    <!-- Full-Screen Ciphertext Shield (Triggers Automatically on DevTools / Inspect) -->
-    <div id="cipherShieldOverlay" class="cipher-shield" aria-hidden="true">
-        <div class="cipher-shield-box">
-            <div class="cipher-shield-badge">🔒 ENCRYPTED CIPHER STREAM ACTIVE</div>
-            <div id="cipherMatrixOutput" class="cipher-matrix"></div>
+<div class="app-shell">
+    <!-- Top Utility Bar (No public Admin button) -->
+    <div class="utility-bar">
+        <div class="utility-inner">
+            <div class="utility-left">
+                <button type="button" class="mode-switch" onclick="toggleDarkMode()" title="Switch Day / Dark Mode">
+                    <span id="moonIcon">🌕</span>
+                    <span id="modeText">Day</span>
+                </button>
+                <span class="independent-pill">Free Independent Education Platform</span>
+            </div>
+            <div class="utility-links">
+                <a href="/about.html">About</a>
+                <a href="/contact.html">Contact</a>
+            </div>
         </div>
     </div>
 
-    <!-- Main Application Shell -->
-    <div id="appShell" class="app-shell">
+    <!-- Hero Header -->
+    <header class="site-header">
+        <div class="header-glow"></div>
+        <div class="header-content">
+            <div class="brand-badge">FREE EDUCATION PORTAL</div>
+            <a href="/" class="brand-title">SSC247<span>.com</span></a>
+            <p class="brand-sub">Independent Education Platform • Free Mock Tests, Study Notes & Practice Papers</p>
 
-        <!-- Top Premium Utility Bar -->
-        <div class="utility-bar" id="sec-utility">
-            <div class="utility-inner">
-                <div class="utility-left">
-                    <button type="button" class="mode-switch" onclick="toggleDarkMode()" title="Switch Day / Dark Mode">
-                        <span id="moonIcon">🌕</span>
-                        <span id="modeText">Day</span>
-                    </button>
-                    <span class="independent-pill">🎓 Free Independent Education Platform</span>
-                </div>
-                <button type="button" class="admin-trigger" onclick="initAdminAccess()">🛡️ Admin Panel</button>
+            <div class="hero-search-wrap">
+                <span class="search-icon">🔍</span>
+                <input type="text" id="globalSearchInput" class="hero-search-input" placeholder="Search exams, polity, history, mock tests, PDFs..." oninput="handleGlobalSearch(this.value)">
+                <button type="button" id="clearSearchBtn" class="clear-search-btn" onclick="clearGlobalSearch()" style="display:none;">✕</button>
+            </div>
+
+            <nav class="header-slides" id="slideTabsContainer" aria-label="Primary Categories"></nav>
+        </div>
+    </header>
+
+    <!-- Main Content Viewport -->
+    <main id="mainViewport" class="animate-in"></main>
+
+    <!-- Educational Intro Section (Helps AdSense understand site value on Home) -->
+    <section class="seo-intro-box" aria-label="About SSC247.com">
+        <h2>About SSC247.com Free Study Portal</h2>
+        <p>SSC247.com is an independent educational resource built for students preparing for Telangana Police Constable &amp; SI (TSLPRB), TGPSC, SSC, and RRB competitive examinations. Browse subject-wise practice sets covering Polity, Telangana History, Indian Geography, General Science, English, and Current Affairs in both Telugu and English.</p>
+    </section>
+
+    <!-- Clean Static Policy Footer -->
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <div class="footer-brand">SSC247<span>.com</span></div>
+            <p class="footer-tagline">Free Independent Education Platform for Competitive Exam Aspirants</p>
+            <nav class="footer-links" aria-label="Footer Links">
+                <a class="footer-link" href="/">Home</a>
+                <a class="footer-link" href="/about.html">About Us</a>
+                <a class="footer-link" href="/contact.html">Contact Us</a>
+                <a class="footer-link" href="/privacy-policy.html">Privacy Policy</a>
+                <a class="footer-link" href="/terms.html">Terms &amp; Conditions</a>
+                <a class="footer-link" href="/disclaimer.html">Disclaimer</a>
+            </nav>
+            <div class="footer-divider"></div>
+            <div class="footer-copy">© 2026 <b>SSC247.com</b>. All Rights Reserved.</div>
+            <div class="footer-disclaimer">
+                Disclaimer: SSC247.com is an independent educational website and is NOT affiliated with SSC, TSLPRB, TGPSC, RRB, or any Government organization or official recruitment board.
             </div>
         </div>
+    </footer>
+</div>
 
-        <!-- Premium Hero Header + Slide Navigation -->
-        <header id="sec-header">
-            <div class="header-glow"></div>
-            <div class="header-content">
-                <div class="brand-badge">FREE EDUCATION PORTAL</div>
-                <h1 class="brand-title" onclick="goHomeSafely()">SSC247<span>.com</span></h1>
-                <p class="brand-sub">Free Independent Education Platform • Mock Tests, Study Guides & Exam PDFs</p>
+<div id="modalMount"></div>
+<div id="toastMount" class="toast-mount"></div>
+<div id="printContainer"></div>
 
-                <!-- Quick Search Bar -->
-                <div class="hero-search-wrap">
-                    <span class="search-icon">🔍</span>
-                    <input type="text" id="globalSearchInput" class="hero-search-input" placeholder="Search exams, PDFs, notes, folders..." oninput="handleGlobalSearch(this.value)">
-                    <button type="button" id="clearSearchBtn" class="clear-search-btn" onclick="clearGlobalSearch()" style="display:none;">✕</button>
-                </div>
-
-                <!-- Dynamic Slide Bar Folders -->
-                <nav class="header-slides" id="slideTabsContainer" aria-label="Primary Sections"></nav>
-            </div>
-        </header>
-
-        <!-- Main Dynamic Viewport -->
-        <main id="mainViewport" class="animate-in"></main>
-
-        <!-- PDF-Only Floating 3-Button Navigation Mount -->
-        <div id="pdfFloatMount"></div>
-
-        <!-- Clean Premium Footer (Zero Fake Visitors / Live Counters) -->
-        <footer id="sec-footer">
-            <div class="footer-inner">
-                <div class="footer-brand">SSC247<span>.com</span></div>
-                <p class="footer-tagline">Free Independent Education Platform for Competitive Exam Aspirants</p>
-                <div class="footer-links" id="footerLinksContainer"></div>
-                <div class="footer-divider"></div>
-                <div class="footer-copy">© 2026 <b>SSC247.com</b>. All Rights Reserved.</div>
-                <div class="footer-disclaimer">
-                    Disclaimer: SSC247.com is a 100% Independent Free Education Platform and is NOT affiliated with, endorsed by, or connected to any Government body or official recruitment board.
-                </div>
-            </div>
-        </footer>
-
-    </div>
-
-    <!-- Modals, Toasts & Print Engine -->
-    <div id="modalMount"></div>
-    <div id="toastMount" class="toast-mount"></div>
-    <div id="printContainer"></div>
-
-    <script src="/app.js"></script>
+<script src="/app.js"></script>
 </body>
 </html>

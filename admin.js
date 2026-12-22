@@ -1,5 +1,8 @@
 /* ==========================================================================
-   SSC247.com — Dedicated Admin Console (admin.js)
+   SSC247.com — Dedicated Admin Console (admin.js) — Premium Edition
+   - Default Royal Green & Gold theme + Admin Custom Color Picker
+   - Public / Private toggle on every GitHub & Local post (auto-adjust order)
+   - Upload Date & Time tracking & display across Admin + posts.json
    - Never pushes private IP/device logs to public GitHub ssc247_data.json
    - Auto-generates static /posts.json and /sitemap.xml straight to GitHub
    - Keeps existing default password (21514480) & reset PIN (8525) hashes
@@ -40,6 +43,7 @@ const SECRET_PIN_SIG = (function () {
 })();
 
 const TOP_12_THEMES = [
+    { name: "Royal Green & Gold", p: "#0b5d3b", d: "#074028", a: "#d4af37" },
     { name: "Royal Blue", p: "#1d4ed8", d: "#0f2970", a: "#f59e0b" },
     { name: "Emerald Green", p: "#059669", d: "#065f46", a: "#f59e0b" },
     { name: "Deep Indigo", p: "#4338ca", d: "#312e81", a: "#ec4899" },
@@ -50,12 +54,13 @@ const TOP_12_THEMES = [
     { name: "Sunset Orange", p: "#ea580c", d: "#9a3412", a: "#fde047" },
     { name: "Navy Gold", p: "#1e3a8a", d: "#172554", a: "#eab308" },
     { name: "Forest Olive", p: "#4d7c0f", d: "#365314", a: "#fb923c" },
-    { name: "Magenta Rose", p: "#db2777", d: "#9d174d", a: "#fde047" },
-    { name: "Cyan Sky", p: "#0284c7", d: "#075985", a: "#f59e0b" }
+    { name: "Magenta Rose", p: "#db2777", d: "#9d174d", a: "#fde047" }
 ];
 
 const DEFAULT_PUBLIC_DATA = {
     themeIdx: 0,
+    customTheme: { p: "#0b5d3b", d: "#074028", a: "#d4af37" },
+    useCustomTheme: true,
     slides: [
         { name: "Home", customHtml: "" },
         { name: "Exams", customHtml: "" },
@@ -87,6 +92,7 @@ let folderSearchQuery = "";
 let syncStatusLabel = localStorage.getItem("ssc247_gh_pat") ? "🟢 GitHub Connected" : "⚪ Token Not Set";
 let syncTimer = null;
 
+/* Utility Helpers */
 function escHtml(s) {
     return String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
 }
@@ -99,18 +105,41 @@ function utf8ToBase64(str) {
     for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
     return btoa(bin);
 }
+function formatDateTime(ts) {
+    if (!ts) return "Date N/A";
+    const d = new Date(ts);
+    if (isNaN(d.getTime())) return "Date N/A";
+    return d.toLocaleString("en-IN", {
+        day: "2-digit",
+        month: "short",
+        year: "numeric",
+        hour: "2-digit",
+        minute: "2-digit",
+        hour12: true
+    });
+}
 function showToast(msg, isError = false) {
     const mount = document.getElementById("toastMount");
+    if (!mount) return;
     const el = document.createElement("div");
     el.className = "toast-item" + (isError ? " error" : "");
     el.textContent = msg;
     mount.appendChild(el);
-    setTimeout(() => el.remove(), 2800);
+    setTimeout(() => el.remove(), 3000);
+}
+function getActiveTheme() {
+    if (adminData.useCustomTheme && adminData.customTheme && adminData.customTheme.p) {
+        return adminData.customTheme;
+    }
+    return TOP_12_THEMES[adminData.themeIdx] || TOP_12_THEMES[0];
 }
 function applyAdminTheme() {
-    const t = TOP_12_THEMES[adminData.themeIdx] || TOP_12_THEMES[0];
+    const t = getActiveTheme();
     document.documentElement.style.setProperty("--primary", t.p);
-    document.documentElement.style.setProperty("--primary-dark", t.d);
+    document.documentElement.style.setProperty("--primary-color", t.p);
+    document.documentElement.style.setProperty("--primary-dark", t.d || "#074028");
+    document.documentElement.style.setProperty("--accent", t.a || "#d4af37");
+    document.documentElement.style.setProperty("--accent-color", t.a || "#d4af37");
     document.documentElement.setAttribute("data-theme", localStorage.getItem("ssc247_dark_mode") === "1" ? "dark" : "light");
 }
 function toggleAdminDark() {
@@ -148,8 +177,11 @@ async function putGitHubFile(filePath, contentStr, message) {
 
 function saveData(autoPush = true) {
     // Public payload ONLY — zero IPs, zero login logs, zero tokens
+    const activeTheme = getActiveTheme();
     const cleanPublic = {
         themeIdx: adminData.themeIdx || 0,
+        useCustomTheme: Boolean(adminData.useCustomTheme),
+        customTheme: activeTheme,
         slides: (adminData.slides || []).filter(s => String(s.name || "").toLowerCase() !== "admin"),
         posts: adminData.posts || [],
         ghPostMeta: adminData.ghPostMeta || {},
@@ -189,17 +221,23 @@ async function scanGitHubPostFolder(writeStaticJson = false) {
             const items = await res.json();
             if (!Array.isArray(items)) continue;
             items.forEach((item, idx) => {
-                if (item.type === "file" && /\.(html|htm)$/i.test(item.name)) {
-                    const cleanTitle = item.name.replace(/\.(html|htm)$/i, "").replace(/[-_]+/g, " ");
+                if (item.type === "file" && /\.(html|htm|pdf)$/i.test(item.name)) {
+                    const cleanTitle = item.name.replace(/\.(html|htm|pdf)$/i, "").replace(/[-_]+/g, " ");
                     const meta = adminData.ghPostMeta[item.path] || {};
                     const sections = Array.isArray(meta.sections) && meta.sections.length ? meta.sections : ["Home"];
+                    const isPdf = /\.pdf$/i.test(item.name) || item.name.toLowerCase().includes("pdf");
+                    const uploadedAt = meta.uploadedAt || meta.updatedAt || Date.now();
                     collected.push({
                         uid: "GH-" + btoa(unescape(encodeURIComponent(item.path))).replace(/=/g, ""),
                         path: item.path,
                         title: meta.customTitle || (cleanTitle.charAt(0).toUpperCase() + cleanTitle.slice(1)),
                         sections,
-                        postType: meta.postType || (item.name.toLowerCase().includes("pdf") ? "pdf" : "post"),
-                        updatedAt: meta.updatedAt || (Date.now() + idx)
+                        postType: meta.postType || (isPdf ? "pdf" : "post"),
+                        visibility: meta.visibility || "public",
+                        pinned: Boolean(meta.pinned),
+                        trending: Boolean(meta.trending),
+                        uploadedAt,
+                        updatedAt: meta.updatedAt || uploadedAt
                     });
                 }
             });
@@ -213,6 +251,12 @@ async function scanGitHubPostFolder(writeStaticJson = false) {
             if (res.ok) collected = await res.json();
         } catch (e) {}
     }
+
+    // Sort: Pinned first, then newest uploadedAt first
+    collected.sort((a, b) => {
+        if (Boolean(b.pinned) !== Boolean(a.pinned)) return b.pinned ? 1 : -1;
+        return (b.uploadedAt || 0) - (a.uploadedAt || 0);
+    });
 
     githubPosts = collected;
 
@@ -241,10 +285,13 @@ async function generateAndSaveSitemap() {
         `${SITE_ORIGIN}/disclaimer.html`
     ];
 
-    const postUrls = githubPosts.map(p => {
-        const encoded = p.path.split("/").map(encodeURIComponent).join("/");
-        return `${SITE_ORIGIN}/${encoded}`;
-    });
+    // Only include PUBLIC posts in sitemap
+    const postUrls = githubPosts
+        .filter(p => (p.visibility || "public") === "public")
+        .map(p => {
+            const encoded = p.path.split("/").map(encodeURIComponent).join("/");
+            return `${SITE_ORIGIN}/${encoded}`;
+        });
 
     const today = new Date().toISOString().split("T")[0];
     const xml =
@@ -255,7 +302,7 @@ async function generateAndSaveSitemap() {
 
     try {
         await putGitHubFile("sitemap.xml", xml, "Regenerate sitemap.xml");
-        showToast(`✅ Saved sitemap.xml (${staticPages.length + postUrls.length} URLs)!`);
+        showToast(`✅ Saved sitemap.xml (${staticPages.length + postUrls.length} Public URLs)!`);
     } catch (e) {
         showToast("Failed to save sitemap.xml: " + e.message, true);
     }
@@ -293,7 +340,7 @@ function renderLoginScreen(resetMode = false) {
     vp.innerHTML = `
     <div class="modal-card" style="margin:40px auto;">
         <h2 style="margin-bottom:6px;">🔐 Admin Panel Login</h2>
-        <p style="font-size:12.5px;color:var(--muted);margin-bottom:14px;">SSC247.com Separate Admin Console</p>
+        <p style="font-size:12.5px;color:var(--muted);margin-bottom:14px;">SSC247.com Dedicated Admin Console</p>
         <input type="password" id="loginPass" class="input-ctrl" placeholder="Enter Master Password" onkeydown="if(event.key==='Enter') doLogin()">
         <button type="button" class="btn-primary" onclick="doLogin()">Login</button>
         <div style="text-align:center;margin-top:12px;">
@@ -374,7 +421,7 @@ function renderAutoAssignHtml() {
             </select>
             <input type="text" class="input-ctrl" style="flex:1;min-width:180px;margin:0;" placeholder="Filter posts..." value="${escHtml(folderSearchQuery)}" oninput="folderSearchQuery=this.value.trim().toLowerCase();document.getElementById('autoAssignMount').innerHTML=renderAutoAssignHtml()">
         </div>
-        <div style="font-size:12px;color:var(--muted);margin-bottom:8px;">Selected in <b>${escHtml(active.publicTitle)}</b>: <b style="color:#16a34a;">${assigned.size}</b> (Tick = Instant Auto-Save Live)</div>
+        <div style="font-size:12px;color:var(--muted);margin-bottom:8px;">Selected in <b>${escHtml(active.publicTitle)}</b>: <b style="color:#0b5d3b;">${assigned.size}</b> (Tick = Instant Auto-Save Live)</div>
         <div class="auto-assign-list">
             ${list.map(p => {
                 const ck = assigned.has(p.postKey);
@@ -382,7 +429,7 @@ function renderAutoAssignHtml() {
                 <label class="auto-assign-item ${ck ? "is-checked" : ""}">
                     <div class="auto-assign-left">
                         <input type="checkbox" ${ck ? "checked" : ""} onchange="togglePostInFolder('${escJs(active.uid)}','${escJs(p.postKey)}',this.checked)">
-                        <div><b>${escHtml(p.title)}</b><div style="font-size:11px;color:var(--muted);">${p.type === "github" ? "GitHub /Post" : "Local Post"}</div></div>
+                        <div><b>${escHtml(p.title)}</b><div style="font-size:11px;color:var(--muted);">${p.type === "github" ? "GitHub /Post" : "Local Post"} • ${formatDateTime(p.uploadedAt || p.updatedAt)}</div></div>
                     </div>
                     <span class="${ck ? "badge-safe" : "badge"}">${ck ? "✔ Added" : "Add"}</span>
                 </label>`;
@@ -437,7 +484,7 @@ function renderDashboard(tab) {
                 <tr><th>Folder</th><th>Files</th><th>Status</th><th>🔥 Trending</th><th>📌 Pin</th><th>Action</th></tr>
                 ${(adminData.privateFolders || []).map(pf => `
                 <tr>
-                    <td><b>${escHtml(getFolderLabel(pf))}</b></td>
+                    <td><b>${escHtml(getFolderLabel(pf))}</b><div style="font-size:11px;color:var(--muted);">🕒 ${formatDateTime(pf.updatedAt)}</div></td>
                     <td><span class="badge" id="cnt_${escHtml(pf.uid)}">${(pf.assignedPosts || []).length} Posts</span></td>
                     <td><button type="button" class="switch-pill ${pf.enabled !== false ? "on" : "off"}" onclick="toggleFolderOnOff('${escJs(pf.uid)}')">${pf.enabled !== false ? "ON" : "OFF"}</button></td>
                     <td><button type="button" class="trending-toggle-btn ${pf.trending ? "trending-active" : ""}" onclick="toggleFolderTrending('${escJs(pf.uid)}')">${pf.trending ? "🔥 TRENDING" : "🔥 Mark"}</button></td>
@@ -447,37 +494,55 @@ function renderDashboard(tab) {
             </table>
         </div>`;
     } else if (tab === "ghPosts") {
+        const pubCount = githubPosts.filter(p => ((adminData.ghPostMeta[p.path] || {}).visibility || "public") === "public").length;
+        const privCount = githubPosts.length - pubCount;
         body = `
         <div class="admin-card-box">
             <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:10px;">
-                <h4>📂 GitHub /Post Manager (${githubPosts.length} files)</h4>
+                <h4>📂 GitHub /Post Manager (${githubPosts.length} files — <span style="color:#0b5d3b;">${pubCount} Public</span> / <span style="color:#c62828;">${privCount} Private</span>)</h4>
                 <button type="button" class="btn-green" onclick="scanGitHubPostFolder(true).then(()=>renderDashboard('ghPosts'))">🔄 Scan /Post → Save posts.json</button>
             </div>
             <div class="chk-group">${slideNames.map(n => `<label class="chk-pill"><input type="checkbox" class="gh-sec" value="${escHtml(n)}" ${n === "Home" ? "checked" : ""}> ${escHtml(n)}</label>`).join("")}</div>
             <div style="display:flex;gap:8px;flex-wrap:wrap;">
-                <select id="bulkType" class="input-ctrl" style="flex:1;min-width:160px;margin:0;">
+                <select id="bulkType" class="input-ctrl" style="flex:1;min-width:140px;margin:0;">
                     <option value="post">Open →</option>
                     <option value="pdf">Open PDF →</option>
                     <option value="exam">Start Exam →</option>
+                </select>
+                <select id="bulkVis" class="input-ctrl" style="flex:1;min-width:130px;margin:0;">
+                    <option value="">Keep Visibility</option>
+                    <option value="public">Set Public</option>
+                    <option value="private">Set Private</option>
                 </select>
                 <button type="button" class="btn-green" onclick="applyBulkMapping()">💾 Apply to Ticked</button>
             </div>
         </div>
         <div style="overflow-x:auto;">
             <table>
-                <tr><th><input type="checkbox" onclick="document.querySelectorAll('.gh-chk').forEach(c=>c.checked=this.checked)"></th><th>Title</th><th>🔥 Trending</th><th>📌 Pin</th><th>Sections</th></tr>
+                <tr><th><input type="checkbox" onclick="document.querySelectorAll('.gh-chk').forEach(c=>c.checked=this.checked)"></th><th>Title & Upload Date/Time</th><th>Visibility</th><th>🔥 Trending</th><th>📌 Pin</th><th>Sections</th></tr>
                 ${githubPosts.map(p => {
                     const meta = adminData.ghPostMeta[p.path] || {};
                     const secs = Array.isArray(meta.sections) && meta.sections.length ? meta.sections : ["Home"];
+                    const vis = meta.visibility || "public";
+                    const ts = meta.uploadedAt || meta.updatedAt || p.uploadedAt;
                     return `
                     <tr>
                         <td><input type="checkbox" class="gh-chk" value="${escHtml(p.path)}"></td>
-                        <td><b>${escHtml(meta.customTitle || p.title)}</b> <button type="button" class="btn-edit" style="padding:2px 6px;font-size:11px;" onclick="renameGhPost('${escJs(p.path)}')">✏</button><div style="font-size:11px;color:var(--muted);">${escHtml(p.path)}</div></td>
+                        <td>
+                            <b>${escHtml(meta.customTitle || p.title)}</b>
+                            <button type="button" class="btn-edit" style="padding:2px 6px;font-size:11px;" onclick="renameGhPost('${escJs(p.path)}')">✏</button>
+                            <div style="font-size:11px;color:var(--muted);">${escHtml(p.path)} • 🕒 ${formatDateTime(ts)}</div>
+                        </td>
+                        <td>
+                            <button type="button" class="${vis === "public" ? "status-public" : "status-private"}" style="border:none;cursor:pointer;" onclick="toggleGhVisibility('${escJs(p.path)}')">
+                                ${vis === "public" ? "🌐 Public" : "🔒 Private"}
+                            </button>
+                        </td>
                         <td><button type="button" class="trending-toggle-btn ${meta.trending ? "trending-active" : ""}" onclick="toggleGhTrending('${escJs(p.path)}')">${meta.trending ? "🔥 TRENDING" : "🔥 Mark"}</button></td>
                         <td><button type="button" class="pin-toggle-btn ${meta.pinned ? "pinned-active" : ""}" onclick="toggleGhPin('${escJs(p.path)}')">${meta.pinned ? "📌 Pinned" : "📌 Pin"}</button></td>
                         <td>${secs.map(s => `<span class="badge-safe" style="margin-right:3px;">${escHtml(s)}</span>`).join("")}</td>
                     </tr>`;
-                }).join("") || `<tr><td colspan="5" style="text-align:center;">Click "Scan /Post → Save posts.json" to load files.</td></tr>`}
+                }).join("") || `<tr><td colspan="6" style="text-align:center;">Click "Scan /Post → Save posts.json" to load files.</td></tr>`}
             </table>
         </div>`;
     } else if (tab === "posts") {
@@ -488,21 +553,35 @@ function renderDashboard(tab) {
             <div class="chk-group">${slideNames.map(n => `<label class="chk-pill"><input type="checkbox" class="lp-sec" value="${escHtml(n)}" ${n === "Home" ? "checked" : ""}> ${escHtml(n)}</label>`).join("")}</div>
             <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
                 <select id="lpType" class="input-ctrl" style="flex:1;margin:0;"><option value="html">HTML / Notes</option><option value="exam">Timed Exam</option><option value="pdf">PDF Notes</option></select>
-                <input type="number" id="lpDur" class="input-ctrl" style="width:120px;margin:0;" value="15" placeholder="Mins">
+                <select id="lpVis" class="input-ctrl" style="width:140px;margin:0;"><option value="public">🌐 Public</option><option value="private">🔒 Private</option></select>
+                <input type="number" id="lpDur" class="input-ctrl" style="width:110px;margin:0;" value="15" placeholder="Mins">
             </div>
             <textarea id="lpCode" class="input-ctrl" rows="5" placeholder="HTML content or Question/Options separated by blank lines..."></textarea>
             <button type="button" class="btn-primary" onclick="saveLocalPost()">Publish Post Live</button>
         </div>
-        <table>
-            <tr><th>Title</th><th>🔥 Trending</th><th>📌 Pin</th><th>Action</th></tr>
-            ${(adminData.posts || []).map(p => `
-            <tr>
-                <td><b>${escHtml(p.title)}</b></td>
-                <td><button type="button" class="trending-toggle-btn ${p.trending ? "trending-active" : ""}" onclick="toggleLpTrending('${escJs(p.uid)}')">${p.trending ? "🔥 TRENDING" : "🔥 Mark"}</button></td>
-                <td><button type="button" class="pin-toggle-btn ${p.pinned ? "pinned-active" : ""}" onclick="toggleLpPin('${escJs(p.uid)}')">${p.pinned ? "📌 Pinned" : "📌 Pin"}</button></td>
-                <td><button type="button" class="btn-del-sm" onclick="deleteLp('${escJs(p.uid)}')">Del</button></td>
-            </tr>`).join("") || `<tr><td colspan="4" style="text-align:center;">No local posts yet.</td></tr>`}
-        </table>`;
+        <div style="overflow-x:auto;">
+            <table>
+                <tr><th>Title & Upload Date/Time</th><th>Visibility</th><th>🔥 Trending</th><th>📌 Pin</th><th>Action</th></tr>
+                ${(adminData.posts || []).map(p => {
+                    const vis = p.visibility || "public";
+                    return `
+                    <tr>
+                        <td>
+                            <b>${escHtml(p.title)}</b>
+                            <div style="font-size:11px;color:var(--muted);">🕒 ${formatDateTime(p.uploadedAt || p.updatedAt)}</div>
+                        </td>
+                        <td>
+                            <button type="button" class="${vis === "public" ? "status-public" : "status-private"}" style="border:none;cursor:pointer;" onclick="toggleLpVisibility('${escJs(p.uid)}')">
+                                ${vis === "public" ? "🌐 Public" : "🔒 Private"}
+                            </button>
+                        </td>
+                        <td><button type="button" class="trending-toggle-btn ${p.trending ? "trending-active" : ""}" onclick="toggleLpTrending('${escJs(p.uid)}')">${p.trending ? "🔥 TRENDING" : "🔥 Mark"}</button></td>
+                        <td><button type="button" class="pin-toggle-btn ${p.pinned ? "pinned-active" : ""}" onclick="toggleLpPin('${escJs(p.uid)}')">${p.pinned ? "📌 Pinned" : "📌 Pin"}</button></td>
+                        <td><button type="button" class="btn-del-sm" onclick="deleteLp('${escJs(p.uid)}')">Del</button></td>
+                    </tr>`;
+                }).join("") || `<tr><td colspan="5" style="text-align:center;">No local posts yet.</td></tr>`}
+            </table>
+        </div>`;
     } else if (tab === "slides") {
         body = `
         <div class="admin-card-box">
@@ -512,7 +591,33 @@ function renderDashboard(tab) {
         </div>
         ${slides.map((s, i) => `<div class="drag-item"><b>${escHtml(s.name)}</b>${i > 0 ? `<button type="button" class="btn-del-sm" onclick="deleteSlide('${escJs(s.name)}')">Delete</button>` : `<span class="badge">Default</span>`}</div>`).join("")}`;
     } else if (tab === "design") {
-        body = `<div class="admin-card-box"><h4>🎨 Theme Color</h4><div style="margin-top:10px;">${TOP_12_THEMES.map((t, i) => `<span class="color-swatch" title="${escHtml(t.name)}" style="background:${t.p};" onclick="adminData.themeIdx=${i};saveData(true);applyAdminTheme();showToast('Theme updated!')"></span>`).join("")}</div></div>`;
+        const curT = getActiveTheme();
+        body = `
+        <div class="admin-card-box">
+            <h4>🎨 Custom Theme Color Picker (Live Site + Admin)</h4>
+            <p style="font-size:12.5px;color:var(--muted);margin:6px 0 12px;">Default is <b>Royal Green & Gold</b>. Pick any colors you want below and click Save Custom Theme.</p>
+            <div style="display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin-bottom:14px;">
+                <label style="display:flex;align-items:center;gap:8px;font-weight:600;font-size:13px;">
+                    Primary Color: <input type="color" id="pickPrimary" value="${escHtml(curT.p)}">
+                </label>
+                <label style="display:flex;align-items:center;gap:8px;font-weight:600;font-size:13px;">
+                    Dark Shade: <input type="color" id="pickDark" value="${escHtml(curT.d || "#074028")}">
+                </label>
+                <label style="display:flex;align-items:center;gap:8px;font-weight:600;font-size:13px;">
+                    Gold / Accent: <input type="color" id="pickAccent" value="${escHtml(curT.a || "#d4af37")}">
+                </label>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <button type="button" class="btn-green" onclick="saveCustomTheme()">💾 Save Custom Theme</button>
+                <button type="button" class="btn-edit" onclick="resetGreenGoldTheme()">Reset Green & Gold</button>
+            </div>
+        </div>
+        <div class="admin-card-box">
+            <h4>✨ Quick Preset Themes</h4>
+            <div style="margin-top:10px;display:flex;flex-wrap:wrap;gap:8px;">
+                ${TOP_12_THEMES.map((t, i) => `<button type="button" class="color-swatch" title="${escHtml(t.name)}" style="background:${t.p};border:2px solid ${t.a};cursor:pointer;width:36px;height:36px;border-radius:50%;" onclick="applyPresetTheme(${i})"></button>`).join("")}
+            </div>
+        </div>`;
     } else if (tab === "security") {
         const hasTok = Boolean(localStorage.getItem("ssc247_gh_pat"));
         body = `
@@ -561,11 +666,42 @@ function renderDashboard(tab) {
             <button type="button" class="tab-btn ${tab === "ghPosts" ? "active" : ""}" onclick="renderDashboard('ghPosts')">📂 GitHub Posts</button>
             <button type="button" class="tab-btn ${tab === "posts" ? "active" : ""}" onclick="renderDashboard('posts')">📝 Local Posts</button>
             <button type="button" class="tab-btn ${tab === "slides" ? "active" : ""}" onclick="renderDashboard('slides')">📑 Header Slides</button>
-            <button type="button" class="tab-btn ${tab === "design" ? "active" : ""}" onclick="renderDashboard('design')">🎨 Theme</button>
+            <button type="button" class="tab-btn ${tab === "design" ? "active" : ""}" onclick="renderDashboard('design')">🎨 Theme & Colors</button>
             <button type="button" class="tab-btn ${tab === "security" ? "active" : ""}" onclick="renderDashboard('security')">🔐 Password & Sync</button>
         </div>
         <div>${body}</div>
     </div>`;
+}
+
+/* Theme Actions */
+function saveCustomTheme() {
+    const p = document.getElementById("pickPrimary").value || "#0b5d3b";
+    const d = document.getElementById("pickDark").value || "#074028";
+    const a = document.getElementById("pickAccent").value || "#d4af37";
+    adminData.customTheme = { p, d, a };
+    adminData.useCustomTheme = true;
+    applyAdminTheme();
+    saveData(true);
+    showToast("✅ Custom Theme Saved Live!");
+}
+function resetGreenGoldTheme() {
+    adminData.themeIdx = 0;
+    adminData.customTheme = { p: "#0b5d3b", d: "#074028", a: "#d4af37" };
+    adminData.useCustomTheme = true;
+    applyAdminTheme();
+    saveData(true);
+    showToast("🟢🟡 Reset to Royal Green & Gold!");
+    renderDashboard("design");
+}
+function applyPresetTheme(idx) {
+    const t = TOP_12_THEMES[idx] || TOP_12_THEMES[0];
+    adminData.themeIdx = idx;
+    adminData.customTheme = { p: t.p, d: t.d, a: t.a };
+    adminData.useCustomTheme = false;
+    applyAdminTheme();
+    saveData(true);
+    showToast(`Theme changed to ${t.name}!`);
+    renderDashboard("design");
 }
 
 /* CRUD Actions */
@@ -591,7 +727,7 @@ function saveFolder() {
 }
 function toggleFolderOnOff(uid) {
     const pf = adminData.privateFolders.find(x => x.uid === uid);
-    if (pf) { pf.enabled = pf.enabled === false ? true : false; saveData(true); renderDashboard("folders"); }
+    if (pf) { pf.enabled = pf.enabled === false ? true : false; pf.updatedAt = Date.now(); saveData(true); renderDashboard("folders"); }
 }
 function toggleFolderTrending(uid) {
     const pf = adminData.privateFolders.find(x => x.uid === uid);
@@ -613,6 +749,14 @@ function renameGhPost(path) {
     adminData.ghPostMeta[path] = { ...(adminData.ghPostMeta[path] || {}), customTitle: t.trim(), updatedAt: Date.now() };
     saveData(true); renderDashboard("ghPosts");
 }
+function toggleGhVisibility(path) {
+    const m = adminData.ghPostMeta[path] || {};
+    const nextVis = (m.visibility || "public") === "public" ? "private" : "public";
+    adminData.ghPostMeta[path] = { ...m, visibility: nextVis, updatedAt: Date.now() };
+    saveData(true);
+    showToast(nextVis === "public" ? "🌐 Set to Public (Live)" : "🔒 Set to Private (Hidden — Order auto-adjusted)");
+    renderDashboard("ghPosts");
+}
 function toggleGhTrending(path) {
     const m = adminData.ghPostMeta[path] || {};
     adminData.ghPostMeta[path] = { ...m, trending: !m.trending };
@@ -627,9 +771,19 @@ function applyBulkMapping() {
     const selected = Array.from(document.querySelectorAll(".gh-chk:checked")).map(c => c.value);
     const sections = Array.from(document.querySelectorAll(".gh-sec:checked")).map(c => c.value);
     const postType = document.getElementById("bulkType").value;
+    const bulkVis = document.getElementById("bulkVis") ? document.getElementById("bulkVis").value : "";
     if (!selected.length || !sections.length) return showToast("Tick posts & target sections.", true);
     selected.forEach(path => {
-        adminData.ghPostMeta[path] = { ...(adminData.ghPostMeta[path] || {}), sections, folder: sections.find(s => s !== "Home") || sections[0], postType, updatedAt: Date.now() };
+        const cur = adminData.ghPostMeta[path] || {};
+        adminData.ghPostMeta[path] = {
+            ...cur,
+            sections,
+            folder: sections.find(s => s !== "Home") || sections[0],
+            postType,
+            visibility: bulkVis || cur.visibility || "public",
+            uploadedAt: cur.uploadedAt || Date.now(),
+            updatedAt: Date.now()
+        };
     });
     saveData(true);
     showToast(`✅ Mapped ${selected.length} posts!`);
@@ -639,11 +793,38 @@ function saveLocalPost() {
     const title = (document.getElementById("lpTitle").value || "").trim();
     const sections = Array.from(document.querySelectorAll(".lp-sec:checked")).map(c => c.value);
     const type = document.getElementById("lpType").value;
+    const visibility = document.getElementById("lpVis").value || "public";
     const durationMins = parseInt(document.getElementById("lpDur").value, 10) || 15;
     const htmlContent = document.getElementById("lpCode").value || "";
     if (!title || !sections.length) return showToast("Enter title & select section.", true);
-    adminData.posts.push({ uid: "SSC-" + Date.now(), title, folder: sections.find(s => s !== "Home") || sections[0], sections, type, postType: type === "pdf" ? "pdf" : (type === "exam" ? "exam" : "post"), visibility: "public", pinned: false, trending: false, durationMins, htmlContent, updatedAt: Date.now() });
-    saveData(true); renderDashboard("posts");
+    const now = Date.now();
+    adminData.posts.push({
+        uid: "SSC-" + now,
+        title,
+        folder: sections.find(s => s !== "Home") || sections[0],
+        sections,
+        type,
+        postType: type === "pdf" ? "pdf" : (type === "exam" ? "exam" : "post"),
+        visibility,
+        pinned: false,
+        trending: false,
+        durationMins,
+        htmlContent,
+        uploadedAt: now,
+        updatedAt: now
+    });
+    saveData(true);
+    showToast(`✅ Local post published (${visibility})!`);
+    renderDashboard("posts");
+}
+function toggleLpVisibility(uid) {
+    const p = adminData.posts.find(x => x.uid === uid);
+    if (!p) return;
+    p.visibility = (p.visibility || "public") === "public" ? "private" : "public";
+    p.updatedAt = Date.now();
+    saveData(true);
+    showToast(p.visibility === "public" ? "🌐 Set to Public" : "🔒 Set to Private (Hidden)");
+    renderDashboard("posts");
 }
 function toggleLpTrending(uid) { const p = adminData.posts.find(x => x.uid === uid); if (p) { p.trending = !p.trending; saveData(true); renderDashboard("posts"); } }
 function toggleLpPin(uid) { const p = adminData.posts.find(x => x.uid === uid); if (p) { p.pinned = !p.pinned; saveData(true); renderDashboard("posts"); } }

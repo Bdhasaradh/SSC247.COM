@@ -48,14 +48,15 @@
     },
     "Post/Pdf.html": {
       "sections": [
-        "Home"
+        "Home",
+        "PDFs"
       ],
-      "folder": "Home",
+      "folder": "PDFs",
       "postType": "post",
-      "updatedAt": 1797928558952
+      "updatedAt": 1797928571857
     }
   },
   "privateFolders": [],
   "customSig": "8bb3b341:e9ac70",
-  "updatedAt": 1797928558952
+  "updatedAt": 1797928571857
 }

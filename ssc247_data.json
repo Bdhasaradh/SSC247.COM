@@ -45,9 +45,12 @@
     "Post/Current-Affairs-1000.html": {
       "customTitle": "Current Affairs 1000",
       "updatedAt": 1797959914274
+    },
+    "Post/telangana.html": {
+      "trending": true
     }
   },
   "privateFolders": [],
   "customSig": "8bb3b341:e9ac70",
-  "updatedAt": 1797959961124
+  "updatedAt": 1797960018802
 }

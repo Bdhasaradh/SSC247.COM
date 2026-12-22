@@ -49,23 +49,6 @@
   },
   "privateFolders": [
     {
-      "uid": "PF-1797923863764",
-      "parentUid": "",
-      "publicTitle": "Hello",
-      "linkedSlides": [
-        "Home"
-      ],
-      "accessSig": "",
-      "enabled": true,
-      "pinned": false,
-      "trending": false,
-      "assignedPosts": [
-        "gh:Post/Aso.html"
-      ],
-      "htmlContent": "",
-      "updatedAt": 1797923863771
-    },
-    {
       "uid": "PF-1797923927729",
       "parentUid": "",
       "publicTitle": "Hello",
@@ -82,5 +65,5 @@
     }
   ],
   "customSig": "8bb3b341:e9ac70",
-  "updatedAt": 1797925346955
+  "updatedAt": 1797928475498
 }

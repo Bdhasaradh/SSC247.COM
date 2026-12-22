@@ -1,8 +1,5 @@
 /* ==========================================================================
-   SSC247.com — Public Portal Script (app.js) — Premium Edition
-   - Default Royal Green & Gold theme + reads Admin Custom Color Picker live
-   - Displays Upload Date & Time on every Post & Folder card
-   - Filters out Private posts & auto-adjusts grid order with zero gaps
+   SSC247.com — Public Portal Script (AdSense-Ready)
    - Reads static /posts.json and /ssc247_data.json (No anonymous GitHub API calls)
    - Direct crawlable links to static /Post/*.html pages (No full-screen iframe traps)
    - Zero DevTools / Right-click / Ciphertext blocking
@@ -11,7 +8,6 @@
 const SITE_ORIGIN = "https://ssc247.com";
 
 const TOP_12_THEMES = [
-    { name: "Royal Green & Gold", p: "#0b5d3b", d: "#074028", a: "#d4af37" },
     { name: "Royal Blue", p: "#1d4ed8", d: "#0f2970", a: "#f59e0b" },
     { name: "Emerald Green", p: "#059669", d: "#065f46", a: "#f59e0b" },
     { name: "Deep Indigo", p: "#4338ca", d: "#312e81", a: "#ec4899" },
@@ -22,13 +18,12 @@ const TOP_12_THEMES = [
     { name: "Sunset Orange", p: "#ea580c", d: "#9a3412", a: "#fde047" },
     { name: "Navy Gold", p: "#1e3a8a", d: "#172554", a: "#eab308" },
     { name: "Forest Olive", p: "#4d7c0f", d: "#365314", a: "#fb923c" },
-    { name: "Magenta Rose", p: "#db2777", d: "#9d174d", a: "#fde047" }
+    { name: "Magenta Rose", p: "#db2777", d: "#9d174d", a: "#fde047" },
+    { name: "Cyan Sky", p: "#0284c7", d: "#075985", a: "#f59e0b" }
 ];
 
 const DEFAULT_PUBLIC_STATE = {
     themeIdx: 0,
-    useCustomTheme: true,
-    customTheme: { p: "#0b5d3b", d: "#074028", a: "#d4af37" },
     slides: [
         { name: "Home", customHtml: "" },
         { name: "Exams", customHtml: "" },
@@ -62,20 +57,6 @@ function escJs(str) {
         .replace(/'/g, "\\'")
         .replace(/"/g, "&quot;")
         .replace(/\n/g, " ");
-}
-
-function formatDateTime(ts) {
-    if (!ts) return "";
-    const d = new Date(ts);
-    if (isNaN(d.getTime())) return "";
-    return d.toLocaleString("en-IN", {
-        day: "2-digit",
-        month: "short",
-        year: "numeric",
-        hour: "2-digit",
-        minute: "2-digit",
-        hour12: true
-    });
 }
 
 function showToast(msg, isError = false) {
@@ -114,25 +95,15 @@ function encodeStaticPath(path) {
     return "/" + String(path || "").replace(/^\/+/, "").split("/").map(encodeURIComponent).join("/");
 }
 
-/* Theme (Admin Custom Color + Default Royal Green & Gold + Local Dark Mode) */
-function getActiveTheme() {
-    if (publicState.useCustomTheme && publicState.customTheme && publicState.customTheme.p) {
-        return publicState.customTheme;
-    }
-    return TOP_12_THEMES[publicState.themeIdx] || TOP_12_THEMES[0];
-}
-
+/* Theme (Local preference only) */
 function applyTheme() {
-    const t = getActiveTheme();
+    const t = TOP_12_THEMES[publicState.themeIdx] || TOP_12_THEMES[0];
     document.documentElement.style.setProperty("--primary", t.p);
-    document.documentElement.style.setProperty("--primary-color", t.p);
-    document.documentElement.style.setProperty("--primary-dark", t.d || "#074028");
-    document.documentElement.style.setProperty("--accent", t.a || "#d4af37");
-    document.documentElement.style.setProperty("--accent-color", t.a || "#d4af37");
+    document.documentElement.style.setProperty("--primary-dark", t.d);
+    document.documentElement.style.setProperty("--accent", t.a);
 
     const isDark = localStorage.getItem("ssc247_dark_mode") === "1";
     document.documentElement.setAttribute("data-theme", isDark ? "dark" : "light");
-    document.body.classList.toggle("dark-mode", isDark);
     const moon = document.getElementById("moonIcon");
     const txt = document.getElementById("modeText");
     if (moon) moon.textContent = isDark ? "🌙" : "🌕";
@@ -153,10 +124,6 @@ async function loadPortalData() {
             const remote = await res.json();
             if (remote && typeof remote === "object") {
                 publicState.themeIdx = typeof remote.themeIdx === "number" ? remote.themeIdx : 0;
-                publicState.useCustomTheme = typeof remote.useCustomTheme === "boolean" ? remote.useCustomTheme : true;
-                publicState.customTheme = remote.customTheme && remote.customTheme.p
-                    ? remote.customTheme
-                    : DEFAULT_PUBLIC_STATE.customTheme;
                 publicState.slides = Array.isArray(remote.slides) && remote.slides.length
                     ? remote.slides.filter(s => String(s.name || "").toLowerCase() !== "admin")
                     : DEFAULT_PUBLIC_STATE.slides;
@@ -181,7 +148,6 @@ function getUnifiedPosts() {
         const meta = publicState.ghPostMeta[item.path] || {};
         const sections = Array.isArray(meta.sections) && meta.sections.length > 0 ? meta.sections : (item.sections || ["Home"]);
         const assignedFolder = meta.folder || sections.find(s => s !== "Home") || "Home";
-        const ts = meta.uploadedAt || meta.updatedAt || item.uploadedAt || item.updatedAt || (1700000000000 + idx);
         return {
             uid: item.uid || ("GH-" + idx),
             postKey: "gh:" + item.path,
@@ -191,33 +157,27 @@ function getUnifiedPosts() {
             folder: assignedFolder,
             sections,
             postType: meta.postType || item.postType || "post",
-            visibility: meta.visibility || item.visibility || "public",
+            visibility: meta.visibility || "public",
             pinned: Boolean(meta.pinned),
             trending: Boolean(meta.trending),
-            uploadedAt: ts,
-            updatedAt: meta.updatedAt || ts,
+            updatedAt: meta.updatedAt || item.updatedAt || (1700000000000 + idx),
             type: "github"
         };
     });
 
-    const localPosts = publicState.posts.map((p, idx) => {
-        const ts = p.uploadedAt || p.updatedAt || (1700000000000 + idx);
-        return {
-            ...p,
-            postKey: "lp:" + p.uid,
-            url: `/?s=${encodeURIComponent(toCleanSlug(p.folder || "home"))}&item=${encodeURIComponent(toCleanSlug(p.title))}`,
-            visibility: p.visibility || "public",
-            uploadedAt: ts,
-            updatedAt: p.updatedAt || ts
-        };
-    });
+    const localPosts = publicState.posts.map((p, idx) => ({
+        ...p,
+        postKey: "lp:" + p.uid,
+        url: `/?s=${encodeURIComponent(toCleanSlug(p.folder || "home"))}&item=${encodeURIComponent(toCleanSlug(p.title))}`,
+        updatedAt: p.updatedAt || (1700000000000 + idx)
+    }));
 
     return [...ghPosts, ...localPosts].sort((a, b) => {
         const pinDiff = (b.pinned ? 1 : 0) - (a.pinned ? 1 : 0);
         if (pinDiff !== 0) return pinDiff;
         const trendDiff = (b.trending ? 1 : 0) - (a.trending ? 1 : 0);
         if (trendDiff !== 0) return trendDiff;
-        return (b.uploadedAt || b.updatedAt || 0) - (a.uploadedAt || a.updatedAt || 0);
+        return (b.updatedAt || 0) - (a.updatedAt || 0);
     });
 }
 
@@ -311,46 +271,39 @@ function renderPostCard(p, contextSection) {
     const btnText = isPdf ? "Open PDF →" : (isExam ? "Start Exam →" : "Open →");
     const btnClass = isPdf ? "read-btn pdf-btn" : (isExam ? "read-btn exam-btn" : "read-btn");
     const badgeLabel = contextSection === "Home" ? (secs.find(s => s !== "Home") || "Home") : contextSection;
-    const dateLabel = formatDateTime(p.uploadedAt || p.updatedAt);
 
     if (p.type === "github") {
         // Real crawlable <a> link straight to static HTML page (HTTP 200)
         return `
         <article class="post-card ${p.pinned ? "is-pinned" : ""} ${p.trending ? "is-trending" : ""}">
-            <a href="${escHtml(p.url)}" class="post-open-link" style="display:block;flex:1;text-decoration:none;color:inherit;">
-                <div class="post-meta">
-                    <div class="card-badges-row" style="margin:0;">
-                        <span class="badge post-badge">${escHtml(badgeLabel)}</span>
-                        ${p.trending ? `<span class="trending-badge badge-trending">🔥 TRENDING</span>` : ""}
-                        ${p.pinned ? `<span class="pin-punch-badge">📌 PINNED</span>` : ""}
-                    </div>
-                    ${dateLabel ? `<span class="post-date">🕒 ${escHtml(dateLabel)}</span>` : ""}
+            <a href="${escHtml(p.url)}" class="post-open-link" style="display:block;flex:1;">
+                <div class="card-badges-row">
+                    <span class="badge">${escHtml(badgeLabel)}</span>
+                    ${p.trending ? `<span class="trending-badge">🔥 TRENDING</span>` : ""}
+                    ${p.pinned ? `<span class="pin-punch-badge">📌 PINNED</span>` : ""}
                 </div>
                 <h2 class="post-title">${escHtml(p.title)}</h2>
             </a>
-            <div class="post-footer post-actions">
-                <button type="button" class="wa-share-btn btn-share" onclick="shareToWhatsApp('${escJs(badgeLabel)}', '${escJs(p.title)}', '${escJs(p.url)}', event)">📲 Share</button>
-                <a href="${escHtml(p.url)}" class="${btnClass} btn-open ${isPdf ? "btn-pdf" : ""}">${btnText}</a>
+            <div class="post-footer">
+                <button type="button" class="wa-share-btn" onclick="shareToWhatsApp('${escJs(badgeLabel)}', '${escJs(p.title)}', '${escJs(p.url)}', event)">📲 Share</button>
+                <a href="${escHtml(p.url)}" class="${btnClass}">${btnText}</a>
             </div>
         </article>`;
     }
 
     return `
-    <article class="post-card ${p.pinned ? "is-pinned" : ""} ${p.trending ? "is-trending" : ""}" onclick="openLocalPost('${escJs(p.uid)}')" style="cursor:pointer;">
+    <article class="post-card ${p.pinned ? "is-pinned" : ""} ${p.trending ? "is-trending" : ""}" onclick="openLocalPost('${escJs(p.uid)}')">
         <div>
-            <div class="post-meta">
-                <div class="card-badges-row" style="margin:0;">
-                    <span class="badge post-badge">${escHtml(badgeLabel)}</span>
-                    ${p.trending ? `<span class="trending-badge badge-trending">🔥 TRENDING</span>` : ""}
-                    ${p.pinned ? `<span class="pin-punch-badge">📌 PINNED</span>` : ""}
-                </div>
-                ${dateLabel ? `<span class="post-date">🕒 ${escHtml(dateLabel)}</span>` : ""}
+            <div class="card-badges-row">
+                <span class="badge">${escHtml(badgeLabel)}</span>
+                ${p.trending ? `<span class="trending-badge">🔥 TRENDING</span>` : ""}
+                ${p.pinned ? `<span class="pin-punch-badge">📌 PINNED</span>` : ""}
             </div>
             <h2 class="post-title">${escHtml(p.title)}</h2>
         </div>
-        <div class="post-footer post-actions">
-            <button type="button" class="wa-share-btn btn-share" onclick="shareToWhatsApp('${escJs(badgeLabel)}', '${escJs(p.title)}', '${escJs(p.url)}', event)">📲 Share</button>
-            <button type="button" class="${btnClass} btn-open ${isPdf ? "btn-pdf" : ""}">${btnText}</button>
+        <div class="post-footer">
+            <button type="button" class="wa-share-btn" onclick="shareToWhatsApp('${escJs(badgeLabel)}', '${escJs(p.title)}', '${escJs(p.url)}', event)">📲 Share</button>
+            <button type="button" class="${btnClass}">${btnText}</button>
         </div>
     </article>`;
 }
@@ -360,33 +313,28 @@ function renderFolderCard(pf, contextSection) {
     const postCount = Array.isArray(pf.assignedPosts) ? pf.assignedPosts.length : 0;
     const meta = [subCount ? `${subCount} Sub-Folder(s)` : "", postCount ? `${postCount} Post(s)` : ""].filter(Boolean).join(" • ") || "Open Folder";
     const folderUrl = `/?f=${encodeURIComponent(toCleanSlug(pf.publicTitle))}`;
-    const dateLabel = formatDateTime(pf.updatedAt);
 
     return `
-    <article class="post-card folder-card ${pf.pinned ? "is-pinned" : ""} ${pf.trending ? "is-trending" : ""}" onclick="promptFolder('${escJs(pf.uid)}')" style="cursor:pointer;">
+    <article class="post-card folder-card ${pf.pinned ? "is-pinned" : ""} ${pf.trending ? "is-trending" : ""}" onclick="promptFolder('${escJs(pf.uid)}')">
         <div>
-            <div class="post-meta">
-                <div class="card-badges-row" style="margin:0;">
-                    <span class="badge folder-badge post-badge">${pf.accessSig ? "🔒 Protected Folder" : "📁 Folder"}</span>
-                    ${pf.trending ? `<span class="trending-badge badge-trending">🔥 TRENDING</span>` : ""}
-                    ${pf.pinned ? `<span class="pin-punch-badge">📌 PINNED</span>` : ""}
-                </div>
-                ${dateLabel ? `<span class="post-date">🕒 ${escHtml(dateLabel)}</span>` : ""}
+            <div class="card-badges-row">
+                <span class="badge folder-badge">${pf.accessSig ? "🔒 Protected Folder" : "📁 Folder"}</span>
+                ${pf.trending ? `<span class="trending-badge">🔥 TRENDING</span>` : ""}
+                ${pf.pinned ? `<span class="pin-punch-badge">📌 PINNED</span>` : ""}
             </div>
             <h2 class="post-title">${escHtml(pf.publicTitle)}</h2>
-            <div class="folder-meta" style="font-size:12px;color:var(--text-muted, #52635b);margin-bottom:10px;">${escHtml(meta)}</div>
+            <div class="folder-meta">${escHtml(meta)}</div>
         </div>
-        <div class="post-footer post-actions">
-            <button type="button" class="wa-share-btn btn-share" onclick="shareToWhatsApp('${escJs(contextSection)}', '${escJs(pf.publicTitle)}', '${escJs(folderUrl)}', event)">📲 Share</button>
-            <button type="button" class="read-btn folder-btn btn-open">${pf.accessSig ? "Unlock →" : "Open →"}</button>
+        <div class="post-footer">
+            <button type="button" class="wa-share-btn" onclick="shareToWhatsApp('${escJs(contextSection)}', '${escJs(pf.publicTitle)}', '${escJs(folderUrl)}', event)">📲 Share</button>
+            <button type="button" class="read-btn folder-btn">${pf.accessSig ? "Unlock →" : "Open →"}</button>
         </div>
     </article>`;
 }
 
 function renderPosts() {
     const vp = document.getElementById("mainViewport");
-    // Strictly show ONLY Public posts — Private posts are hidden & grid auto-adjusts cleanly
-    const allPosts = getUnifiedPosts().filter(p => (p.visibility || "public") === "public");
+    const allPosts = getUnifiedPosts().filter(p => p.visibility !== "private");
 
     const visiblePosts = allPosts.filter(p => {
         if (currentSearchQuery) {
@@ -459,7 +407,7 @@ function renderFolderView(pf) {
     const trail = getFolderTrail(pf);
     const childFolders = publicState.privateFolders.filter(c => c.parentUid === pf.uid && c.enabled !== false);
     const assignedSet = new Set(pf.assignedPosts || []);
-    const assignedPosts = getUnifiedPosts().filter(p => (p.visibility || "public") === "public" && assignedSet.has(p.postKey));
+    const assignedPosts = getUnifiedPosts().filter(p => p.visibility !== "private" && assignedSet.has(p.postKey));
     const parent = pf.parentUid ? publicState.privateFolders.find(x => x.uid === pf.parentUid) : null;
     const backAction = parent ? `renderFolderView(publicState.privateFolders.find(x=>x.uid==='${escJs(parent.uid)}'))` : `selectSlide('Home')`;
 
@@ -484,10 +432,9 @@ function renderFolderView(pf) {
 /* Local Inline Post & Exam Viewer (No full-screen iframe traps) */
 function openLocalPost(uid) {
     const p = publicState.posts.find(x => x.uid === uid);
-    if (!p || (p.visibility || "public") === "private") return;
+    if (!p) return;
     if (p.postType === "exam" || p.type === "exam") return openExamPortal(p);
 
-    const dateLabel = formatDateTime(p.uploadedAt || p.updatedAt);
     document.getElementById("mainViewport").innerHTML = `
         <div class="viewer-box animate-in">
             <div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;margin-bottom:16px;">
@@ -497,8 +444,7 @@ function openLocalPost(uid) {
                     <button type="button" class="btn-green" onclick="printCurrentContent('${escJs(p.title)}', document.getElementById('livePostContent').innerHTML)">⬇ Download PDF</button>
                 </div>
             </div>
-            <h1 style="font-size:22px;margin-bottom:6px;">${escHtml(p.title)}</h1>
-            ${dateLabel ? `<div style="font-size:12px;color:var(--text-muted, #52635b);margin-bottom:14px;">🕒 Published: ${escHtml(dateLabel)}</div>` : ""}
+            <h1 style="font-size:22px;margin-bottom:14px;">${escHtml(p.title)}</h1>
             <div id="livePostContent">${p.htmlContent || ""}</div>
         </div>`;
 }
@@ -562,7 +508,7 @@ function startExam(uid) {
         lastSubmittedExamData = { post: p, name, answers, parsed };
         document.getElementById("mainViewport").innerHTML = `
             <div class="viewer-box animate-in" style="max-width:520px;margin:0 auto;text-align:center;">
-                <h2 style="color:#0b5d3b;margin-bottom:8px;">Exam Submitted</h2>
+                <h2 style="color:#16a34a;margin-bottom:8px;">Exam Submitted</h2>
                 <p style="margin-bottom:16px;">Candidate: <b>${escHtml(name)}</b> • Attempted: <b>${Object.keys(answers).length}/${parsed.length}</b></p>
                 <button type="button" class="btn-primary" onclick="downloadExamSheet()">Download Marked Sheet (PDF)</button>
                 <button type="button" class="back-btn" style="margin-top:12px;" onclick="selectSlide('Home')">← Back to Home</button>
@@ -601,7 +547,7 @@ function resolveInitialQuery() {
         if (pf) return promptFolder(pf.uid);
     }
     if (item) {
-        const lp = publicState.posts.find(x => (x.visibility || "public") !== "private" && toCleanSlug(x.title) === item);
+        const lp = publicState.posts.find(x => x.visibility !== "private" && toCleanSlug(x.title) === item);
         if (lp) return openLocalPost(lp.uid);
     }
     if (s) {

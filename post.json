@@ -1,0 +1,50 @@
+[
+  {
+    "title": "Telangana",
+    "url": "Post/Telangana.html",
+    "sections": ["Home"],
+    "trending": true,
+    "pinned": true,
+    "buttonLabel": "Open →"
+  },
+  {
+    "title": "Current Affairs 1000",
+    "url": "Post/Current-Affairs-1000.html",
+    "sections": ["Home", "Exams"],
+    "trending": false,
+    "pinned": false,
+    "buttonLabel": "Open →"
+  },
+  {
+    "title": "Elections Collegium UCC Delimitation Top 100 Mcqs",
+    "url": "Post/2026-current-polity-elections-collegium-ucc-delimitation-top-100-mcqs.html",
+    "sections": ["Home", "Exams"],
+    "trending": false,
+    "pinned": false,
+    "buttonLabel": "Open →"
+  },
+  {
+    "title": "Tgslprb constable 200 questions paper 2026 telugu solutions",
+    "url": "Post/tgslprb-constable-200-questions-paper-2026-telugu-solutions.html",
+    "sections": ["Home", "Telangana Constable practice papers"],
+    "trending": false,
+    "pinned": false,
+    "buttonLabel": "Open →"
+  },
+  {
+    "title": "Telangana police constable hard model paper 2026 with solutions pdf",
+    "url": "Post/telangana-police-constable-hard-model-paper-2026-with-solutions-pdf.html",
+    "sections": ["Home", "Telangana Constable practice papers", "PDFs"],
+    "trending": false,
+    "pinned": false,
+    "buttonLabel": "Open PDF →"
+  },
+  {
+    "title": "Telangana History",
+    "url": "Post/Telangana-History.html",
+    "sections": ["Home", "Exams"],
+    "trending": false,
+    "pinned": false,
+    "buttonLabel": "Open →"
+  }
+]

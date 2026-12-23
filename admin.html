@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SSC247.com Private Admin Console</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Top Admin Bar -->
+  <div class="top-bar">
+    <div class="top-bar-inner">
+      <div class="top-left">
+        <a href="index.html" style="color:#fff;text-decoration:none;font-weight:600;">← View Live Site</a>
+        <span>SSC247.com Private Admin Console</span>
+      </div>
+      <div class="top-right">
+        <button id="themeToggle" class="theme-pill">🌓 Theme</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Admin Login Gate -->
+  <main id="loginGate" class="main-container" style="max-width:420px;margin-top:60px;">
+    <div class="admin-panel">
+      <h2 style="margin-bottom:12px;">Admin Login</h2>
+      <p style="font-size:0.85rem;color:var(--muted);margin-bottom:16px;">Default password: <strong>admin123</strong> (change it in Password &amp; Sync).</p>
+      <div class="form-grid">
+        <input type="password" id="adminPasswordInput" placeholder="Enter Admin Password" />
+        <button id="loginBtn" class="btn-green">Unlock Console</button>
+      </div>
+    </div>
+  </main>
+
+  <!-- Admin Dashboard -->
+  <div id="adminApp" class="hidden">
+    <nav class="admin-nav">
+      <div class="admin-nav-inner">
+        <button class="admin-tab active" data-tab="githubPosts">📘 GitHub Posts</button>
+        <button class="admin-tab" data-tab="localPosts">📝 Local Posts</button>
+        <button class="admin-tab" data-tab="syncSettings">🔑 Password &amp; Sync</button>
+      </div>
+    </nav>
+
+    <main class="main-container">
+      <!-- Tab 1: GitHub Posts Manager -->
+      <section id="tab-githubPosts" class="admin-panel">
+        <div class="panel-header">
+          <h2>GitHub /Post Manager (<span id="postCount">0</span> files)</h2>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button id="scanGithubBtn" class="btn-green">🔄 Scan /Post → Save post.json</button>
+            <button id="downloadJsonBtn" class="btn-secondary">⬇ Download post.json</button>
+          </div>
+        </div>
+
+        <!-- Bulk Controls -->
+        <div class="bulk-bar">
+          <label><input type="checkbox" class="bulk-section" value="Home" checked /> Home</label>
+          <label><input type="checkbox" class="bulk-section" value="Exams" /> Exams</label>
+          <label><input type="checkbox" class="bulk-section" value="Telangana Constable practice papers" /> Telangana Constable practice papers</label>
+          <label><input type="checkbox" class="bulk-section" value="PDFs" /> PDFs</label>
+          <select id="bulkButtonLabel" style="padding:7px 10px;border-radius:6px;border:1px solid var(--border);">
+            <option value="Open →">Open →</option>
+            <option value="Open PDF →">Open PDF →</option>
+          </select>
+          <button id="applyBulkBtn" class="btn-green">💾 Apply to Ticked</button>
+        </div>
+
+        <div class="admin-table-wrap">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th><input type="checkbox" id="selectAll" /></th>
+                <th>Title</th>
+                <th>🔥 Trending</th>
+                <th>📌 Pin</th>
+                <th>Sections</th>
+              </tr>
+            </thead>
+            <tbody id="adminTableBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Tab 2: Local Posts -->
+      <section id="tab-localPosts" class="admin-panel hidden">
+        <h2 style="margin-bottom:14px;">Add Local / Custom Post</h2>
+        <div class="form-grid">
+          <input type="text" id="newTitle" placeholder="Post Title (e.g., Telangana History 2026)" />
+          <input type="text" id="newUrl" placeholder="File Path or URL (e.g., Post/Telangana-History.html)" />
+          <select id="newSection">
+            <option value="Home">Home</option>
+            <option value="Exams">Exams</option>
+            <option value="Telangana Constable practice papers">Telangana Constable practice papers</option>
+            <option value="PDFs">PDFs</option>
+          </select>
+          <select id="newBtnLabel">
+            <option value="Open →">Open →</option>
+            <option value="Open PDF →">Open PDF →</option>
+          </select>
+          <button id="addPostBtn" class="btn-green">+ Add Post to Catalog</button>
+        </div>
+      </section>
+
+      <!-- Tab 3: Password & GitHub Sync -->
+      <section id="tab-syncSettings" class="admin-panel hidden">
+        <h2 style="margin-bottom:14px;">GitHub Sync &amp; Admin Password</h2>
+        <div class="form-grid">
+          <input type="text" id="ghOwner" placeholder="GitHub Username (e.g., your-username)" />
+          <input type="text" id="ghRepo" placeholder="Repository Name (e.g., ssc247)" />
+          <input type="text" id="ghBranch" placeholder="Branch (default: main)" value="main" />
+          <input type="password" id="ghToken" placeholder="GitHub Personal Access Token (repo scope)" />
+          <input type="password" id="newAdminPass" placeholder="Change Admin Password (optional)" />
+          <button id="saveSettingsBtn" class="btn-green">Save Settings</button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="catalog-fallback.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>

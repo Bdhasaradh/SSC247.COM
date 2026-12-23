@@ -1,792 +1,547 @@
-'use strict';
+/* ==========================================================================
+   SSC247.com — Public Portal Script (AdSense-Ready)
+   - Reads static /posts.json and /ssc247_data.json (No anonymous GitHub API calls)
+   - Direct crawlable links to static /Post/*.html pages (No full-screen iframe traps)
+   - Zero DevTools / Right-click / Ciphertext blocking
+   ========================================================================== */
 
-(() => {
-    const $ = id => document.getElementById(id);
+const SITE_ORIGIN = "https://ssc247.com";
 
-    const node = (tag, cls, text) => {
-        const e = document.createElement(tag);
-        if (cls) e.className = cls;
-        if (text !== undefined) e.textContent = String(text);
-        return e;
-    };
+const TOP_12_THEMES = [
+    { name: "Royal Blue", p: "#1d4ed8", d: "#0f2970", a: "#f59e0b" },
+    { name: "Emerald Green", p: "#059669", d: "#065f46", a: "#f59e0b" },
+    { name: "Deep Indigo", p: "#4338ca", d: "#312e81", a: "#ec4899" },
+    { name: "Crimson Red", p: "#dc2626", d: "#991b1b", a: "#facc15" },
+    { name: "Teal Ocean", p: "#0d9488", d: "#115e59", a: "#f97316" },
+    { name: "Royal Purple", p: "#7c3aed", d: "#5b21b6", a: "#fbbf24" },
+    { name: "Slate Dark", p: "#334155", d: "#0f172a", a: "#38bdf8" },
+    { name: "Sunset Orange", p: "#ea580c", d: "#9a3412", a: "#fde047" },
+    { name: "Navy Gold", p: "#1e3a8a", d: "#172554", a: "#eab308" },
+    { name: "Forest Olive", p: "#4d7c0f", d: "#365314", a: "#fb923c" },
+    { name: "Magenta Rose", p: "#db2777", d: "#9d174d", a: "#fde047" },
+    { name: "Cyan Sky", p: "#0284c7", d: "#075985", a: "#f59e0b" }
+];
 
-    const defaults = [
-        'All', 'Police', 'TGPSC', 'SSC',
-        'RRB', 'PDFs', 'Mock Tests', 'Current Affairs'
-    ];
+const DEFAULT_PUBLIC_STATE = {
+    themeIdx: 0,
+    slides: [
+        { name: "Home", customHtml: "" },
+        { name: "Exams", customHtml: "" },
+        { name: "Telangana Constable practice papers", customHtml: "" },
+        { name: "PDFs", customHtml: "" }
+    ],
+    posts: [],
+    ghPostMeta: {},
+    privateFolders: []
+};
 
-    const icons = {
-        'All': '📚',
-        'Police': '👮',
-        'TGPSC': '🏛️',
-        'SSC': '🎓',
-        'RRB': '🚆',
-        'PDFs': '📕',
-        'Mock Tests': '📝',
-        'Current Affairs': '📰'
-    };
+let publicState = JSON.parse(JSON.stringify(DEFAULT_PUBLIC_STATE));
+let staticPostIndex = [];
+let currentSlide = "Home";
+let currentSearchQuery = "";
+let examTimerInterval = null;
+let lastSubmittedExamData = null;
 
-    let data = [];
-    let filters = [...defaults];
-    let category = 'All';
-    let limit = 12;
-    let source = 'repository';
-    let timer = null;
-    let practiceStarted = false;
+function escHtml(str) {
+    return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+}
 
-    const normalize = s => String(s ?? '')
-        .normalize('NFC')
-        .toLocaleLowerCase()
-        .trim();
+function escJs(str) {
+    return String(str || "")
+        .replace(/\\/g, "\\\\")
+        .replace(/'/g, "\\'")
+        .replace(/"/g, "&quot;")
+        .replace(/\n/g, " ");
+}
 
-    // THEME SETTINGS
+function showToast(msg, isError = false) {
+    const mount = document.getElementById("toastMount");
+    if (!mount) return;
+    const el = document.createElement("div");
+    el.className = "toast-item" + (isError ? " error" : "");
+    el.textContent = msg;
+    mount.appendChild(el);
+    setTimeout(() => el.remove(), 2600);
+}
 
-    function storage(k, v) {
-        try {
-            if (v !== undefined) {
-                localStorage.setItem(k, v);
-            } else {
-                return localStorage.getItem(k);
+function computeCipherSignature(str) {
+    const map = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789@#$%&*!_-+=?";
+    let h1 = 0x811c9dc5, h2 = 1709;
+    for (let i = 0; i < str.length; i++) {
+        const c = str.charCodeAt(i);
+        const idx = map.indexOf(str[i]);
+        const w = idx !== -1 ? (idx + 11) * 19 : (c * 23);
+        h1 ^= (c + w);
+        h1 = Math.imul(h1, 0x01000193);
+        h2 = ((h2 << 5) - h2 + c + i) | 0;
+    }
+    return (h1 >>> 0).toString(16) + ":" + Math.abs(h2).toString(36);
+}
+
+function toCleanSlug(str) {
+    return String(str || "")
+        .toLowerCase()
+        .trim()
+        .replace(/[^a-z0-9\u0C00-\u0C7F]+/g, "-")
+        .replace(/^-+|-+$/g, "") || "item";
+}
+
+function encodeStaticPath(path) {
+    return "/" + String(path || "").replace(/^\/+/, "").split("/").map(encodeURIComponent).join("/");
+}
+
+function applyTheme() {
+    const t = TOP_12_THEMES[publicState.themeIdx] || TOP_12_THEMES[0];
+    document.documentElement.style.setProperty("--primary", t.p);
+    document.documentElement.style.setProperty("--primary-dark", t.d);
+    document.documentElement.style.setProperty("--accent", t.a);
+
+    const isDark = localStorage.getItem("ssc247_dark_mode") === "1";
+    document.documentElement.setAttribute("data-theme", isDark ? "dark" : "light");
+    const moon = document.getElementById("moonIcon");
+    const txt = document.getElementById("modeText");
+    if (moon) moon.textContent = isDark ? "🌙" : "🌕";
+    if (txt) txt.textContent = isDark ? "Dark" : "Day";
+}
+
+function toggleDarkMode() {
+    const isDark = localStorage.getItem("ssc247_dark_mode") === "1";
+    localStorage.setItem("ssc247_dark_mode", isDark ? "0" : "1");
+    applyTheme();
+}
+
+async function loadPortalData() {
+    try {
+        const res = await fetch(`/ssc247_data.json?v=${Math.floor(Date.now() / 60000)}`);
+        if (res.ok) {
+            const remote = await res.json();
+            if (remote && typeof remote === "object") {
+                publicState.themeIdx = typeof remote.themeIdx === "number" ? remote.themeIdx : 0;
+                publicState.slides = Array.isArray(remote.slides) && remote.slides.length
+                    ? remote.slides.filter(s => String(s.name || "").toLowerCase() !== "admin")
+                    : DEFAULT_PUBLIC_STATE.slides;
+                publicState.posts = Array.isArray(remote.posts) ? remote.posts : [];
+                publicState.ghPostMeta = remote.ghPostMeta && typeof remote.ghPostMeta === "object" ? remote.ghPostMeta : {};
+                publicState.privateFolders = Array.isArray(remote.privateFolders) ? remote.privateFolders : [];
             }
-        } catch {}
-        return null;
-    }
-
-    function theme() {
-        let dark = storage('ssc247_dark_mode') === '1';
-
-        document.documentElement.dataset.theme =
-            dark ? 'dark' : 'light';
-
-        $('theme').textContent =
-            dark ? '☀ Light' : '☾ Dark';
-    }
-
-    $('theme').addEventListener('click', () => {
-        storage(
-            'ssc247_dark_mode',
-            document.documentElement.dataset.theme === 'dark'
-                ? '0' : '1'
-        );
-        theme();
-    });
-
-    theme();
-
-    // SAFE PATH VALIDATION
-
-    function safePath(path) {
-        if (
-            typeof path !== 'string' ||
-            !/^Post\//i.test(path) ||
-            /[\\?#\u0000-\u001f]/.test(path) ||
-            path.split('/').some(
-                s => !s || s === '.' || s === '..'
-            ) ||
-            !/\.(?:html?|pdf)$/i.test(path)
-        ) return null;
-
-        return path.split('/')
-            .map(encodeURIComponent)
-            .join('/');
-    }
-
-    // JSON DATA LOADER
-
-    async function readJson(name) {
-        try {
-            const r = await fetch(name, {
-                cache: 'no-cache'
-            });
-
-            if (!r.ok) return null;
-
-            return await r.json();
-        } catch {
-            return null;
         }
-    }
+    } catch (e) {}
 
-    // AUTOMATIC CATEGORY DETECTION
-
-    function categories(p) {
-        const set = new Set(
-            Array.isArray(p.sections)
-                ? p.sections.filter(s => typeof s === 'string')
-                : []
-        );
-
-        const s = normalize([
-            p.title, p.path, p.folder, ...set
-        ].join(' '));
-
-        if (/police|constable|tslprb|tgslprb|\bsi\b|పోలీస్/.test(s))
-            set.add('Police');
-
-        if (/tgpsc|\baso\b|mpso|telangana history|తెలంగాణ చరిత్ర/.test(s))
-            set.add('TGPSC');
-
-        if (/\bssc\b|\bcgl\b|\bchsl\b/.test(s))
-            set.add('SSC');
-
-        if (/\brrb\b|\bntpc\b|railway/.test(s))
-            set.add('RRB');
-
-        if (
-            p.postType === 'pdf' ||
-            /\.pdf$/i.test(p.path || '') ||
-            /\bpdfs?\b/.test(s)
-        ) set.add('PDFs');
-
-        if (
-            p.postType === 'exam' ||
-            /mock|model paper|practice paper|cbt portal/.test(s)
-        ) set.add('Mock Tests');
-
-        if (/current.affairs|కరెంట్ అఫైర్స్/.test(s))
-            set.add('Current Affairs');
-
-        return [...set].filter(
-            s => normalize(s) !== 'admin' &&
-                 normalize(s) !== 'home'
-        );
-    }
-
-    // LOAD EXISTING POSTS
-
-    async function load() {
-        let [old, extra, settings] = await Promise.all(
-            [
-                'posts.json',
-                'post.json',
-                'ssc247_data.json'
-            ].map(readJson)
-        );
-
-        settings = settings && typeof settings === 'object'
-            ? settings : {};
-
-        if (!Array.isArray(old)) {
-            old = window.SSC247_FALLBACK || [];
-            source = 'fallback';
+    try {
+        const res = await fetch(`/posts.json?v=${Math.floor(Date.now() / 60000)}`);
+        if (res.ok) {
+            const list = await res.json();
+            if (Array.isArray(list)) staticPostIndex = list;
         }
-
-        let map = new Map();
-
-        for (
-            const p of [
-                ...old,
-                ...(Array.isArray(extra) ? extra : [])
-            ]
-        ) {
-            if (!p || !safePath(p.path)) continue;
-
-            let m = settings.ghPostMeta?.[p.path] || {};
-
-            let item = {
-                ...p,
-                ...m,
-                path: p.path,
-                title: m.customTitle ||
-                    p.title ||
-                    p.path.split('/').pop(),
-                link: safePath(p.path)
-            };
-
-            if (item.visibility === 'private') continue;
-
-            item.categories = categories(item);
-
-            map.set(item.path, item);
-        }
-
-        for (
-            const p of Array.isArray(settings.posts)
-                ? settings.posts : []
-        ) {
-            if (
-                !p ||
-                p.visibility === 'private' ||
-                !p.title
-            ) continue;
-
-            let item = {
-                ...p,
-                local: true
-            };
-
-            item.categories = categories(item);
-
-            map.set(
-                'local:' + String(p.uid || p.title),
-                item
-            );
-        }
-
-        data = [...map.values()];
-
-        filters = [...new Set([
-            ...defaults,
-            ...(Array.isArray(settings.slides)
-                ? settings.slides
-                    .map(s => s.name)
-                    .filter(s =>
-                        typeof s === 'string' &&
-                        !['home', 'admin', 'all']
-                            .includes(normalize(s))
-                    )
-                : []),
-            ...data.flatMap(p => p.categories)
-        ])];
-
-        $('count').textContent = data.length;
-
-        const q = new URLSearchParams(location.search);
-        let legacy = q.get('s');
-
-        let requested = q.get('category') || (
-            legacy
-                ? filters.find(f =>
-                    normalize(f)
-                        .replace(/[^\p{L}\p{N}]+/gu, '-') === legacy
-                )
-                : null
-        );
-
-        if (filters.includes(requested)) {
-            category = requested;
-        }
-
-        render();
-
-        if (q.get('practice') === '1') {
-            openPractice();
-        } else if (q.has('item')) {
-            const p = data.find(p =>
-                p.local &&
-                normalize(p.title)
-                    .replace(/[^\p{L}\p{N}]+/gu, '-') === q.get('item')
-            );
-
-            if (p) openLocal(p);
-        }
-    }
-
-    // CATEGORY BUTTONS
-
-    function renderCategories() {
-        let box = $('categories');
-
-        box.replaceChildren();
-
-        for (const c of filters) {
-            let b = node('button', 'category');
-
-            b.type = 'button';
-
-            b.setAttribute(
-                'aria-pressed',
-                String(c === category)
-            );
-
-            b.append(
-                node('span', '', icons[c] || '📂'),
-                document.createTextNode(c)
-            );
-
-            b.onclick = () => choose(c);
-
-            box.append(b);
-        }
-
-        document.querySelectorAll('[data-filter]')
-            .forEach(a => {
-                let active = a.dataset.filter === category;
-
-                a.classList.toggle('active', active);
-
-                if (active)
-                    a.setAttribute('aria-current', 'page');
-                else
-                    a.removeAttribute('aria-current');
-            });
-    }
-
-    function showBrowse() {
-        if (timer) {
-            clearInterval(timer);
-            timer = null;
-        }
-
-        practiceStarted = false;
-
-        $('browse').hidden = false;
-        $('reader').hidden = true;
-        $('practice').hidden = true;
-    }
-
-    function choose(c) {
-        category = c;
-        limit = 12;
-
-        showBrowse();
-
-        try {
-            const u = new URL(location.href);
-            u.search = '';
-
-            if (c !== 'All') {
-                u.searchParams.set('category', c);
-            }
-
-            history.replaceState(null, '', u);
-        } catch {}
-
-        render();
-    }
-
-    // SEARCH AND POST CARDS
-
-    function render() {
-        renderCategories();
-
-        let q = normalize($('search').value);
-
-        let rows = data.filter(p =>
-            (
-                category === 'All' ||
-                p.categories.includes(category)
-            ) &&
-            (
-                !q ||
-                normalize([
-                    p.title,
-                    p.path,
-                    p.description,
-                    ...p.categories
-                ].join(' ')).includes(q)
-            )
-        );
-
-        rows.sort((a, b) =>
-            $('sort').value === 'az'
-                ? String(a.title).localeCompare(String(b.title))
-                : Number(!!b.pinned) - Number(!!a.pinned) ||
-                  Number(!!b.trending) - Number(!!a.trending) ||
-                  Number(b.updatedAt || 0) - Number(a.updatedAt || 0)
-        );
-
-        $('section-title').textContent =
-            category === 'All'
-                ? 'Latest Study Materials'
-                : category;
-
-        $('status').textContent =
-            `${rows.length} results` +
-            (
-                source === 'fallback'
-                    ? ' · Offline catalog preview'
-                    : ''
-            );
-
-        $('posts').replaceChildren();
-
-        for (const p of rows.slice(0, limit)) {
-            let card = node('article', 'post-card');
-
-            card.append(
-                node(
-                    'span',
-                    'badge',
-                    p.categories.slice(0, 2).join(' · ') ||
-                    'Study Material'
-                ),
-                node('h3', '', p.title)
-            );
-
-            if (p.description) {
-                card.append(
-                    node('p', 'muted', p.description)
-                );
-            }
-
-            let footer = node('div', 'post-footer');
-            let link;
-
-            if (p.local || /\.pdf$/i.test(p.path || '')) {
-                link = node(
-                    'button',
-                    'primary',
-                    p.local ? 'Read now →' : 'PDF preview →'
-                );
-
-                link.type = 'button';
-
-                link.onclick = () =>
-                    p.local ? openLocal(p) : openPDF(p);
-
-            } else {
-                link = node(
-                    'a',
-                    'primary',
-                    p.categories.includes('Mock Tests')
-                        ? 'Open practice →'
-                        : 'Read now →'
-                );
-
-                link.href =
-                    source === 'fallback' &&
-                    location.protocol === 'file:'
-                        ? 'https://ssc247.com/' + p.link
-                        : p.link;
-            }
-
-            footer.append(link);
-            card.append(footer);
-
-            $('posts').append(card);
-        }
-
-        $('more').hidden = rows.length <= limit;
-
-        if (!rows.length) {
-            $('posts').append(
-                node(
-                    'p',
-                    'muted',
-                    'No matching materials. Try another keyword or category.'
-                )
-            );
-        }
-    }
-
-    // CONTENT VIEWER
-
-    function view(section, title) {
-        showBrowse();
-
-        $('browse').hidden = true;
-
-        section.hidden = false;
-        section.replaceChildren();
-
-        let back = node(
-            'button',
-            'outline',
-            '← Back to materials'
-        );
-
-        back.type = 'button';
-        back.onclick = () => choose(category);
-
-        section.append(
-            back,
-            node('h2', '', title)
-        );
-
-        section.scrollIntoView({
-            block: 'start'
-        });
-    }
-
-    // PDF READER
-
-    function openPDF(p) {
-        let v = $('reader');
-
-        view(v, p.title);
-
-        let link = node(
-            'a',
-            'primary',
-            'Open / download original PDF'
-        );
-
-        link.href = p.link;
-        link.target = '_blank';
-        link.rel = 'noopener';
-
-        v.append(
-            node(
-                'p',
-                'muted',
-                'Your browser controls PDF zoom, page navigation and text search. Scanned PDFs may not have searchable text.'
-            ),
-            link
-        );
-
-        let frame = node('iframe');
-
-        frame.title = p.title;
-        frame.src = p.link;
-
-        v.append(frame);
-    }
-
-    // LOCAL ARTICLE READER
-
-    function openLocal(p) {
-        let v = $('reader');
-
-        view(v, p.title);
-
-        if (p.postType === 'exam' || p.type === 'exam') {
-            v.append(
-                node(
-                    'p',
-                    'notice',
-                    'Legacy exam content is shown below. Use the original question paper for its answer key.'
-                )
-            );
-        }
-
-        let pre = node('div', 'panel');
-
-        const parsed = new DOMParser().parseFromString(
-            String(p.htmlContent || p.content || ''),
-            'text/html'
-        );
-
-        parsed.querySelectorAll(
-            'script,style,iframe,object,embed'
-        ).forEach(e => e.remove());
-
-        pre.textContent = parsed.body.textContent || '';
-        pre.style.whiteSpace = 'pre-wrap';
-
-        v.append(pre);
-    }
-
-    // SAMPLE MOCK TEST QUESTIONS
-
-    const questions = [
-        {
-            q: 'భారత రాజ్యాంగం అమలులోకి వచ్చిన తేదీ?',
-            o: [
-                '26 జనవరి 1950',
-                '15 ఆగస్టు 1947',
-                '26 నవంబర్ 1949',
-                '2 అక్టోబర్ 1950'
-            ],
-            a: 0,
-            e: '1950 జనవరి 26న రాజ్యాంగం అమలులోకి వచ్చింది.'
-        },
-        {
-            q: '200లో 25% ఎంత?',
-            o: ['25', '40', '50', '75'],
-            a: 2,
-            e: '200 ÷ 4 = 50.'
-        },
-        {
-            q: 'భారతదేశ రాజధాని ఏది?',
-            o: [
-                'ముంబై',
-                'న్యూఢిల్లీ',
-                'హైదరాబాద్',
-                'చెన్నై'
-            ],
-            a: 1,
-            e: 'న్యూఢిల్లీ భారతదేశ రాజధాని.'
-        }
-    ];
-
-    // MOCK TEST ENGINE
-
-    function openPractice() {
-        let v = $('practice');
-
-        view(v, 'Free Practice — 3 sample questions');
-
-        v.append(
-            node(
-                'p',
-                'muted',
-                'This is a sample test, not an official exam. +1 for correct, −0.25 for wrong.'
-            )
-        );
-
-        const start = node(
-            'button',
-            'primary',
-            'Start 3-minute test'
-        );
-
-        start.type = 'button';
-        v.append(start);
-
-        start.onclick = () => {
-            start.remove();
-
-            practiceStarted = true;
-
-            let clock = node('p', 'timer', '03:00');
-            v.append(clock);
-
-            let form = node('form');
-
-            questions.forEach((q, i) => {
-                let field = node('fieldset', 'exam-q-box');
-
-                field.append(
-                    node('legend', '', `${i + 1}. ${q.q}`)
-                );
-
-                q.o.forEach((o, j) => {
-                    let l = node('label', 'exam-opt');
-                    let input = node('input');
-
-                    input.type = 'radio';
-                    input.name = 'q' + i;
-                    input.value = j;
-
-                    l.append(
-                        input,
-                        document.createTextNode(o)
-                    );
-
-                    field.append(l);
-                });
-
-                form.append(field);
-            });
-
-            let submit = node(
-                'button',
-                'primary',
-                'Submit test'
-            );
-
-            submit.type = 'submit';
-
-            form.append(submit);
-            v.append(form);
-
-            const deadline = Date.now() + 180000;
-
-            function finish() {
-                if (!practiceStarted) return;
-
-                practiceStarted = false;
-
-                clearInterval(timer);
-                timer = null;
-
-                let fd = new FormData(form);
-                let right = 0;
-                let wrong = 0;
-                let blank = 0;
-
-                questions.forEach((q, i) => {
-                    let a = fd.get('q' + i);
-
-                    if (a === null) blank++;
-                    else if (Number(a) === q.a) right++;
-                    else wrong++;
-                });
-
-                form.remove();
-                clock.remove();
-
-                v.append(
-                    node(
-                        'h3',
-                        '',
-                        `Score: ${right - .25 * wrong} / ${questions.length}`
-                    ),
-                    node(
-                        'p',
-                        '',
-                        `Correct: ${right} · Wrong: ${wrong} · Unanswered: ${blank}`
-                    )
-                );
-
-                questions.forEach((q, i) => {
-                    v.append(
-                        node(
-                            'p',
-                            Number(fd.get('q' + i)) === q.a &&
-                            fd.has('q' + i)
-                                ? 'correct'
-                                : 'incorrect',
-                            `${i + 1}. ${q.o[q.a]} — ${q.e}`
-                        )
-                    );
-                });
-
-                let print = node(
-                    'button',
-                    'outline',
-                    'Print / Save PDF'
-                );
-
-                print.onclick = () => window.print();
-
-                v.append(print);
-            }
-
-            form.addEventListener('submit', e => {
-                e.preventDefault();
-                finish();
-            });
-
-            timer = setInterval(() => {
-                let seconds = Math.max(
-                    0,
-                    Math.ceil((deadline - Date.now()) / 1000)
-                );
-
-                clock.textContent =
-                    String(Math.floor(seconds / 60)).padStart(2, '0') +
-                    ':' +
-                    String(seconds % 60).padStart(2, '0');
-
-                if (seconds === 0) finish();
-            }, 250);
+    } catch (e) {}
+}
+
+function getUnifiedPosts() {
+    const ghPosts = staticPostIndex.map((item, idx) => {
+        const meta = publicState.ghPostMeta[item.path] || {};
+        const sections = Array.isArray(meta.sections) && meta.sections.length > 0 ? meta.sections : (item.sections || ["Home"]);
+        const assignedFolder = meta.folder || sections.find(s => s !== "Home") || "Home";
+        return {
+            uid: item.uid || ("GH-" + idx),
+            postKey: "gh:" + item.path,
+            path: item.path,
+            title: meta.customTitle || item.title,
+            url: encodeStaticPath(item.path),
+            folder: assignedFolder,
+            sections,
+            postType: meta.postType || item.postType || "post",
+            visibility: meta.visibility || "public",
+            pinned: Boolean(meta.pinned),
+            trending: Boolean(meta.trending),
+            updatedAt: meta.updatedAt || item.updatedAt || (1700000000000 + idx),
+            type: "github"
         };
-    }
-
-    // EVENT LISTENERS
-
-    $('search').addEventListener('input', () => {
-        limit = 12;
-        showBrowse();
-        render();
     });
 
-    $('clear-search').onclick = () => {
-        $('search').value = '';
-        choose('All');
-        $('search').focus();
-    };
+    const localPosts = publicState.posts.map((p, idx) => ({
+        ...p,
+        postKey: "lp:" + p.uid,
+        url: `/?s=${encodeURIComponent(toCleanSlug(p.folder || "home"))}&item=${encodeURIComponent(toCleanSlug(p.title))}`,
+        updatedAt: p.updatedAt || (1700000000000 + idx)
+    }));
 
-    $('sort').onchange = () => {
-        limit = 12;
-        render();
-    };
+    return [...ghPosts, ...localPosts].sort((a, b) => {
+        const pinDiff = (b.pinned ? 1 : 0) - (a.pinned ? 1 : 0);
+        if (pinDiff !== 0) return pinDiff;
+        const trendDiff = (b.trending ? 1 : 0) - (a.trending ? 1 : 0);
+        if (trendDiff !== 0) return trendDiff;
+        return (b.updatedAt || 0) - (a.updatedAt || 0);
+    });
+}
 
-    $('more').onclick = () => {
-        limit += 12;
-        render();
-    };
+function getPostSections(p) {
+    if (Array.isArray(p.sections) && p.sections.length > 0) return p.sections;
+    return [p.folder || "Home"];
+}
 
-    document.querySelectorAll('[data-filter]')
-        .forEach(a => {
-            a.onclick = e => {
-                e.preventDefault();
-                choose(a.dataset.filter);
-            };
+function shareToWhatsApp(sectionName, itemTitle, directUrl, event) {
+    if (event) {
+        event.preventDefault();
+        event.stopPropagation();
+    }
+    const shareUrl = directUrl.startsWith("http") ? directUrl : (SITE_ORIGIN + directUrl);
+    const msg =
+        `🙏 Welcome to SSC247.com — Free Independent Education Platform!\n\n` +
+        `📚 ${itemTitle || sectionName}\n` +
+        `📂 Category: ${sectionName || "Home"}\n\n` +
+        `👉 Open directly:\n${shareUrl}`;
+    window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, "_blank", "noopener,noreferrer");
+}
+
+function renderSlides() {
+    const container = document.getElementById("slideTabsContainer");
+    if (!container) return;
+    const slides = publicState.slides.filter(s => String(s.name || "").toLowerCase() !== "admin");
+    container.innerHTML = slides.map(s => `
+        <button type="button" class="slide-pill ${currentSlide === s.name ? "active" : ""}" onclick="selectSlide('${escJs(s.name)}')">
+            ${escHtml(s.name)}
+        </button>
+    `).join("");
+}
+
+function selectSlide(name, pushHist = true) {
+    if (examTimerInterval) clearInterval(examTimerInterval);
+    currentSlide = name;
+    renderSlides();
+
+    const slug = toCleanSlug(name);
+    const nextUrl = slug === "home" ? "/" : `/?s=${encodeURIComponent(slug)}`;
+    if (pushHist) {
+        try { history.pushState({ slide: name }, name, nextUrl); } catch (e) {}
+    }
+
+    const slideObj = publicState.slides.find(s => s.name === name);
+    if (slideObj && slideObj.customHtml && slideObj.customHtml.trim() !== "") {
+        document.getElementById("mainViewport").innerHTML = `
+            <div class="viewer-box animate-in">
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+                    <button type="button" class="back-btn" onclick="selectSlide('Home')">← Back to Home</button>
+                    <button type="button" class="wa-share-btn" onclick="shareToWhatsApp('${escJs(name)}', '${escJs(name)}', '${escJs(nextUrl)}', event)">📲 Share</button>
+                </div>
+                <div id="slideCustomMount">${slideObj.customHtml}</div>
+            </div>`;
+        return;
+    }
+    renderPosts();
+}
+
+function handleGlobalSearch(val) {
+    currentSearchQuery = (val || "").trim().toLowerCase();
+    const btn = document.getElementById("clearSearchBtn");
+    if (btn) btn.style.display = currentSearchQuery ? "block" : "none";
+    renderPosts();
+}
+
+function clearGlobalSearch() {
+    const inp = document.getElementById("globalSearchInput");
+    if (inp) inp.value = "";
+    handleGlobalSearch("");
+}
+
+function renderPostCard(p, contextSection) {
+    const secs = getPostSections(p);
+    const isPdf = p.postType === "pdf" || (p.folder && p.folder.toLowerCase().includes("pdf"));
+    const isExam = !isPdf && (p.postType === "exam" || p.type === "exam");
+    const btnText = isPdf ? "Open PDF →" : (isExam ? "Start Exam →" : "Open →");
+    const btnClass = isPdf ? "read-btn pdf-btn" : (isExam ? "read-btn exam-btn" : "read-btn");
+    const badgeLabel = contextSection === "Home" ? (secs.find(s => s !== "Home") || "Home") : contextSection;
+
+    if (p.type === "github") {
+        return `
+        <article class="post-card ${p.pinned ? "is-pinned" : ""} ${p.trending ? "is-trending" : ""}">
+            <a href="${escHtml(p.url)}" class="post-open-link" style="display:block;flex:1;text-decoration:none;color:inherit;">
+                <div class="card-badges-row">
+                    <span class="badge">${escHtml(badgeLabel)}</span>
+                    ${p.trending ? `<span class="trending-badge">🔥 TRENDING</span>` : ""}
+                    ${p.pinned ? `<span class="pin-punch-badge">📌 PINNED</span>` : ""}
+                </div>
+                <h2 class="post-title">${escHtml(p.title)}</h2>
+            </a>
+            <div class="post-footer">
+                <button type="button" class="wa-share-btn" onclick="shareToWhatsApp('${escJs(badgeLabel)}', '${escJs(p.title)}', '${escJs(p.url)}', event)">📲 Share</button>
+                <a href="${escHtml(p.url)}" class="${btnClass}">${btnText}</a>
+            </div>
+        </article>`;
+    }
+
+    return `
+    <article class="post-card ${p.pinned ? "is-pinned" : ""} ${p.trending ? "is-trending" : ""}" onclick="openLocalPost('${escJs(p.uid)}')">
+        <div>
+            <div class="card-badges-row">
+                <span class="badge">${escHtml(badgeLabel)}</span>
+                ${p.trending ? `<span class="trending-badge">🔥 TRENDING</span>` : ""}
+                ${p.pinned ? `<span class="pin-punch-badge">📌 PINNED</span>` : ""}
+            </div>
+            <h2 class="post-title">${escHtml(p.title)}</h2>
+        </div>
+        <div class="post-footer">
+            <button type="button" class="wa-share-btn" onclick="shareToWhatsApp('${escJs(badgeLabel)}', '${escJs(p.title)}', '${escJs(p.url)}', event)">📲 Share</button>
+            <button type="button" class="${btnClass}">${btnText}</button>
+        </div>
+    </article>`;
+}
+
+function renderFolderCard(pf, contextSection) {
+    const subCount = publicState.privateFolders.filter(c => c.parentUid === pf.uid && c.enabled !== false).length;
+    const postCount = Array.isArray(pf.assignedPosts) ? pf.assignedPosts.length : 0;
+    const meta = [subCount ? `${subCount} Sub-Folder(s)` : "", postCount ? `${postCount} Post(s)` : ""].filter(Boolean).join(" • ") || "Open Folder";
+    const folderUrl = `/?f=${encodeURIComponent(toCleanSlug(pf.publicTitle))}`;
+
+    return `
+    <article class="post-card folder-card ${pf.pinned ? "is-pinned" : ""} ${pf.trending ? "is-trending" : ""}" onclick="promptFolder('${escJs(pf.uid)}')">
+        <div>
+            <div class="card-badges-row">
+                <span class="badge folder-badge">${pf.accessSig ? "🔒 Protected Folder" : "📁 Folder"}</span>
+                ${pf.trending ? `<span class="trending-badge">🔥 TRENDING</span>` : ""}
+                ${pf.pinned ? `<span class="pin-punch-badge">📌 PINNED</span>` : ""}
+            </div>
+            <h2 class="post-title">${escHtml(pf.publicTitle)}</h2>
+            <div class="folder-meta">${escHtml(meta)}</div>
+        </div>
+        <div class="post-footer">
+            <button type="button" class="wa-share-btn" onclick="shareToWhatsApp('${escJs(contextSection)}', '${escJs(pf.publicTitle)}', '${escJs(folderUrl)}', event)">📲 Share</button>
+            <button type="button" class="read-btn folder-btn">${pf.accessSig ? "Unlock →" : "Open →"}</button>
+        </div>
+    </article>`;
+}
+
+function renderPosts() {
+    const vp = document.getElementById("mainViewport");
+    const allPosts = getUnifiedPosts().filter(p => p.visibility !== "private");
+
+    const visiblePosts = allPosts.filter(p => {
+        if (currentSearchQuery) {
+            return p.title.toLowerCase().includes(currentSearchQuery) ||
+                getPostSections(p).some(s => s.toLowerCase().includes(currentSearchQuery));
+        }
+        return getPostSections(p).map(s => s.toLowerCase()).includes(currentSlide.toLowerCase());
+    });
+
+    const visibleFolders = publicState.privateFolders
+        .filter(pf => !pf.parentUid && pf.enabled !== false)
+        .filter(pf => {
+            if (currentSearchQuery) return pf.publicTitle.toLowerCase().includes(currentSearchQuery);
+            const linked = Array.isArray(pf.linkedSlides) && pf.linkedSlides.length ? pf.linkedSlides : ["Home"];
+            return linked.map(s => s.toLowerCase()).includes(currentSlide.toLowerCase());
+        })
+        .sort((a, b) => (b.pinned ? 1 : 0) - (a.pinned ? 1 : 0) || (b.trending ? 1 : 0) - (a.trending ? 1 : 0));
+
+    const banner = currentSearchQuery
+        ? `<div class="route-bar"><span class="route-path">🔍 Results for "${escHtml(currentSearchQuery)}" (${visibleFolders.length + visiblePosts.length})</span><button type="button" class="share-mini-btn" onclick="clearGlobalSearch()">Clear</button></div>`
+        : (currentSlide !== "Home" ? `<div class="route-bar"><span class="route-path">📂 ${escHtml(currentSlide)}</span><button type="button" class="wa-share-btn" onclick="shareToWhatsApp('${escJs(currentSlide)}', '${escJs(currentSlide)}', '/?s=${encodeURIComponent(toCleanSlug(currentSlide))}', event)">📲 Share Section</button></div>` : "");
+
+    if (!visiblePosts.length && !visibleFolders.length) {
+        vp.innerHTML = `${banner}<div class="viewer-box" style="text-align:center;padding:42px 20px;"><p style="color:var(--muted);">No posts or folders available in <b>${escHtml(currentSearchQuery ? "Search" : currentSlide)}</b> yet.</p></div>`;
+        return;
+    }
+
+    vp.innerHTML = `${banner}<div class="posts-grid animate-in">${visibleFolders.map(pf => renderFolderCard(pf, currentSlide)).join("")}${visiblePosts.map(p => renderPostCard(p, currentSlide)).join("")}</div>`;
+}
+
+function getFolderTrail(pf) {
+    const trail = [];
+    let cur = pf;
+    const seen = new Set();
+    while (cur && !seen.has(cur.uid)) {
+        seen.add(cur.uid);
+        trail.unshift(cur);
+        cur = cur.parentUid ? publicState.privateFolders.find(x => x.uid === cur.parentUid) : null;
+    }
+    return trail;
+}
+
+function promptFolder(uid) {
+    const pf = publicState.privateFolders.find(x => x.uid === uid && x.enabled !== false);
+    if (!pf) return;
+    if (!pf.accessSig) return renderFolderView(pf);
+
+    document.getElementById("modalMount").innerHTML = `
+        <div class="modal-overlay">
+            <div class="modal-card animate-in">
+                <h3 style="margin-bottom:6px;">🔒 ${escHtml(pf.publicTitle)}</h3>
+                <p style="font-size:13px;color:var(--muted);margin-bottom:14px;">Enter password to open this folder.</p>
+                <input type="password" id="pfUnlockPass" class="input-ctrl" placeholder="Folder Password" onkeydown="if(event.key==='Enter') unlockFolder('${escJs(uid)}')">
+                <button type="button" class="btn-primary" onclick="unlockFolder('${escJs(uid)}')">Unlock Folder</button>
+                <button type="button" class="btn-primary" style="background:#64748b;margin-top:8px;" onclick="document.getElementById('modalMount').innerHTML=''">Cancel</button>
+            </div>
+        </div>`;
+}
+
+function unlockFolder(uid) {
+    const pf = publicState.privateFolders.find(x => x.uid === uid);
+    const val = (document.getElementById("pfUnlockPass").value || "").trim();
+    if (!pf || computeCipherSignature(val) !== pf.accessSig) return showToast("Wrong Password!", true);
+    document.getElementById("modalMount").innerHTML = "";
+    renderFolderView(pf);
+}
+
+function renderFolderView(pf) {
+    const trail = getFolderTrail(pf);
+    const childFolders = publicState.privateFolders.filter(c => c.parentUid === pf.uid && c.enabled !== false);
+    const assignedSet = new Set(pf.assignedPosts || []);
+    const assignedPosts = getUnifiedPosts().filter(p => p.visibility !== "private" && assignedSet.has(p.postKey));
+    const parent = pf.parentUid ? publicState.privateFolders.find(x => x.uid === pf.parentUid) : null;
+    const backAction = parent ? `renderFolderView(publicState.privateFolders.find(x=>x.uid==='${escJs(parent.uid)}'))` : `selectSlide('Home')`;
+
+    document.getElementById("mainViewport").innerHTML = `
+        <div class="viewer-box animate-in">
+            <div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;margin-bottom:16px;">
+                <button type="button" class="back-btn" onclick="${backAction}">← Back</button>
+                <button type="button" class="wa-share-btn" onclick="shareToWhatsApp('Folder', '${escJs(pf.publicTitle)}', '/?f=${encodeURIComponent(toCleanSlug(pf.publicTitle))}', event)">📲 Share Folder</button>
+            </div>
+            <div class="card-badges-row">
+                <span class="badge folder-badge">📂 ${escHtml(trail.map(t => t.publicTitle).join(" › "))}</span>
+                ${pf.trending ? `<span class="trending-badge">🔥 TRENDING</span>` : ""}
+            </div>
+            <h1 style="font-size:22px;margin:4px 0 18px;">${escHtml(pf.publicTitle)}</h1>
+            ${childFolders.length ? `<div class="posts-grid" style="margin-bottom:20px;">${childFolders.map(cf => renderFolderCard(cf, pf.publicTitle)).join("")}</div>` : ""}
+            ${assignedPosts.length ? `<div class="posts-grid" style="margin-bottom:20px;">${assignedPosts.map(p => renderPostCard(p, pf.publicTitle)).join("")}</div>` : ""}
+            <div>${pf.htmlContent || ""}</div>
+            ${(!childFolders.length && !assignedPosts.length && !(pf.htmlContent || "").trim()) ? `<p style="text-align:center;color:var(--muted);padding:24px;">No items inside this folder yet.</p>` : ""}
+        </div>`;
+}
+
+function openLocalPost(uid) {
+    const p = publicState.posts.find(x => x.uid === uid);
+    if (!p) return;
+    if (p.postType === "exam" || p.type === "exam") return openExamPortal(p);
+
+    document.getElementById("mainViewport").innerHTML = `
+        <div class="viewer-box animate-in">
+            <div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;margin-bottom:16px;">
+                <button type="button" class="back-btn" onclick="selectSlide(currentSlide)">← Back</button>
+                <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                    <button type="button" class="wa-share-btn" onclick="shareToWhatsApp('${escJs(p.folder || "Home")}', '${escJs(p.title)}', '/?item=${encodeURIComponent(toCleanSlug(p.title))}', event)">📲 Share</button>
+                    <button type="button" class="btn-green" onclick="printCurrentContent('${escJs(p.title)}', document.getElementById('livePostContent').innerHTML)">⬇ Download PDF</button>
+                </div>
+            </div>
+            <h1 style="font-size:22px;margin-bottom:14px;">${escHtml(p.title)}</h1>
+            <div id="livePostContent">${p.htmlContent || ""}</div>
+        </div>`;
+}
+
+function printCurrentContent(title, html) {
+    const pc = document.getElementById("printContainer");
+    pc.innerHTML = `<h2 style="border-bottom:2px solid #000;padding-bottom:6px;margin-bottom:12px;">${escHtml(title)} — SSC247.com</h2>` + html;
+    setTimeout(() => { window.print(); setTimeout(() => { pc.innerHTML = ""; }, 1000); }, 100);
+}
+
+function openExamPortal(p) {
+    document.getElementById("mainViewport").innerHTML = `
+        <div class="viewer-box animate-in" style="max-width:520px;margin:0 auto;">
+            <button type="button" class="back-btn" style="margin-bottom:14px;" onclick="selectSlide(currentSlide)">← Back</button>
+            <h2 style="margin-bottom:6px;">${escHtml(p.title)}</h2>
+            <p style="font-size:13px;color:var(--muted);margin-bottom:16px;">Duration: <b>${p.durationMins || 15} Minutes</b></p>
+            <input type="text" id="candName" class="input-ctrl" placeholder="Enter Your Full Name">
+            <button type="button" class="btn-primary" onclick="startExam('${escJs(p.uid)}')">Start Exam</button>
+        </div>`;
+}
+
+function parseQuestions(raw) {
+    return (raw || "").trim().split(/\n\s*\n/).map(blk => {
+        const lines = blk.split("\n").map(l => l.trim()).filter(Boolean);
+        return { q: lines[0] || "", opts: lines.slice(1) };
+    }).filter(x => x.q);
+}
+
+function startExam(uid) {
+    const p = publicState.posts.find(x => x.uid === uid);
+    const name = (document.getElementById("candName").value || "").trim();
+    if (!name) return showToast("Enter your name first.", true);
+    const endTime = Date.now() + (p.durationMins || 15) * 60 * 1000;
+    const answers = {};
+    const parsed = parseQuestions(p.htmlContent);
+
+    document.getElementById("mainViewport").innerHTML = `
+        <div class="viewer-box animate-in">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:16px;flex-wrap:wrap;">
+                <div><b>${escHtml(p.title)}</b><div style="font-size:12px;color:var(--muted);">Candidate: ${escHtml(name)}</div></div>
+                <div class="timer-badge" id="examTimer">--:--</div>
+            </div>
+            ${parsed.map((item, i) => `
+                <div class="exam-q-box">
+                    <div style="font-weight:700;margin-bottom:6px;">Q${i + 1}. ${escHtml(item.q)}</div>
+                    ${item.opts.map((o, oi) => `
+                        <label class="exam-opt">
+                            <input type="radio" name="eq_${i}" value="${oi}">
+                            <span>${escHtml(o)}</span>
+                        </label>`).join("")}
+                </div>`).join("")}
+            <button type="button" class="btn-green" style="width:100%;padding:12px;margin-top:8px;" id="submitExamBtn">Submit Exam</button>
+        </div>`;
+
+    document.getElementById("submitExamBtn").onclick = () => {
+        if (examTimerInterval) clearInterval(examTimerInterval);
+        parsed.forEach((_, i) => {
+            const checked = document.querySelector(`input[name="eq_${i}"]:checked`);
+            if (checked) answers[i] = parseInt(checked.value, 10);
         });
+        lastSubmittedExamData = { post: p, name, answers, parsed };
+        document.getElementById("mainViewport").innerHTML = `
+            <div class="viewer-box animate-in" style="max-width:520px;margin:0 auto;text-align:center;">
+                <h2 style="color:#16a34a;margin-bottom:8px;">Exam Submitted</h2>
+                <p style="margin-bottom:16px;">Candidate: <b>${escHtml(name)}</b> • Attempted: <b>${Object.keys(answers).length}/${parsed.length}</b></p>
+                <button type="button" class="btn-primary" onclick="downloadExamSheet()">Download Marked Sheet (PDF)</button>
+                <button type="button" class="back-btn" style="margin-top:12px;" onclick="selectSlide('Home')">← Back to Home</button>
+            </div>`;
+    };
 
-    for (const id of ['practice-link', 'hero-practice']) {
-        $(id).onclick = e => {
-            e.preventDefault();
-            openPractice();
-        };
+    const tick = () => {
+        const rem = Math.max(0, Math.floor((endTime - Date.now()) / 1000));
+        const el = document.getElementById("examTimer");
+        if (el) el.textContent = `${String(Math.floor(rem / 60)).padStart(2, "0")}:${String(rem % 60).padStart(2, "0")}`;
+        if (rem <= 0) document.getElementById("submitExamBtn")?.click();
+    };
+    tick();
+    examTimerInterval = setInterval(tick, 1000);
+}
+
+function downloadExamSheet() {
+    if (!lastSubmittedExamData) return;
+    const { post, name, answers, parsed } = lastSubmittedExamData;
+    const html = parsed.map((item, i) => `
+        <div style="margin-bottom:10px;border-bottom:1px solid #ddd;padding-bottom:6px;">
+            <div><b>Q${i + 1}. ${escHtml(item.q)}</b></div>
+            ${item.opts.map((o, oi) => `<div class="${answers[i] === oi ? "print-opt green-tick" : "print-opt"}">${String.fromCharCode(65 + oi)}) ${escHtml(o)}${answers[i] === oi ? " ✓" : ""}</div>`).join("")}
+        </div>`).join("");
+    printCurrentContent(`${post.title} — ${name}`, html);
+}
+
+function resolveInitialQuery() {
+    const params = new URLSearchParams(window.location.search);
+    const s = params.get("s");
+    const f = params.get("f");
+    const item = params.get("item");
+
+    if (f) {
+        const pf = publicState.privateFolders.find(x => x.enabled !== false && toCleanSlug(x.publicTitle) === f);
+        if (pf) return promptFolder(pf.uid);
     }
+    if (item) {
+        const lp = publicState.posts.find(x => x.visibility !== "private" && toCleanSlug(x.title) === item);
+        if (lp) return openLocalPost(lp.uid);
+    }
+    if (s) {
+        const matched = publicState.slides.find(x => toCleanSlug(x.name) === s);
+        if (matched) return selectSlide(matched.name, false);
+    }
+    renderPosts();
+}
 
-    load().catch(() => {
-        $('status').textContent =
-            'Unable to load materials. Please reload.';
-    });
-
-})();
+window.addEventListener("DOMContentLoaded", async () => {
+    applyTheme();
+    await loadPortalData();
+    applyTheme();
+    renderSlides();
+    resolveInitialQuery();
+});

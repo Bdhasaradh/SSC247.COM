@@ -1,0 +1,780 @@
+<!DOCTYPE html>
+<html lang="te">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PDF Library & Reader</title>
+  <!-- PDF.js Library for Desktop & Mobile Preview -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <style>
+    :root {
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --danger: #dc2626;
+      --success: #16a34a;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    body { background: var(--bg); color: var(--text); min-height: 100vh; }
+
+    /* Header */
+    header {
+      background: var(--card);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+    }
+    .logo { font-size: 1.25rem; font-weight: 700; color: var(--primary); display: flex; align-items: center; gap: 8px; }
+    .btn {
+      padding: 8px 16px;
+      border-radius: 8px;
+      border: none;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.9rem;
+      transition: 0.2s;
+    }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-outline { background: transparent; border: 1px solid var(--border); color: var(--text); }
+    .btn-outline:hover { background: var(--bg); }
+    .btn-danger { background: var(--danger); color: #fff; }
+    .btn-sm { padding: 6px 12px; font-size: 0.82rem; }
+
+    /* Main Container */
+    main { max-width: 1100px; margin: 24px auto; padding: 0 16px; }
+    .search-bar {
+      width: 100%;
+      padding: 12px 16px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 1rem;
+      margin-bottom: 20px;
+      background: var(--card);
+    }
+
+    /* Posts Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 18px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.03);
+      transition: transform 0.15s;
+    }
+    .card:hover { transform: translateY(-2px); }
+    .card-badge {
+      display: inline-block;
+      background: #eff6ff;
+      color: var(--primary);
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 4px 8px;
+      border-radius: 6px;
+      width: fit-content;
+    }
+    .card h3 { font-size: 1.08rem; line-height: 1.4; }
+    .card p { font-size: 0.88rem; color: var(--muted); line-height: 1.5; }
+    .card-footer { display: flex; justify-content: space-between; align-items: center; margin-top: 8px; gap: 8px; }
+    .date-text { font-size: 0.78rem; color: var(--muted); }
+
+    .empty-state {
+      text-align: center;
+      padding: 60px 20px;
+      background: var(--card);
+      border-radius: 12px;
+      border: 1px dashed var(--border);
+      color: var(--muted);
+    }
+
+    /* Modals */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.65);
+      display: none;
+      justify-content: center;
+      align-items: center;
+      z-index: 100;
+      padding: 16px;
+    }
+    .modal-overlay.active { display: flex; }
+    .modal {
+      background: var(--card);
+      border-radius: 14px;
+      width: 100%;
+      max-width: 500px;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 24px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+    }
+    .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; }
+    .modal-header h2 { font-size: 1.2rem; }
+    .close-btn { background: none; border: none; font-size: 1.5rem; cursor: pointer; color: var(--muted); }
+
+    .form-group { margin-bottom: 14px; }
+    .form-group label { display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 6px; }
+    .form-group input, .form-group textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.95rem;
+    }
+    .status-msg { font-size: 0.85rem; margin-top: 10px; padding: 10px; border-radius: 8px; display: none; }
+    .status-msg.error { display: block; background: #fef2f2; color: var(--danger); }
+    .status-msg.success { display: block; background: #f0fdf4; color: var(--success); }
+    .status-msg.info { display: block; background: #eff6ff; color: var(--primary); }
+
+    .gh-settings-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      padding: 12px;
+      border-radius: 8px;
+      margin-bottom: 16px;
+    }
+    .gh-settings-box summary { cursor: pointer; font-weight: 600; font-size: 0.88rem; color: var(--primary); }
+
+    /* Fullscreen PDF Reader Modal */
+    .reader-overlay {
+      position: fixed;
+      inset: 0;
+      background: #1e293b;
+      z-index: 200;
+      display: none;
+      flex-direction: column;
+    }
+    .reader-overlay.active { display: flex; }
+    .reader-toolbar {
+      background: #0f172a;
+      color: #fff;
+      padding: 10px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .reader-title { font-size: 0.95rem; font-weight: 600; max-width: 240px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .reader-controls { display: flex; align-items: center; gap: 8px; }
+    .reader-controls button {
+      background: #334155;
+      color: #fff;
+      border: none;
+      padding: 6px 12px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 0.85rem;
+    }
+    .reader-controls button:hover { background: #475569; }
+    .reader-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 16px 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      -webkit-overflow-scrolling: touch;
+    }
+    .pdf-page-canvas {
+      background: #fff;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.4);
+      border-radius: 4px;
+      max-width: 100%;
+      height: auto !important;
+    }
+    .loader-text { color: #e2e8f0; margin-top: 40px; font-size: 1rem; }
+
+    @media (max-width: 600px) {
+      header { padding: 12px; }
+      .logo { font-size: 1.05rem; }
+      .reader-title { max-width: 150px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="logo">📚 PDF పోర్టల్</div>
+    <div>
+      <button class="btn btn-outline btn-sm" id="openAdminBtn">🔒 Admin</button>
+    </div>
+  </header>
+
+  <!-- Main Content (Public User View) -->
+  <main>
+    <input type="text" id="searchInput" class="search-bar" placeholder="🔍 PDF టైటిల్ కోసం వెతకండి..." />
+    <div id="postsGrid" class="grid"></div>
+    <div id="emptyState" class="empty-state" style="display:none;">
+      <h3>ప్రస్తుతం PDF పోస్ట్‌లు ఏవీ లేవు</h3>
+      <p style="margin-top:6px;">అడ్మిన్ ప్యానల్ ద్వారా కొత్త PDF అప్‌లోడ్ చేయండి.</p>
+    </div>
+  </main>
+
+  <!-- Admin Login Modal -->
+  <div class="modal-overlay" id="loginModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h2>🔐 అడ్మిన్ లాగిన్</h2>
+        <button class="close-btn" onclick="closeModals()">&times;</button>
+      </div>
+      <form id="loginForm">
+        <div class="form-group">
+          <label for="adminPassword">పాస్‌వర్డ్ ఎంటర్ చేయండి</label>
+          <input type="password" id="adminPassword" placeholder="••••••" autocomplete="off" required />
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%;">లాగిన్ అవ్వండి</button>
+        <div id="loginError" class="status-msg error"></div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Admin Dashboard Modal -->
+  <div class="modal-overlay" id="adminModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h2>⚙️ అడ్మిన్ ప్యానల్</h2>
+        <button class="close-btn" onclick="closeModals()">&times;</button>
+      </div>
+
+      <!-- One-Time GitHub Sync Setup (Makes uploads live for ALL users) -->
+      <details class="gh-settings-box" id="ghDetails">
+        <summary>🌐 GitHub Live Sync సెట్టింగ్స్ (అందరికీ కనిపించడానికి)</summary>
+        <p style="font-size:0.78rem; color:var(--muted); margin:8px 0;">
+          ఒక్కసారి మీ GitHub వివరాలు సేవ్ చేస్తే, మీరు అప్‌లోడ్ చేసే PDFలు అందరి యూజర్లకు లైవ్‌లో కనిపిస్తాయి.
+        </p>
+        <div class="form-group">
+          <label>GitHub Username</label>
+          <input type="text" id="ghUser" placeholder="ఉదా: ramesh123" />
+        </div>
+        <div class="form-group">
+          <label>Repository Name</label>
+          <input type="text" id="ghRepo" placeholder="ఉదా: my-pdf-site" />
+        </div>
+        <div class="form-group">
+          <label>Branch Name</label>
+          <input type="text" id="ghBranch" value="main" />
+        </div>
+        <div class="form-group">
+          <label>GitHub Personal Access Token (Hidden)</label>
+          <input type="password" id="ghToken" placeholder="ghp_xxxxxxxxxxxx" />
+        </div>
+        <button type="button" class="btn btn-outline btn-sm" onclick="saveGitHubConfig()">సెట్టింగ్స్ సేవ్ చేయండి</button>
+        <div id="ghConfigMsg" class="status-msg"></div>
+      </details>
+
+      <!-- Upload PDF Form -->
+      <form id="uploadForm">
+        <div class="form-group">
+          <label>PDF టైటిల్ *</label>
+          <input type="text" id="pdfTitle" placeholder="ఉదా: తెలంగాణ హిస్టరీ నోట్స్" required />
+        </div>
+        <div class="form-group">
+          <label>వివరణ (Optional)</label>
+          <textarea id="pdfDesc" rows="2" placeholder="చిన్న వివరణ రాయండి..."></textarea>
+        </div>
+        <div class="form-group">
+          <label>PDF ఫైల్ ఎంచుకోండి (Max 20MB) *</label>
+          <input type="file" id="pdfFile" accept="application/pdf" required />
+        </div>
+        <button type="submit" class="btn btn-primary" id="submitPdfBtn" style="width:100%;">📤 సబ్మిట్ & పబ్లిష్ చేయండి</button>
+        <div id="uploadStatus" class="status-msg"></div>
+      </form>
+
+      <hr style="margin:20px 0; border:none; border-top:1px solid var(--border);" />
+      <h3 style="font-size:0.95rem; margin-bottom:10px;">అప్‌లోడ్ చేసిన పోస్ట్‌లు</h3>
+      <div id="adminPostList" style="display:flex; flex-direction:column; gap:8px;"></div>
+    </div>
+  </div>
+
+  <!-- Responsive PDF Reader Modal (Desktop & Mobile) -->
+  <div class="reader-overlay" id="readerOverlay" oncontextmenu="return false;">
+    <div class="reader-toolbar">
+      <div class="reader-title" id="readerTitle">PDF Preview</div>
+      <div class="reader-controls">
+        <span id="pageCountInfo" style="font-size:0.82rem; color:#cbd5e1;"></span>
+        <button onclick="changeZoom(-0.2)">➖</button>
+        <button onclick="resetZoom()">Fit</button>
+        <button onclick="changeZoom(0.2)">➕</button>
+        <button onclick="closeReader()" style="background:#dc2626;">✕ Close</button>
+      </div>
+    </div>
+    <div class="reader-body" id="readerBody"></div>
+  </div>
+
+  <script>
+    // Configure PDF.js worker
+    pdfjsLib.GlobalWorkerOptions.workerSrc =
+      'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+
+    // Encoded Admin Password (Hidden)
+    const _0xAuth = "MjE1MTQ0";
+
+    let allPosts = [];
+    let currentPdfDoc = null;
+    let currentZoom = 1.0;
+
+    // --- Helper: UTF-8 Safe Base64 ---
+    function utf8ToBase64(str) {
+      return btoa(unescape(encodeURIComponent(str)));
+    }
+
+    function fileToBase64(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(reader.result.split(',')[1]);
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    // --- Local IndexedDB Fallback (for instant testing before GitHub setup) ---
+    function openLocalDB() {
+      return new Promise((resolve, reject) => {
+        const req = indexedDB.open('PdfPortalLocalDB', 1);
+        req.onupgradeneeded = (e) => {
+          const db = e.target.result;
+          if (!db.objectStoreNames.contains('posts')) {
+            db.createObjectStore('posts', { keyPath: 'id' });
+          }
+        };
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => reject(req.error);
+      });
+    }
+
+    async function getLocalPosts() {
+      const db = await openLocalDB();
+      return new Promise((resolve) => {
+        const tx = db.transaction('posts', 'readonly');
+        const req = tx.objectStore('posts').getAll();
+        req.onsuccess = () => resolve(req.result || []);
+      });
+    }
+
+    async function saveLocalPost(post) {
+      const db = await openLocalDB();
+      return new Promise((resolve) => {
+        const tx = db.transaction('posts', 'readwrite');
+        tx.objectStore('posts').put(post);
+        tx.oncomplete = resolve;
+      });
+    }
+
+    async function deleteLocalPost(id) {
+      const db = await openLocalDB();
+      return new Promise((resolve) => {
+        const tx = db.transaction('posts', 'readwrite');
+        tx.objectStore('posts').delete(id);
+        tx.oncomplete = resolve;
+      });
+    }
+
+    // --- GitHub Config Management ---
+    function getGitHubConfig() {
+      const raw = localStorage.getItem('gh_pdf_config');
+      return raw ? JSON.parse(raw) : null;
+    }
+
+    function loadGitHubConfigToForm() {
+      const cfg = getGitHubConfig();
+      if (cfg) {
+        document.getElementById('ghUser').value = cfg.user || '';
+        document.getElementById('ghRepo').value = cfg.repo || '';
+        document.getElementById('ghBranch').value = cfg.branch || 'main';
+        document.getElementById('ghToken').value = cfg.token || '';
+      }
+    }
+
+    function saveGitHubConfig() {
+      const user = document.getElementById('ghUser').value.trim();
+      const repo = document.getElementById('ghRepo').value.trim();
+      const branch = document.getElementById('ghBranch').value.trim() || 'main';
+      const token = document.getElementById('ghToken').value.trim();
+      const msg = document.getElementById('ghConfigMsg');
+
+      if (!user || !repo || !token) {
+        msg.className = 'status-msg error';
+        msg.textContent = 'Username, Repo Name మరియు Token తప్పనిసరి.';
+        return;
+      }
+      localStorage.setItem('gh_pdf_config', JSON.stringify({ user, repo, branch, token }));
+      msg.className = 'status-msg success';
+      msg.textContent = '✅ GitHub సెట్టింగ్స్ సేవ్ అయ్యాయి! ఇకపై అప్‌లోడ్ చేసే PDFలు అందరికీ లైవ్‌లో కనిపిస్తాయి.';
+    }
+
+    // --- GitHub API Upload Helper ---
+    async function githubPutFile(cfg, path, base64Content, commitMsg) {
+      const apiUrl = `https://api.github.com/repos/${cfg.user}/${cfg.repo}/contents/${path}`;
+      const headers = {
+        Authorization: `Bearer ${cfg.token}`,
+        Accept: 'application/vnd.github+json',
+        'Content-Type': 'application/json'
+      };
+
+      // Check if file exists to get its SHA
+      let sha = null;
+      const getRes = await fetch(`${apiUrl}?ref=${cfg.branch}`, { headers });
+      if (getRes.ok) {
+        const existing = await getRes.json();
+        sha = existing.sha;
+      }
+
+      const body = { message: commitMsg, content: base64Content, branch: cfg.branch };
+      if (sha) body.sha = sha;
+
+      const putRes = await fetch(apiUrl, {
+        method: 'PUT',
+        headers,
+        body: JSON.stringify(body)
+      });
+
+      if (!putRes.ok) {
+        const err = await putRes.json();
+        throw new Error(err.message || 'GitHub upload failed');
+      }
+      return putRes.json();
+    }
+
+    // --- Load Posts (Live from GitHub + Local Fallback) ---
+    async function loadPosts() {
+      let livePosts = [];
+      try {
+        // Fetch posts.json from the live hosted GitHub repo
+        const res = await fetch(`./data/posts.json?t=${Date.now()}`);
+        if (res.ok) {
+          livePosts = await res.json();
+        }
+      } catch (e) {
+        // No live posts.json yet
+      }
+
+      const localPosts = await getLocalPosts();
+      const combined = [...livePosts, ...localPosts];
+      // Remove duplicates by ID and sort newest first
+      const uniqueMap = new Map();
+      combined.forEach(p => uniqueMap.set(p.id, p));
+      allPosts = Array.from(uniqueMap.values()).sort((a, b) => b.id - a.id);
+
+      renderPosts(allPosts);
+      renderAdminPostList();
+    }
+
+    function renderPosts(posts) {
+      const grid = document.getElementById('postsGrid');
+      const empty = document.getElementById('emptyState');
+      grid.innerHTML = '';
+
+      if (!posts.length) {
+        empty.style.display = 'block';
+        return;
+      }
+      empty.style.display = 'none';
+
+      posts.forEach(post => {
+        const card = document.createElement('div');
+        card.className = 'card';
+        card.innerHTML = `
+          <div>
+            <span class="card-badge">PDF DOCUMENT</span>
+            <h3 style="margin-top:8px;">${escapeHtml(post.title)}</h3>
+            ${post.desc ? `<p style="margin-top:6px;">${escapeHtml(post.desc)}</p>` : ''}
+          </div>
+          <div class="card-footer">
+            <span class="date-text">📅 ${post.date}</span>
+            <button class="btn btn-primary btn-sm" onclick="openPdfPreview(${post.id})">📖 చదవండి (Preview)</button>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    function renderAdminPostList() {
+      const list = document.getElementById('adminPostList');
+      list.innerHTML = '';
+      if (!allPosts.length) {
+        list.innerHTML = '<p style="font-size:0.85rem; color:var(--muted);">ఇంకా పోస్ట్‌లు ఏవీ లేవు.</p>';
+        return;
+      }
+      allPosts.forEach(post => {
+        const row = document.createElement('div');
+        row.style.cssText = 'display:flex; justify-content:space-between; align-items:center; padding:8px; background:#f8fafc; border:1px solid var(--border); border-radius:8px; gap:8px;';
+        row.innerHTML = `
+          <span style="font-size:0.85rem; font-weight:600; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">
+            ${escapeHtml(post.title)} ${post.isLocal ? '(Local)' : '(Live)'}
+          </span>
+          <button class="btn btn-danger btn-sm" onclick="deletePost(${post.id})">Delete</button>
+        `;
+        list.appendChild(row);
+      });
+    }
+
+    function escapeHtml(text) {
+      const div = document.createElement('div');
+      div.textContent = text;
+      return div.innerHTML;
+    }
+
+    // --- Search ---
+    document.getElementById('searchInput').addEventListener('input', (e) => {
+      const q = e.target.value.toLowerCase();
+      const filtered = allPosts.filter(p =>
+        p.title.toLowerCase().includes(q) || (p.desc && p.desc.toLowerCase().includes(q))
+      );
+      renderPosts(filtered);
+    });
+
+    // --- Admin Login & Modals ---
+    document.getElementById('openAdminBtn').addEventListener('click', () => {
+      document.getElementById('loginError').style.display = 'none';
+      document.getElementById('adminPassword').value = '';
+      document.getElementById('loginModal').classList.add('active');
+    });
+
+    function closeModals() {
+      document.getElementById('loginModal').classList.remove('active');
+      document.getElementById('adminModal').classList.remove('active');
+    }
+
+    document.getElementById('loginForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const pwd = document.getElementById('adminPassword').value;
+      const errBox = document.getElementById('loginError');
+
+      if (btoa(pwd) === _0xAuth) {
+        document.getElementById('loginModal').classList.remove('active');
+        loadGitHubConfigToForm();
+        renderAdminPostList();
+        document.getElementById('adminModal').classList.add('active');
+      } else {
+        errBox.textContent = '❌ తప్పు పాస్‌వర్డ్! మళ్ళీ ప్రయత్నించండి.';
+        errBox.style.display = 'block';
+      }
+    });
+
+    // --- Upload & Publish PDF ---
+    document.getElementById('uploadForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const title = document.getElementById('pdfTitle').value.trim();
+      const desc = document.getElementById('pdfDesc').value.trim();
+      const file = document.getElementById('pdfFile').files[0];
+      const status = document.getElementById('uploadStatus');
+      const btn = document.getElementById('submitPdfBtn');
+
+      if (!file) return;
+      if (file.size > 20 * 1024 * 1024) {
+        status.className = 'status-msg error';
+        status.textContent = 'ఫైల్ సైజ్ 20MB కంటే తక్కువగా ఉండాలి.';
+        return;
+      }
+
+      btn.disabled = true;
+      status.className = 'status-msg info';
+      status.textContent = '⏳ అప్‌లోడ్ అవుతోంది, దయచేసి వేచి ఉండండి...';
+
+      try {
+        const base64Pdf = await fileToBase64(file);
+        const id = Date.now();
+        const date = new Date().toLocaleDateString('te-IN');
+        const cfg = getGitHubConfig();
+
+        if (cfg && cfg.user && cfg.repo && cfg.token) {
+          // 1. Upload PDF file to GitHub repo
+          const safeName = `${id}.pdf`;
+          const pdfPath = `pdfs/${safeName}`;
+          await githubPutFile(cfg, pdfPath, base64Pdf, `Upload PDF: ${title}`);
+
+          // 2. Fetch existing live posts.json (if any)
+          let livePosts = [];
+          try {
+            const rawPostsUrl = `https://raw.githubusercontent.com/${cfg.user}/${cfg.repo}/${cfg.branch}/data/posts.json?t=${Date.now()}`;
+            const res = await fetch(rawPostsUrl);
+            if (res.ok) livePosts = await res.json();
+          } catch (_) {}
+
+          // 3. Add new post using raw.githubusercontent.com for instant access
+          const newPost = {
+            id,
+            title,
+            desc,
+            date,
+            url: `https://raw.githubusercontent.com/${cfg.user}/${cfg.repo}/${cfg.branch}/${pdfPath}`
+          };
+          livePosts.unshift(newPost);
+
+          // 4. Update data/posts.json on GitHub
+          await githubPutFile(
+            cfg,
+            'data/posts.json',
+            utf8ToBase64(JSON.stringify(livePosts, null, 2)),
+            `Update posts.json with ${title}`
+          );
+
+          status.className = 'status-msg success';
+          status.textContent = '✅ PDF లైవ్‌లో పబ్లిష్ అయింది! అందరి యూజర్లకు కనిపిస్తుంది.';
+          allPosts.unshift(newPost);
+          renderPosts(allPosts);
+          renderAdminPostList();
+        } else {
+          // Local Demo Mode fallback
+          const localPost = { id, title, desc, date, base64: base64Pdf, isLocal: true };
+          await saveLocalPost(localPost);
+          status.className = 'status-msg info';
+          status.textContent = '✅ ఈ బ్రౌజర్‌లో సేవ్ అయింది (Demo). అందరి యూజర్లకు కనిపించాలంటే పైన ఉన్న GitHub Live Sync సెట్టింగ్స్ యాడ్ చేయండి.';
+          await loadPosts();
+        }
+
+        document.getElementById('uploadForm').reset();
+      } catch (err) {
+        status.className = 'status-msg error';
+        status.textContent = '❌ Error: ' + err.message;
+      } finally {
+        btn.disabled = false;
+      }
+    });
+
+    // --- Delete Post ---
+    async function deletePost(id) {
+      if (!confirm('ఈ పోస్ట్‌ను డిలీట్ చేయాలా?')) return;
+      const post = allPosts.find(p => p.id === id);
+      if (!post) return;
+
+      if (post.isLocal) {
+        await deleteLocalPost(id);
+        await loadPosts();
+        return;
+      }
+
+      const cfg = getGitHubConfig();
+      if (!cfg) {
+        alert('లైవ్ పోస్ట్ డిలీట్ చేయడానికి GitHub సెట్టింగ్స్ అవసరం.');
+        return;
+      }
+
+      try {
+        const updated = allPosts.filter(p => p.id !== id && !p.isLocal);
+        await githubPutFile(
+          cfg,
+          'data/posts.json',
+          utf8ToBase64(JSON.stringify(updated, null, 2)),
+          `Delete post ${id}`
+        );
+        allPosts = allPosts.filter(p => p.id !== id);
+        renderPosts(allPosts);
+        renderAdminPostList();
+      } catch (err) {
+        alert('డిలీట్ చేయడంలో సమస్య: ' + err.message);
+      }
+    }
+
+    // --- Responsive PDF Preview (Desktop & Mobile) ---
+    async function openPdfPreview(id) {
+      const post = allPosts.find(p => p.id === id);
+      if (!post) return;
+
+      const overlay = document.getElementById('readerOverlay');
+      const body = document.getElementById('readerBody');
+      document.getElementById('readerTitle').textContent = post.title;
+      document.getElementById('pageCountInfo').textContent = '';
+      body.innerHTML = '<div class="loader-text">⏳ PDF లోడ్ అవుతోంది...</div>';
+      overlay.classList.add('active');
+      currentZoom = 1.0;
+
+      try {
+        let loadingTask;
+        if (post.base64) {
+          const binary = atob(post.base64);
+          const bytes = new Uint8Array(binary.length);
+          for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
+          loadingTask = pdfjsLib.getDocument({ data: bytes });
+        } else {
+          loadingTask = pdfjsLib.getDocument(post.url);
+        }
+
+        currentPdfDoc = await loadingTask.promise;
+        document.getElementById('pageCountInfo').textContent = `${currentPdfDoc.numPages} పేజీలు`;
+        await renderAllPdfPages();
+      } catch (err) {
+        body.innerHTML = `<div class="loader-text" style="color:#fca5a5;">❌ PDF ఓపెన్ కాలేదు: ${err.message}</div>`;
+      }
+    }
+
+    async function renderAllPdfPages() {
+      if (!currentPdfDoc) return;
+      const body = document.getElementById('readerBody');
+      body.innerHTML = '';
+
+      // Automatically fit Desktop (max 900px) or Mobile screen width
+      const containerWidth = Math.min(body.clientWidth - 24, 900);
+      const dpr = window.devicePixelRatio || 1;
+
+      for (let pageNum = 1; pageNum <= currentPdfDoc.numPages; pageNum++) {
+        const page = await currentPdfDoc.getPage(pageNum);
+        const unscaledViewport = page.getViewport({ scale: 1 });
+        const fitScale = containerWidth / unscaledViewport.width;
+        const finalScale = fitScale * currentZoom;
+        const viewport = page.getViewport({ scale: finalScale });
+
+        const canvas = document.createElement('canvas');
+        canvas.className = 'pdf-page-canvas';
+        const ctx = canvas.getContext('2d');
+
+        canvas.width = Math.floor(viewport.width * dpr);
+        canvas.height = Math.floor(viewport.height * dpr);
+        canvas.style.width = `${Math.floor(viewport.width)}px`;
+        canvas.style.height = `${Math.floor(viewport.height)}px`;
+
+        body.appendChild(canvas);
+
+        await page.render({
+          canvasContext: ctx,
+          viewport: viewport,
+          transform: dpr !== 1 ? [dpr, 0, 0, dpr, 0, 0] : null
+        }).promise;
+      }
+    }
+
+    function changeZoom(delta) {
+      currentZoom = Math.min(2.5, Math.max(0.6, currentZoom + delta));
+      renderAllPdfPages();
+    }
+
+    function resetZoom() {
+      currentZoom = 1.0;
+      renderAllPdfPages();
+    }
+
+    function closeReader() {
+      document.getElementById('readerOverlay').classList.remove('active');
+      document.getElementById('readerBody').innerHTML = '';
+      currentPdfDoc = null;
+    }
+
+    // Initial Load
+    loadPosts();
+  </script>
+</body>
+</html>

@@ -312,7 +312,13 @@ function renderPosts() {
           <div class="post-title">${p.title}</div>
         </div>
         <div class="card-footer">
-          <button class="share-btn" onclick="shareToWhatsApp('${shareUrl}', '${encodeURIComponent(p.title)}')">Share</button>
+                  <div class="card-footer">
+          <div style="display:flex; gap:6px; align-items:center;">
+            <button class="share-btn" onclick="shareToWhatsApp('${shareUrl}', '${encodeURIComponent(p.title)}')">Share</button>
+            <button class="wa-btn" onclick="shareToWhatsApp('${shareUrl}', '${encodeURIComponent(p.title)}')" title="Share on WhatsApp">WhatsApp</button>
+          </div>
+          <a href="${p.url}" class="open-btn ${isPdf ? "pdf-mode" : isExam ? "exam-mode" : ""}">${btnText}</a>
+        </div>
           <a href="${p.url}" class="open-btn ${isPdf ? "pdf-mode" : isExam ? "exam-mode" : ""}">${btnText}</a>
         </div>
       </div>

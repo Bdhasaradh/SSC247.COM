@@ -1,9 +1,20 @@
 /* ================================
+   CLEAN URL (REMOVE index.html)
+================================ */
+if (window.location.pathname.endsWith("/index.html")) {
+  const cleanUrl =
+    window.location.pathname.replace(/index\.html$/, "") +
+    window.location.search +
+    window.location.hash;
+  window.history.replaceState(null, "", cleanUrl || "/");
+}
+
+/* ================================
    CONFIG & SECURITY
 ================================ */
 const GITHUB_USER = "Bdhasaradh";
 const GITHUB_REPO = "SSC247.COM";
-const POST_FOLDER = "Post";
+let POST_FOLDER = "Post"; // Auto-checks "Post" and "post"
 
 // Block right-click & DevTools shortcuts
 document.addEventListener("contextmenu", e => e.preventDefault());
@@ -21,11 +32,15 @@ async function sha256(str) {
 }
 
 async function initSecurityHashes() {
-  if (!localStorage.getItem("ssc247_pass_hash")) {
-    localStorage.setItem("ssc247_pass_hash", await sha256("21514480"));
-  }
-  if (!localStorage.getItem("ssc247_rec_hash")) {
-    localStorage.setItem("ssc247_rec_hash", await sha256("8525"));
+  try {
+    if (!localStorage.getItem("ssc247_pass_hash")) {
+      localStorage.setItem("ssc247_pass_hash", await sha256("21514480"));
+    }
+    if (!localStorage.getItem("ssc247_rec_hash")) {
+      localStorage.setItem("ssc247_rec_hash", await sha256("8525"));
+    }
+  } catch (e) {
+    console.warn("Hash init skipped:", e);
   }
 }
 
@@ -34,15 +49,23 @@ async function initSecurityHashes() {
 ================================ */
 let allPosts = [];
 let postMeta = JSON.parse(localStorage.getItem("ssc247_post_meta") || "{}");
-let folders = JSON.parse(localStorage.getItem("ssc247_folders") || JSON.stringify([
-  { id: "home", title: "Home", subtitle: "", parentId: "" },
-  { id: "exams", title: "Exams", subtitle: "", parentId: "" },
-  { id: "constable", title: "Telangana Constable practice papers", subtitle: "", parentId: "" },
-  { id: "pdfs", title: "PDFs", subtitle: "", parentId: "" }
-]));
+let folders = JSON.parse(
+  localStorage.getItem("ssc247_folders") ||
+    JSON.stringify([
+      { id: "home", title: "Home", subtitle: "", parentId: "" },
+      { id: "exams", title: "Exams", subtitle: "", parentId: "" },
+      { id: "constable", title: "Telangana Constable practice papers", subtitle: "", parentId: "" },
+      { id: "pdfs", title: "PDFs", subtitle: "", parentId: "" }
+    ])
+);
 let slides = JSON.parse(localStorage.getItem("ssc247_slides") || "[]");
-let themeColors = JSON.parse(localStorage.getItem("ssc247_theme_colors") || '{"primary":"#0d47a1","secondary":"#1976d2"}');
-let profile = JSON.parse(localStorage.getItem("ssc247_profile") || '{"name":"SSC247 Admin","bio":"Free Exam & PDF Portal","customInfo":"","avatar":"","menuSide":"left","pagesPlace":"both"}');
+let themeColors = JSON.parse(
+  localStorage.getItem("ssc247_theme_colors") || '{"primary":"#0d47a1","secondary":"#1976d2"}'
+);
+let profile = JSON.parse(
+  localStorage.getItem("ssc247_profile") ||
+    '{"name":"SSC247 Admin","bio":"Free Exam & PDF Portal","customInfo":"","avatar":"","menuSide":"left","pagesPlace":"both"}'
+);
 let socials = JSON.parse(localStorage.getItem("ssc247_socials") || "{}");
 let visitors = JSON.parse(localStorage.getItem("ssc247_visitors") || "{}");
 let blockedIPs = JSON.parse(localStorage.getItem("ssc247_blocked_ips") || "[]");
@@ -55,6 +78,7 @@ let isAdminOpen = false;
 
 function showToast(msg) {
   const t = document.getElementById("toast");
+  if (!t) return;
   t.textContent = msg;
   t.style.display = "block";
   setTimeout(() => (t.style.display = "none"), 2400);
@@ -72,18 +96,24 @@ async function trackVisitorIP() {
     currentIP = "Local/Offline";
   }
 
-  document.getElementById("currentIpDisplay").textContent = currentIP;
+  const ipEl = document.getElementById("currentIpDisplay");
+  if (ipEl) ipEl.textContent = currentIP;
   const adminIP = localStorage.getItem("ssc247_admin_ip");
 
-  // Check if blocked (Never block whitelisted Admin IP)
   if (currentIP !== adminIP && blockedIPs.some(b => b.ip === currentIP)) {
-    document.body.innerHTML = `<div style="padding:40px;text-align:center;font-family:sans-serif;"><h1>🚫 Access Restricted</h1><p>Your IP (${currentIP}) has been blocked by the administrator.</p></div>`;
+    document.body.innerHTML = `<div style="padding:40px;text-align:center;font-family:sans-serif;"><h1>Access Restricted</h1><p>Your IP (${currentIP}) has been blocked by the administrator.</p></div>`;
     return;
   }
 
   const now = new Date().toLocaleString();
   if (!visitors[currentIP]) {
-    visitors[currentIP] = { ip: currentIP, device: navigator.userAgent.slice(0, 55), count: 1, lastSeen: now, history: [now] };
+    visitors[currentIP] = {
+      ip: currentIP,
+      device: navigator.userAgent.slice(0, 55),
+      count: 1,
+      lastSeen: now,
+      history: [now]
+    };
   } else {
     visitors[currentIP].count += 1;
     visitors[currentIP].lastSeen = now;
@@ -120,27 +150,43 @@ function applyProfileUI() {
 
   const footerNav = document.getElementById("footerPagesNav");
   const drawerNav = document.getElementById("drawerPagesNav");
-  footerNav.style.display = profile.pagesPlace === "drawer" ? "none" : "flex";
-  drawerNav.style.display = profile.pagesPlace === "footer" ? "none" : "flex";
-  document.getElementById("pagesPlacementSelect").value = profile.pagesPlace || "both";
+  if (footerNav) footerNav.style.display = profile.pagesPlace === "drawer" ? "none" : "flex";
+  if (drawerNav) drawerNav.style.display = profile.pagesPlace === "footer" ? "none" : "flex";
+  const placeSel = document.getElementById("pagesPlacementSelect");
+  if (placeSel) placeSel.value = profile.pagesPlace || "both";
 
   const socBox = document.getElementById("drawerSocialLinks");
-  const icons = { whatsapp: "💬 WhatsApp", youtube: "▶️ YouTube", facebook: "📘 Facebook", twitter: "𝕏 Twitter", telegram: "✈️ Telegram" };
-  socBox.innerHTML = Object.entries(socials)
-    .filter(([, url]) => url && url.trim())
-    .map(([key, url]) => `<a href="${url}" target="_blank" class="soc-pill">${icons[key]}</a>`)
-    .join("");
+  const icons = {
+    whatsapp: "WhatsApp",
+    youtube: "YouTube",
+    facebook: "Facebook",
+    twitter: "Twitter",
+    telegram: "Telegram"
+  };
+  if (socBox) {
+    socBox.innerHTML = Object.entries(socials)
+      .filter(([, url]) => url && url.trim())
+      .map(([key, url]) => `<a href="${url}" target="_blank" class="soc-pill">${icons[key]}</a>`)
+      .join("");
+  }
 }
 
 /* ================================
-   GITHUB POSTS LOADER
+   GITHUB POSTS LOADER (AUTO-DETECTS Post / post)
 ================================ */
 async function loadGitHubPosts() {
+  const grid = document.getElementById("postsGrid");
   try {
-    const res = await fetch(`https://api.github.com/repos/${GITHUB_USER}/${GITHUB_REPO}/contents/${POST_FOLDER}`);
-    if (!res.ok) throw new Error("Could not load /Post folder.");
-    const files = await res.json();
+    let res = await fetch(`https://api.github.com/repos/${GITHUB_USER}/${GITHUB_REPO}/contents/Post`);
+    if (res.ok) {
+      POST_FOLDER = "Post";
+    } else {
+      res = await fetch(`https://api.github.com/repos/${GITHUB_USER}/${GITHUB_REPO}/contents/post`);
+      if (!res.ok) throw new Error("Could not find 'Post' or 'post' folder in GitHub repo.");
+      POST_FOLDER = "post";
+    }
 
+    const files = await res.json();
     allPosts = files
       .filter(f => f.type === "file" && (f.name.endsWith(".html") || f.name.endsWith(".pdf")))
       .map(f => {
@@ -164,7 +210,9 @@ async function loadGitHubPosts() {
     renderPosts();
     renderAdminTable();
   } catch (err) {
-    document.getElementById("postsGrid").innerHTML = `<p class="error-text">${err.message}</p>`;
+    if (grid) {
+      grid.innerHTML = `<p class="error-text">Error loading posts: ${err.message}</p>`;
+    }
   }
 }
 
@@ -172,22 +220,32 @@ async function loadGitHubPosts() {
    NAVIGATION & STRICT FOLDER VIEW
 ================================ */
 function renderSlides() {
-  document.getElementById("headerSlidesWrap").innerHTML = slides.map(s =>
-    s.link ? `<a href="${s.link}" target="_blank" class="slide-banner">📢 ${s.text}</a>` : `<div class="slide-banner">📢 ${s.text}</div>`
-  ).join("");
+  const wrap = document.getElementById("headerSlidesWrap");
+  if (!wrap) return;
+  wrap.innerHTML = slides
+    .map(s =>
+      s.link
+        ? `<a href="${s.link}" target="_blank" class="slide-banner">${s.text}</a>`
+        : `<div class="slide-banner">${s.text}</div>`
+    )
+    .join("");
 }
 
 function renderNavTabs() {
   const nav = document.getElementById("sectionNav");
+  if (!nav) return;
   const topFolders = folders.filter(f => !f.parentId);
-  nav.innerHTML = topFolders.map(f => `
-    <button class="nav-tab ${currentSection === f.title && !isAdminOpen ? 'active' : ''}" data-section="${f.title}">${f.title}</button>
-  `).join("");
+  nav.innerHTML = topFolders
+    .map(
+      f => `
+    <button class="nav-tab ${currentSection === f.title && !isAdminOpen ? "active" : ""}" data-section="${f.title}">${f.title}</button>
+  `
+    )
+    .join("");
 
   nav.querySelectorAll(".nav-tab").forEach(btn => {
     btn.addEventListener("click", () => {
       currentSection = btn.dataset.section;
-      // Auto-close Admin Panel when clicking any slide/folder tab
       if (isAdminOpen) closeAdminPanel();
       renderNavTabs();
       renderPosts();
@@ -195,14 +253,21 @@ function renderNavTabs() {
     });
   });
 
-  document.getElementById("assignCheckboxes").innerHTML = folders.map(f => `
-    <label><input type="checkbox" class="target-sec" value="${f.title}"> ${f.title}</label>
-  `).join("");
+  const assignBox = document.getElementById("assignCheckboxes");
+  if (assignBox) {
+    assignBox.innerHTML = folders
+      .map(
+        f => `
+      <label><input type="checkbox" class="target-sec" value="${f.title}"> ${f.title}</label>
+    `
+      )
+      .join("");
+  }
 }
 
 function updateBackButton() {
   const backBtn = document.getElementById("globalBackBtn");
-  backBtn.style.display = (isAdminOpen || currentSection !== "Home") ? "inline-block" : "none";
+  if (backBtn) backBtn.style.display = isAdminOpen || currentSection !== "Home" ? "inline-block" : "none";
 }
 
 document.getElementById("globalBackBtn").addEventListener("click", () => {
@@ -218,6 +283,7 @@ document.getElementById("globalBackBtn").addEventListener("click", () => {
 
 function renderPosts() {
   const grid = document.getElementById("postsGrid");
+  if (!grid) return;
   const visible = allPosts
     .filter(p => p.visibility === "Public" && p.sections.includes(currentSection))
     .sort((a, b) => (b.pinned ? 1 : 0) - (a.pinned ? 1 : 0));
@@ -227,36 +293,38 @@ function renderPosts() {
     return;
   }
 
-  grid.innerHTML = visible.map((p, idx) => {
-    const isPdf = p.mode === "PDF";
-    const isExam = p.mode === "Exam";
-    const btnText = isPdf ? "Open PDF →" : (isExam ? "Start Exam →" : "Open →");
-    const shareUrl = `${window.location.origin}/${p.url}`;
-    return `
+  grid.innerHTML = visible
+    .map((p, idx) => {
+      const isPdf = p.mode === "PDF";
+      const isExam = p.mode === "Exam";
+      const btnText = isPdf ? "Open PDF →" : isExam ? "Start Exam →" : "Open →";
+      const shareUrl = `${window.location.origin}/${p.url}`;
+      return `
       <div class="post-card">
         <div>
           <div class="card-top-meta">
             <div>
-              <span class="badge">${p.pinned ? "📌 " : ""}${currentSection}</span>
-              ${p.trending ? `<span class="badge-trending">🔥 NEW</span>` : ""}
+              <span class="badge">${p.pinned ? "PIN • " : ""}${currentSection}</span>
+              ${p.trending ? `<span class="badge-trending">NEW</span>` : ""}
             </div>
             <span class="post-num">#${idx + 1}</span>
           </div>
           <div class="post-title">${p.title}</div>
         </div>
         <div class="card-footer">
-          <button class="share-btn" onclick="shareToWhatsApp('${shareUrl}', '${encodeURIComponent(p.title)}')">🔗 Share</button>
-          <a href="${p.url}" class="open-btn ${isPdf ? 'pdf-mode' : (isExam ? 'exam-mode' : '')}">${btnText}</a>
+          <button class="share-btn" onclick="shareToWhatsApp('${shareUrl}', '${encodeURIComponent(p.title)}')">Share</button>
+          <a href="${p.url}" class="open-btn ${isPdf ? "pdf-mode" : isExam ? "exam-mode" : ""}">${btnText}</a>
         </div>
       </div>
     `;
-  }).join("");
+    })
+    .join("");
 }
 
 function shareToWhatsApp(url, encodedTitle) {
-  navigator.clipboard.writeText(url).catch(() => {});
+  if (navigator.clipboard) navigator.clipboard.writeText(url).catch(() => {});
   showToast("Your link is copied!");
-  const msg = `Welcome to SSC247.com! 🚀\nPrepare for upcoming exams:\n*${decodeURIComponent(encodedTitle)}*\n\n${url}`;
+  const msg = `Welcome to SSC247.com!\nPrepare for upcoming exams:\n*${decodeURIComponent(encodedTitle)}*\n\n${url}`;
   window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, "_blank");
 }
 
@@ -264,23 +332,31 @@ function shareToWhatsApp(url, encodedTitle) {
    ADMIN TABLES & CONTROLS
 ================================ */
 function renderAdminTable() {
-  document.getElementById("adminTableBody").innerHTML = allPosts.map((p, idx) => `
+  const tbody = document.getElementById("adminTableBody");
+  if (!tbody) return;
+  tbody.innerHTML = allPosts
+    .map(
+      (p, idx) => `
     <tr>
       <td><input type="checkbox" class="post-check" value="${p.name}"></td>
       <td>${idx + 1}</td>
       <td>
-        <input type="text" class="inline-edit-title" value="${p.title.replace(/"/g, '&quot;')}" onchange="autoSaveTitle('${p.name}', this.value)">
+        <input type="text" class="inline-edit-title" value="${p.title.replace(/"/g, "&quot;")}" onchange="autoSaveTitle('${p.name}', this.value)">
         <span class="meta-date">${p.releaseDate} • ${p.url}</span>
       </td>
-      <td><button class="toggle-btn ${p.visibility === 'Public' ? 'toggle-public' : 'toggle-private'}" onclick="toggleVisibility('${p.name}')">${p.visibility}</button></td>
-      <td><button class="toggle-btn ${p.trending ? 'toggle-private' : ''}" onclick="toggleTrending('${p.name}')">${p.trending ? "🔥 ON" : "Mark"}</button></td>
-      <td><button class="toggle-btn ${p.pinned ? 'toggle-private' : ''}" onclick="togglePin('${p.name}')">${p.pinned ? "📌 Pinned" : "Pin"}</button></td>
+      <td><button class="toggle-btn ${p.visibility === "Public" ? "toggle-public" : "toggle-private"}" onclick="toggleVisibility('${p.name}')">${p.visibility}</button></td>
+      <td><button class="toggle-btn ${p.trending ? "toggle-private" : ""}" onclick="toggleTrending('${p.name}')">${p.trending ? "ON" : "Mark"}</button></td>
+      <td><button class="toggle-btn ${p.pinned ? "toggle-private" : ""}" onclick="togglePin('${p.name}')">${p.pinned ? "Pinned" : "Pin"}</button></td>
       <td><small>${p.sections.join(", ")}</small></td>
     </tr>
-  `).join("");
+  `
+    )
+    .join("");
 }
 
-function saveMeta() { localStorage.setItem("ssc247_post_meta", JSON.stringify(postMeta)); }
+function saveMeta() {
+  localStorage.setItem("ssc247_post_meta", JSON.stringify(postMeta));
+}
 function autoSaveTitle(name, val) {
   postMeta[name] = { ...(postMeta[name] || {}), title: val.trim() };
   saveMeta();
@@ -293,17 +369,26 @@ function toggleVisibility(name) {
   const p = allPosts.find(x => x.name === name);
   const next = p.visibility === "Public" ? "Private" : "Public";
   postMeta[name] = { ...(postMeta[name] || {}), visibility: next };
-  saveMeta(); p.visibility = next; renderPosts(); renderAdminTable();
+  saveMeta();
+  p.visibility = next;
+  renderPosts();
+  renderAdminTable();
 }
 function toggleTrending(name) {
   const p = allPosts.find(x => x.name === name);
   postMeta[name] = { ...(postMeta[name] || {}), trending: !p.trending };
-  saveMeta(); p.trending = !p.trending; renderPosts(); renderAdminTable();
+  saveMeta();
+  p.trending = !p.trending;
+  renderPosts();
+  renderAdminTable();
 }
 function togglePin(name) {
   const p = allPosts.find(x => x.name === name);
   postMeta[name] = { ...(postMeta[name] || {}), pinned: !p.pinned };
-  saveMeta(); p.pinned = !p.pinned; renderPosts(); renderAdminTable();
+  saveMeta();
+  p.pinned = !p.pinned;
+  renderPosts();
+  renderAdminTable();
 }
 
 document.getElementById("applyTickedBtn").addEventListener("click", () => {
@@ -322,8 +407,12 @@ document.getElementById("applyTickedBtn").addEventListener("click", () => {
 /* Folders & Direct Post Checklist */
 function renderFoldersAdmin() {
   const parentSel = document.getElementById("folderParentSelect");
-  parentSel.innerHTML = `<option value="">-- Top Level Section --</option>` + folders.map(f => `<option value="${f.id}">${f.title}</option>`).join("");
-  document.getElementById("foldersList").innerHTML = folders.map(f => `
+  parentSel.innerHTML =
+    `<option value="">-- Top Level Section --</option>` +
+    folders.map(f => `<option value="${f.id}">${f.title}</option>`).join("");
+  document.getElementById("foldersList").innerHTML = folders
+    .map(
+      f => `
     <div class="list-item">
       <span><strong>${f.title}</strong> ${f.subtitle ? `<small>(${f.subtitle})</small>` : ""}</span>
       <div>
@@ -331,16 +420,22 @@ function renderFoldersAdmin() {
         <button class="btn-danger" onclick="deleteFolder('${f.id}')">Delete</button>
       </div>
     </div>
-  `).join("");
+  `
+    )
+    .join("");
 }
 
 function openFolderChecklist(folderTitle) {
   activeAssignFolder = folderTitle;
   document.getElementById("assignFolderName").textContent = folderTitle;
   document.getElementById("folderPostAssignPanel").style.display = "block";
-  document.getElementById("folderPostChecklist").innerHTML = allPosts.map(p => `
+  document.getElementById("folderPostChecklist").innerHTML = allPosts
+    .map(
+      p => `
     <label><input type="checkbox" class="folder-post-cb" value="${p.name}" ${p.sections.includes(folderTitle) ? "checked" : ""}> ${p.title}</label>
-  `).join("");
+  `
+    )
+    .join("");
 }
 
 document.getElementById("saveFolderPostsBtn").addEventListener("click", () => {
@@ -350,7 +445,6 @@ document.getElementById("saveFolderPostsBtn").addEventListener("click", () => {
     if (!p) return;
     let secs = p.sections.filter(s => s !== activeAssignFolder);
     if (cb.checked) secs.push(activeAssignFolder);
-    if (!secs.length) secs = [];
     postMeta[p.name] = { ...(postMeta[p.name] || {}), sections: secs };
   });
   saveMeta();
@@ -379,14 +473,19 @@ document.getElementById("addFolderBtn").addEventListener("click", () => {
 
 /* Slides */
 function renderSlidesAdmin() {
-  document.getElementById("slidesList").innerHTML = slides.map((s, i) => `
+  document.getElementById("slidesList").innerHTML = slides
+    .map(
+      (s, i) => `
     <div class="list-item"><span>${s.text}</span><button class="btn-danger" onclick="deleteSlide(${i})">Delete</button></div>
-  `).join("");
+  `
+    )
+    .join("");
 }
 function deleteSlide(i) {
   slides.splice(i, 1);
   localStorage.setItem("ssc247_slides", JSON.stringify(slides));
-  renderSlidesAdmin(); renderSlides();
+  renderSlidesAdmin();
+  renderSlides();
 }
 document.getElementById("addSlideBtn").addEventListener("click", () => {
   const text = document.getElementById("slideTextInput").value.trim();
@@ -396,7 +495,8 @@ document.getElementById("addSlideBtn").addEventListener("click", () => {
   localStorage.setItem("ssc247_slides", JSON.stringify(slides));
   document.getElementById("slideTextInput").value = "";
   document.getElementById("slideLinkInput").value = "";
-  renderSlidesAdmin(); renderSlides();
+  renderSlidesAdmin();
+  renderSlides();
 });
 
 /* Theme Colors */
@@ -410,8 +510,16 @@ document.querySelectorAll(".swatch").forEach(btn => {
 });
 
 /* Profile, Pages Placement & Socials */
-document.getElementById("menuLeftBtn").addEventListener("click", () => { profile.menuSide = "left"; localStorage.setItem("ssc247_profile", JSON.stringify(profile)); applyProfileUI(); });
-document.getElementById("menuRightBtn").addEventListener("click", () => { profile.menuSide = "right"; localStorage.setItem("ssc247_profile", JSON.stringify(profile)); applyProfileUI(); });
+document.getElementById("menuLeftBtn").addEventListener("click", () => {
+  profile.menuSide = "left";
+  localStorage.setItem("ssc247_profile", JSON.stringify(profile));
+  applyProfileUI();
+});
+document.getElementById("menuRightBtn").addEventListener("click", () => {
+  profile.menuSide = "right";
+  localStorage.setItem("ssc247_profile", JSON.stringify(profile));
+  applyProfileUI();
+});
 document.getElementById("pagesPlacementSelect").addEventListener("change", e => {
   profile.pagesPlace = e.target.value;
   localStorage.setItem("ssc247_profile", JSON.stringify(profile));
@@ -424,10 +532,17 @@ document.getElementById("saveProfileBtn").addEventListener("click", () => {
   const file = document.getElementById("adminImageInput").files[0];
   if (file) {
     const r = new FileReader();
-    r.onload = () => { profile.avatar = r.result; localStorage.setItem("ssc247_profile", JSON.stringify(profile)); applyProfileUI(); showToast("Profile saved!"); };
+    r.onload = () => {
+      profile.avatar = r.result;
+      localStorage.setItem("ssc247_profile", JSON.stringify(profile));
+      applyProfileUI();
+      showToast("Profile saved!");
+    };
     r.readAsDataURL(file);
   } else {
-    localStorage.setItem("ssc247_profile", JSON.stringify(profile)); applyProfileUI(); showToast("Profile saved!");
+    localStorage.setItem("ssc247_profile", JSON.stringify(profile));
+    applyProfileUI();
+    showToast("Profile saved!");
   }
 });
 document.getElementById("saveSocialBtn").addEventListener("click", () => {
@@ -444,18 +559,30 @@ document.getElementById("saveSocialBtn").addEventListener("click", () => {
 });
 
 /* Visitors & Blocked IPs */
+function viewVisitorHistory(ip) {
+  const v = visitors[ip];
+  if (!v) return;
+  alert("Visit History for " + v.ip + ":\n" + v.history.join("\n"));
+}
+
 function renderVisitors() {
   const list = Object.values(visitors);
-  document.getElementById("visitorsTableBody").innerHTML = list.map(v => `
+  document.getElementById("visitorsTableBody").innerHTML =
+    list
+      .map(
+        v => `
     <tr>
-      <td><strong onclick="alert('Visit History for ${v.ip}:\\n' + '${v.history.join("\\n")}')" style="cursor:pointer;text-decoration:underline;">${v.ip}</strong></td>
+      <td><strong onclick="viewVisitorHistory('${v.ip}')" style="cursor:pointer;text-decoration:underline;">${v.ip}</strong></td>
       <td><small>${v.device}</small></td>
       <td>${v.count}</td>
       <td>${v.lastSeen}</td>
       <td><button class="btn-danger" onclick="blockIP('${v.ip}','Manual Block')">Block</button></td>
     </tr>
-  `).join("") || `<tr><td colspan="5">No visitors recorded yet.</td></tr>`;
+  `
+      )
+      .join("") || `<tr><td colspan="5">No visitors recorded yet.</td></tr>`;
 }
+
 document.getElementById("resetVisitorsBtn").addEventListener("click", () => {
   visitors = {};
   localStorage.setItem("ssc247_visitors", "{}");
@@ -475,12 +602,17 @@ function blockIP(ip, reason) {
   showToast(`Blocked IP: ${ip}`);
 }
 function renderBlockedTable() {
-  document.getElementById("blockedTableBody").innerHTML = blockedIPs.map((b, i) => `
+  document.getElementById("blockedTableBody").innerHTML =
+    blockedIPs
+      .map(
+        (b, i) => `
     <tr>
       <td>${b.ip}</td><td>${b.time}</td><td>${b.reason}</td>
       <td><button class="btn-success" onclick="unblockIP(${i})">Unblock</button></td>
     </tr>
-  `).join("") || `<tr><td colspan="4">No blocked IPs.</td></tr>`;
+  `
+      )
+      .join("") || `<tr><td colspan="4">No blocked IPs.</td></tr>`;
 }
 function unblockIP(i) {
   blockedIPs.splice(i, 1);
@@ -488,7 +620,10 @@ function unblockIP(i) {
   renderBlockedTable();
 }
 document.getElementById("manualBlockBtn").addEventListener("click", () => {
-  blockIP(document.getElementById("manualBlockIpInput").value.trim(), document.getElementById("manualBlockReasonInput").value.trim());
+  blockIP(
+    document.getElementById("manualBlockIpInput").value.trim(),
+    document.getElementById("manualBlockReasonInput").value.trim()
+  );
 });
 
 /* ================================
@@ -499,7 +634,10 @@ function openAdminPanel() {
   document.getElementById("publicView").style.display = "none";
   document.getElementById("adminView").style.display = "block";
   document.getElementById("loginCountDisplay").textContent = loginLogs.length;
-  document.getElementById("loginHistoryBox").innerHTML = loginLogs.slice(0, 8).map(l => `<div class="list-item"><small>${l}</small></div>`).join("");
+  document.getElementById("loginHistoryBox").innerHTML = loginLogs
+    .slice(0, 8)
+    .map(l => `<div class="list-item"><small>${l}</small></div>`)
+    .join("");
   renderFoldersAdmin();
   renderSlidesAdmin();
   renderVisitors();
@@ -531,7 +669,6 @@ document.getElementById("loginCancelBtn").addEventListener("click", () => {
   document.getElementById("loginModal").style.display = "none";
 });
 
-// Auto-open immediately when 8-digit passcode matches
 document.getElementById("adminPassInput").addEventListener("input", async function () {
   const val = this.value.trim();
   if (val.length === 8) {
@@ -599,13 +736,19 @@ document.querySelectorAll(".admin-tab").forEach(tab => {
 // Drawer & Day/Night
 const drawer = document.getElementById("sideDrawer");
 const backdrop = document.getElementById("drawerBackdrop");
-document.getElementById("menuToggleBtn").addEventListener("click", () => { drawer.classList.add("open"); backdrop.style.display = "block"; });
-const closeDrawer = () => { drawer.classList.remove("open"); backdrop.style.display = "none"; };
+document.getElementById("menuToggleBtn").addEventListener("click", () => {
+  drawer.classList.add("open");
+  backdrop.style.display = "block";
+});
+const closeDrawer = () => {
+  drawer.classList.remove("open");
+  backdrop.style.display = "none";
+};
 document.getElementById("closeDrawerBtn").addEventListener("click", closeDrawer);
 backdrop.addEventListener("click", closeDrawer);
 document.getElementById("themeToggle").addEventListener("click", function () {
   document.body.classList.toggle("dark-mode");
-  this.textContent = document.body.classList.contains("dark-mode") ? "🌙 Night" : "☀️ Day";
+  this.textContent = document.body.classList.contains("dark-mode") ? "Night" : "Day";
 });
 document.getElementById("selectAllPosts").addEventListener("change", function () {
   document.querySelectorAll(".post-check").forEach(cb => (cb.checked = this.checked));

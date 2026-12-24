@@ -117,3 +117,16 @@ body.dark-mode { --bg: #0f172a; --card-bg: #1e293b; --text: #f8fafc; --muted: #9
 .footer-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 18px; margin-bottom: 8px; }
 .footer-links a { color: #e2e8f0; text-decoration: none; font-size: 13px; }
 .copyright { font-size: 12px; color: #94a3b8; }
+.wa-btn {
+  background: #25d366;
+  color: #ffffff;
+  border: none;
+  padding: 6px 10px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.wa-btn:hover {
+  background: #1ebe5d;
+}

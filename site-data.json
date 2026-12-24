@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-24T18:50:43.256Z",
+  "updatedAt": "2026-12-24T18:51:27.888Z",
   "folders": [
     {
       "id": "home",
@@ -17,6 +17,12 @@
       "id": "pdfs",
       "title": "PDFs",
       "subtitle": "",
+      "parentId": ""
+    },
+    {
+      "id": "f_1798138286275",
+      "title": "Daily Current affairs",
+      "subtitle": "December",
       "parentId": ""
     }
   ],

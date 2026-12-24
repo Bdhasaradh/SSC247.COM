@@ -281,6 +281,9 @@ document.getElementById("globalBackBtn").addEventListener("click", () => {
   }
 });
 
+/* ================================
+   RENDER POSTS (FIXED: Copy Link + WhatsApp | Space | Open)
+================================ */
 function renderPosts() {
   const grid = document.getElementById("postsGrid");
   if (!grid) return;
@@ -294,7 +297,7 @@ function renderPosts() {
   }
 
   grid.innerHTML = visible
-    .map((p, idx) => {
+    .map(p => {
       const isPdf = p.mode === "PDF";
       const isExam = p.mode === "Exam";
       const btnText = isPdf ? "Open PDF →" : isExam ? "Start Exam →" : "Open →";
@@ -307,18 +310,14 @@ function renderPosts() {
               <span class="badge">${p.pinned ? "PIN • " : ""}${currentSection}</span>
               ${p.trending ? `<span class="badge-trending">NEW</span>` : ""}
             </div>
-            <span class="post-num">#${idx + 1}</span>
           </div>
           <div class="post-title">${p.title}</div>
         </div>
-        <div class="card-footer">
-                  <div class="card-footer">
+        <div class="card-footer" style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
           <div style="display:flex; gap:6px; align-items:center;">
-            <button class="share-btn" onclick="shareToWhatsApp('${shareUrl}', '${encodeURIComponent(p.title)}')">Share</button>
+            <button class="share-btn" onclick="copyPostLink('${shareUrl}')">Copy Link</button>
             <button class="wa-btn" onclick="shareToWhatsApp('${shareUrl}', '${encodeURIComponent(p.title)}')" title="Share on WhatsApp">WhatsApp</button>
           </div>
-          <a href="${p.url}" class="open-btn ${isPdf ? "pdf-mode" : isExam ? "exam-mode" : ""}">${btnText}</a>
-        </div>
           <a href="${p.url}" class="open-btn ${isPdf ? "pdf-mode" : isExam ? "exam-mode" : ""}">${btnText}</a>
         </div>
       </div>
@@ -327,15 +326,31 @@ function renderPosts() {
     .join("");
 }
 
+function copyPostLink(url) {
+  if (navigator.clipboard) {
+    navigator.clipboard.writeText(url).then(() => {
+      showToast("Link copied to clipboard!");
+    }).catch(() => {
+      showToast("Failed to copy link.");
+    });
+  } else {
+    const temp = document.createElement("input");
+    temp.value = url;
+    document.body.appendChild(temp);
+    temp.select();
+    document.execCommand("copy");
+    document.body.removeChild(temp);
+    showToast("Link copied to clipboard!");
+  }
+}
+
 function shareToWhatsApp(url, encodedTitle) {
-  if (navigator.clipboard) navigator.clipboard.writeText(url).catch(() => {});
-  showToast("Your link is copied!");
   const msg = `Welcome to SSC247.com!\nPrepare for upcoming exams:\n*${decodeURIComponent(encodedTitle)}*\n\n${url}`;
   window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, "_blank");
 }
 
 /* ================================
-   ADMIN TABLES & CONTROLS
+   ADMIN TABLES & CONTROLS (TITLE EDIT ENABLED)
 ================================ */
 function renderAdminTable() {
   const tbody = document.getElementById("adminTableBody");
@@ -347,7 +362,7 @@ function renderAdminTable() {
       <td><input type="checkbox" class="post-check" value="${p.name}"></td>
       <td>${idx + 1}</td>
       <td>
-        <input type="text" class="inline-edit-title" value="${p.title.replace(/"/g, "&quot;")}" onchange="autoSaveTitle('${p.name}', this.value)">
+        <input type="text" class="inline-edit-title" value="${p.title.replace(/"/g, "&quot;")}" onchange="autoSaveTitle('${p.name}', this.value)" style="width:100%; padding:5px; border:1px solid #ccc; border-radius:4px;">
         <span class="meta-date">${p.releaseDate} • ${p.url}</span>
       </td>
       <td><button class="toggle-btn ${p.visibility === "Public" ? "toggle-public" : "toggle-private"}" onclick="toggleVisibility('${p.name}')">${p.visibility}</button></td>

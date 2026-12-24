@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="te">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SSC247.com - Free Exam Portal & PDF Portal</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="light-mode">
+
+  <!-- టాప్ బార్ -->
+  <div class="top-bar">
+    <button id="themeToggle" class="theme-btn">Day</button>
+    <button id="openAdminBtn" class="admin-btn">Admin Panel</button>
+  </div>
+
+  <!-- హెడర్ -->
+  <header class="site-header">
+    <h1>SSC247.com</h1>
+    <p>Welcome to ❤️ SSC247 Free Exam Portal & PDF Free Portal & Free Mock Test</p>
+    <nav class="section-nav" id="sectionNav">
+      <button class="nav-tab active" data-section="Home">Home</button>
+      <button class="nav-tab" data-section="Exams">Exams</button>
+      <button class="nav-tab" data-section="Telangana Constable practice papers">Telangana Constable practice papers</button>
+      <button class="nav-tab" data-section="PDFs">PDFs</button>
+      <button class="nav-tab" data-section="Admin">Admin</button>
+    </nav>
+  </header>
+
+  <!-- మెయిన్ పోస్ట్స్ గ్రిడ్ -->
+  <main class="container" id="publicView">
+    <div id="postsGrid" class="posts-grid">
+      <p class="loading-text">పోస్ట్‌లు లోడ్ అవుతున్నాయి...</p>
+    </div>
+  </main>
+
+  <!-- అడ్మిన్ ప్యానెల్ (#admin) -->
+  <section class="container admin-view" id="adminView" style="display: none;">
+    <div class="admin-card">
+      <div class="admin-header">
+        <h2>📁 GitHub /Post Section, Top Red Pin & Visibility Organizer</h2>
+        <button id="closeAdminBtn" class="close-btn">← Back to Site</button>
+      </div>
+      <p class="admin-desc">టిక్ చేసిన పోస్ట్‌లను ఏ సెక్షన్‌లో చూపించాలో ఎంచుకుని, బటన్ మోడ్ (Open / Start Exam / Open PDF) సెట్ చేసి Save చేయండి.</p>
+
+      <div class="admin-controls">
+        <div class="section-checkboxes">
+          <label><input type="checkbox" value="Home" class="target-sec"> Home</label>
+          <label><input type="checkbox" value="Exams" class="target-sec"> Exams</label>
+          <label><input type="checkbox" value="Telangana Constable practice papers" class="target-sec"> Telangana Constable practice papers</label>
+          <label><input type="checkbox" value="PDFs" class="target-sec"> PDFs</label>
+          <label><input type="checkbox" value="Admin" class="target-sec"> Admin</label>
+        </div>
+
+        <div class="action-row">
+          <select id="buttonModeSelect">
+            <option value="Open">Button: Open → (Clean Default)</option>
+            <option value="PDF">Button: Open PDF → (Red)</option>
+            <option value="Exam">Button: Start Exam →</option>
+          </select>
+          <button id="saveSelectedBtn" class="save-btn">💾 Save Selected</button>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table class="admin-table">
+          <thead>
+            <tr>
+              <th><input type="checkbox" id="selectAllPosts"></th>
+              <th>#</th>
+              <th>Title & Clean Share Link</th>
+              <th>Top Pin</th>
+              <th>Visible Sections</th>
+              <th>Mode</th>
+            </tr>
+          </thead>
+          <tbody id="adminTableBody">
+            <tr><td colspan="6">లోడ్ అవుతోంది...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ఫుటర్ పేజీలు -->
+  <footer class="site-footer">
+    <div class="footer-links">
+      <a href="about.html">About Us</a>
+      <a href="contact.html">Contact Us</a>
+      <a href="privacy-policy.html">Privacy Policy</a>
+      <a href="terms.html">Terms & Conditions</a>
+      <a href="disclaimer.html">Disclaimer</a>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-24T18:52:05.379Z",
+  "updatedAt": "2026-12-24T19:16:20.064Z",
   "folders": [
     {
       "id": "home",
@@ -26,7 +26,15 @@
       "parentId": ""
     }
   ],
-  "postMeta": {},
+  "postMeta": {
+    "Pdf.html": {
+      "sections": [
+        "pdfs"
+      ],
+      "mode": "Open",
+      "isNewlyAdded": false
+    }
+  },
   "themeColors": {
     "primary": "#0f172a",
     "secondary": "#334155"

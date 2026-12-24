@@ -1,0 +1,33 @@
+{
+  "version": 2,
+  "updatedAt": 1798141186779,
+  "site": {
+    "title": "Document & PDF Portal",
+    "profilePhoto": "",
+    "themeId": "green"
+  },
+  "sections": [
+    {
+      "id": "sec_home",
+      "name": "Home",
+      "icon": "🏠",
+      "isDefault": true,
+      "topics": []
+    },
+    {
+      "id": "sec_exam",
+      "name": "Exam",
+      "icon": "📝",
+      "isDefault": true,
+      "topics": []
+    },
+    {
+      "id": "sec_pdf",
+      "name": "PDF",
+      "icon": "📄",
+      "isDefault": true,
+      "topics": []
+    }
+  ],
+  "posts": []
+}

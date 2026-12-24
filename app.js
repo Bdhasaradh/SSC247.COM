@@ -2,12 +2,37 @@ const GITHUB_USER = "Bdhasaradh";
 const GITHUB_REPO = "SSC247.COM";
 const POST_FOLDER = "Post";
 
-// Anti-Inspect Key Block
+/* ================================
+   SCREENSHOT & INSPECT PROTECTION
+================================ */
+const protectOverlay = document.getElementById("protectOverlay");
+const showProtect = (ms = 2200) => {
+  protectOverlay.classList.add("active");
+  if (ms > 0) setTimeout(() => protectOverlay.classList.remove("active"), ms);
+};
+
+// Block right-click & shortcut keys (PrintScreen, DevTools, Print, Save)
 document.addEventListener("contextmenu", e => e.preventDefault());
 document.addEventListener("keydown", e => {
-  if (e.key === "F12" || (e.ctrlKey && e.shiftKey && ["I", "J", "C"].includes(e.key.toUpperCase())) || (e.ctrlKey && ["U", "S"].includes(e.key.toUpperCase()))) {
+  const k = e.key.toUpperCase();
+  if (
+    k === "PRINTSCREEN" ||
+    k === "F12" ||
+    (e.ctrlKey && e.shiftKey && ["I", "J", "C", "S"].includes(k)) ||
+    (e.ctrlKey && ["U", "S", "P"].includes(k))
+  ) {
     e.preventDefault();
+    navigator.clipboard.writeText("").catch(() => {});
+    showProtect(2500);
   }
+});
+
+// Trigger black overlay when user switches away / opens screenshot tool
+window.addEventListener("blur", () => protectOverlay.classList.add("active"));
+window.addEventListener("focus", () => protectOverlay.classList.remove("active"));
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden) protectOverlay.classList.add("active");
+  else protectOverlay.classList.remove("active");
 });
 
 // SHA-256 Hash Helper
@@ -21,7 +46,9 @@ async function initSecurity() {
   if (!localStorage.getItem("ssc247_rec_hash")) localStorage.setItem("ssc247_rec_hash", await sha256("8525"));
 }
 
-/* STATE */
+/* ================================
+   STATE
+================================ */
 let allPosts = [];
 let postMeta = JSON.parse(localStorage.getItem("ssc247_post_meta") || "{}");
 let folders = JSON.parse(localStorage.getItem("ssc247_folders") || JSON.stringify([
@@ -37,16 +64,17 @@ let socialLinks = JSON.parse(localStorage.getItem("ssc247_social") || "{}");
 let blockedMembers = JSON.parse(localStorage.getItem("ssc247_blocked") || "[]");
 let visitors = JSON.parse(localStorage.getItem("ssc247_visitors") || "{}");
 let sessionLogs = JSON.parse(localStorage.getItem("ssc247_session_logs") || "[]");
+let failedAttempts = 0;
 let currentSection = "Home";
 
 const showToast = msg => {
   const t = document.getElementById("toast");
   t.textContent = msg;
   t.style.display = "block";
-  setTimeout(() => (t.style.display = "none"), 2400);
+  setTimeout(() => (t.style.display = "none"), 2200);
 };
 
-/* VISITOR IP LOGGER (Grouped per IP) */
+/* VISITOR IP LOGGER */
 async function logVisitor() {
   try {
     const res = await fetch("https://api.ipify.org?format=json");
@@ -132,7 +160,7 @@ async function loadGitHubPosts() {
   }
 }
 
-/* NAVIGATION & SECTION JUMP */
+/* NAVIGATION */
 function jumpToSection(sectionName) {
   currentSection = sectionName;
   document.getElementById("adminView").style.display = "none";
@@ -142,11 +170,7 @@ function jumpToSection(sectionName) {
   renderNavTabs();
   renderPosts();
 }
-
-document.getElementById("globalBackBtn").addEventListener("click", () => {
-  jumpToSection("Home");
-});
-
+document.getElementById("globalBackBtn").addEventListener("click", () => jumpToSection("Home"));
 window.addEventListener("popstate", () => {
   if (window.location.hash !== "#admin") {
     document.getElementById("adminView").style.display = "none";
@@ -155,13 +179,9 @@ window.addEventListener("popstate", () => {
 });
 
 function renderNavTabs() {
-  const nav = document.getElementById("sectionNav");
-  nav.innerHTML = folders.filter(f => !f.parentId).map(f => `
-    <button class="nav-tab ${currentSection === f.title ? 'active' : ''}" onclick="jumpToSection('${f.title.replace(/'/g, "\\'")}')">
-      ${f.title}
-    </button>
+  document.getElementById("sectionNav").innerHTML = folders.filter(f => !f.parentId).map(f => `
+    <button class="nav-tab ${currentSection === f.title ? 'active' : ''}" onclick="jumpToSection('${f.title.replace(/'/g, "\\'")}')">${f.title}</button>
   `).join("");
-
   document.getElementById("assignCheckboxes").innerHTML = folders.map(f => `
     <label><input type="checkbox" class="target-sec" value="${f.title}"> ${f.title}</label>
   `).join("");
@@ -173,6 +193,7 @@ function renderSlides() {
   ).join("");
 }
 
+/* PUBLIC POSTS WITH SEPARATE COPY LINK & SHARE BUTTONS */
 function renderPosts() {
   const grid = document.getElementById("postsGrid");
   const list = allPosts
@@ -201,16 +222,27 @@ function renderPosts() {
           <div class="post-title">${p.title}</div>
         </div>
         <div class="card-footer">
-          <button class="share-btn" onclick="shareToWA('${shareUrl}', '${encodeURIComponent(p.title)}')">🔗 Share</button>
+          <div class="card-actions-left">
+            <button class="copy-btn" onclick="copyOnlyLink('${shareUrl}')">📋 Copy Link</button>
+            <button class="share-btn" onclick="shareToWA('${shareUrl}', '${encodeURIComponent(p.title)}')">💬 Share</button>
+          </div>
           <a href="${p.url}" class="open-btn ${btnCls}">${btnText}</a>
         </div>
       </div>`;
   }).join("");
 }
 
+// Copy ONLY the link
+function copyOnlyLink(url) {
+  navigator.clipboard.writeText(url).then(() => {
+    showToast("Link copied!");
+  }).catch(() => {
+    showToast("Copy failed.");
+  });
+}
+
+// Share directly to WhatsApp without copying to clipboard
 function shareToWA(url, encTitle) {
-  navigator.clipboard.writeText(url).catch(() => {});
-  showToast("Your link is copied!");
   const msg = `Welcome to SSC247.com!\n*${decodeURIComponent(encTitle)}*\n${url}`;
   window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, "_blank");
 }
@@ -238,8 +270,7 @@ function saveTitle(name, val) {
   saveMeta();
   const p = allPosts.find(x => x.name === name);
   if (p) p.title = val.trim();
-  renderPosts();
-  showToast("Saved!");
+  renderPosts(); showToast("Saved!");
 }
 function toggleVis(name) {
   const p = allPosts.find(x => x.name === name);
@@ -265,56 +296,40 @@ document.getElementById("applyTickedBtn").addEventListener("click", () => {
   const secs = [...document.querySelectorAll(".target-sec:checked")].map(el => el.value);
   const mode = document.getElementById("buttonModeSelect").value;
   if (!checked.length || !secs.length) return showToast("Select posts & section.");
-  checked.forEach(n => {
-    postMeta[n] = { ...(postMeta[n] || {}), sections: secs, mode };
-  });
-  saveMeta();
-  loadGitHubPosts();
-  showToast("Moved to selected section!");
+  checked.forEach(n => { postMeta[n] = { ...(postMeta[n] || {}), sections: secs, mode }; });
+  saveMeta(); loadGitHubPosts(); showToast("Moved to selected section!");
 });
 
 /* FOLDERS & POST PICKER */
 function renderFoldersAdmin() {
   document.getElementById("folderParentSelect").innerHTML = `<option value="">-- Top Level Section --</option>` +
     folders.map(f => `<option value="${f.id}">${f.title}</option>`).join("");
-
   document.getElementById("folderPostPicker").innerHTML = allPosts.map(p => `
     <label><input type="checkbox" class="folder-pick-post" value="${p.name}"> ${p.title}</label>
   `).join("");
-
   document.getElementById("foldersList").innerHTML = folders.map(f => `
     <div class="list-item">
       <button class="btn-primary" onclick="jumpToSection('${f.title.replace(/'/g, "\\'")}')">Open ${f.title}</button>
       <button class="btn-danger" onclick="deleteFolder('${f.id}')">Delete</button>
     </div>`).join("");
 }
-
 function deleteFolder(id) {
   folders = folders.filter(f => f.id !== id && f.parentId !== id);
   localStorage.setItem("ssc247_folders", JSON.stringify(folders));
-  renderFoldersAdmin();
-  renderNavTabs();
+  renderFoldersAdmin(); renderNavTabs();
 }
-
 document.getElementById("addFolderBtn").addEventListener("click", () => {
   const title = document.getElementById("folderTitleInput").value.trim();
   const subtitle = document.getElementById("folderSubtitleInput").value.trim();
   const parentId = document.getElementById("folderParentSelect").value;
   if (!title) return;
-
   folders.push({ id: "f_" + Date.now(), title, subtitle, parentId });
   localStorage.setItem("ssc247_folders", JSON.stringify(folders));
-
-  // Assign ticked posts strictly to this new folder
   const picked = [...document.querySelectorAll(".folder-pick-post:checked")].map(el => el.value);
-  picked.forEach(name => {
-    postMeta[name] = { ...(postMeta[name] || {}), sections: [title] };
-  });
+  picked.forEach(name => { postMeta[name] = { ...(postMeta[name] || {}), sections: [title] }; });
   saveMeta();
   document.getElementById("folderTitleInput").value = "";
-  loadGitHubPosts();
-  renderFoldersAdmin();
-  showToast("Folder & posts saved!");
+  loadGitHubPosts(); renderFoldersAdmin(); showToast("Folder & posts saved!");
 });
 
 /* SLIDES, THEME, PROFILE, SOCIAL */
@@ -366,8 +381,7 @@ document.getElementById("saveSocialBtn").addEventListener("click", () => {
     telegram: document.getElementById("socTelegram").value.trim()
   };
   localStorage.setItem("ssc247_social", JSON.stringify(socialLinks));
-  applyProfileAndSocial();
-  showToast("Social links updated!");
+  applyProfileAndSocial(); showToast("Social links updated!");
 });
 
 /* VISITORS & BLOCKED */
@@ -375,22 +389,17 @@ function renderVisitors() {
   const list = Object.values(visitors);
   document.getElementById("visitorsTableBody").innerHTML = list.length ? list.map(v => `
     <tr>
-      <td><strong>${v.ip}</strong></td>
-      <td>${v.visits}</td>
-      <td>${v.lastSeen}</td>
+      <td><strong>${v.ip}</strong></td><td>${v.visits}</td><td>${v.lastSeen}</td>
       <td><small>${v.device}</small></td>
       <td><button class="btn-primary" onclick="viewVisitorHistory('${v.ip}')">History</button></td>
     </tr>`).join("") : `<tr><td colspan="5">No visitor logs yet.</td></tr>`;
 }
 function viewVisitorHistory(ip) {
-  const v = visitors[ip];
-  document.getElementById("historyContent").innerHTML = v.history.map(h => `<div>• ${h}</div>`).join("");
+  document.getElementById("historyContent").innerHTML = visitors[ip].history.map(h => `<div>• ${h}</div>`).join("");
   document.getElementById("historyModal").style.display = "flex";
 }
 document.getElementById("closeHistoryBtn").addEventListener("click", () => document.getElementById("historyModal").style.display = "none");
-document.getElementById("resetVisitorsBtn").addEventListener("click", () => {
-  visitors = {}; localStorage.setItem("ssc247_visitors", "{}"); renderVisitors();
-});
+document.getElementById("resetVisitorsBtn").addEventListener("click", () => { visitors = {}; localStorage.setItem("ssc247_visitors", "{}"); renderVisitors(); });
 
 function renderBlocked() {
   document.getElementById("blockedTableBody").innerHTML = blockedMembers.length ? blockedMembers.map((b, i) => `
@@ -406,12 +415,39 @@ document.getElementById("manualBlockBtn").addEventListener("click", () => {
   renderBlocked();
 });
 
-/* ADMIN LOGIN, LOGOUT & TRUST */
+/* ================================
+   AUTO-OPEN LOGIN & 3-STRIKE RECOVERY
+================================ */
+function updateTrustButtonUI() {
+  const isTrusted = localStorage.getItem("ssc247_trusted") === "true";
+  const btn = document.getElementById("confirmDeviceTopBtn");
+  const chk = document.getElementById("adminTrustToggle");
+  chk.checked = isTrusted;
+  if (isTrusted) {
+    btn.classList.add("trusted");
+    btn.textContent = "✓ Device Confirmed";
+  } else {
+    btn.classList.remove("trusted");
+    btn.textContent = "✅ Confirm This Device";
+  }
+}
+
+document.getElementById("confirmDeviceTopBtn").addEventListener("click", () => {
+  localStorage.setItem("ssc247_trusted", "true");
+  updateTrustButtonUI();
+  showToast("Device confirmed & trusted!");
+});
+document.getElementById("adminTrustToggle").addEventListener("change", function () {
+  if (this.checked) localStorage.setItem("ssc247_trusted", "true");
+  else localStorage.removeItem("ssc247_trusted");
+  updateTrustButtonUI();
+});
+
 function renderSessionLogs() {
   document.getElementById("loginCountDisplay").textContent = localStorage.getItem("ssc247_login_count") || "0";
   document.getElementById("logoutCountDisplay").textContent = localStorage.getItem("ssc247_logout_count") || "0";
-  document.getElementById("adminTrustToggle").checked = localStorage.getItem("ssc247_trusted") === "true";
   document.getElementById("adminSessionLogs").innerHTML = sessionLogs.slice(0, 10).map(l => `<div class="list-item"><span>${l}</span></div>`).join("");
+  updateTrustButtonUI();
 }
 
 function openAdminPanel() {
@@ -426,16 +462,88 @@ function openAdminPanel() {
   renderSessionLogs();
 }
 
+function completeAdminLogin() {
+  failedAttempts = 0;
+  const li = parseInt(localStorage.getItem("ssc247_login_count") || "0", 10) + 1;
+  localStorage.setItem("ssc247_login_count", String(li));
+  sessionLogs.unshift(`Login at ${new Date().toLocaleString()} (${navigator.userAgent.slice(0, 30)})`);
+  localStorage.setItem("ssc247_session_logs", JSON.stringify(sessionLogs));
+  document.getElementById("loginModal").style.display = "none";
+  document.getElementById("adminPassInput").value = "";
+  document.getElementById("recoveryInput").value = "";
+  document.getElementById("recoveryWrap").style.display = "none";
+  document.getElementById("loginError").textContent = "";
+  openAdminPanel();
+}
+
 document.getElementById("openAdminBtn").addEventListener("click", () => {
+  if (localStorage.getItem("ssc247_device_blocked") === "true") {
+    return showToast("This device is blocked by Admin.");
+  }
   if (localStorage.getItem("ssc247_trusted") === "true") {
     openAdminPanel();
   } else {
     document.getElementById("loginModal").style.display = "flex";
+    document.getElementById("adminPassInput").value = "";
     document.getElementById("adminPassInput").focus();
   }
 });
 
-document.getElementById("loginCancelBtn").addEventListener("click", () => document.getElementById("loginModal").style.display = "none");
+// Auto-open immediately as user types correct password (no Enter button needed, no length limit)
+document.getElementById("adminPassInput").addEventListener("input", async function () {
+  await initSecurity();
+  const h = await sha256(this.value);
+  if (h === localStorage.getItem("ssc247_pass_hash")) {
+    completeAdminLogin();
+  }
+});
+
+// Track failed attempts when user presses Enter/Return on keyboard
+document.getElementById("adminPassInput").addEventListener("keydown", async function (e) {
+  if (e.key !== "Enter") return;
+  await initSecurity();
+  const h = await sha256(this.value);
+  if (h === localStorage.getItem("ssc247_pass_hash")) {
+    completeAdminLogin();
+  } else {
+    failedAttempts++;
+    this.value = "";
+    document.getElementById("loginError").textContent = `Wrong PIN (${failedAttempts}/3).`;
+    if (failedAttempts >= 3) {
+      document.getElementById("recoveryWrap").style.display = "block";
+      document.getElementById("recoveryInput").focus();
+    }
+  }
+});
+
+// Auto-open on correct recovery code; block device on wrong Enter
+document.getElementById("recoveryInput").addEventListener("input", async function () {
+  await initSecurity();
+  if ((await sha256(this.value)) === localStorage.getItem("ssc247_rec_hash")) {
+    completeAdminLogin();
+  }
+});
+document.getElementById("recoveryInput").addEventListener("keydown", async function (e) {
+  if (e.key !== "Enter") return;
+  await initSecurity();
+  if ((await sha256(this.value)) === localStorage.getItem("ssc247_rec_hash")) {
+    completeAdminLogin();
+  } else {
+    blockedMembers.push({
+      device: navigator.userAgent.slice(0, 50),
+      time: new Date().toLocaleString(),
+      reason: "3 Failed PINs + Wrong Recovery Code"
+    });
+    localStorage.setItem("ssc247_blocked", JSON.stringify(blockedMembers));
+    localStorage.setItem("ssc247_device_blocked", "true");
+    document.getElementById("loginModal").style.display = "none";
+    showToast("Access blocked! Device logged.");
+  }
+});
+
+document.getElementById("loginCancelBtn").addEventListener("click", () => {
+  document.getElementById("loginModal").style.display = "none";
+});
 document.getElementById("closeAdminBtn").addEventListener("click", () => jumpToSection(currentSection));
 
 document.getElementById("adminLogoutBtn").addEventListener("click", () => {
@@ -448,12 +556,6 @@ document.getElementById("adminLogoutBtn").addEventListener("click", () => {
   showToast("Logged out securely.");
 });
 
-document.getElementById("adminTrustToggle").addEventListener("change", function () {
-  if (this.checked) localStorage.setItem("ssc247_trusted", "true");
-  else localStorage.removeItem("ssc247_trusted");
-  showToast(this.checked ? "Device trusted!" : "Device untrusted.");
-});
-
 document.getElementById("resetLogsBtn").addEventListener("click", () => {
   localStorage.setItem("ssc247_login_count", "0");
   localStorage.setItem("ssc247_logout_count", "0");
@@ -462,26 +564,9 @@ document.getElementById("resetLogsBtn").addEventListener("click", () => {
   renderSessionLogs();
 });
 
-document.getElementById("loginSubmitBtn").addEventListener("click", async () => {
-  await initSecurity();
-  const val = document.getElementById("adminPassInput").value;
-  const h = await sha256(val);
-  if (h === localStorage.getItem("ssc247_pass_hash")) {
-    const li = parseInt(localStorage.getItem("ssc247_login_count") || "0", 10) + 1;
-    localStorage.setItem("ssc247_login_count", String(li));
-    sessionLogs.unshift(`Login at ${new Date().toLocaleString()} (${navigator.userAgent.slice(0, 30)})`);
-    localStorage.setItem("ssc247_session_logs", JSON.stringify(sessionLogs));
-    document.getElementById("loginModal").style.display = "none";
-    document.getElementById("adminPassInput").value = "";
-    openAdminPanel();
-  } else {
-    document.getElementById("loginError").textContent = "Wrong PIN.";
-  }
-});
-
 document.getElementById("updatePassBtn").addEventListener("click", async () => {
   const rec = document.getElementById("reqRecoveryInput").value;
-  const np = document.getElementById("newPassInput").value.trim();
+  const np = document.getElementById("newPassInput").value;
   if (!rec || !np) return showToast("Enter Recovery Code & New Password.");
   if ((await sha256(rec)) !== localStorage.getItem("ssc247_rec_hash")) {
     return showToast("Invalid Recovery Code!");
@@ -489,7 +574,7 @@ document.getElementById("updatePassBtn").addEventListener("click", async () => {
   localStorage.setItem("ssc247_pass_hash", await sha256(np));
   document.getElementById("reqRecoveryInput").value = "";
   document.getElementById("newPassInput").value = "";
-  showToast("Password changed!");
+  showToast("Password updated!");
 });
 
 /* TABS & DRAWER */

@@ -16,6 +16,7 @@
       --danger: #dc2626;
       --success: #16a34a;
       --warning: #ea580c;
+      --sidebar-w: 270px;
     }
 
     * {
@@ -38,41 +39,80 @@
       body { display: none !important; }
     }
 
+    /* Masked Password (Blocks Browser Autofill) */
+    .masked-input {
+      -webkit-text-security: disc;
+      text-security: disc;
+    }
+
     /* Header */
     header {
       background: var(--card);
       border-bottom: 1px solid var(--border);
-      padding: 14px 20px;
+      padding: 12px 18px;
       display: flex;
       justify-content: space-between;
       align-items: center;
       position: sticky;
       top: 0;
-      z-index: 50;
+      z-index: 100;
       box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+      gap: 10px;
     }
-    .logo {
-      font-size: 1.2rem;
-      font-weight: 800;
-      color: var(--primary);
+    .header-left {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 10px;
+      min-width: 0;
+    }
+    .menu-toggle-btn {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      width: 38px;
+      height: 38px;
+      border-radius: 9px;
+      font-size: 1.2rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .profile-avatar {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--primary);
+      flex-shrink: 0;
+      display: none;
+    }
+    .profile-avatar.visible { display: block; }
+    .logo {
+      font-size: 1.12rem;
+      font-weight: 800;
+      color: var(--primary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
+    /* Buttons */
     .btn {
-      padding: 8px 16px;
+      padding: 8px 14px;
       border-radius: 8px;
       border: none;
       cursor: pointer;
       font-weight: 600;
-      font-size: 0.88rem;
+      font-size: 0.85rem;
       transition: 0.2s;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 6px;
     }
+    .btn:disabled { opacity: 0.6; cursor: not-allowed; }
     .btn-primary { background: var(--primary); color: #fff; }
     .btn-primary:hover { background: var(--primary-dark); }
     .btn-outline { background: var(--card); border: 1px solid var(--border); color: var(--text); }
@@ -80,20 +120,241 @@
     .btn-danger { background: var(--danger); color: #fff; }
     .btn-success { background: var(--success); color: #fff; }
     .btn-warning { background: var(--warning); color: #fff; }
-    .btn-sm { padding: 6px 11px; font-size: 0.8rem; }
+    .btn-sm { padding: 6px 10px; font-size: 0.78rem; }
 
-    /* Main Container */
-    main { max-width: 1120px; margin: 24px auto; padding: 0 16px 40px; }
-    .search-bar {
-      width: 100%;
-      padding: 13px 16px;
+    /* Layout with Slide Bar */
+    .app-layout {
+      display: flex;
+      min-height: calc(100vh - 63px);
+    }
+
+    /* Sidebar Drawer */
+    .sidebar-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.5);
+      z-index: 140;
+      display: none;
+    }
+    .sidebar-backdrop.active { display: block; }
+
+    .sidebar {
+      width: var(--sidebar-w);
+      background: var(--card);
+      border-right: 1px solid var(--border);
+      padding: 16px 12px;
+      flex-shrink: 0;
+      overflow-y: auto;
+      height: calc(100vh - 63px);
+      position: sticky;
+      top: 63px;
+      transition: transform 0.25s ease;
+    }
+
+    .sidebar-profile-card {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px;
+      background: var(--bg);
+      border-radius: 12px;
+      margin-bottom: 14px;
+      border: 1px solid var(--border);
+    }
+    .sidebar-profile-card img {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--primary);
+    }
+    .sidebar-profile-fallback {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--primary);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .sidebar-heading {
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: var(--muted);
+      letter-spacing: 0.6px;
+      padding: 6px 8px;
+      margin-bottom: 4px;
+    }
+
+    .nav-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 9px 11px;
+      border-radius: 9px;
+      cursor: pointer;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 3px;
+      transition: 0.15s;
+      gap: 6px;
+    }
+    .nav-item:hover { background: var(--bg); }
+    .nav-item.active {
+      background: var(--primary);
+      color: #fff;
+    }
+    .nav-item-label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .nav-count {
+      font-size: 0.72rem;
+      padding: 2px 7px;
+      border-radius: 99px;
+      background: rgba(100,116,139,0.14);
+      color: var(--muted);
+      flex-shrink: 0;
+    }
+    .nav-item.active .nav-count {
+      background: rgba(255,255,255,0.22);
+      color: #fff;
+    }
+
+    /* Nested Sidebar Tree */
+    .nav-children {
+      margin-left: 14px;
+      padding-left: 8px;
+      border-left: 2px solid var(--border);
+      margin-bottom: 6px;
+    }
+    .nav-child-item {
+      padding: 6px 9px;
+      font-size: 0.82rem;
+      border-radius: 7px;
+      cursor: pointer;
+      color: var(--muted);
+      font-weight: 600;
+      margin-bottom: 2px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+    }
+    .nav-child-item:hover { background: var(--bg); color: var(--text); }
+    .nav-child-item.active {
+      background: #eff6ff;
+      color: var(--primary);
+      font-weight: 700;
+    }
+
+    /* Main Content */
+    main {
+      flex: 1;
+      min-width: 0;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 20px 18px 48px;
+    }
+
+    /* Breadcrumb Bar */
+    .breadcrumb-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 14px;
+      padding: 10px 14px;
+      background: var(--card);
       border: 1px solid var(--border);
       border-radius: 12px;
-      font-size: 0.98rem;
-      margin-bottom: 22px;
+      font-size: 0.85rem;
+    }
+    .crumb-btn {
+      background: none;
+      border: none;
+      color: var(--primary);
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 0.85rem;
+      padding: 2px 4px;
+      border-radius: 4px;
+    }
+    .crumb-btn:hover { background: var(--bg); }
+    .crumb-current { color: var(--text); font-weight: 800; }
+    .crumb-sep { color: var(--muted); }
+
+    /* Subfolder Cards Grid */
+    .folders-section {
+      margin-bottom: 20px;
+    }
+    .section-subtitle {
+      font-size: 0.8rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 10px;
+      letter-spacing: 0.5px;
+    }
+    .folder-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 12px;
+    }
+    .folder-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--primary);
+      border-radius: 12px;
+      padding: 13px 14px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      transition: 0.18s;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.02);
+    }
+    .folder-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(0,0,0,0.06);
+      border-color: var(--primary);
+    }
+    .folder-card-title {
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: var(--text);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .folder-card-meta {
+      font-size: 0.74rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .search-bar {
+      width: 100%;
+      padding: 12px 15px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      font-size: 0.95rem;
+      margin-bottom: 18px;
       background: var(--card);
       color: var(--text);
-      box-shadow: 0 2px 6px rgba(0,0,0,0.02);
       -webkit-user-select: text;
       user-select: text;
     }
@@ -102,14 +363,14 @@
     /* Posts Grid */
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
-      gap: 18px;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 16px;
     }
     .card {
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 18px;
+      padding: 16px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -121,16 +382,9 @@
       transform: translateY(-2px);
       box-shadow: 0 8px 20px rgba(0,0,0,0.06);
     }
-    .card.pinned-card {
-      border-top: 3px solid var(--primary);
-    }
+    .card.pinned-card { border-top: 3px solid var(--primary); }
 
-    .badge-row {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 6px;
-    }
+    .badge-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
     .card-badge {
       display: inline-flex;
       align-items: center;
@@ -145,16 +399,15 @@
     .badge-new {
       background: #dc2626;
       color: #fff;
-      font-size: 0.7rem;
+      font-size: 0.68rem;
       font-weight: 800;
       padding: 3px 7px;
       border-radius: 6px;
-      letter-spacing: 0.4px;
     }
     .badge-pin {
       background: #f59e0b;
       color: #fff;
-      font-size: 0.7rem;
+      font-size: 0.68rem;
       font-weight: 800;
       padding: 3px 7px;
       border-radius: 6px;
@@ -162,28 +415,32 @@
     .badge-size {
       background: var(--bg);
       color: var(--muted);
-      font-size: 0.7rem;
+      font-size: 0.68rem;
       font-weight: 600;
       padding: 3px 7px;
       border-radius: 6px;
     }
-
-    .card h3 { font-size: 1.05rem; line-height: 1.4; color: var(--text); margin-top: 8px; }
-    .card p { font-size: 0.87rem; color: var(--muted); line-height: 1.5; margin-top: 6px; }
+    .card-path-tag {
+      font-size: 0.72rem;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+    .card h3 { font-size: 1.02rem; line-height: 1.4; color: var(--text); margin-top: 8px; }
+    .card p { font-size: 0.85rem; color: var(--muted); line-height: 1.5; margin-top: 5px; }
     .card-footer {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-top: 8px;
+      margin-top: 6px;
       padding-top: 10px;
       border-top: 1px solid var(--border);
       gap: 8px;
     }
-    .date-text { font-size: 0.78rem; color: var(--muted); }
+    .date-text { font-size: 0.76rem; color: var(--muted); }
 
     .empty-state {
       text-align: center;
-      padding: 60px 20px;
+      padding: 50px 20px;
       background: var(--card);
       border-radius: 14px;
       border: 1px dashed var(--border);
@@ -199,28 +456,28 @@
       justify-content: center;
       align-items: center;
       z-index: 1000;
-      padding: 14px;
+      padding: 12px;
     }
     .modal-overlay.active { display: flex !important; }
     .modal {
       background: var(--card);
       border-radius: 16px;
       width: 100%;
-      max-width: 560px;
+      max-width: 760px;
       max-height: 92vh;
       overflow-y: auto;
-      padding: 22px;
+      padding: 20px;
       box-shadow: 0 24px 48px rgba(0,0,0,0.28);
     }
     .modal-header {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
       padding-bottom: 10px;
       border-bottom: 1px solid var(--border);
     }
-    .modal-header h2 { font-size: 1.15rem; color: var(--text); }
+    .modal-header h2 { font-size: 1.12rem; color: var(--text); }
     .close-btn {
       background: none;
       border: none;
@@ -230,14 +487,47 @@
       line-height: 1;
     }
 
-    .form-group { margin-bottom: 13px; }
-    .form-group label { display: block; font-size: 0.84rem; font-weight: 600; margin-bottom: 5px; color: var(--text); }
+    /* Admin Tabs */
+    .admin-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 10px;
+    }
+    .admin-tab-btn {
+      padding: 8px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-weight: 700;
+      font-size: 0.8rem;
+      cursor: pointer;
+    }
+    .admin-tab-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+    .admin-tab-panel { display: none; }
+    .admin-tab-panel.active { display: block; }
+
+    /* Form Controls */
+    .form-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .form-group { margin-bottom: 12px; }
+    .form-group label { display: block; font-size: 0.82rem; font-weight: 700; margin-bottom: 5px; color: var(--text); }
     .form-group input, .form-group textarea, .form-group select {
       width: 100%;
-      padding: 10px 12px;
+      padding: 9px 11px;
       border: 1px solid var(--border);
       border-radius: 8px;
-      font-size: 0.92rem;
+      font-size: 0.88rem;
       background: var(--card);
       color: var(--text);
       -webkit-user-select: text;
@@ -251,50 +541,89 @@
       padding: 10px 12px;
       background: var(--bg);
       border-radius: 8px;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
     .toggle-row label {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      font-size: 0.85rem;
+      font-size: 0.82rem;
       font-weight: 600;
       cursor: pointer;
       margin: 0;
     }
-    .toggle-row input[type="checkbox"] { width: auto; cursor: pointer; }
+    .toggle-row input[type="checkbox"] { width: auto; }
 
-    .status-msg { font-size: 0.84rem; margin-top: 10px; padding: 10px; border-radius: 8px; display: none; }
-    .status-msg.error { display: block; background: #fef2f2; color: var(--danger); }
-    .status-msg.success { display: block; background: #f0fdf4; color: var(--success); }
-    .status-msg.info { display: block; background: #eff6ff; color: var(--primary); }
+    .status-msg { font-size: 0.82rem; margin-top: 10px; padding: 10px; border-radius: 8px; display: none; }
+    .status-msg.error { display: block; background: #fef2f2; color: var(--danger); border: 1px solid #fecaca; }
+    .status-msg.success { display: block; background: #f0fdf4; color: var(--success); border: 1px solid #bbf7d0; }
+    .status-msg.info { display: block; background: #eff6ff; color: var(--primary); border: 1px solid #bfdbfe; }
 
-    .admin-box {
+    .panel-card {
       background: var(--bg);
       border: 1px solid var(--border);
-      padding: 12px;
-      border-radius: 10px;
-      margin-bottom: 16px;
+      padding: 14px;
+      border-radius: 12px;
+      margin-bottom: 14px;
     }
-    .admin-box summary {
-      cursor: pointer;
+    .panel-card h3 {
+      font-size: 0.94rem;
+      margin-bottom: 10px;
+      color: var(--text);
+    }
+
+    .gh-status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.78rem;
       font-weight: 700;
-      font-size: 0.88rem;
-      color: var(--primary);
+      padding: 5px 10px;
+      border-radius: 99px;
+      margin-bottom: 10px;
+    }
+    .gh-status-pill.connected { background: #dcfce7; color: #166534; }
+    .gh-status-pill.disconnected { background: #fee2e2; color: #991b1b; }
+
+    /* Folder Tree in Admin */
+    .tree-box {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-height: 300px;
+      overflow-y: auto;
+    }
+    .tree-node {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 9px 11px;
+    }
+    .tree-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.84rem;
+      font-weight: 700;
+    }
+    .tree-sub {
+      margin-left: 16px;
+      margin-top: 6px;
+      padding-left: 10px;
+      border-left: 2px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
     }
 
     /* Theme Color Swatches */
-    .color-swatches {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-top: 10px;
-    }
+    .color-swatches { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
     .swatch-btn {
       display: flex;
       align-items: center;
       gap: 6px;
-      padding: 7px 12px;
+      padding: 7px 11px;
       border-radius: 8px;
       border: 2px solid transparent;
       background: var(--card);
@@ -302,15 +631,9 @@
       font-size: 0.8rem;
       font-weight: 600;
       color: var(--text);
-      box-shadow: 0 1px 3px rgba(0,0,0,0.08);
     }
     .swatch-btn.active { border-color: var(--text); }
-    .swatch-dot {
-      width: 14px;
-      height: 14px;
-      border-radius: 50%;
-      display: inline-block;
-    }
+    .swatch-dot { width: 14px; height: 14px; border-radius: 50%; display: inline-block; }
 
     /* Admin Post Row */
     .admin-post-row {
@@ -323,27 +646,16 @@
       border-radius: 10px;
       gap: 10px;
     }
-    .admin-post-info {
-      min-width: 0;
-      flex: 1;
-    }
+    .admin-post-info { min-width: 0; flex: 1; }
     .admin-post-title {
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       font-weight: 700;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
-    .admin-post-meta {
-      font-size: 0.74rem;
-      color: var(--muted);
-      margin-top: 2px;
-    }
-    .admin-post-actions {
-      display: flex;
-      gap: 6px;
-      flex-shrink: 0;
-    }
+    .admin-post-meta { font-size: 0.72rem; color: var(--muted); margin-top: 2px; }
+    .admin-post-actions { display: flex; gap: 6px; flex-shrink: 0; }
 
     /* Fullscreen Read-Only Viewer */
     .reader-overlay {
@@ -358,36 +670,35 @@
     .reader-toolbar {
       background: #0f172a;
       color: #fff;
-      padding: 10px 16px;
+      padding: 10px 14px;
       display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
-      gap: 10px;
+      gap: 8px;
     }
     .reader-title {
-      font-size: 0.95rem;
+      font-size: 0.92rem;
       font-weight: 600;
-      max-width: 260px;
+      max-width: 240px;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
-    .reader-controls { display: flex; align-items: center; gap: 8px; }
+    .reader-controls { display: flex; align-items: center; gap: 6px; }
     .reader-controls button {
       background: #334155;
       color: #fff;
       border: none;
-      padding: 6px 12px;
+      padding: 6px 11px;
       border-radius: 6px;
       cursor: pointer;
-      font-size: 0.84rem;
+      font-size: 0.82rem;
     }
-    .reader-controls button:hover { background: #475569; }
     .reader-body {
       flex: 1;
       overflow-y: auto;
-      padding: 16px 10px;
+      padding: 14px 10px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -405,7 +716,7 @@
     .preview-frame {
       width: 100%;
       max-width: 1000px;
-      height: 82vh;
+      height: 84vh;
       border: none;
       border-radius: 8px;
       background: #fff;
@@ -422,21 +733,32 @@
       max-width: 900px;
       background: #fff;
       color: #0f172a;
-      padding: 20px;
+      padding: 18px;
       border-radius: 8px;
       white-space: pre-wrap;
       font-family: monospace;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       line-height: 1.6;
       overflow-x: auto;
     }
-    .loader-text { color: #e2e8f0; margin-top: 40px; font-size: 1rem; text-align: center; }
+    .loader-text { color: #e2e8f0; margin-top: 40px; font-size: 0.96rem; text-align: center; }
 
-    @media (max-width: 600px) {
-      header { padding: 12px; }
-      .logo { font-size: 1.05rem; }
-      .reader-title { max-width: 145px; }
-      .modal { padding: 16px; }
+    /* Responsive Mobile Drawer */
+    @media (max-width: 820px) {
+      .sidebar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        height: 100vh;
+        z-index: 150;
+        transform: translateX(-105%);
+        box-shadow: 6px 0 24px rgba(0,0,0,0.2);
+      }
+      .sidebar.open { transform: translateX(0); }
+      .form-grid-2 { grid-template-columns: 1fr; }
+    }
+    @media (min-width: 821px) {
+      .menu-toggle-btn { display: none; }
     }
   </style>
 </head>
@@ -444,33 +766,82 @@
 
   <!-- Header -->
   <header>
-    <div class="logo">📚 Document & PDF Portal</div>
-    <div>
+    <div class="header-left">
+      <button type="button" class="menu-toggle-btn" onclick="toggleSidebar()" aria-label="Menu">☰</button>
+      <img id="headerProfileImg" class="profile-avatar" alt="Profile" />
+      <div class="logo" id="portalHeaderTitle">📚 Document & PDF Portal</div>
+    </div>
+    <div style="display:flex; gap:8px; align-items:center;">
+      <button type="button" class="btn btn-outline btn-sm" onclick="refreshLiveData()" title="Refresh Live Data">🔄</button>
       <button type="button" class="btn btn-outline btn-sm" onclick="openLoginModal()">🔒 Admin</button>
     </div>
   </header>
 
-  <!-- Main Content -->
-  <main>
-    <input type="text" id="searchInput" class="search-bar" placeholder="Search PDF, Word, Excel, or any document..." />
-    <div id="postsGrid" class="grid"></div>
-    <div id="emptyState" class="empty-state" style="display:none;">
-      <h3>No documents published yet</h3>
-      <p style="margin-top:6px;">Login to the Admin Panel to upload and publish files.</p>
-    </div>
-  </main>
+  <!-- App Layout -->
+  <div class="app-layout">
+    <div class="sidebar-backdrop" id="sidebarBackdrop" onclick="closeSidebar()"></div>
 
-  <!-- Admin Login Modal -->
+    <!-- Slide Bar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-profile-card">
+        <img id="sidebarProfileImg" style="display:none;" alt="Profile" />
+        <div id="sidebarProfileFallback" class="sidebar-profile-fallback">📚</div>
+        <div style="min-width:0;">
+          <div id="sidebarSiteName" style="font-weight:800; font-size:0.9rem; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">Document Portal</div>
+          <div style="font-size:0.72rem; color:var(--muted);">Live Synced Portal</div>
+        </div>
+      </div>
+
+      <div class="sidebar-heading">Sections & Folders</div>
+      <div id="sidebarNavTree"></div>
+    </aside>
+
+    <!-- Main Content -->
+    <main>
+      <div class="breadcrumb-bar" id="breadcrumbBar"></div>
+
+      <input type="text" id="searchInput" class="search-bar" placeholder="Search PDF, notes, code, or documents in this portal..." />
+
+      <!-- Sub-Folders Area -->
+      <div id="foldersSection" class="folders-section" style="display:none;">
+        <div class="section-subtitle" id="foldersHeading">📂 Sub-Folders</div>
+        <div id="folderGrid" class="folder-grid"></div>
+      </div>
+
+      <!-- Posts Area -->
+      <div id="postsHeading" class="section-subtitle" style="display:none;">📄 Documents & Posts</div>
+      <div id="postsGrid" class="grid"></div>
+      <div id="emptyState" class="empty-state" style="display:none;">
+        <h3>No documents in this section yet</h3>
+        <p style="margin-top:6px;">Select another folder from the sidebar or login to Admin Panel to publish.</p>
+      </div>
+    </main>
+  </div>
+
+  <!-- Admin Login Modal (Autofill Blocked) -->
   <div class="modal-overlay" id="loginModal">
-    <div class="modal" style="max-width:400px;">
+    <div class="modal" style="max-width:390px;">
       <div class="modal-header">
         <h2>🔐 Admin Login</h2>
         <button type="button" class="close-btn" onclick="closeModals()">&times;</button>
       </div>
-      <form id="loginForm" onsubmit="handleAdminLogin(event)">
+      <form id="loginForm" autocomplete="off" onsubmit="handleAdminLogin(event)">
         <div class="form-group">
           <label for="adminPassword">Enter Admin Password</label>
-          <input type="password" id="adminPassword" placeholder="••••••" autocomplete="new-password" required />
+          <input
+            type="text"
+            id="adminPassword"
+            name="portal_pin_x92"
+            class="masked-input"
+            placeholder="••••••"
+            autocomplete="off"
+            autocorrect="off"
+            autocapitalize="off"
+            spellcheck="false"
+            readonly
+            onfocus="this.removeAttribute('readonly')"
+            required
+          />
         </div>
         <button type="submit" class="btn btn-primary" style="width:100%;">Login</button>
         <div id="loginError" class="status-msg error"></div>
@@ -486,86 +857,250 @@
         <button type="button" class="close-btn" onclick="closeModals()">&times;</button>
       </div>
 
-      <!-- 1. Theme Color Settings -->
-      <details class="admin-box">
-        <summary>🎨 Page Theme Color Settings (Live for All Users)</summary>
-        <div class="color-swatches" id="colorSwatches"></div>
-      </details>
+      <!-- Admin Navigation Tabs -->
+      <div class="admin-tabs">
+        <button type="button" class="admin-tab-btn active" onclick="switchAdminTab('tabGithub', this)">🔑 GitHub Token Access</button>
+        <button type="button" class="admin-tab-btn" onclick="switchAdminTab('tabSidebar', this)">📂 Sidebar & Folders</button>
+        <button type="button" class="admin-tab-btn" onclick="switchAdminTab('tabPosts', this)">📤 Upload / Create Post</button>
+        <button type="button" class="admin-tab-btn" onclick="switchAdminTab('tabProfile', this)">🎨 Profile & Theme</button>
+      </div>
 
-      <!-- 2. GitHub Live Sync Setup -->
-      <details class="admin-box" id="ghDetails">
-        <summary>🌐 GitHub Live Sync Settings (Required for All Users)</summary>
-        <p style="font-size:0.78rem; color:var(--muted); margin:8px 0;">
-          Save your GitHub details once so all uploads, edits, badges, and theme colors sync live to every user.
-        </p>
-        <div class="form-group">
-          <label>GitHub Username</label>
-          <input type="text" id="ghUser" placeholder="e.g., Bdhasaradh" />
-        </div>
-        <div class="form-group">
-          <label>Repository Name</label>
-          <input type="text" id="ghRepo" placeholder="e.g., SSC247.COM" />
-        </div>
-        <div class="form-group">
-          <label>Branch Name</label>
-          <input type="text" id="ghBranch" value="main" />
-        </div>
-        <div class="form-group">
-          <label>GitHub Personal Access Token</label>
-          <input type="password" id="ghToken" autocomplete="new-password" placeholder="ghp_xxxxxxxxxxxx" />
-        </div>
-        <button type="button" class="btn btn-outline btn-sm" onclick="saveGitHubConfig()">Save & Verify Settings</button>
-        <div id="ghConfigMsg" class="status-msg"></div>
-      </details>
+      <!-- TAB 1: GitHub Token Access (Separate Section) -->
+      <div id="tabGithub" class="admin-tab-panel active">
+        <div class="panel-card">
+          <h3>🔑 GitHub Token Access & Live Sync</h3>
+          <div id="ghConnectionBadge" class="gh-status-pill disconnected">● Not Connected</div>
+          <p style="font-size:0.8rem; color:var(--muted); margin-bottom:12px;">
+            Enter your GitHub details once and click <b>Submit & Confirm</b>. Once connected, every post, sidebar folder, and profile photo will sync live to all users on all mobile devices.
+          </p>
 
-      <!-- 3. Upload / Edit File Form -->
-      <form id="uploadForm" onsubmit="handleFileSubmit(event)">
-        <input type="hidden" id="editPostId" value="" />
-        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-          <h3 id="formHeading" style="font-size:0.96rem;">📤 Upload New File</h3>
-          <button type="button" id="cancelEditBtn" class="btn btn-outline btn-sm" style="display:none;" onclick="cancelEditMode()">Cancel Edit</button>
+          <div class="form-grid-2">
+            <div class="form-group">
+              <label>GitHub Username *</label>
+              <input type="text" id="ghUser" placeholder="e.g., Bdhasaradh" autocomplete="off" />
+            </div>
+            <div class="form-group">
+              <label>Repository Name *</label>
+              <input type="text" id="ghRepo" placeholder="e.g., SSC247.COM" autocomplete="off" />
+            </div>
+          </div>
+
+          <div class="form-grid-2">
+            <div class="form-group">
+              <label>Branch Name</label>
+              <input type="text" id="ghBranch" value="main" autocomplete="off" />
+            </div>
+            <div class="form-group">
+              <label>GitHub Personal Access Token *</label>
+              <input
+                type="text"
+                id="ghToken"
+                class="masked-input"
+                placeholder="ghp_xxxxxxxxxxxx"
+                autocomplete="off"
+                readonly
+                onfocus="this.removeAttribute('readonly')"
+              />
+            </div>
+          </div>
+
+          <div style="display:flex; flex-wrap:wrap; gap:8px; margin-top:4px;">
+            <button type="button" class="btn btn-primary" id="ghConfirmBtn" onclick="verifyAndSaveGitHub()">✅ Submit & Confirm Token</button>
+            <button type="button" class="btn btn-outline" id="ghScanBtn" onclick="scanPostsFromGitHub()">🔍 Scan Posts from GitHub</button>
+            <button type="button" class="btn btn-success" id="ghPushAllBtn" onclick="pushAllStateToGitHub()">🚀 Sync All Live to Users</button>
+          </div>
+          <div id="ghConfigMsg" class="status-msg"></div>
+        </div>
+      </div>
+
+      <!-- TAB 2: Sidebar & 4-Level Nested Folders -->
+      <div id="tabSidebar" class="admin-tab-panel">
+        <!-- Level 1: Create Sidebar Section -->
+        <div class="panel-card">
+          <h3>1️⃣ Create New Sidebar Section</h3>
+          <div class="form-grid-2">
+            <div class="form-group">
+              <label>Icon (Emoji)</label>
+              <input type="text" id="newSecIcon" value="📁" maxlength="4" />
+            </div>
+            <div class="form-group">
+              <label>Sidebar Section Name *</label>
+              <input type="text" id="newSecName" placeholder="e.g., Daily Current Affairs" />
+            </div>
+          </div>
+          <button type="button" class="btn btn-primary btn-sm" onclick="addSidebarSection()">+ Add Sidebar Section</button>
         </div>
 
-        <div class="form-group">
-          <label>Document Title *</label>
-          <input type="text" id="pdfTitle" placeholder="Enter file title" required />
-        </div>
-        <div class="form-group">
-          <label>Description (Optional)</label>
-          <textarea id="pdfDesc" rows="2" placeholder="Short description..."></textarea>
-        </div>
-        <div class="form-group">
-          <label>File Symbol / Icon</label>
-          <select id="fileSymbol">
-            <option value="AUTO">Auto Detect by File Type</option>
-            <option value="📄">📄 PDF / Document</option>
-            <option value="📝">📝 Word / Notes</option>
-            <option value="📊">📊 Excel / Sheet</option>
-            <option value="📽️">📽️ PowerPoint / Slides</option>
-            <option value="🖼️">🖼️ Image / Photo</option>
-            <option value="📁">📁 General File</option>
-          </select>
+        <!-- Level 2: Title (Topic) inside Sidebar -->
+        <div class="panel-card">
+          <h3>2️⃣ Add Title (Topic) inside Sidebar Section</h3>
+          <div class="form-grid-2">
+            <div class="form-group">
+              <label>Select Sidebar Section</label>
+              <select id="lvl2SectionSelect" onchange="syncAdminFolderDropdowns()"></select>
+            </div>
+            <div class="form-group">
+              <label>Title / Topic Name *</label>
+              <input type="text" id="newTopicName" placeholder="e.g., December 2026" />
+            </div>
+          </div>
+          <button type="button" class="btn btn-primary btn-sm" onclick="addTopicToSection()">+ Add Title</button>
         </div>
 
-        <div class="toggle-row">
-          <label><input type="checkbox" id="flagNew" /> 🔥 Mark as NEW</label>
-          <label><input type="checkbox" id="flagPin" /> 📌 PIN to Top</label>
-          <label><input type="checkbox" id="flagShowSymbol" checked /> 🏷️ Show File Symbol</label>
+        <!-- Level 3: Sub-Folder inside Title -->
+        <div class="panel-card">
+          <h3>3️⃣ Add Sub-Topic (Sub-Folder) inside Title</h3>
+          <div class="form-grid-2">
+            <div class="form-group">
+              <label>Select Title / Topic</label>
+              <select id="lvl3TopicSelect" onchange="syncAdminFolderDropdowns()"></select>
+            </div>
+            <div class="form-group">
+              <label>Sub-Topic Name *</label>
+              <input type="text" id="newSubTopicName" placeholder="e.g., National News" />
+            </div>
+          </div>
+          <button type="button" class="btn btn-primary btn-sm" onclick="addSubTopicToTopic()">+ Add Sub-Topic</button>
         </div>
 
-        <div class="form-group">
-          <label id="fileInputLabel">Select Any File (PDF, DOC, XLS, PPT, IMG - Unlimited Size ∞) *</label>
-          <input type="file" id="pdfFile" accept="*/*" required />
-          <div id="editFileMetaInfo" style="font-size:0.78rem; color:var(--primary); margin-top:5px; display:none;"></div>
+        <!-- Level 4: Inner Sub-Folder inside Sub-Topic -->
+        <div class="panel-card">
+          <h3>4️⃣ Add Inner Sub-Topic (Sub-Sub-Folder)</h3>
+          <div class="form-grid-2">
+            <div class="form-group">
+              <label>Select Sub-Topic</label>
+              <select id="lvl4SubTopicSelect"></select>
+            </div>
+            <div class="form-group">
+              <label>Inner Sub-Topic Name *</label>
+              <input type="text" id="newSubSubTopicName" placeholder="e.g., Polity & Economy" />
+            </div>
+          </div>
+          <button type="button" class="btn btn-primary btn-sm" onclick="addSubSubTopic()">+ Add Inner Sub-Topic</button>
         </div>
 
-        <button type="submit" class="btn btn-primary" id="submitPdfBtn" style="width:100%;">📤 Submit & Publish Live</button>
-        <div id="uploadStatus" class="status-msg"></div>
-      </form>
+        <div id="folderStatusMsg" class="status-msg"></div>
 
-      <hr style="margin:20px 0; border:none; border-top:1px solid var(--border);" />
-      <h3 style="font-size:0.95rem; margin-bottom:10px;">Uploaded Files</h3>
-      <div id="adminPostList" style="display:flex; flex-direction:column; gap:8px;"></div>
+        <div class="panel-card">
+          <h3>🗂️ Current Sidebar Structure</h3>
+          <div id="adminFolderTree" class="tree-box"></div>
+        </div>
+      </div>
+
+      <!-- TAB 3: Upload / Create Post (File or Custom Code) -->
+      <div id="tabPosts" class="admin-tab-panel">
+        <form id="uploadForm" onsubmit="handleFileSubmit(event)">
+          <input type="hidden" id="editPostId" value="" />
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+            <h3 id="formHeading" style="font-size:0.96rem;">📤 Create / Upload New Post</h3>
+            <button type="button" id="cancelEditBtn" class="btn btn-outline btn-sm" style="display:none;" onclick="cancelEditMode()">Cancel Edit</button>
+          </div>
+
+          <!-- Target Location Picker (Can post at ANY level) -->
+          <div class="panel-card">
+            <h3>📍 Select Target Location (Post at any level)</h3>
+            <div class="form-grid-2">
+              <div class="form-group">
+                <label>1. Sidebar Section *</label>
+                <select id="postSectionSelect" onchange="updatePostLocationDropdowns(1)" required></select>
+              </div>
+              <div class="form-group">
+                <label>2. Title / Topic (Optional)</label>
+                <select id="postTopicSelect" onchange="updatePostLocationDropdowns(2)"></select>
+              </div>
+              <div class="form-group">
+                <label>3. Sub-Topic (Optional)</label>
+                <select id="postSubTopicSelect" onchange="updatePostLocationDropdowns(3)"></select>
+              </div>
+              <div class="form-group">
+                <label>4. Inner Sub-Topic (Optional)</label>
+                <select id="postSubSubTopicSelect"></select>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-grid-2">
+            <div class="form-group">
+              <label>Post Type</label>
+              <select id="postTypeSelect" onchange="togglePostTypeFields()">
+                <option value="file">📎 File Upload (PDF, Word, Excel, Image)</option>
+                <option value="code">💻 Custom HTML / Code (Runs Live)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>File Symbol / Icon</label>
+              <select id="fileSymbol">
+                <option value="AUTO">Auto Detect</option>
+                <option value="📄">📄 PDF / Document</option>
+                <option value="📝">📝 Word / Notes</option>
+                <option value="📊">📊 Excel / Sheet</option>
+                <option value="📽️">📽️ PowerPoint</option>
+                <option value="🖼️">🖼️ Image</option>
+                <option value="💻">💻 Interactive Code</option>
+                <option value="📁">📁 General</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Post / Document Title *</label>
+            <input type="text" id="pdfTitle" placeholder="Enter title" required />
+          </div>
+          <div class="form-group">
+            <label>Description (Optional)</label>
+            <textarea id="pdfDesc" rows="2" placeholder="Short description..."></textarea>
+          </div>
+
+          <div class="toggle-row">
+            <label><input type="checkbox" id="flagNew" /> 🔥 Mark as NEW</label>
+            <label><input type="checkbox" id="flagPin" /> 📌 PIN to Top</label>
+            <label><input type="checkbox" id="flagShowSymbol" checked /> 🏷️ Show Symbol</label>
+          </div>
+
+          <div class="form-group" id="fileUploadWrap">
+            <label id="fileInputLabel">Select File (PDF, DOC, XLS, PPT, IMG) *</label>
+            <input type="file" id="pdfFile" accept="*/*" required />
+            <div id="editFileMetaInfo" style="font-size:0.78rem; color:var(--primary); margin-top:5px; display:none;"></div>
+          </div>
+
+          <div class="form-group" id="customCodeWrap" style="display:none;">
+            <label>Paste Working HTML / CSS / JS Code *</label>
+            <textarea id="customCodeInput" rows="6" placeholder="<div><h1>My Interactive Quiz / Widget</h1></div>" style="font-family:monospace;"></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-primary" id="submitPdfBtn" style="width:100%;">📤 Publish Live for All Users</button>
+          <div id="uploadStatus" class="status-msg"></div>
+        </form>
+
+        <hr style="margin:18px 0; border:none; border-top:1px solid var(--border);" />
+        <h3 style="font-size:0.94rem; margin-bottom:10px;">Manage All Posts</h3>
+        <div id="adminPostList" style="display:flex; flex-direction:column; gap:8px;"></div>
+      </div>
+
+      <!-- TAB 4: Profile Photo & Theme -->
+      <div id="tabProfile" class="admin-tab-panel">
+        <div class="panel-card">
+          <h3>👤 Portal Title & Profile Photo (Live for All Users)</h3>
+          <div class="form-group">
+            <label>Portal Name / Title</label>
+            <input type="text" id="siteTitleInput" placeholder="e.g., SSC247 Document Portal" />
+          </div>
+          <div class="form-group">
+            <label>Upload Profile Photo (Auto-optimized for fast loading on all phones)</label>
+            <input type="file" id="profilePhotoInput" accept="image/*" />
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button type="button" class="btn btn-primary btn-sm" onclick="saveProfileSettings()">💾 Save & Sync Profile Live</button>
+            <button type="button" class="btn btn-outline btn-sm" onclick="removeProfilePhoto()">Remove Photo</button>
+          </div>
+          <div id="profileStatusMsg" class="status-msg"></div>
+        </div>
+
+        <div class="panel-card">
+          <h3>🎨 Page Theme Color (Live for All Users)</h3>
+          <div class="color-swatches" id="colorSwatches"></div>
+        </div>
+      </div>
     </div>
   </div>
 
@@ -574,7 +1109,7 @@
     <div class="reader-toolbar">
       <div class="reader-title" id="readerTitle">Document Preview</div>
       <div class="reader-controls">
-        <span id="pageCountInfo" style="font-size:0.82rem; color:#cbd5e1;"></span>
+        <span id="pageCountInfo" style="font-size:0.8rem; color:#cbd5e1;"></span>
         <button type="button" id="zoomOutBtn" onclick="changeZoom(-0.2)">➖</button>
         <button type="button" id="zoomFitBtn" onclick="resetZoom()">Fit</button>
         <button type="button" id="zoomInBtn" onclick="changeZoom(0.2)">➕</button>
@@ -595,6 +1130,13 @@
       }
     });
 
+    // Optional: If using a custom domain (not *.github.io), set your public GitHub username & repo here (NO token needed here!)
+    const DEFAULT_PUBLIC_REPO = {
+      user: '',    // e.g. 'Bdhasaradh'
+      repo: '',    // e.g. 'SSC247.COM'
+      branch: 'main'
+    };
+
     // Encoded Admin Login Password (215144) & Delete Secret Password (8525)
     const _0xAuth = "MjE1MTQ0";
     const _0xDelPass = "ODUyNQ==";
@@ -607,19 +1149,92 @@
       { id: "rose",   name: "Crimson Slate", primary: "#e11d48", dark: "#be123c", bg: "#fff1f2" }
     ];
 
-    let allPosts = [];
-    let activeThemeId = localStorage.getItem('portal_theme_id') || 'blue';
+    function getDefaultState() {
+      return {
+        version: 2,
+        updatedAt: Date.now(),
+        site: {
+          title: 'Document & PDF Portal',
+          profilePhoto: '',
+          themeId: 'blue'
+        },
+        sections: [
+          { id: 'sec_home', name: 'Home', icon: '🏠', isDefault: true, topics: [] },
+          { id: 'sec_exam', name: 'Exam', icon: '📝', isDefault: true, topics: [] },
+          { id: 'sec_pdf',  name: 'PDF',  icon: '📄', isDefault: true, topics: [] }
+        ],
+        posts: []
+      };
+    }
+
+    let portalState = getDefaultState();
+    let activeNav = { sectionId: 'sec_home', topicId: '', subTopicId: '', subSubTopicId: '' };
     let currentPdfDoc = null;
     let currentZoom = 1.0;
 
-    // --- Theme Helpers ---
-    function applyTheme(themeId) {
+    // --- Auto-detect Public GitHub Repo (So ALL users get instant live updates without any token) ---
+    function getPublicRepoInfo() {
+      const savedCfg = getGitHubConfig();
+      if (savedCfg && savedCfg.user && savedCfg.repo) {
+        return { user: savedCfg.user, repo: savedCfg.repo, branch: savedCfg.branch || 'main' };
+      }
+      if (DEFAULT_PUBLIC_REPO.user && DEFAULT_PUBLIC_REPO.repo) {
+        return DEFAULT_PUBLIC_REPO;
+      }
+      const host = window.location.hostname || '';
+      if (host.endsWith('.github.io')) {
+        const user = host.split('.')[0];
+        const parts = window.location.pathname.split('/').filter(Boolean);
+        const repo = parts.length > 0 ? parts[0] : `${user}.github.io`;
+        return { user, repo, branch: 'main' };
+      }
+      return null;
+    }
+
+    // --- Sidebar Toggle (Mobile) ---
+    function toggleSidebar() {
+      document.getElementById('sidebar').classList.toggle('open');
+      document.getElementById('sidebarBackdrop').classList.toggle('active');
+    }
+    function closeSidebar() {
+      document.getElementById('sidebar').classList.remove('open');
+      document.getElementById('sidebarBackdrop').classList.remove('active');
+    }
+
+    // --- Theme & Branding ---
+    function applySiteBranding() {
+      const site = portalState.site || {};
+      const title = site.title || 'Document & PDF Portal';
+      document.title = title;
+      document.getElementById('portalHeaderTitle').textContent = title;
+      document.getElementById('sidebarSiteName').textContent = title;
+
+      const headerImg = document.getElementById('headerProfileImg');
+      const sideImg = document.getElementById('sidebarProfileImg');
+      const sideFallback = document.getElementById('sidebarProfileFallback');
+
+      if (site.profilePhoto) {
+        headerImg.src = site.profilePhoto;
+        headerImg.classList.add('visible');
+        sideImg.src = site.profilePhoto;
+        sideImg.style.display = 'block';
+        sideFallback.style.display = 'none';
+      } else {
+        headerImg.classList.remove('visible');
+        sideImg.style.display = 'none';
+        sideFallback.style.display = 'flex';
+      }
+
+      applyTheme(site.themeId || 'blue', false);
+    }
+
+    function applyTheme(themeId, persistLocal = true) {
       const t = THEMES.find(x => x.id === themeId) || THEMES[0];
-      activeThemeId = t.id;
+      portalState.site.themeId = t.id;
       document.documentElement.style.setProperty('--primary', t.primary);
       document.documentElement.style.setProperty('--primary-dark', t.dark);
       document.documentElement.style.setProperty('--bg', t.bg);
-      localStorage.setItem('portal_theme_id', t.id);
+      if (persistLocal) localStorage.setItem('portal_theme_id', t.id);
       renderThemeSwatches();
     }
 
@@ -627,7 +1242,7 @@
       const box = document.getElementById('colorSwatches');
       if (!box) return;
       box.innerHTML = THEMES.map(t => `
-        <button type="button" class="swatch-btn ${activeThemeId === t.id ? 'active' : ''}" onclick="selectTheme('${t.id}')">
+        <button type="button" class="swatch-btn ${portalState.site.themeId === t.id ? 'active' : ''}" onclick="selectTheme('${t.id}')">
           <span class="swatch-dot" style="background:${t.primary};"></span>
           ${t.name}
         </button>
@@ -635,32 +1250,63 @@
     }
 
     async function selectTheme(themeId) {
-      applyTheme(themeId);
-      const cfg = getGitHubConfig();
-      if (cfg && cfg.user && cfg.repo && cfg.token) {
-        try {
-          await githubPutFile(
-            cfg,
-            'data/theme.json',
-            utf8ToBase64(JSON.stringify({ themeId }, null, 2)),
-            `Update theme to ${themeId}`
-          );
-        } catch (e) {
-          console.warn('Theme sync skipped:', e);
-        }
-      }
+      applyTheme(themeId, true);
+      await saveStateAndSync(`Update theme to ${themeId}`);
     }
 
-    // --- Format File Size ---
+    // --- Base64 & Utilities ---
+    function utf8ToBase64(str) {
+      const bytes = new TextEncoder().encode(str);
+      let binary = '';
+      bytes.forEach(b => (binary += String.fromCharCode(b)));
+      return btoa(binary);
+    }
+
+    function base64ToUtf8(b64) {
+      const binary = atob(b64.replace(/\s/g, ''));
+      const bytes = new Uint8Array(binary.length);
+      for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
+      return new TextDecoder().decode(bytes);
+    }
+
+    function fileToBase64(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(reader.result.split(',')[1]);
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function resizeImageToDataURL(file, maxSize = 200) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          const img = new Image();
+          img.onload = () => {
+            const canvas = document.createElement('canvas');
+            let w = img.width, h = img.height;
+            if (w > h) { if (w > maxSize) { h = Math.round(h * maxSize / w); w = maxSize; } }
+            else { if (h > maxSize) { w = Math.round(w * maxSize / h); h = maxSize; } }
+            canvas.width = w;
+            canvas.height = h;
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, w, h);
+            resolve(canvas.toDataURL('image/jpeg', 0.82));
+          };
+          img.onerror = reject;
+          img.src = e.target.result;
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
     function formatFileSize(bytes) {
-      if (!bytes || isNaN(bytes)) return 'Unknown size';
-      const units = ['B', 'KB', 'MB', 'GB', 'TB'];
-      let i = 0;
-      let val = bytes;
-      while (val >= 1024 && i < units.length - 1) {
-        val /= 1024;
-        i++;
-      }
+      if (!bytes || isNaN(bytes)) return '';
+      const units = ['B', 'KB', 'MB', 'GB'];
+      let i = 0, val = bytes;
+      while (val >= 1024 && i < units.length - 1) { val /= 1024; i++; }
       return `${val.toFixed(i === 0 ? 0 : 2)} ${units[i]}`;
     }
 
@@ -676,106 +1322,64 @@
       return { ext, symbol };
     }
 
-    // --- Modal Controls ---
-    function openLoginModal() {
-      document.getElementById('loginError').style.display = 'none';
-      const inp = document.getElementById('adminPassword');
-      inp.value = '';
-      document.getElementById('loginModal').classList.add('active');
-      setTimeout(() => inp.focus(), 100);
+    function escapeHtml(text) {
+      const div = document.createElement('div');
+      div.textContent = text || '';
+      return div.innerHTML;
     }
 
-    function closeModals() {
-      document.getElementById('loginModal').classList.remove('active');
-      document.getElementById('adminModal').classList.remove('active');
-      cancelEditMode();
-    }
-
-    function handleAdminLogin(e) {
-      e.preventDefault();
-      const pwd = document.getElementById('adminPassword').value.trim();
-      const errBox = document.getElementById('loginError');
-
-      if (btoa(pwd) === _0xAuth) {
-        document.getElementById('loginModal').classList.remove('active');
-        loadGitHubConfigToForm();
-        renderThemeSwatches();
-        renderAdminPostList();
-        document.getElementById('adminModal').classList.add('active');
-      } else {
-        errBox.textContent = 'Incorrect password! Please try again.';
-        errBox.style.display = 'block';
-      }
-    }
-
-    // --- Base64 Helpers ---
-    function utf8ToBase64(str) {
-      const bytes = new TextEncoder().encode(str);
-      let binary = '';
-      bytes.forEach(b => (binary += String.fromCharCode(b)));
-      return btoa(binary);
-    }
-
-    function fileToBase64(file) {
-      return new Promise((resolve, reject) => {
-        const reader = new FileReader();
-        reader.onload = () => resolve(reader.result.split(',')[1]);
-        reader.onerror = reject;
-        reader.readAsDataURL(file);
-      });
-    }
-
-    // --- Local IndexedDB Fallback ---
+    // --- Local Cache Fallback (IndexedDB) ---
     function openLocalDB() {
       return new Promise((resolve, reject) => {
-        const req = indexedDB.open('DocPortalLocalDB_v2', 1);
+        const req = indexedDB.open('DocPortalStateDB_v3', 1);
         req.onupgradeneeded = (e) => {
           const db = e.target.result;
-          if (!db.objectStoreNames.contains('posts')) {
-            db.createObjectStore('posts', { keyPath: 'id' });
-          }
+          if (!db.objectStoreNames.contains('kv')) db.createObjectStore('kv');
         };
         req.onsuccess = () => resolve(req.result);
         req.onerror = () => reject(req.error);
       });
     }
 
-    async function getLocalPosts() {
+    async function saveLocalCache(state) {
       try {
         const db = await openLocalDB();
         return new Promise((resolve) => {
-          const tx = db.transaction('posts', 'readonly');
-          const req = tx.objectStore('posts').getAll();
-          req.onsuccess = () => resolve(req.result || []);
-          req.onerror = () => resolve([]);
+          const tx = db.transaction('kv', 'readwrite');
+          tx.objectStore('kv').put(state, 'portalState');
+          tx.oncomplete = resolve;
         });
-      } catch {
-        return [];
-      }
+      } catch (_) {}
     }
 
-    async function saveLocalPost(post) {
-      const db = await openLocalDB();
-      return new Promise((resolve) => {
-        const tx = db.transaction('posts', 'readwrite');
-        tx.objectStore('posts').put(post);
-        tx.oncomplete = resolve;
-      });
+    async function loadLocalCache() {
+      try {
+        const db = await openLocalDB();
+        return new Promise((resolve) => {
+          const tx = db.transaction('kv', 'readonly');
+          const req = tx.objectStore('kv').get('portalState');
+          req.onsuccess = () => resolve(req.result || null);
+          req.onerror = () => resolve(null);
+        });
+      } catch (_) { return null; }
     }
 
-    async function deleteLocalPost(id) {
-      const db = await openLocalDB();
-      return new Promise((resolve) => {
-        const tx = db.transaction('posts', 'readwrite');
-        tx.objectStore('posts').delete(id);
-        tx.oncomplete = resolve;
-      });
-    }
-
-    // --- GitHub Config ---
+    // --- GitHub Config & API ---
     function getGitHubConfig() {
       const raw = localStorage.getItem('gh_pdf_config');
       return raw ? JSON.parse(raw) : null;
+    }
+
+    function updateGhBadge() {
+      const cfg = getGitHubConfig();
+      const badge = document.getElementById('ghConnectionBadge');
+      if (cfg && cfg.user && cfg.repo && cfg.token && cfg.verified) {
+        badge.className = 'gh-status-pill connected';
+        badge.textContent = `✅ Connected: ${cfg.user}/${cfg.repo} (${cfg.branch || 'main'})`;
+      } else {
+        badge.className = 'gh-status-pill disconnected';
+        badge.textContent = '● Not Connected (Add Token & Submit)';
+      }
     }
 
     function loadGitHubConfigToForm() {
@@ -786,23 +1390,71 @@
         document.getElementById('ghBranch').value = cfg.branch || 'main';
         document.getElementById('ghToken').value = cfg.token || '';
       }
+      updateGhBadge();
     }
 
-    function saveGitHubConfig() {
+    async function verifyAndSaveGitHub() {
       const user = document.getElementById('ghUser').value.trim();
       const repo = document.getElementById('ghRepo').value.trim();
       const branch = document.getElementById('ghBranch').value.trim() || 'main';
       const token = document.getElementById('ghToken').value.trim();
       const msg = document.getElementById('ghConfigMsg');
+      const btn = document.getElementById('ghConfirmBtn');
 
       if (!user || !repo || !token) {
         msg.className = 'status-msg error';
-        msg.textContent = 'Username, Repository Name, and Token are required.';
+        msg.textContent = 'GitHub Username, Repository Name, and Token are required.';
         return;
       }
-      localStorage.setItem('gh_pdf_config', JSON.stringify({ user, repo, branch, token }));
-      msg.className = 'status-msg success';
-      msg.textContent = 'GitHub settings saved! All updates will now sync live to all users.';
+
+      btn.disabled = true;
+      msg.className = 'status-msg info';
+      msg.textContent = 'Verifying GitHub token and repository access...';
+
+      try {
+        const res = await fetch(`https://api.github.com/repos/${user}/${repo}`, {
+          headers: {
+            Authorization: `Bearer ${token}`,
+            Accept: 'application/vnd.github+json'
+          },
+          cache: 'no-store'
+        });
+
+        if (!res.ok) {
+          const err = await res.json().catch(() => ({}));
+          throw new Error(err.message || 'Invalid Token or Repository not found');
+        }
+
+        const repoData = await res.json();
+        if (repoData.permissions && !repoData.permissions.push) {
+          throw new Error('Token does not have write/push permissions to this repository.');
+        }
+
+        localStorage.setItem('gh_pdf_config', JSON.stringify({ user, repo, branch, token, verified: true }));
+        updateGhBadge();
+        msg.className = 'status-msg success';
+        msg.textContent = `Confirmed! Connected to ${user}/${repo}. Scanning existing GitHub data...`;
+
+        await scanPostsFromGitHub(true);
+      } catch (err) {
+        msg.className = 'status-msg error';
+        msg.textContent = 'Verification Failed: ' + err.message;
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    async function githubGetFile(cfg, path) {
+      const url = `https://api.github.com/repos/${cfg.user}/${cfg.repo}/contents/${path}?ref=${cfg.branch}&t=${Date.now()}`;
+      const res = await fetch(url, {
+        headers: {
+          Authorization: `Bearer ${cfg.token}`,
+          Accept: 'application/vnd.github+json'
+        },
+        cache: 'no-store'
+      });
+      if (!res.ok) return null;
+      return res.json();
     }
 
     async function githubPutFile(cfg, path, base64Content, commitMsg) {
@@ -823,12 +1475,7 @@
       const body = { message: commitMsg, content: base64Content, branch: cfg.branch };
       if (sha) body.sha = sha;
 
-      const putRes = await fetch(apiUrl, {
-        method: 'PUT',
-        headers,
-        body: JSON.stringify(body)
-      });
-
+      const putRes = await fetch(apiUrl, { method: 'PUT', headers, body: JSON.stringify(body) });
       if (!putRes.ok) {
         const err = await putRes.json().catch(() => ({}));
         throw new Error(err.message || 'GitHub sync failed');
@@ -836,58 +1483,501 @@
       return putRes.json();
     }
 
-    // --- Load Live Theme & Posts ---
+    // --- SCAN POSTS FROM GITHUB ---
+    async function scanPostsFromGitHub(silentSuccess = false) {
+      const cfg = getGitHubConfig();
+      const msg = document.getElementById('ghConfigMsg');
+      const btn = document.getElementById('ghScanBtn');
+
+      if (!cfg || !cfg.user || !cfg.repo || !cfg.token) {
+        msg.className = 'status-msg error';
+        msg.textContent = 'Please enter and confirm your GitHub Token first.';
+        return;
+      }
+
+      btn.disabled = true;
+      if (!silentSuccess) {
+        msg.className = 'status-msg info';
+        msg.textContent = 'Scanning GitHub repository for portal data & uploads...';
+      }
+
+      try {
+        let remoteState = null;
+
+        // 1. Read data/portal.json directly from GitHub API (zero CDN lag)
+        const portalFile = await githubGetFile(cfg, 'data/portal.json');
+        if (portalFile && portalFile.content) {
+          remoteState = JSON.parse(base64ToUtf8(portalFile.content));
+        }
+
+        if (!remoteState) {
+          remoteState = getDefaultState();
+        }
+        ensureStateIntegrity(remoteState);
+
+        // 2. Also scan legacy data/posts.json if present
+        const legacyFile = await githubGetFile(cfg, 'data/posts.json');
+        let importedCount = 0;
+        if (legacyFile && legacyFile.content) {
+          const legacyPosts = JSON.parse(base64ToUtf8(legacyFile.content));
+          if (Array.isArray(legacyPosts)) {
+            legacyPosts.forEach(lp => {
+              if (!remoteState.posts.some(p => p.id === lp.id)) {
+                remoteState.posts.push({
+                  ...lp,
+                  sectionId: lp.sectionId || 'sec_pdf',
+                  topicId: lp.topicId || '',
+                  subTopicId: lp.subTopicId || '',
+                  subSubTopicId: lp.subSubTopicId || '',
+                  postType: lp.postType || 'file'
+                });
+                importedCount++;
+              }
+            });
+          }
+        }
+
+        // 3. Scan uploads/ directory for any untracked files
+        const uploadsDir = await githubGetFile(cfg, 'uploads');
+        if (Array.isArray(uploadsDir)) {
+          uploadsDir.forEach(fileObj => {
+            if (fileObj.type !== 'file' || fileObj.name.startsWith('profile')) return;
+            const rawUrl = `https://raw.githubusercontent.com/${cfg.user}/${cfg.repo}/${cfg.branch}/uploads/${fileObj.name}`;
+            const exists = remoteState.posts.some(p => p.url && p.url.includes(fileObj.name));
+            if (!exists) {
+              const meta = detectFileMeta(fileObj.name);
+              remoteState.posts.unshift({
+                id: Date.now() + Math.floor(Math.random() * 10000),
+                title: fileObj.name.replace(/\.[^/.]+$/, ''),
+                desc: 'Scanned from GitHub uploads',
+                date: new Date().toLocaleDateString('en-IN'),
+                sectionId: 'sec_pdf',
+                topicId: '',
+                subTopicId: '',
+                subSubTopicId: '',
+                postType: 'file',
+                fileName: fileObj.name,
+                fileExt: meta.ext,
+                fileSize: formatFileSize(fileObj.size),
+                symbol: meta.symbol,
+                showSymbol: true,
+                isNew: true,
+                isPinned: false,
+                url: rawUrl
+              });
+              importedCount++;
+            }
+          });
+        }
+
+        portalState = remoteState;
+        await saveLocalCache(portalState);
+
+        // If new items were discovered from legacy/uploads, push updated portal.json so all users see them
+        if (importedCount > 0) {
+          await githubPutFile(
+            cfg,
+            'data/portal.json',
+            utf8ToBase64(JSON.stringify(portalState, null, 2)),
+            `Scan & sync ${importedCount} post(s)`
+          );
+        }
+
+        renderEverything();
+        msg.className = 'status-msg success';
+        msg.textContent = `Scan Complete! Loaded ${portalState.sections.length} sections and ${portalState.posts.length} posts (${importedCount} newly scanned).`;
+      } catch (err) {
+        msg.className = 'status-msg error';
+        msg.textContent = 'Scan failed: ' + err.message;
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    async function pushAllStateToGitHub() {
+      const msg = document.getElementById('ghConfigMsg');
+      const btn = document.getElementById('ghPushAllBtn');
+      const cfg = getGitHubConfig();
+
+      if (!cfg || !cfg.user || !cfg.repo || !cfg.token) {
+        msg.className = 'status-msg error';
+        msg.textContent = 'Please connect your GitHub Token first.';
+        return;
+      }
+
+      btn.disabled = true;
+      msg.className = 'status-msg info';
+      msg.textContent = 'Syncing all sections, profile photo, theme & posts live to GitHub...';
+
+      try {
+        portalState.updatedAt = Date.now();
+        // Strip local-only huge base64 files before pushing portal.json
+        const cleanState = JSON.parse(JSON.stringify(portalState));
+        cleanState.posts = cleanState.posts.map(p => {
+          const copy = { ...p };
+          if (copy.url) delete copy.base64;
+          delete copy.isLocal;
+          return copy;
+        });
+
+        await githubPutFile(
+          cfg,
+          'data/portal.json',
+          utf8ToBase64(JSON.stringify(cleanState, null, 2)),
+          'Sync live portal state for all users'
+        );
+        await saveLocalCache(cleanState);
+        portalState = cleanState;
+        renderEverything();
+        msg.className = 'status-msg success';
+        msg.textContent = 'Synced Live! All users on all mobile devices will now see the exact updated portal.';
+      } catch (err) {
+        msg.className = 'status-msg error';
+        msg.textContent = 'Sync failed: ' + err.message;
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    async function saveStateAndSync(commitMessage) {
+      portalState.updatedAt = Date.now();
+      await saveLocalCache(portalState);
+      const cfg = getGitHubConfig();
+      if (cfg && cfg.user && cfg.repo && cfg.token) {
+        const cleanState = JSON.parse(JSON.stringify(portalState));
+        cleanState.posts = cleanState.posts.map(p => {
+          const copy = { ...p };
+          if (copy.url) delete copy.base64;
+          return copy;
+        });
+        await githubPutFile(
+          cfg,
+          'data/portal.json',
+          utf8ToBase64(JSON.stringify(cleanState, null, 2)),
+          commitMessage
+        );
+        return true;
+      }
+      return false;
+    }
+
+    function ensureStateIntegrity(state) {
+      if (!state.site) state.site = { title: 'Document & PDF Portal', profilePhoto: '', themeId: 'blue' };
+      if (!Array.isArray(state.sections) || !state.sections.length) {
+        state.sections = getDefaultState().sections;
+      }
+      state.sections.forEach(s => {
+        if (!Array.isArray(s.topics)) s.topics = [];
+        s.topics.forEach(t => {
+          if (!Array.isArray(t.subTopics)) t.subTopics = [];
+          t.subTopics.forEach(st => {
+            if (!Array.isArray(st.subSubTopics)) st.subSubTopics = [];
+          });
+        });
+      });
+      if (!Array.isArray(state.posts)) state.posts = [];
+      state.posts.forEach(p => {
+        if (!p.sectionId) p.sectionId = 'sec_home';
+        if (p.topicId === undefined) p.topicId = '';
+        if (p.subTopicId === undefined) p.subTopicId = '';
+        if (p.subSubTopicId === undefined) p.subSubTopicId = '';
+        if (!p.postType) p.postType = 'file';
+      });
+    }
+
+    // --- Load Live Data for ALL Users ---
     async function loadPortalData() {
-      try {
-        const tRes = await fetch(`./data/theme.json?t=${Date.now()}`, { cache: 'no-store' });
-        if (tRes.ok) {
-          const tData = await tRes.json();
-          if (tData.themeId) applyTheme(tData.themeId);
+      let fetchedState = null;
+
+      // 1. If admin has token, fetch via GitHub API (zero cache delay)
+      const cfg = getGitHubConfig();
+      if (cfg && cfg.user && cfg.repo && cfg.token) {
+        try {
+          const fileObj = await githubGetFile(cfg, 'data/portal.json');
+          if (fileObj && fileObj.content) {
+            fetchedState = JSON.parse(base64ToUtf8(fileObj.content));
+          }
+        } catch (_) {}
+      }
+
+      // 2. For normal users on any phone: fetch raw.githubusercontent.com (instant live, no Pages rebuild delay)
+      if (!fetchedState) {
+        const pub = getPublicRepoInfo();
+        if (pub) {
+          try {
+            const rawUrl = `https://raw.githubusercontent.com/${pub.user}/${pub.repo}/${pub.branch}/data/portal.json?t=${Date.now()}`;
+            const res = await fetch(rawUrl, { cache: 'no-store' });
+            if (res.ok) fetchedState = await res.json();
+          } catch (_) {}
         }
-      } catch (_) {}
+      }
 
-      let livePosts = [];
-      try {
-        const res = await fetch(`./data/posts.json?t=${Date.now()}`, { cache: 'no-store' });
-        if (res.ok) livePosts = await res.json();
-      } catch (_) {}
+      // 3. Fallback to relative ./data/portal.json
+      if (!fetchedState) {
+        try {
+          const res = await fetch(`./data/portal.json?t=${Date.now()}`, { cache: 'no-store' });
+          if (res.ok) fetchedState = await res.json();
+        } catch (_) {}
+      }
 
-      const localPosts = await getLocalPosts();
-      const combined = [...livePosts, ...localPosts];
-      const uniqueMap = new Map();
-      combined.forEach(p => uniqueMap.set(p.id, p));
+      // 4. Fallback to legacy ./data/posts.json if portal.json not created yet
+      if (!fetchedState) {
+        try {
+          const res = await fetch(`./data/posts.json?t=${Date.now()}`, { cache: 'no-store' });
+          if (res.ok) {
+            const legacyPosts = await res.json();
+            fetchedState = getDefaultState();
+            fetchedState.posts = legacyPosts.map(p => ({ ...p, sectionId: p.sectionId || 'sec_pdf' }));
+          }
+        } catch (_) {}
+      }
 
-      allPosts = Array.from(uniqueMap.values()).sort((a, b) => {
-        if ((b.isPinned ? 1 : 0) !== (a.isPinned ? 1 : 0)) {
-          return (b.isPinned ? 1 : 0) - (a.isPinned ? 1 : 0);
+      // 5. Offline fallback to local cache
+      if (!fetchedState) {
+        const cached = await loadLocalCache();
+        fetchedState = cached || getDefaultState();
+      }
+
+      ensureStateIntegrity(fetchedState);
+      portalState = fetchedState;
+      await saveLocalCache(portalState);
+
+      if (!portalState.sections.some(s => s.id === activeNav.sectionId)) {
+        activeNav = { sectionId: portalState.sections[0].id, topicId: '', subTopicId: '', subSubTopicId: '' };
+      }
+
+      renderEverything();
+    }
+
+    async function refreshLiveData() {
+      await loadPortalData();
+    }
+
+    // --- Navigation & Rendering ---
+    function navigateTo(sectionId, topicId = '', subTopicId = '', subSubTopicId = '') {
+      activeNav = { sectionId, topicId, subTopicId, subSubTopicId };
+      document.getElementById('searchInput').value = '';
+      renderSidebarNav();
+      renderMainView();
+      closeSidebar();
+    }
+
+    function countPostsInPath(sectionId, topicId = '', subTopicId = '', subSubTopicId = '') {
+      return portalState.posts.filter(p => {
+        if (p.sectionId !== sectionId) return false;
+        if (topicId && p.topicId !== topicId) return false;
+        if (subTopicId && p.subTopicId !== subTopicId) return false;
+        if (subSubTopicId && p.subSubTopicId !== subSubTopicId) return false;
+        return true;
+      }).length;
+    }
+
+    function renderSidebarNav() {
+      const container = document.getElementById('sidebarNavTree');
+      let html = '';
+
+      portalState.sections.forEach(sec => {
+        const isSecActive = activeNav.sectionId === sec.id && !activeNav.topicId;
+        const isSecExpanded = activeNav.sectionId === sec.id;
+        const secCount = countPostsInPath(sec.id);
+
+        html += `
+          <div class="nav-item ${isSecActive ? 'active' : ''}" onclick="navigateTo('${sec.id}')">
+            <span class="nav-item-label">${escapeHtml(sec.icon || '📁')} ${escapeHtml(sec.name)}</span>
+            <span class="nav-count">${secCount}</span>
+          </div>
+        `;
+
+        // Show nested topics if this section is active or has topics
+        if (sec.topics.length && isSecExpanded) {
+          html += `<div class="nav-children">`;
+          sec.topics.forEach(t => {
+            const isTActive = activeNav.topicId === t.id && !activeNav.subTopicId;
+            const isTExpanded = activeNav.topicId === t.id;
+            const tCount = countPostsInPath(sec.id, t.id);
+
+            html += `
+              <div class="nav-child-item ${isTActive ? 'active' : ''}" onclick="navigateTo('${sec.id}','${t.id}')">
+                <span>📂 ${escapeHtml(t.name)}</span>
+                <span style="font-size:0.7rem;">${tCount}</span>
+              </div>
+            `;
+
+            if (t.subTopics.length && isTExpanded) {
+              html += `<div class="nav-children">`;
+              t.subTopics.forEach(st => {
+                const isSTActive = activeNav.subTopicId === st.id && !activeNav.subSubTopicId;
+                const isSTExpanded = activeNav.subTopicId === st.id;
+                const stCount = countPostsInPath(sec.id, t.id, st.id);
+
+                html += `
+                  <div class="nav-child-item ${isSTActive ? 'active' : ''}" onclick="navigateTo('${sec.id}','${t.id}','${st.id}')">
+                    <span>📁 ${escapeHtml(st.name)}</span>
+                    <span style="font-size:0.7rem;">${stCount}</span>
+                  </div>
+                `;
+
+                if (st.subSubTopics.length && isSTExpanded) {
+                  html += `<div class="nav-children">`;
+                  st.subSubTopics.forEach(sst => {
+                    const isSSTActive = activeNav.subSubTopicId === sst.id;
+                    const sstCount = countPostsInPath(sec.id, t.id, st.id, sst.id);
+                    html += `
+                      <div class="nav-child-item ${isSSTActive ? 'active' : ''}" onclick="navigateTo('${sec.id}','${t.id}','${st.id}','${sst.id}')">
+                        <span>📌 ${escapeHtml(sst.name)}</span>
+                        <span style="font-size:0.7rem;">${sstCount}</span>
+                      </div>
+                    `;
+                  });
+                  html += `</div>`;
+                }
+              });
+              html += `</div>`;
+            }
+          });
+          html += `</div>`;
         }
+      });
+
+      container.innerHTML = html;
+    }
+
+    function getPathLabel(p) {
+      const sec = portalState.sections.find(s => s.id === p.sectionId);
+      if (!sec) return '';
+      const parts = [sec.name];
+      const t = sec.topics.find(x => x.id === p.topicId);
+      if (t) {
+        parts.push(t.name);
+        const st = t.subTopics.find(x => x.id === p.subTopicId);
+        if (st) {
+          parts.push(st.name);
+          const sst = st.subSubTopics.find(x => x.id === p.subSubTopicId);
+          if (sst) parts.push(sst.name);
+        }
+      }
+      return parts.join(' › ');
+    }
+
+    function renderMainView() {
+      const searchQ = document.getElementById('searchInput').value.trim().toLowerCase();
+      const sec = portalState.sections.find(s => s.id === activeNav.sectionId) || portalState.sections[0];
+      const topic = sec ? sec.topics.find(t => t.id === activeNav.topicId) : null;
+      const subTopic = topic ? topic.subTopics.find(st => st.id === activeNav.subTopicId) : null;
+      const subSubTopic = subTopic ? subTopic.subSubTopics.find(sst => sst.id === activeNav.subSubTopicId) : null;
+
+      // 1. Breadcrumbs
+      const bc = document.getElementById('breadcrumbBar');
+      let crumbs = [];
+      if (sec) crumbs.push({ label: `${sec.icon || '📁'} ${sec.name}`, fn: () => navigateTo(sec.id) });
+      if (topic) crumbs.push({ label: topic.name, fn: () => navigateTo(sec.id, topic.id) });
+      if (subTopic) crumbs.push({ label: subTopic.name, fn: () => navigateTo(sec.id, topic.id, subTopic.id) });
+      if (subSubTopic) crumbs.push({ label: subSubTopic.name, fn: null });
+
+      bc.innerHTML = crumbs.map((c, idx) => {
+        const isLast = idx === crumbs.length - 1;
+        const item = isLast
+          ? `<span class="crumb-current">${escapeHtml(c.label)}</span>`
+          : `<button type="button" class="crumb-btn" onclick="(${c.fn.toString()})()">${escapeHtml(c.label)}</button>`;
+        return (idx > 0 ? '<span class="crumb-sep">›</span>' : '') + item;
+      }).join('');
+
+      // 2. Child Folders at Current Level (hidden during global search)
+      const foldersSection = document.getElementById('foldersSection');
+      const folderGrid = document.getElementById('folderGrid');
+      let childFolders = [];
+
+      if (!searchQ && sec) {
+        if (!topic && sec.topics.length) {
+          document.getElementById('foldersHeading').textContent = `📂 Titles in ${sec.name}`;
+          childFolders = sec.topics.map(t => ({
+            name: t.name,
+            count: countPostsInPath(sec.id, t.id),
+            subCount: t.subTopics.length,
+            click: `navigateTo('${sec.id}','${t.id}')`
+          }));
+        } else if (topic && !subTopic && topic.subTopics.length) {
+          document.getElementById('foldersHeading').textContent = `📁 Sub-Topics in ${topic.name}`;
+          childFolders = topic.subTopics.map(st => ({
+            name: st.name,
+            count: countPostsInPath(sec.id, topic.id, st.id),
+            subCount: st.subSubTopics.length,
+            click: `navigateTo('${sec.id}','${topic.id}','${st.id}')`
+          }));
+        } else if (subTopic && !subSubTopic && subTopic.subSubTopics.length) {
+          document.getElementById('foldersHeading').textContent = `📌 Inner Sub-Topics in ${subTopic.name}`;
+          childFolders = subTopic.subSubTopics.map(sst => ({
+            name: sst.name,
+            count: countPostsInPath(sec.id, topic.id, subTopic.id, sst.id),
+            subCount: 0,
+            click: `navigateTo('${sec.id}','${topic.id}','${subTopic.id}','${sst.id}')`
+          }));
+        }
+      }
+
+      if (childFolders.length) {
+        foldersSection.style.display = 'block';
+        folderGrid.innerHTML = childFolders.map(f => `
+          <div class="folder-card" onclick="${f.click}">
+            <div style="min-width:0;">
+              <div class="folder-card-title">📂 ${escapeHtml(f.name)}</div>
+              <div class="folder-card-meta">
+                ${f.count} Post${f.count === 1 ? '' : 's'}${f.subCount ? ` • ${f.subCount} Sub-folder${f.subCount === 1 ? '' : 's'}` : ''}
+              </div>
+            </div>
+            <span style="color:var(--primary); font-weight:800;">›</span>
+          </div>
+        `).join('');
+      } else {
+        foldersSection.style.display = 'none';
+      }
+
+      // 3. Strictly Filtered Posts for Current Level (or Search)
+      let filtered = [];
+      if (searchQ) {
+        filtered = portalState.posts.filter(p =>
+          (p.title && p.title.toLowerCase().includes(searchQ)) ||
+          (p.desc && p.desc.toLowerCase().includes(searchQ)) ||
+          (p.fileExt && p.fileExt.toLowerCase().includes(searchQ)) ||
+          getPathLabel(p).toLowerCase().includes(searchQ)
+        );
+      } else {
+        filtered = portalState.posts.filter(p =>
+          p.sectionId === activeNav.sectionId &&
+          (p.topicId || '') === (activeNav.topicId || '') &&
+          (p.subTopicId || '') === (activeNav.subTopicId || '') &&
+          (p.subSubTopicId || '') === (activeNav.subSubTopicId || '')
+        );
+      }
+
+      filtered.sort((a, b) => {
+        if ((b.isPinned ? 1 : 0) !== (a.isPinned ? 1 : 0)) return (b.isPinned ? 1 : 0) - (a.isPinned ? 1 : 0);
         return b.id - a.id;
       });
 
-      renderPosts(allPosts);
-      renderAdminPostList();
+      renderPosts(filtered, childFolders.length > 0, !!searchQ);
     }
 
-    function escapeHtml(text) {
-      const div = document.createElement('div');
-      div.textContent = text || '';
-      return div.innerHTML;
-    }
-
-    function renderPosts(posts) {
+    function renderPosts(posts, hasSubFolders, isSearch) {
       const grid = document.getElementById('postsGrid');
       const empty = document.getElementById('emptyState');
+      const heading = document.getElementById('postsHeading');
       grid.innerHTML = '';
 
       if (!posts.length) {
-        empty.style.display = 'block';
+        heading.style.display = 'none';
+        empty.style.display = hasSubFolders && !isSearch ? 'none' : 'block';
         return;
       }
+
       empty.style.display = 'none';
+      heading.style.display = 'block';
+      heading.textContent = isSearch ? `🔍 Search Results (${posts.length})` : `📄 Documents & Posts (${posts.length})`;
 
       posts.forEach(post => {
-        const ext = post.fileExt || 'PDF';
-        const symbol = post.showSymbol !== false ? (post.symbol || '📄') : '';
+        const isCode = post.postType === 'code';
+        const ext = isCode ? 'CODE' : (post.fileExt || 'PDF');
+        const symbol = post.showSymbol !== false ? (post.symbol || (isCode ? '💻' : '📄')) : '';
         const card = document.createElement('div');
         card.className = `card ${post.isPinned ? 'pinned-card' : ''}`;
         card.innerHTML = `
@@ -900,33 +1990,329 @@
             </div>
             <h3>${escapeHtml(post.title)}</h3>
             ${post.desc ? `<p>${escapeHtml(post.desc)}</p>` : ''}
+            ${isSearch ? `<div class="card-path-tag">📂 ${escapeHtml(getPathLabel(post))}</div>` : ''}
           </div>
           <div class="card-footer">
             <span class="date-text">📅 ${escapeHtml(post.date)}</span>
-            <button type="button" class="btn btn-primary btn-sm" onclick="openFilePreview(${post.id})">📖 Preview</button>
+            <button type="button" class="btn btn-primary btn-sm" onclick="openFilePreview(${post.id})">
+              ${isCode ? '▶️ Open' : '📖 Preview'}
+            </button>
           </div>
         `;
         grid.appendChild(card);
       });
     }
 
+    function renderEverything() {
+      applySiteBranding();
+      renderSidebarNav();
+      renderMainView();
+      renderAdminFolderTree();
+      syncAdminFolderDropdowns();
+      populatePostSectionDropdown();
+      renderAdminPostList();
+    }
+
+    document.getElementById('searchInput').addEventListener('input', () => renderMainView());
+
+    // --- Modal & Admin Tabs ---
+    function openLoginModal() {
+      document.getElementById('loginError').style.display = 'none';
+      const inp = document.getElementById('adminPassword');
+      inp.value = '';
+      inp.setAttribute('readonly', 'readonly');
+      document.getElementById('loginModal').classList.add('active');
+      setTimeout(() => { inp.removeAttribute('readonly'); inp.focus(); }, 120);
+    }
+
+    function closeModals() {
+      document.getElementById('loginModal').classList.remove('active');
+      document.getElementById('adminModal').classList.remove('active');
+      document.getElementById('adminPassword').value = '';
+      cancelEditMode();
+    }
+
+    function switchAdminTab(tabId, btnEl) {
+      document.querySelectorAll('.admin-tab-panel').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.admin-tab-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById(tabId).classList.add('active');
+      if (btnEl) btnEl.classList.add('active');
+    }
+
+    function handleAdminLogin(e) {
+      e.preventDefault();
+      const pwd = document.getElementById('adminPassword').value.trim();
+      const errBox = document.getElementById('loginError');
+
+      if (btoa(pwd) === _0xAuth) {
+        document.getElementById('adminPassword').value = '';
+        document.getElementById('loginModal').classList.remove('active');
+        loadGitHubConfigToForm();
+        document.getElementById('siteTitleInput').value = portalState.site.title || '';
+        renderEverything();
+        document.getElementById('adminModal').classList.add('active');
+      } else {
+        errBox.textContent = 'Incorrect password! Please try again.';
+        errBox.style.display = 'block';
+      }
+    }
+
+    // --- Admin: Sidebar & 4-Level Folder Creation ---
+    function showFolderMsg(text, type = 'success') {
+      const el = document.getElementById('folderStatusMsg');
+      el.className = `status-msg ${type}`;
+      el.textContent = text;
+    }
+
+    function syncAdminFolderDropdowns() {
+      const secSel = document.getElementById('lvl2SectionSelect');
+      const prevSec = secSel.value;
+      secSel.innerHTML = portalState.sections.map(s => `<option value="${s.id}">${escapeHtml(s.icon || '📁')} ${escapeHtml(s.name)}</option>`).join('');
+      if (portalState.sections.some(s => s.id === prevSec)) secSel.value = prevSec;
+
+      const curSec = portalState.sections.find(s => s.id === secSel.value) || portalState.sections[0];
+      const topicSel = document.getElementById('lvl3TopicSelect');
+      const prevTopic = topicSel.value;
+      if (curSec && curSec.topics.length) {
+        topicSel.innerHTML = curSec.topics.map(t => `<option value="${t.id}">${escapeHtml(t.name)}</option>`).join('');
+        if (curSec.topics.some(t => t.id === prevTopic)) topicSel.value = prevTopic;
+      } else {
+        topicSel.innerHTML = '<option value="">-- No Titles yet in this Section --</option>';
+      }
+
+      const curTopic = curSec ? curSec.topics.find(t => t.id === topicSel.value) : null;
+      const subSel = document.getElementById('lvl4SubTopicSelect');
+      if (curTopic && curTopic.subTopics.length) {
+        subSel.innerHTML = curTopic.subTopics.map(st => `<option value="${st.id}">${escapeHtml(st.name)}</option>`).join('');
+      } else {
+        subSel.innerHTML = '<option value="">-- No Sub-Topics yet in this Title --</option>';
+      }
+    }
+
+    async function addSidebarSection() {
+      const name = document.getElementById('newSecName').value.trim();
+      const icon = document.getElementById('newSecIcon').value.trim() || '📁';
+      if (!name) return showFolderMsg('Enter a Sidebar Section name.', 'error');
+
+      portalState.sections.push({
+        id: 'sec_' + Date.now(),
+        name,
+        icon,
+        topics: []
+      });
+      document.getElementById('newSecName').value = '';
+      renderEverything();
+      const synced = await saveStateAndSync(`Add sidebar section: ${name}`);
+      showFolderMsg(synced ? `Sidebar "${name}" added & synced live!` : `Sidebar "${name}" added locally (Connect GitHub to sync live).`, synced ? 'success' : 'info');
+    }
+
+    async function addTopicToSection() {
+      const secId = document.getElementById('lvl2SectionSelect').value;
+      const name = document.getElementById('newTopicName').value.trim();
+      const sec = portalState.sections.find(s => s.id === secId);
+      if (!sec || !name) return showFolderMsg('Select a section and enter Title name.', 'error');
+
+      sec.topics.push({ id: 'top_' + Date.now(), name, subTopics: [] });
+      document.getElementById('newTopicName').value = '';
+      renderEverything();
+      const synced = await saveStateAndSync(`Add title: ${name}`);
+      showFolderMsg(synced ? `Title "${name}" added & synced live!` : `Title "${name}" saved locally.`, synced ? 'success' : 'info');
+    }
+
+    async function addSubTopicToTopic() {
+      const secId = document.getElementById('lvl2SectionSelect').value;
+      const topId = document.getElementById('lvl3TopicSelect').value;
+      const name = document.getElementById('newSubTopicName').value.trim();
+      const sec = portalState.sections.find(s => s.id === secId);
+      const top = sec ? sec.topics.find(t => t.id === topId) : null;
+      if (!top || !name) return showFolderMsg('Select a Title first and enter Sub-Topic name.', 'error');
+
+      top.subTopics.push({ id: 'sub_' + Date.now(), name, subSubTopics: [] });
+      document.getElementById('newSubTopicName').value = '';
+      renderEverything();
+      const synced = await saveStateAndSync(`Add sub-topic: ${name}`);
+      showFolderMsg(synced ? `Sub-Topic "${name}" added & synced live!` : `Sub-Topic "${name}" saved locally.`, synced ? 'success' : 'info');
+    }
+
+    async function addSubSubTopic() {
+      const secId = document.getElementById('lvl2SectionSelect').value;
+      const topId = document.getElementById('lvl3TopicSelect').value;
+      const subId = document.getElementById('lvl4SubTopicSelect').value;
+      const name = document.getElementById('newSubSubTopicName').value.trim();
+      const sec = portalState.sections.find(s => s.id === secId);
+      const top = sec ? sec.topics.find(t => t.id === topId) : null;
+      const sub = top ? top.subTopics.find(st => st.id === subId) : null;
+      if (!sub || !name) return showFolderMsg('Select a Sub-Topic first and enter Inner Sub-Topic name.', 'error');
+
+      sub.subSubTopics.push({ id: 'ssub_' + Date.now(), name });
+      document.getElementById('newSubSubTopicName').value = '';
+      renderEverything();
+      const synced = await saveStateAndSync(`Add inner sub-topic: ${name}`);
+      showFolderMsg(synced ? `Inner Sub-Topic "${name}" added & synced live!` : `Inner Sub-Topic "${name}" saved locally.`, synced ? 'success' : 'info');
+    }
+
+    async function deleteFolderItem(level, secId, topId = '', subId = '', ssubId = '') {
+      if (!confirm('Delete this folder item?')) return;
+      if (level === 1) {
+        if (portalState.sections.length <= 1) return alert('At least one section is required.');
+        portalState.sections = portalState.sections.filter(s => s.id !== secId);
+      } else if (level === 2) {
+        const sec = portalState.sections.find(s => s.id === secId);
+        if (sec) sec.topics = sec.topics.filter(t => t.id !== topId);
+      } else if (level === 3) {
+        const sec = portalState.sections.find(s => s.id === secId);
+        const top = sec?.topics.find(t => t.id === topId);
+        if (top) top.subTopics = top.subTopics.filter(st => st.id !== subId);
+      } else if (level === 4) {
+        const sec = portalState.sections.find(s => s.id === secId);
+        const top = sec?.topics.find(t => t.id === topId);
+        const sub = top?.subTopics.find(st => st.id === subId);
+        if (sub) sub.subSubTopics = sub.subSubTopics.filter(x => x.id !== ssubId);
+      }
+      renderEverything();
+      await saveStateAndSync('Delete folder item');
+    }
+
+    function renderAdminFolderTree() {
+      const box = document.getElementById('adminFolderTree');
+      if (!box) return;
+      box.innerHTML = portalState.sections.map(sec => `
+        <div class="tree-node">
+          <div class="tree-row">
+            <span>${escapeHtml(sec.icon || '📁')} ${escapeHtml(sec.name)}</span>
+            ${sec.isDefault ? '<span style="font-size:0.7rem; color:var(--muted);">Default</span>' : `<button type="button" class="btn btn-danger btn-sm" onclick="deleteFolderItem(1,'${sec.id}')">✕</button>`}
+          </div>
+          ${sec.topics.length ? `
+            <div class="tree-sub">
+              ${sec.topics.map(t => `
+                <div>
+                  <div class="tree-row" style="font-weight:600;">
+                    <span>📂 ${escapeHtml(t.name)}</span>
+                    <button type="button" class="btn btn-outline btn-sm" onclick="deleteFolderItem(2,'${sec.id}','${t.id}')">✕</button>
+                  </div>
+                  ${t.subTopics.length ? `
+                    <div class="tree-sub">
+                      ${t.subTopics.map(st => `
+                        <div>
+                          <div class="tree-row" style="font-weight:500;">
+                            <span>📁 ${escapeHtml(st.name)}</span>
+                            <button type="button" class="btn btn-outline btn-sm" onclick="deleteFolderItem(3,'${sec.id}','${t.id}','${st.id}')">✕</button>
+                          </div>
+                          ${st.subSubTopics.length ? `
+                            <div class="tree-sub">
+                              ${st.subSubTopics.map(sst => `
+                                <div class="tree-row" style="font-weight:400;">
+                                  <span>📌 ${escapeHtml(sst.name)}</span>
+                                  <button type="button" class="btn btn-outline btn-sm" onclick="deleteFolderItem(4,'${sec.id}','${t.id}','${st.id}','${sst.id}')">✕</button>
+                                </div>
+                              `).join('')}
+                            </div>
+                          ` : ''}
+                        </div>
+                      `).join('')}
+                    </div>
+                  ` : ''}
+                </div>
+              `).join('')}
+            </div>
+          ` : ''}
+        </div>
+      `).join('');
+    }
+
+    // --- Admin: Post Location Dropdowns (Cascading) ---
+    function populatePostSectionDropdown() {
+      const sel = document.getElementById('postSectionSelect');
+      const prev = sel.value;
+      sel.innerHTML = portalState.sections.map(s => `<option value="${s.id}">${escapeHtml(s.icon || '📁')} ${escapeHtml(s.name)}</option>`).join('');
+      if (portalState.sections.some(s => s.id === prev)) sel.value = prev;
+      updatePostLocationDropdowns(1);
+    }
+
+    function updatePostLocationDropdowns(changedLevel) {
+      const secId = document.getElementById('postSectionSelect').value;
+      const sec = portalState.sections.find(s => s.id === secId);
+      const topSel = document.getElementById('postTopicSelect');
+      const subSel = document.getElementById('postSubTopicSelect');
+      const ssubSel = document.getElementById('postSubSubTopicSelect');
+
+      if (changedLevel <= 1) {
+        topSel.innerHTML = '<option value="">-- Direct in Sidebar Section --</option>' +
+          (sec ? sec.topics.map(t => `<option value="${t.id}">${escapeHtml(t.name)}</option>`).join('') : '');
+      }
+      const top = sec ? sec.topics.find(t => t.id === topSel.value) : null;
+      if (changedLevel <= 2) {
+        subSel.innerHTML = '<option value="">-- Direct in Title --</option>' +
+          (top ? top.subTopics.map(st => `<option value="${st.id}">${escapeHtml(st.name)}</option>`).join('') : '');
+      }
+      const sub = top ? top.subTopics.find(st => st.id === subSel.value) : null;
+      if (changedLevel <= 3) {
+        ssubSel.innerHTML = '<option value="">-- Direct in Sub-Topic --</option>' +
+          (sub ? sub.subSubTopics.map(sst => `<option value="${sst.id}">${escapeHtml(sst.name)}</option>`).join('') : '');
+      }
+    }
+
+    function togglePostTypeFields() {
+      const type = document.getElementById('postTypeSelect').value;
+      const isEdit = !!document.getElementById('editPostId').value;
+      document.getElementById('fileUploadWrap').style.display = type === 'file' ? 'block' : 'none';
+      document.getElementById('customCodeWrap').style.display = type === 'code' ? 'block' : 'none';
+      document.getElementById('pdfFile').required = (type === 'file' && !isEdit);
+      document.getElementById('customCodeInput').required = (type === 'code');
+    }
+
+    // --- Admin: Profile Photo & Title ---
+    async function saveProfileSettings() {
+      const title = document.getElementById('siteTitleInput').value.trim() || 'Document & PDF Portal';
+      const file = document.getElementById('profilePhotoInput').files[0];
+      const msg = document.getElementById('profileStatusMsg');
+
+      msg.className = 'status-msg info';
+      msg.textContent = 'Saving profile settings...';
+
+      try {
+        portalState.site.title = title;
+        if (file) {
+          portalState.site.profilePhoto = await resizeImageToDataURL(file, 200);
+        }
+        applySiteBranding();
+        const synced = await saveStateAndSync('Update portal profile & branding');
+        document.getElementById('profilePhotoInput').value = '';
+        msg.className = 'status-msg success';
+        msg.textContent = synced
+          ? 'Profile & Photo saved LIVE for all users!'
+          : 'Saved locally. Connect GitHub Token to publish live to all users.';
+      } catch (err) {
+        msg.className = 'status-msg error';
+        msg.textContent = 'Error: ' + err.message;
+      }
+    }
+
+    async function removeProfilePhoto() {
+      portalState.site.profilePhoto = '';
+      applySiteBranding();
+      await saveStateAndSync('Remove profile photo');
+      const msg = document.getElementById('profileStatusMsg');
+      msg.className = 'status-msg success';
+      msg.textContent = 'Profile photo removed.';
+    }
+
+    // --- Admin: Post List, Edit, Submit, Delete ---
     function renderAdminPostList() {
       const list = document.getElementById('adminPostList');
-      list.innerHTML = '';
-      if (!allPosts.length) {
-        list.innerHTML = '<p style="font-size:0.85rem; color:var(--muted);">No files uploaded yet.</p>';
+      if (!list) return;
+      if (!portalState.posts.length) {
+        list.innerHTML = '<p style="font-size:0.84rem; color:var(--muted);">No posts published yet.</p>';
         return;
       }
-      allPosts.forEach(post => {
-        const row = document.createElement('div');
-        row.className = 'admin-post-row';
-        row.innerHTML = `
+      list.innerHTML = portalState.posts.map(post => `
+        <div class="admin-post-row">
           <div class="admin-post-info">
             <div class="admin-post-title">
               ${post.showSymbol !== false ? (post.symbol || '📄') + ' ' : ''}${escapeHtml(post.title)}
             </div>
             <div class="admin-post-meta">
-              ${post.fileExt || 'FILE'} • ${post.fileSize || 'N/A'} • ${post.isLocal ? 'Local' : 'Live'}
+              📂 ${escapeHtml(getPathLabel(post))} • ${post.postType === 'code' ? 'CODE' : (post.fileExt || 'FILE')}
               ${post.isPinned ? ' • PIN' : ''}${post.isNew ? ' • NEW' : ''}
             </div>
           </div>
@@ -934,31 +2320,29 @@
             <button type="button" class="btn btn-outline btn-sm" onclick="startEditPost(${post.id})">Edit</button>
             <button type="button" class="btn btn-danger btn-sm" onclick="deletePost(${post.id})">Delete</button>
           </div>
-        `;
-        list.appendChild(row);
-      });
+        </div>
+      `).join('');
     }
 
-    // --- Search ---
-    document.getElementById('searchInput').addEventListener('input', (e) => {
-      const q = e.target.value.toLowerCase();
-      const filtered = allPosts.filter(p =>
-        (p.title && p.title.toLowerCase().includes(q)) ||
-        (p.desc && p.desc.toLowerCase().includes(q)) ||
-        (p.fileExt && p.fileExt.toLowerCase().includes(q))
-      );
-      renderPosts(filtered);
-    });
-
-    // --- Edit Mode ---
     function startEditPost(id) {
-      const post = allPosts.find(p => p.id === id);
+      const post = portalState.posts.find(p => p.id === id);
       if (!post) return;
 
       document.getElementById('editPostId').value = post.id;
-      document.getElementById('formHeading').textContent = '✏️ Edit File Details';
+      document.getElementById('formHeading').textContent = '✏️ Edit Post Details';
       document.getElementById('cancelEditBtn').style.display = 'inline-flex';
       document.getElementById('submitPdfBtn').textContent = '💾 Save Changes Live';
+
+      document.getElementById('postSectionSelect').value = post.sectionId || portalState.sections[0].id;
+      updatePostLocationDropdowns(1);
+      document.getElementById('postTopicSelect').value = post.topicId || '';
+      updatePostLocationDropdowns(2);
+      document.getElementById('postSubTopicSelect').value = post.subTopicId || '';
+      updatePostLocationDropdowns(3);
+      document.getElementById('postSubSubTopicSelect').value = post.subSubTopicId || '';
+
+      document.getElementById('postTypeSelect').value = post.postType || 'file';
+      togglePostTypeFields();
 
       document.getElementById('pdfTitle').value = post.title || '';
       document.getElementById('pdfDesc').value = post.desc || '';
@@ -966,36 +2350,38 @@
       document.getElementById('flagNew').checked = !!post.isNew;
       document.getElementById('flagPin').checked = !!post.isPinned;
       document.getElementById('flagShowSymbol').checked = post.showSymbol !== false;
-
-      const fileInput = document.getElementById('pdfFile');
-      fileInput.required = false;
-      fileInput.value = '';
-      document.getElementById('fileInputLabel').textContent = 'Replace File (Optional - leave empty to keep existing file)';
+      document.getElementById('customCodeInput').value = post.customCode || '';
 
       const metaInfo = document.getElementById('editFileMetaInfo');
-      metaInfo.style.display = 'block';
-      metaInfo.textContent = `Current File: ${post.fileName || post.title} | Size: ${post.fileSize || 'Unknown'} | Type: ${post.fileExt || 'FILE'}`;
-
+      if (post.postType !== 'code') {
+        metaInfo.style.display = 'block';
+        metaInfo.textContent = `Current File: ${post.fileName || post.title} (${post.fileExt || 'FILE'})`;
+      } else {
+        metaInfo.style.display = 'none';
+      }
       document.getElementById('uploadForm').scrollIntoView({ behavior: 'smooth' });
     }
 
     function cancelEditMode() {
       document.getElementById('editPostId').value = '';
-      document.getElementById('formHeading').textContent = '📤 Upload New File';
+      document.getElementById('formHeading').textContent = '📤 Create / Upload New Post';
       document.getElementById('cancelEditBtn').style.display = 'none';
-      document.getElementById('submitPdfBtn').textContent = '📤 Submit & Publish Live';
+      document.getElementById('submitPdfBtn').textContent = '📤 Publish Live for All Users';
       document.getElementById('uploadForm').reset();
       document.getElementById('flagShowSymbol').checked = true;
-      document.getElementById('pdfFile').required = true;
-      document.getElementById('fileInputLabel').textContent = 'Select Any File (PDF, DOC, XLS, PPT, IMG - Unlimited Size ∞) *';
       document.getElementById('editFileMetaInfo').style.display = 'none';
       document.getElementById('uploadStatus').style.display = 'none';
+      togglePostTypeFields();
     }
 
-    // --- Upload or Update File ---
     async function handleFileSubmit(e) {
       e.preventDefault();
       const editId = document.getElementById('editPostId').value;
+      const sectionId = document.getElementById('postSectionSelect').value;
+      const topicId = document.getElementById('postTopicSelect').value;
+      const subTopicId = document.getElementById('postSubTopicSelect').value;
+      const subSubTopicId = document.getElementById('postSubSubTopicSelect').value;
+      const postType = document.getElementById('postTypeSelect').value;
       const title = document.getElementById('pdfTitle').value.trim();
       const desc = document.getElementById('pdfDesc').value.trim();
       const selectedSymbol = document.getElementById('fileSymbol').value;
@@ -1003,30 +2389,35 @@
       const isPinned = document.getElementById('flagPin').checked;
       const showSymbol = document.getElementById('flagShowSymbol').checked;
       const file = document.getElementById('pdfFile').files[0];
+      const customCode = document.getElementById('customCodeInput').value;
 
       const status = document.getElementById('uploadStatus');
       const btn = document.getElementById('submitPdfBtn');
 
-      if (!editId && !file) return;
+      if (postType === 'file' && !editId && !file) return;
+      if (postType === 'code' && !customCode.trim()) return;
 
       btn.disabled = true;
       status.className = 'status-msg info';
-      status.textContent = editId ? 'Saving changes, please wait...' : 'Uploading file, please wait...';
+      status.textContent = editId ? 'Saving changes live...' : 'Publishing live, please wait...';
 
       try {
         const cfg = getGitHubConfig();
         const isEdit = !!editId;
-        const existingPost = isEdit ? allPosts.find(p => p.id === Number(editId)) : null;
+        const existingPost = isEdit ? portalState.posts.find(p => p.id === Number(editId)) : null;
 
         let fileName = existingPost?.fileName || '';
-        let fileExt = existingPost?.fileExt || 'FILE';
+        let fileExt = postType === 'code' ? 'HTML' : (existingPost?.fileExt || 'FILE');
         let fileSize = existingPost?.fileSize || '';
         let mimeType = existingPost?.mimeType || '';
-        let autoSymbol = existingPost?.symbol || '📄';
+        let autoSymbol = postType === 'code' ? '💻' : (existingPost?.symbol || '📄');
         let base64File = existingPost?.base64 || null;
         let fileUrl = existingPost?.url || '';
 
-        if (file) {
+        const id = isEdit ? Number(editId) : Date.now();
+        const date = isEdit ? (existingPost?.date || new Date().toLocaleDateString('en-IN')) : new Date().toLocaleDateString('en-IN');
+
+        if (postType === 'file' && file) {
           fileName = file.name;
           fileSize = formatFileSize(file.size);
           mimeType = file.type || '';
@@ -1034,69 +2425,45 @@
           fileExt = meta.ext;
           autoSymbol = meta.symbol;
           base64File = await fileToBase64(file);
-        }
 
-        const finalSymbol = selectedSymbol === 'AUTO' ? autoSymbol : selectedSymbol;
-        const id = isEdit ? Number(editId) : Date.now();
-        const date = isEdit ? (existingPost?.date || new Date().toLocaleDateString('en-IN')) : new Date().toLocaleDateString('en-IN');
-
-        if (cfg && cfg.user && cfg.repo && cfg.token) {
-          if (file) {
+          if (cfg && cfg.user && cfg.repo && cfg.token) {
             const safeExt = fileExt.toLowerCase().replace(/[^a-z0-9]/g, '') || 'bin';
             const repoPath = `uploads/${id}.${safeExt}`;
             await githubPutFile(cfg, repoPath, base64File, `Upload file: ${title}`);
             fileUrl = `https://raw.githubusercontent.com/${cfg.user}/${cfg.repo}/${cfg.branch}/${repoPath}`;
+            base64File = null;
           }
-
-          let livePosts = [];
-          try {
-            const rawPostsUrl = `https://raw.githubusercontent.com/${cfg.user}/${cfg.repo}/${cfg.branch}/data/posts.json?t=${Date.now()}`;
-            const res = await fetch(rawPostsUrl, { cache: 'no-store' });
-            if (res.ok) livePosts = await res.json();
-          } catch (_) {}
-
-          const updatedRecord = {
-            id, title, desc, date,
-            fileName, fileExt, fileSize, mimeType,
-            symbol: finalSymbol, showSymbol, isNew, isPinned,
-            url: fileUrl
-          };
-
-          if (isEdit) {
-            const idx = livePosts.findIndex(p => p.id === id);
-            if (idx >= 0) livePosts[idx] = updatedRecord;
-            else livePosts.unshift(updatedRecord);
-          } else {
-            livePosts.unshift(updatedRecord);
-          }
-
-          await githubPutFile(
-            cfg,
-            'data/posts.json',
-            utf8ToBase64(JSON.stringify(livePosts, null, 2)),
-            `${isEdit ? 'Edit' : 'Add'} post: ${title}`
-          );
-
-          status.className = 'status-msg success';
-          status.textContent = isEdit
-            ? 'Changes saved live for all users!'
-            : 'File published live for all users!';
-          await loadPortalData();
-        } else {
-          const localRecord = {
-            id, title, desc, date,
-            fileName, fileExt, fileSize, mimeType,
-            symbol: finalSymbol, showSymbol, isNew, isPinned,
-            base64: base64File,
-            isLocal: true
-          };
-          await saveLocalPost(localRecord);
-          status.className = 'status-msg info';
-          status.textContent = 'Saved locally. Add GitHub Sync Settings above to publish live to all users.';
-          await loadPortalData();
         }
 
+        const finalSymbol = selectedSymbol === 'AUTO' ? autoSymbol : selectedSymbol;
+
+        const record = {
+          id, title, desc, date,
+          sectionId, topicId, subTopicId, subSubTopicId,
+          postType,
+          customCode: postType === 'code' ? customCode : '',
+          fileName, fileExt, fileSize, mimeType,
+          symbol: finalSymbol, showSymbol, isNew, isPinned,
+          url: fileUrl,
+          ...(base64File ? { base64: base64File } : {})
+        };
+
+        if (isEdit) {
+          const idx = portalState.posts.findIndex(p => p.id === id);
+          if (idx >= 0) portalState.posts[idx] = record;
+          else portalState.posts.unshift(record);
+        } else {
+          portalState.posts.unshift(record);
+        }
+
+        const synced = await saveStateAndSync(`${isEdit ? 'Edit' : 'Add'} post: ${title}`);
+        renderEverything();
         cancelEditMode();
+
+        status.className = synced ? 'status-msg success' : 'status-msg info';
+        status.textContent = synced
+          ? 'Published LIVE! Visible to all users on all mobile devices.'
+          : 'Saved locally. Connect GitHub Token in Tab 1 to sync live for all users.';
       } catch (err) {
         status.className = 'status-msg error';
         status.textContent = 'Error: ' + err.message;
@@ -1105,70 +2472,59 @@
       }
     }
 
-    // --- Password-Protected Delete (Secret: 8525) ---
     async function deletePost(id) {
-      const secret = prompt('Enter Secret Password to delete this file:');
+      const secret = prompt('Enter Secret Password to delete this post:');
       if (secret === null) return;
       if (btoa(secret.trim()) !== _0xDelPass) {
-        alert('Wrong secret password! File was not deleted.');
+        alert('Wrong secret password! Post was not deleted.');
         return;
       }
 
-      const post = allPosts.find(p => p.id === id);
-      if (!post) return;
-
-      if (post.isLocal) {
-        await deleteLocalPost(id);
-        await loadPortalData();
-        return;
-      }
-
-      const cfg = getGitHubConfig();
-      if (!cfg) {
-        alert('GitHub settings are required to delete live files.');
-        return;
-      }
-
+      portalState.posts = portalState.posts.filter(p => p.id !== id);
+      renderEverything();
       try {
-        const updated = allPosts.filter(p => p.id !== id && !p.isLocal);
-        await githubPutFile(
-          cfg,
-          'data/posts.json',
-          utf8ToBase64(JSON.stringify(updated, null, 2)),
-          `Delete post ${id}`
-        );
-        allPosts = allPosts.filter(p => p.id !== id);
-        renderPosts(allPosts);
-        renderAdminPostList();
+        await saveStateAndSync(`Delete post ${id}`);
       } catch (err) {
-        alert('Delete error: ' + err.message);
+        alert('GitHub sync error during delete: ' + err.message);
       }
     }
 
-    // --- Universal Responsive Read-Only Preview ---
+    // --- Universal Fullscreen Preview (PDF, Image, Text, Office, & Custom Code) ---
     async function openFilePreview(id) {
-      const post = allPosts.find(p => p.id === id);
+      const post = portalState.posts.find(p => p.id === id);
       if (!post) return;
 
       const overlay = document.getElementById('readerOverlay');
       const body = document.getElementById('readerBody');
+      const isCode = post.postType === 'code';
       const ext = (post.fileExt || 'PDF').toUpperCase();
 
       document.getElementById('readerTitle').textContent = post.title;
-      document.getElementById('pageCountInfo').textContent = post.fileSize || '';
+      document.getElementById('pageCountInfo').textContent = isCode ? 'Interactive' : (post.fileSize || '');
       body.innerHTML = '<div class="loader-text">Loading preview...</div>';
       overlay.classList.add('active');
       currentZoom = 1.0;
 
-      const isPdf = ext === 'PDF';
+      const isPdf = !isCode && ext === 'PDF';
       document.getElementById('zoomOutBtn').style.display = isPdf ? 'inline-block' : 'none';
       document.getElementById('zoomFitBtn').style.display = isPdf ? 'inline-block' : 'none';
       document.getElementById('zoomInBtn').style.display = isPdf ? 'inline-block' : 'none';
 
-      // 1. PDF Preview (High-DPI Canvas, Read-Only)
+      // 0. Custom HTML / JS Code Post
+      if (isCode) {
+        const iframe = document.createElement('iframe');
+        iframe.className = 'preview-frame';
+        iframe.setAttribute('sandbox', 'allow-scripts allow-forms allow-modals');
+        iframe.srcdoc = post.customCode || '<p>No code provided.</p>';
+        body.innerHTML = '';
+        body.appendChild(iframe);
+        return;
+      }
+
+      // 1. PDF Preview
       if (isPdf) {
         if (typeof pdfjsLib === 'undefined') {
-          body.innerHTML = '<div class="loader-text" style="color:#fca5a5;">PDF viewer library failed to load. Check internet connection.</div>';
+          body.innerHTML = '<div class="loader-text" style="color:#fca5a5;">PDF viewer library failed to load.</div>';
           return;
         }
         pdfjsLib.GlobalWorkerOptions.workerSrc =
@@ -1203,29 +2559,20 @@
       // 3. Text / CSV / JSON Preview
       if (['TXT', 'CSV', 'MD', 'JSON'].includes(ext)) {
         try {
-          let text = '';
-          if (post.base64) text = atob(post.base64);
-          else text = await (await fetch(post.url)).text();
+          const text = post.base64 ? atob(post.base64) : await (await fetch(post.url)).text();
           body.innerHTML = `<div class="preview-text-box">${escapeHtml(text)}</div>`;
         } catch (err) {
-          body.innerHTML = `<div class="loader-text" style="color:#fca5a5;">Could not read text file: ${err.message}</div>`;
+          body.innerHTML = `<div class="loader-text" style="color:#fca5a5;">Could not read file: ${err.message}</div>`;
         }
         return;
       }
 
-      // 4. Office Documents (DOC, DOCX, XLS, XLSX, PPT, PPTX)
+      // 4. Office Documents
       if (post.url) {
         const viewerUrl = `https://docs.google.com/gview?url=${encodeURIComponent(post.url)}&embedded=true`;
         body.innerHTML = `<iframe src="${viewerUrl}" class="preview-frame" sandbox="allow-scripts allow-same-origin"></iframe>`;
       } else {
-        body.innerHTML = `
-          <div class="loader-text" style="max-width:460px;">
-            <p><strong>${escapeHtml(post.title)} (${ext})</strong></p>
-            <p style="margin-top:10px; font-size:0.9rem; color:#cbd5e1;">
-              Office files (Word / Excel / PPT) require GitHub Live Sync to render inside the online document viewer.
-            </p>
-          </div>
-        `;
+        body.innerHTML = `<div class="loader-text">Connect GitHub Live Sync to preview Office documents online.</div>`;
       }
     }
 
@@ -1233,31 +2580,26 @@
       if (!currentPdfDoc) return;
       const body = document.getElementById('readerBody');
       body.innerHTML = '';
-
       const containerWidth = Math.min(body.clientWidth - 24, 900);
       const dpr = window.devicePixelRatio || 1;
 
       for (let pageNum = 1; pageNum <= currentPdfDoc.numPages; pageNum++) {
         const page = await currentPdfDoc.getPage(pageNum);
         const unscaledViewport = page.getViewport({ scale: 1 });
-        const fitScale = containerWidth / unscaledViewport.width;
-        const finalScale = fitScale * currentZoom;
+        const finalScale = (containerWidth / unscaledViewport.width) * currentZoom;
         const viewport = page.getViewport({ scale: finalScale });
 
         const canvas = document.createElement('canvas');
         canvas.className = 'pdf-page-canvas';
-        const ctx = canvas.getContext('2d');
-
         canvas.width = Math.floor(viewport.width * dpr);
         canvas.height = Math.floor(viewport.height * dpr);
         canvas.style.width = `${Math.floor(viewport.width)}px`;
         canvas.style.height = `${Math.floor(viewport.height)}px`;
-
         body.appendChild(canvas);
 
         await page.render({
-          canvasContext: ctx,
-          viewport: viewport,
+          canvasContext: canvas.getContext('2d'),
+          viewport,
           transform: dpr !== 1 ? [dpr, 0, 0, dpr, 0, 0] : null
         }).promise;
       }
@@ -1267,12 +2609,10 @@
       currentZoom = Math.min(2.5, Math.max(0.6, currentZoom + delta));
       renderAllPdfPages();
     }
-
     function resetZoom() {
       currentZoom = 1.0;
       renderAllPdfPages();
     }
-
     function closeReader() {
       document.getElementById('readerOverlay').classList.remove('active');
       document.getElementById('readerBody').innerHTML = '';
@@ -1280,7 +2620,6 @@
     }
 
     // Boot
-    applyTheme(activeThemeId);
     loadPortalData();
   </script>
 </body>

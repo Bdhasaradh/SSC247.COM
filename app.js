@@ -606,3 +606,29 @@ logVisitor();
 applyTheme();
 applyProfileAndSocial();
 loadGitHubPosts();
+document.getElementById("downloadSitemapBtn").addEventListener("click", () => {
+  const baseUrl = "https://ssc247.com";
+  const staticPages = ["", "about.html", "contact.html", "privacy-policy.html", "terms.html", "disclaimer.html"];
+  const publicPosts = allPosts.filter(p => p.visibility === "Public");
+
+  let xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n`;
+
+  staticPages.forEach(page => {
+    xml += `  <url>\n    <loc>${baseUrl}/${page}</loc>\n    <changefreq>${page === "" ? "daily" : "monthly"}</changefreq>\n    <priority>${page === "" ? "1.0" : "0.6"}</priority>\n  </url>\n`;
+  });
+
+  publicPosts.forEach(p => {
+    const cleanUrl = `${baseUrl}/${encodeURI(p.url)}`;
+    xml += `  <url>\n    <loc>${cleanUrl}</loc>\n    <changefreq>weekly</changefreq>\n    <priority>0.8</priority>\n  </url>\n`;
+  });
+
+  xml += `</urlset>`;
+
+  const blob = new Blob([xml], { type: "application/xml" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "sitemap.xml";
+  a.click();
+  URL.revokeObjectURL(a.href);
+  showToast("sitemap.xml downloaded! Upload it to GitHub root.");
+});

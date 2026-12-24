@@ -1,0 +1,38 @@
+{
+  "updatedAt": "2026-12-24T18:50:35.585Z",
+  "folders": [
+    {
+      "id": "home",
+      "title": "Home",
+      "subtitle": "",
+      "parentId": ""
+    },
+    {
+      "id": "exams",
+      "title": "Exams",
+      "subtitle": "",
+      "parentId": ""
+    },
+    {
+      "id": "pdfs",
+      "title": "PDFs",
+      "subtitle": "",
+      "parentId": ""
+    }
+  ],
+  "postMeta": {},
+  "themeColors": {
+    "primary": "#0f172a",
+    "secondary": "#334155"
+  },
+  "profile": {
+    "name": "SSC247 Admin",
+    "bio": "Free Exam & PDF Portal",
+    "customInfo": "",
+    "avatar": "",
+    "menuSide": "left",
+    "pagesPlace": "both"
+  },
+  "socials": {},
+  "customWidgets": []
+}

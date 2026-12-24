@@ -8,6 +8,15 @@
 </head>
 <body class="light-mode">
 
+  <!-- Screenshot / Screen Record Protection Overlay -->
+  <div id="protectOverlay" class="protect-overlay">
+    <div class="protect-box">
+      <div class="protect-icon">🚫</div>
+      <h2>This content is protected</h2>
+      <p>Screenshots and screen recording are disabled on SSC247.com.</p>
+    </div>
+  </div>
+
   <!-- Top Utility Bar -->
   <div class="top-bar" id="topBar">
     <div class="top-bar-left">
@@ -34,7 +43,6 @@
       <button id="closeDrawerBtn" class="close-icon">✕</button>
     </div>
 
-    <div id="drawerCustomInfo" class="drawer-custom-info"></div>
     <div id="drawerSocialLinks" class="drawer-social"></div>
 
     <nav id="drawerPagesNav" class="drawer-links">
@@ -58,28 +66,36 @@
 
   <!-- Public Site View -->
   <main class="container" id="publicView">
-    <div id="breadcrumbBar" class="breadcrumb-bar" style="display:none;"></div>
     <div id="postsGrid" class="posts-grid">
       <p class="status-msg">Loading posts from GitHub...</p>
     </div>
   </main>
 
-  <!-- Clean Numeric Keypad Login Modal -->
+  <!-- Auto-Open Numeric Keypad Login Modal (No Length Limit, No Enter Needed) -->
   <div id="loginModal" class="modal-overlay" style="display:none;">
     <div class="modal-card numeric-login-card">
       <h2 id="loginTitle">Enter Admin PIN</h2>
+      <p id="loginSubtitle" class="sub-info">Opens automatically when correct</p>
       <input 
         type="password" 
         id="adminPassInput" 
         inputmode="numeric" 
-        pattern="[0-9]*" 
-        placeholder="• • • • • • • •" 
-        autocomplete="off" 
-        autofocus>
+        placeholder="Enter PIN" 
+        autocomplete="off">
+      
+      <div id="recoveryWrap" style="display:none; margin-top:12px;">
+        <p class="warn-text">3 failed attempts! Enter Recovery Code:</p>
+        <input 
+          type="password" 
+          id="recoveryInput" 
+          inputmode="numeric" 
+          placeholder="Recovery Code" 
+          autocomplete="off">
+      </div>
+
       <p id="loginError" class="error-text"></p>
       <div class="modal-actions-center">
         <button id="loginCancelBtn" class="btn-secondary">Cancel</button>
-        <button id="loginSubmitBtn" class="btn-primary">Enter</button>
       </div>
     </div>
   </div>
@@ -93,6 +109,7 @@
           <span class="sub-info">GitHub /Post Manager & Live Site Controls</span>
         </div>
         <div class="admin-topbar-btns">
+          <button id="confirmDeviceTopBtn" class="btn-blink">✅ Confirm This Device</button>
           <button id="adminLogoutBtn" class="btn-danger">Logout</button>
           <button id="closeAdminBtn" class="btn-secondary">← Live Site</button>
         </div>
@@ -262,7 +279,7 @@
           <h3>Change Admin Password (Requires Recovery Code)</h3>
           <div class="form-grid">
             <input type="password" id="reqRecoveryInput" inputmode="numeric" placeholder="Enter Recovery Code">
-            <input type="password" id="newPassInput" inputmode="numeric" placeholder="New Password">
+            <input type="password" id="newPassInput" inputmode="numeric" placeholder="New Password (Any length)">
             <button id="updatePassBtn" class="btn-primary">Update Password</button>
           </div>
         </div>

@@ -1,0 +1,818 @@
+<!DOCTYPE html>
+<html lang="te">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>December 22, 2026 Current Affairs (10 Points Each) - Telugu & English</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Telugu:wght@400;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #1a56db;
+      --primary-dark: #1e429f;
+      --bg: #f3f4f6;
+      --card-bg: #ffffff;
+      --text-main: #1f2937;
+      --text-muted: #4b5563;
+      --accent: #059669;
+      --accent-bg: #ecfdf5;
+      --border: #e5e7eb;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Noto Sans Telugu', 'Poppins', sans-serif;
+      background-color: var(--bg);
+      color: var(--text-main);
+      line-height: 1.68;
+      padding: 16px;
+    }
+
+    .container {
+      max-width: 880px;
+      margin: 0 auto;
+    }
+
+    /* Header */
+    .header-box {
+      background: linear-gradient(135deg, #1e3a8a, #2563eb);
+      color: #ffffff;
+      padding: 24px 20px;
+      border-radius: 14px;
+      text-align: center;
+      margin-bottom: 18px;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.2);
+    }
+
+    .header-box h1 {
+      font-size: 1.45rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .header-box p {
+      font-size: 0.94rem;
+      opacity: 0.92;
+    }
+
+    /* Sticky Controls Bar */
+    .controls-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      background: var(--card-bg);
+      padding: 12px 16px;
+      border-radius: 12px;
+      margin-bottom: 20px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+      position: sticky;
+      top: 10px;
+      z-index: 100;
+      border: 1px solid var(--border);
+    }
+
+    .lang-toggle {
+      display: flex;
+      background: #e5e7eb;
+      border-radius: 8px;
+      padding: 4px;
+    }
+
+    .lang-btn {
+      border: none;
+      background: transparent;
+      padding: 7px 16px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      border-radius: 6px;
+      color: var(--text-muted);
+      transition: all 0.2s ease;
+      font-family: inherit;
+    }
+
+    .lang-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.12);
+    }
+
+    .show-all-btn {
+      background: #111827;
+      color: #ffffff;
+      border: none;
+      padding: 9px 18px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s ease;
+      font-family: inherit;
+    }
+
+    .show-all-btn:hover {
+      background: #374151;
+    }
+
+    .show-all-btn.active {
+      background: var(--accent);
+    }
+
+    /* Question Cards */
+    .qa-card {
+      background: var(--card-bg);
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 18px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+      border: 1px solid var(--border);
+    }
+
+    .q-number {
+      display: inline-block;
+      background: #dbeafe;
+      color: var(--primary-dark);
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 20px;
+      margin-bottom: 10px;
+    }
+
+    .question-text {
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: #111827;
+      margin-bottom: 14px;
+    }
+
+    .tap-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--primary);
+      color: #ffffff;
+      border: none;
+      padding: 9px 18px;
+      border-radius: 8px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      font-family: inherit;
+    }
+
+    .tap-btn:hover {
+      background: var(--primary-dark);
+    }
+
+    .tap-btn.open {
+      background: #4b5563;
+    }
+
+    /* Answer Box */
+    .answer-box {
+      display: none;
+      margin-top: 16px;
+      padding: 18px;
+      background: var(--accent-bg);
+      border-left: 4px solid var(--accent);
+      border-radius: 8px;
+      animation: fadeIn 0.25s ease-in-out;
+    }
+
+    .answer-box.show {
+      display: block;
+    }
+
+    .answer-title {
+      font-weight: 700;
+      color: #065f46;
+      font-size: 1.02rem;
+      margin-bottom: 12px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid #a7f3d0;
+    }
+
+    .points-heading {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: #1e3a8a;
+      margin-bottom: 8px;
+    }
+
+    .answer-points {
+      padding-left: 20px;
+      margin: 0;
+    }
+
+    .answer-points li {
+      margin-bottom: 7px;
+      color: #1f2937;
+      font-size: 0.95rem;
+    }
+
+    .answer-points li::marker {
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 600px) {
+      .controls-bar {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .lang-toggle {
+        justify-content: center;
+      }
+      .show-all-btn {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <!-- Header -->
+    <div class="header-box">
+      <h1 id="page-title">డిసెంబర్ 22, 2026 - కరెంట్ అఫైర్స్ (ప్రతి ప్రశ్నకు 10 పాయింట్లు)</h1>
+      <p id="page-subtitle">పాత + కొత్త డేటా లింక్ | సైన్స్ & టెక్నాలజీ | 2026 పరీక్షల కోసం అదనపు ఫోకస్ (TGPSC & All Exams)</p>
+    </div>
+
+    <!-- Sticky Controls Bar -->
+    <div class="controls-bar">
+      <div class="lang-toggle">
+        <button class="lang-btn active" id="btn-te" onclick="setLanguage('te')">తెలుగు</button>
+        <button class="lang-btn" id="btn-en" onclick="setLanguage('en')">English</button>
+      </div>
+      <button class="show-all-btn" id="show-all-btn" onclick="toggleAllAnswers()">అన్ని సమాధానాలు చూపించు</button>
+    </div>
+
+    <!-- Dynamic Questions List -->
+    <div id="qa-container"></div>
+  </div>
+
+  <script>
+    const uiText = {
+      te: {
+        title: "డిసెంబర్ 22, 2026 - కరెంట్ అఫైర్స్ (ప్రతి ప్రశ్నకు 10 పాయింట్లు)",
+        subtitle: "పాత + కొత్త డేటా లింక్ | సైన్స్ & టెక్నాలజీ | 2026 పరీక్షల కోసం అదనపు ఫోకస్ (TGPSC & All Exams)",
+        showAll: "అన్ని సమాధానాలు చూపించు",
+        hideAll: "అన్ని సమాధానాలు దాచు",
+        tapShow: "Tap చేసి సమాధానం చూడండి ▼",
+        tapHide: "సమాధానం దాచండి ▲",
+        answerLabel: "సమాధానం:",
+        pointsHeading: "📌 10 ముఖ్యమైన పాయింట్లు (2026 పరీక్షల ఫోకస్ + Old & New Link):",
+        qPrefix: "ప్రశ్న"
+      },
+      en: {
+        title: "December 22, 2026 - Current Affairs (10 Points Each)",
+        subtitle: "Old + New Data Link | Science & Technology | Extra Focus for 2026 Exams (TGPSC & All Exams)",
+        showAll: "Show All Answers",
+        hideAll: "Hide All Answers",
+        tapShow: "Tap to Show Answer ▼",
+        tapHide: "Hide Answer ▲",
+        answerLabel: "Answer:",
+        pointsHeading: "📌 10 Key Exam Points (2026 Focus + Old & New Link):",
+        qPrefix: "Question"
+      }
+    };
+
+    const qaData = [
+      {
+        te: {
+          q: "ఇటీవల వార్తల్లో నిలిచిన స్వదేశీ కాలుష్య నియంత్రణ నౌక 'సముద్ర ప్రచేత' (Samudra Prachet) ను ఏ సంస్థ నిర్మించింది? దీని ప్రత్యేకత ఏమిటి?",
+          ans: "గోవా షిప్‌యార్డ్ లిమిటెడ్ (Goa Shipyard Limited).",
+          points: [
+            "2026 డిసెంబర్ 17న భారత తీర రక్షక దళం (ICG) లోకి 'సముద్ర ప్రచేత'ను అధికారికంగా కమిషన్ చేశారు.",
+            "ఇది పూర్తిగా స్వదేశీ పరిజ్ఞానంతో నిర్మించిన పొల్యూషన్ కంట్రోల్ వెసల్ (కాలుష్య నియంత్రణ నౌక).",
+            "రెండు కాలుష్య నియంత్రణ నౌకల నిర్మాణ ప్రాజెక్టులో ఇది రెండవది (మొదటిది: సముద్ర ప్రతాప్).",
+            "తూర్పు తీరంలో సముద్ర కాలుష్య నియంత్రణ సామర్థ్యాన్ని బలోపేతం చేసేందుకు దీనిని చెన్నైలో మోహరించనున్నారు.",
+            "ఇందులో డైనమిక్ పొజిషనింగ్ సిస్టం, రిట్రాక్టబుల్ త్రస్టర్, ఫ్లష్ టైప్ సైడ్ స్వీపింగ్ ఆర్మ్స్ వంటి అధునాతన సాంకేతికతలు ఉన్నాయి.",
+            "ICG యాక్ట్: 1978, నినాదం: 'వయం రక్షామః', వ్యవస్థాపక దినోత్సవం: ఫిబ్రవరి 1, ప్రస్తుత DG: పరమేష్ శివమణి.",
+            "రక్షణ దళాల చీఫ్‌లు: ఆర్మీ - ధీరజ్ సేథ్, నేవీ - కృష్ణస్వామినాధన్, ఎయిర్ ఫోర్స్ - అశుతోష్ దీక్షిత్, CDS (3వ) - ఎన్.ఎస్. రాజా సుబ్రహ్మణ్యం.",
+            "2025-26 ఆర్థిక సంవత్సరంలో భారత రక్షణ ఉత్పత్తుల విలువ రికార్డు స్థాయిలో ₹1.78 లక్షల కోట్లకు చేరింది.",
+            "గడిచిన ఆర్థిక సంవత్సరంలో (2025-26) భారత రక్షణ రంగ ఎగుమతుల విలువ ₹38,000 కోట్లు.",
+            "2029 నాటికి రక్షణ ఉత్పత్తిని ₹3 లక్షల కోట్లకు, ఎగుమతులను ₹50,000 కోట్లకు పెంచాలని భారత ప్రభుత్వం లక్ష్యంగా పెట్టుకుంది."
+          ]
+        },
+        en: {
+          q: "Which organization built the indigenous Pollution Control Vessel 'Samudra Prachet' recently in the news, and what is its specialty?",
+          ans: "Goa Shipyard Limited (GSL).",
+          points: [
+            "Samudra Prachet was officially commissioned into the Indian Coast Guard (ICG) on December 17, 2026.",
+            "It is an indigenously designed and built Pollution Control Vessel (PCV).",
+            "It is the second vessel under the two-PCV project built by GSL (the first being Samudra Pratap).",
+            "It will be deployed in Chennai to strengthen marine pollution response along India's eastern coast.",
+            "Equipped with advanced systems like a dynamic positioning system, retractable thruster, and flush-type side sweeping arms.",
+            "ICG Act: 1978, Motto: 'Vayam Rakshamah', Raising Day: February 1, current ICG DG: Paramesh Sivamani.",
+            "Service Chiefs: Army - Dheeraj Seth, Navy - Krishna Swaminathan, Air Force - Ashutosh Dixit, 3rd CDS - N.S. Raja Subramani.",
+            "India's defense production value reached a record ₹1.78 lakh crore in FY 2025-26.",
+            "India's defense exports stood at ₹38,000 crore in FY 2025-26.",
+            "Government target by 2029: ₹3 lakh crore in defense production and ₹50,000 crore in defense exports."
+          ]
+        }
+      },
+      {
+        te: {
+          q: "భారత తీర రక్షక దళం (ICG) లోకి 2026 డిసెంబర్ 21న ప్రవేశపెట్టబడిన వేగవంతమైన గస్తీ నౌక (Fast Patrol Vessel) పేరు ఏమిటి?",
+          ans: "ICGS అపరాజిత్ (ICGS Aparajit).",
+          points: [
+            "2026 డిసెంబర్ 21న గోవాలో ICGS అపరాజిత్‌ను అధికారికంగా సేవల్లోకి ప్రవేశపెట్టారు.",
+            "ఆత్మనిర్భర్ భారత్, మేక్ ఇన్ ఇండియా కింద గోవా షిప్‌యార్డ్ లిమిటెడ్ స్వదేశీ పరిజ్ఞానంతో నిర్మించిన 8 నెక్స్ట్-జనరేషన్ గస్తీ నౌకల శ్రేణిలో ఇది ఒకటి.",
+            "దీనిని భారత తీర రక్షక దళ పశ్చిమ ప్రాంత కమాండర్ ఇన్‌స్పెక్టర్ జనరల్ సేవల్లోకి ప్రవేశపెట్టారు.",
+            "2025 అక్టోబర్‌లో ICGS అజిత్‌తో పాటు ICGS అపరాజిత్‌ను జలప్రవేశం చేయించారు.",
+            "భారతదేశం మూడు వైపులా సముద్రంతో కూడిన ద్వీపకల్పం కావడంతో తీర రక్షణలో ICG కీలక పాత్ర పోషిస్తుంది.",
+            "ప్రస్తుతం భారత్‌లో 9 తీరప్రాంత రాష్ట్రాలు (గుజరాత్, మహారాష్ట్ర, గోవా, కర్ణాటక, కేరళ, తమిళనాడు, ఆంధ్రప్రదేశ్, ఒడిశా, పశ్చిమ బెంగాల్) ఉన్నాయి.",
+            "4 కేంద్రపాలిత ప్రాంతాలు (అండమాన్ నికోబార్, లక్షద్వీప్, పుదుచ్చేరి, దాద్రా నాగర్ హవేలీ & డామన్ డయ్యూ) తీరరేఖను కలిగి ఉన్నాయి.",
+            "ICG డైరెక్టర్ జనరల్ (DG): పరమేష్ శివమణి.",
+            "రక్షణ దినోత్సవాలు: ఆర్మీ డే - జనవరి 15, ICG డే - ఫిబ్రవరి 1.",
+            "ఎయిర్ ఫోర్స్ డే - అక్టోబర్ 8, నేవీ డే - డిసెంబర్ 4."
+          ]
+        },
+        en: {
+          q: "What is the name of the indigenous Fast Patrol Vessel (FPV) commissioned into the Indian Coast Guard on December 21, 2026?",
+          ans: "ICGS Aparajit.",
+          points: [
+            "ICGS Aparajit was officially inducted into service in Goa on December 21, 2026.",
+            "It is part of a series of 8 next-generation FPVs built indigenously by Goa Shipyard Limited under Atmanirbhar Bharat.",
+            "It was inducted by the Inspector General, Commander of the Coast Guard Region (West).",
+            "It was launched alongside ICGS Ajit in October 2025.",
+            "Being a peninsula surrounded by water on three sides, India relies heavily on ICG for coastal security.",
+            "India has 9 coastal states: Gujarat, Maharashtra, Goa, Karnataka, Kerala, Tamil Nadu, Andhra Pradesh, Odisha, and West Bengal.",
+            "4 Union Territories have coastlines: Andaman & Nicobar, Lakshadweep, Puducherry, and Dadra & Nagar Haveli and Daman & Diu.",
+            "Current Director General of ICG: Paramesh Sivamani.",
+            "Defense Raising Days: Army Day - Jan 15, ICG Day - Feb 1.",
+            "Air Force Day - Oct 8, Navy Day - Dec 4."
+          ]
+        }
+      },
+      {
+        te: {
+          q: "2026 డిసెంబర్ 22న తమిళనాడులోని తాంబరం వైమానిక దళ స్థావరంలో భారత వైమానిక దళం (IAF) అధికారికంగా ప్రవేశపెట్టిన స్వదేశీ ప్రాథమిక శిక్షణ విమానం ఏది?",
+          ans: "HTT-40 (అంకుర్ / Ankur).",
+          points: [
+            "HTT-40 పూర్తి పేరు: హిందుస్తాన్ టర్బో ట్రైనర్-40. దీనిని 'అంకుర్' అని పిలుస్తారు.",
+            "2026 డిసెంబర్ 22న తమిళనాడులోని తాంబరం ఎయిర్ ఫోర్స్ స్టేషన్‌లో దీనిని అధికారికంగా ప్రవేశపెట్టారు.",
+            "దీనిని బెంగళూరు కేంద్రంగా పనిచేస్తున్న హిందుస్తాన్ ఏరోనాటిక్స్ లిమిటెడ్ (HAL) అభివృద్ధి చేసింది.",
+            "ప్రస్తుతం పైలట్ల ప్రాథమిక శిక్షణకు వాడుతున్న స్విట్జర్లాండ్‌కు చెందిన 'పిలాటస్ PC-7' విమానాలకు అనుబంధంగా ఇది పనిచేస్తుంది.",
+            "2023 ఒప్పందం ప్రకారం ₹6,828.36 కోట్ల వ్యయంతో 70 HTT-40 విమానాలను HAL సరఫరా చేస్తోంది.",
+            "2026 సెప్టెంబర్ 18న తొలి మూడు HTT-40 విమానాలను IAFకు HAL అప్పగించింది.",
+            "ఇది 2 సీట్లు, టర్బోప్రాప్ ఇంజన్ కలిగిన స్వదేశీ విమానం. దీని తొలి విహారం 2016 మే 31న జరిగింది.",
+            "HAL స్థాపన: 1940 (బెంగళూరు). ఇది మహారత్న హోదా కలిగిన సంస్థ. ప్రస్తుత చీఫ్: కోట రవి.",
+            "IAF స్థాపన: అక్టోబర్ 8, 1932. నినాదం: 'Touch the Sky with Glory' (గగనాన్ని గర్వంతో తాకు).",
+            "ప్రస్తుత IAF చీఫ్: ఎయిర్ చీఫ్ మార్షల్ అశుతోష్ దీక్షిత్ (29వ చీఫ్). ఈ కార్యక్రమంలో ఎయిర్ మార్షల్ ఎస్. శ్రీనివాస్ పాల్గొన్నారు."
+          ]
+        },
+        en: {
+          q: "Which indigenous basic trainer aircraft was officially inducted into the Indian Air Force (IAF) at Tambaram Air Force Station on December 22, 2026?",
+          ans: "HTT-40 (named 'Ankur').",
+          points: [
+            "HTT-40 stands for Hindustan Turbo Trainer-40, named 'Ankur'.",
+            "Inducted into the IAF on December 22, 2026 at Tambaram Air Force Station, Tamil Nadu.",
+            "Developed by Hindustan Aeronautics Limited (HAL), headquartered in Bengaluru.",
+            "It will supplement the Swiss-made Pilatus PC-7 aircraft currently used for basic pilot training.",
+            "Under a 2023 contract worth ₹6,828.36 crore, HAL is supplying 70 HTT-40 aircraft to the IAF.",
+            "HAL handed over the first three HTT-40 aircraft to the IAF on September 18, 2026.",
+            "It is a two-seater turboprop trainer aircraft whose maiden flight took place on May 31, 2016.",
+            "HAL founded: 1940 (Maharatna DPSU under Ministry of Defence). Current Chief: Kota Ravi.",
+            "IAF founded: October 8, 1932. Motto: 'Touch the Sky with Glory'.",
+            "Current IAF Chief: Air Chief Marshal Ashutosh Dixit (29th Chief). Air Marshal S. Srinivas also attended the induction."
+          ]
+        }
+      },
+      {
+        te: {
+          q: "యునెస్కో (UNESCO) ప్రపంచ వారసత్వ తాత్కాలిక జాబితా (Tentative List) లో చేరిన బరాబర్ & నాగార్జుని గుహలు ఏ రాష్ట్రంలో ఉన్నాయి?",
+          ans: "బీహార్ (జహనాబాద్ జిల్లా).",
+          points: [
+            "బీహార్‌లోని జహనాబాద్ జిల్లాలో ఉన్న బరాబర్, నాగార్జుని కొండల్లోని ప్రాచీన శిలా గుహలు యునెస్కో తాత్కాలిక జాబితాలో చేరాయి.",
+            "దీంతో భారతదేశం నుంచి యునెస్కో తాత్కాలిక జాబితాలోని ప్రదేశాల సంఖ్య 82 కు చేరింది.",
+            "ఇవి మౌర్యుల కాలానికి (క్రీ.పూ. 3వ శతాబ్దం) చెందిన భారతదేశపు అత్యంత ప్రాచీన శిలా గుహ నిర్మాణాలు.",
+            "మొత్తం 7 శిలా గుహలు ఉన్నాయి: బరాబర్‌లో 4 (సుదామ, లోమస్ ఋషి, కరణ్ చౌపార్, విశ్వకర్మ) మరియు నాగార్జునిలో 3 (గోపిక, వడదిక, వాపియక).",
+            "మౌర్య చక్రవర్తి అశోకుడు, ఆయన మనవడు దశరథుడు వీటిని ఆజీవక మతస్తులకు అంకితం చేశారు.",
+            "రాజ్యాంగంలోని నాలుగో భాగంలోని ఆర్టికల్ 49 చారిత్రక కట్టడాలు, వారసత్వ ప్రదేశాల రక్షణ గురించి తెలుపుతుంది.",
+            "UNESCO స్థాపన: నవంబర్ 16, 1945. ప్రధాన కార్యాలయం: పారిస్ (ఫ్రాన్స్).",
+            "ప్రస్తుత UNESCO డైరెక్టర్ జనరల్: ఖలీద్ ఎల్-ఎనాని (ఈజిప్ట్ దేశం).",
+            "భారత్‌లో UNESCO వరల్డ్ హెరిటేజ్ సైట్లు: 45 (45వది సార్నాథ్).",
+            "క్రియేటివ్ సిటీస్ నెట్‌వర్క్‌లో 9 నగరాలు (చివరిది లక్నో), ఇంటాంజిబుల్ కల్చరల్ హెరిటేజ్ జాబితాలో 17 అంశాలు ఉన్నాయి."
+          ]
+        },
+        en: {
+          q: "In which state are the Barabar and Nagarjuni Caves located, which were recently added to the UNESCO World Heritage Tentative List?",
+          ans: "Bihar (Jehanabad district).",
+          points: [
+            "Ancient rock-cut caves in the Barabar and Nagarjuni hills (Jehanabad, Bihar) joined the UNESCO Tentative List.",
+            "With this inclusion, India's total sites on the UNESCO Tentative List increased to 82.",
+            "Dating back to the Mauryan era (3rd century BCE), these are the oldest surviving rock-cut caves in India.",
+            "Total 7 caves: 4 in Barabar (Sudama, Lomas Rishi, Karan Chaupar, Vishwakarma) and 3 in Nagarjuni (Gopika, Vadathika, Vapiyaka).",
+            "Emperor Ashoka and his grandson Dasharatha dedicated these caves to the Ajivika sect.",
+            "Article 49 (DPSP, Part IV of the Indian Constitution) directs the state to protect monuments of historical importance.",
+            "UNESCO founded: November 16, 1945. Headquarters: Paris, France.",
+            "Current UNESCO Director-General: Khaled El-Enany (Egypt).",
+            "India has 45 UNESCO World Heritage Sites (45th being Sarnath).",
+            "India has 9 UNESCO Creative Cities (latest: Lucknow) and 17 Intangible Cultural Heritage elements."
+          ]
+        }
+      },
+      {
+        te: {
+          q: "క్వాంటం కంప్యూటింగ్ వల్ల వచ్చే సైబర్ భద్రతా ముప్పులను అంచనా వేయడానికి 'క్వాంటం రిస్క్ అసెస్‌మెంట్ ఫ్రేమ్‌వర్క్' ను 2026 డిసెంబర్‌లో ఏ సంస్థ విడుదల చేసింది?",
+          ans: "నీతి ఆయోగ్ (NITI Aayog).",
+          points: [
+            "క్వాంటం గణన సాంకేతికతతో తలెత్తే సైబర్ భద్రత ముప్పులను గుర్తించేందుకు 2026 డిసెంబర్‌లో దీనిని విడుదల చేశారు.",
+            "దీనిని 18 పారామీటర్ అసెస్‌మెంట్‌గా రూపొందించారు.",
+            "నేషనల్ క్వాంటం మిషన్ (డిపార్ట్‌మెంట్ ఆఫ్ సైన్స్ అండ్ టెక్నాలజీ - DST) సహకారంతో దీనిని అభివృద్ధి చేశారు.",
+            "డేటా సెక్యూరిటీ కౌన్సిల్ ఆఫ్ ఇండియా (DSCI) విజ్ఞాన భాగస్వామిగా (Knowledge Partner) వ్యవహరించింది.",
+            "కీలక సమాచార మౌలిక సదుపాయాల కోసం 2029ని, సంస్థల వ్యాప్తంగా పోస్ట్-క్వాంటం క్రిప్టోగ్రఫీ అమలుకు 2033ని లక్ష్యంగా నిర్దేశించారు.",
+            "పోస్ట్-క్వాంటం క్రిప్టోగ్రఫీ అంటే క్వాంటం కంప్యూటర్ల దాడులను తట్టుకునేలా రూపొందించిన గుప్తలేఖన విధానాలు.",
+            "నేషనల్ క్వాంటం మిషన్: 2023 ఏప్రిల్ 19న ప్రారంభం. బడ్జెట్: ₹6,003.65 కోట్లు (కాలం: 2023-24 నుండి 2030-31 వరకు).",
+            "నీతి ఆయోగ్ (National Institution for Transforming India) 2015 జనవరి 1న ప్రణాళికా సంఘం స్థానంలో ఏర్పడింది.",
+            "ఇది రాజ్యాంగబద్ధ సంస్థ కాదు, చట్టబద్ధ సంస్థ కూడా కాదు. కేబినెట్ తీర్మానంతో ఏర్పడిన సలహా సంస్థ (Think Tank).",
+            "ఎక్స్-అఫీషియో చైర్మన్: ప్రధాని. వైస్ చైర్‌పర్సన్: అశోక్ కుమార్ లాహిరి. CEO: అనురాగ్ జైన్."
+          ]
+        },
+        en: {
+          q: "Which institution released the 'Quantum Risk Assessment Framework' in December 2026 to assess cybersecurity threats from quantum computing?",
+          ans: "NITI Aayog.",
+          points: [
+            "Released in December 2026 to help Indian organizations identify and manage quantum-era cybersecurity risks.",
+            "It features an 18-parameter assessment framework.",
+            "Developed in collaboration with the National Quantum Mission under the Department of Science & Technology (DST).",
+            "The Data Security Council of India (DSCI) served as the knowledge partner.",
+            "Sets target years: 2029 for critical information infrastructure and 2033 for enterprise-wide transition to quantum-safe cryptography.",
+            "Post-quantum cryptography refers to encryption methods designed to resist attacks from quantum computers.",
+            "National Quantum Mission launched: April 19, 2023, with an outlay of ₹6,003.65 crore (2023-24 to 2030-31).",
+            "NITI Aayog was formed on January 1, 2015, replacing the Planning Commission.",
+            "It is neither a constitutional nor a statutory body; it is an executive think tank based on cooperative federalism.",
+            "Ex-officio Chairperson: Prime Minister. Vice Chairperson: Ashok Kumar Lahiri. CEO: Anurag Jain."
+          ]
+        }
+      },
+      {
+        te: {
+          q: "మహిళల నైపుణ్యాభివృద్ధి, ఉపాధి & పారిశ్రామికత కోసం కేంద్ర నైపుణ్యాభివృద్ధి మంత్రిత్వ శాఖ ప్రారంభించిన 'BETI' ప్రచార కార్యక్రమం యొక్క పూర్తి రూపం ఏమిటి?",
+          ans: "Building Employability Through Inclusion (BETI).",
+          points: [
+            "2026 డిసెంబర్‌లో న్యూఢిల్లీలో కేంద్ర నైపుణ్యాభివృద్ధి & పారిశ్రామికత మంత్రిత్వ శాఖ BETI ప్రచార కార్యక్రమాన్ని ప్రారంభించింది.",
+            "ప్రస్తుత కేంద్ర నైపుణ్యాభివృద్ధి & పారిశ్రామికత మంత్రి: జయంత్ చౌదరి.",
+            "అమెజాన్ సెల్లర్ సర్వీసెస్, ఇన్‌ఫ్రాస్ట్రక్చర్ ప్రొఫెషనల్స్ ఎంటర్‌ప్రైజ్ గ్లోబల్, మరియు UN Women భాగస్వామ్యంతో దీనిని రూపొందించారు.",
+            "ఈ కార్యక్రమం నినాదం: 'కుశాల్, కాబిల్, కామయాబ్' (Skilled, Enabled, Empowered).",
+            "మహిళల నైపుణ్యాభివృద్ధి, సాంకేతిక విద్య, ఉపాధి, పారిశ్రామికతలో అడ్డంకులను తొలగించడమే దీని ప్రధాన లక్ష్యం.",
+            "వికసిత్ భారత్ 2047 లక్ష్యానికి అనుగుణంగా 5 స్తంభాలపై పనిచేస్తుంది: Inspire, Showcase, Connect, Mobilize, Amplify.",
+            "దీనిని దేశవ్యాప్తంగా PM-SETU సమూహాలలో అమలు చేస్తారు.",
+            "PM-SETU పూర్తి రూపం: PM Skilling and Employability Transformation through Upgraded ITIs.",
+            "UN Women ప్రధాన కార్యాలయం: న్యూయార్క్ (అమెరికా), స్థాపన: జూలై 2, 2010.",
+            "స్కిల్ ఇండియా మిషన్ ప్రారంభం: జూలై 15, 2015."
+          ]
+        },
+        en: {
+          q: "What is the full form of the 'BETI' campaign launched by the Ministry of Skill Development and Entrepreneurship for women's skilling and employment?",
+          ans: "Building Employability Through Inclusion (BETI).",
+          points: [
+            "Launched in December 2026 in New Delhi by the Ministry of Skill Development & Entrepreneurship (MSDE).",
+            "Current Union Minister for Skill Development & Entrepreneurship: Jayant Chaudhary.",
+            "Developed in partnership with Amazon Seller Services, IPE Global, and UN Women.",
+            "Campaign slogan: 'Kushal, Kabil, Kamayab' (Skilled, Enabled, and Empowered).",
+            "Aims to remove barriers in women's skilling, technical education, livelihoods, and entrepreneurship.",
+            "Aligned with Viksit Bharat 2047, based on 5 pillars: Inspire, Showcase, Connect, Mobilize, and Amplify.",
+            "Implemented nationwide across PM-SETU clusters.",
+            "PM-SETU stands for PM Skilling and Employability Transformation through Upgraded Industrial Training Institutes.",
+            "UN Women Headquarters: New York (USA); founded on July 2, 2010.",
+            "Skill India Mission was launched on July 15, 2015."
+          ]
+        }
+      },
+      {
+        te: {
+          q: "ఒడిశా ప్రభుత్వం ₹1,573.25 కోట్లతో చిల్కా సరస్సు పునర్జీవన ప్రణాళికకు ఆమోదం తెలిపింది. దీనికి ఏ IIT సాంకేతిక అధ్యయనం అందించింది?",
+          ans: "IIT మద్రాస్.",
+          points: [
+            "IIT మద్రాస్ సాంకేతిక అధ్యయనం ఆధారంగా చిల్కా సరస్సు పునర్జీవనానికి ఒడిశా ప్రభుత్వం ఐదేళ్ల ప్రణాళికను ఆమోదించింది.",
+            "ఈ ప్రాజెక్టు కోసం ఒడిశా ప్రభుత్వం ₹1,573.25 కోట్లను కేటాయించింది.",
+            "సరస్సు పర్యావరణ వ్యవస్థ పునరుద్ధరణ, మత్స్య సంపద అభివృద్ధి, సుస్థిర పర్యటకం దీని ప్రధాన లక్ష్యాలు.",
+            "చిల్కా సరస్సు ఒడిశాలోని పూరి, ఖోర్దా, గంజాం జిల్లాల్లో విస్తరించి ఉంది.",
+            "ఇది ఆసియాలోనే అతిపెద్ద ఉప్పు-మంచినీటి మిశ్రమ సరస్సు (Brackish Water Lagoon).",
+            "ప్రపంచంలో ఇది రెండవ అతిపెద్ద తీరప్రాంత లగూన్.",
+            "సన్నని సముద్ర కాలువల ద్వారా ఇది బంగాళాఖాతంతో అనుసంధానమై ఉంటుంది.",
+            "1981లో రాజస్థాన్‌లోని కియోలాడియో నేషనల్ పార్క్‌తో పాటు చిల్కా సరస్సు భారత్‌లో మొట్టమొదటి రామ్‌సర్ చిత్తడి నేలలుగా గుర్తింపు పొందాయి.",
+            "రామ్‌సర్ ఒప్పందం 1971 ఫిబ్రవరి 2న ఇరాన్‌లోని రామ్‌సర్‌లో జరిగింది (ప్రతి ఏటా ఫిబ్రవరి 2న ప్రపంచ చిత్తడి నేలల దినోత్సవం).",
+            "ప్రస్తుతం భారతదేశంలో రామ్‌సర్ చిత్తడి నేలల సంఖ్య 103 కు చేరింది."
+          ]
+        },
+        en: {
+          q: "Odisha approved a ₹1,573.25 crore rejuvenation plan for Chilika Lake. Which IIT provided the technical study for this project?",
+          ans: "IIT Madras.",
+          points: [
+            "Based on the technical study by IIT Madras, Odisha approved a 5-year rejuvenation plan for Chilika Lake.",
+            "The Odisha government allocated ₹1,573.25 crore for this project.",
+            "Key objectives: restore the ecosystem, boost fisheries, and promote sustainable ecotourism.",
+            "Chilika Lake spans across Puri, Khordha, and Ganjam districts of Odisha.",
+            "It is Asia's largest brackish water lagoon.",
+            "It is the second-largest coastal lagoon in the world.",
+            "Connected to the Bay of Bengal through narrow sea channels, separated by a sandbar.",
+            "In 1981, Chilika Lake and Keoladeo National Park (Rajasthan) became India's first Ramsar wetlands.",
+            "The Ramsar Convention was signed on Feb 2, 1971 in Ramsar, Iran (World Wetlands Day: Feb 2).",
+            "Currently, India has a total of 103 Ramsar wetland sites."
+          ]
+        }
+      },
+      {
+        te: {
+          q: "అండర్-19 మహిళల ఆసియా కప్ 2026 విజేతగా ఏ జట్టు నిలిచింది?",
+          ans: "భారత్ (శ్రీలంకపై 65 పరుగుల తేడాతో గెలుపు).",
+          points: [
+            "2026 డిసెంబర్ 20న యూఏఈలోని దుబాయ్‌లో అండర్-19 మహిళల ఆసియా కప్ 2026 ఫైనల్ జరిగింది.",
+            "ఫైనల్‌లో భారత్ 172/5 పరుగులు చేయగా, శ్రీలంక 20 ఓవర్లలో 107 పరుగులకే పరిమితమైంది.",
+            "65 పరుగుల తేడాతో శ్రీలంకను ఓడించి భారత్ రెండోసారి టైటిల్ గెలుచుకుంది.",
+            "సెమీఫైనల్‌లో బంగ్లాదేశ్‌ను ఓడించి భారత్ ఫైనల్‌కు చేరుకుంది.",
+            "గ్రూప్ దశలో ఇండోనేషియా, పాకిస్థాన్, థాయ్‌లాండ్ జట్లను భారత్ ఓడించింది.",
+            "తొలి అండర్-19 మహిళల ఆసియా కప్ 2024 డిసెంబర్‌లో మలేషియాలోని కౌలాలంపూర్‌లో జరిగింది.",
+            "2024 తొలి టోర్నీలో బంగ్లాదేశ్‌ను ఓడించి భారత్ విజేతగా నిలిచింది.",
+            "2023 మరియు 2025లో జరిగిన తొలి రెండు ICC అండర్-19 మహిళల T20 ప్రపంచ కప్‌లను కూడా భారతే గెలుచుకుంది.",
+            "ICC స్థాపన: 1909, ప్రధాన కార్యాలయం: దుబాయ్ (UAE), ప్రస్తుత చైర్‌పర్సన్: జై షా.",
+            "ఆసియా క్రికెట్ కౌన్సిల్ (ACC) స్థాపన: సెప్టెంబర్ 19, 1983, ప్రధాన కార్యాలయం: దుబాయ్."
+          ]
+        },
+        en: {
+          q: "Which team won the Under-19 Women's Asia Cup 2026?",
+          ans: "India (defeated Sri Lanka by 65 runs).",
+          points: [
+            "The final of the U-19 Women's Asia Cup 2026 was held in Dubai, UAE on December 20, 2026.",
+            "India scored 172/5, restricting Sri Lanka to 107 runs in 20 overs.",
+            "India defeated Sri Lanka by 65 runs to claim its second consecutive title.",
+            "In the semifinals, India defeated Bangladesh to reach the final.",
+            "During the group stage, India beat Indonesia, Pakistan, and Thailand.",
+            "The inaugural U-19 Women's Asia Cup was held in December 2024 in Kuala Lumpur, Malaysia.",
+            "India won the inaugural 2024 title by defeating Bangladesh.",
+            "India also won the first two ICC U-19 Women's T20 World Cups held in 2023 and 2025.",
+            "ICC founded: 1909, Headquarters: Dubai (UAE), current Chairperson: Jay Shah.",
+            "Asian Cricket Council (ACC) founded: September 19, 1983, Headquarters: Dubai."
+          ]
+        }
+      },
+      {
+        te: {
+          q: "దక్షిణ కొరియాలోని చెయోంగ్‌జులో జరిగిన ప్రపంచ టీమ్ స్క్వాష్ ఛాంపియన్‌షిప్ 2026లో భారత పురుషుల జట్టు ఏ పతకాన్ని గెలుచుకుంది?",
+          ans: "కాంస్య పతకం (Bronze Medal - చారిత్రక తొలి పతకం).",
+          points: [
+            "ప్రపంచ టీమ్ స్క్వాష్ ఛాంపియన్‌షిప్ 2026 దక్షిణ కొరియాలోని చెయోంగ్‌జులో జరిగింది.",
+            "2026 డిసెంబర్ 18న జరిగిన సెమీఫైనల్‌లో భారత్ 1-2 తేడాతో ఫ్రాన్స్ చేతిలో ఓడిపోయింది.",
+            "సెమీఫైనల్ ఓటమితో భారత పురుషుల జట్టు కాంస్య పతకాన్ని (Bronze) కైవసం చేసుకుంది.",
+            "ప్రపంచ పురుషుల టీమ్ స్క్వాష్ ఛాంపియన్‌షిప్ చరిత్రలో భారత్‌కు ఇదే మొట్టమొదటి పతకం.",
+            "పోటీ పరీక్షల్లో మొదటి సంఘటనలు, మొదటి పతకాలకు అత్యధిక ప్రాధాన్యత ఉంటుంది.",
+            "వరల్డ్ స్క్వాష్ ఫెడరేషన్ (WSF) స్థాపన: 1967.",
+            "WSF ప్రధాన కార్యాలయం: హేస్టింగ్స్ (ఇంగ్లాండ్).",
+            "స్క్వాష్ రాకెట్స్ ఫెడరేషన్ ఆఫ్ ఇండియా (SRFI) స్థాపన: 1953, ప్రధాన కార్యాలయం: చెన్నై.",
+            "తొలి ప్రపంచ పురుషుల టీమ్ స్క్వాష్ ఛాంపియన్‌షిప్ 1967లో మెల్‌బోర్న్ (ఆస్ట్రేలియా)లో జరిగింది.",
+            "2028 లాస్ ఏంజెలెస్ ఒలింపిక్స్‌లో స్క్వాష్ క్రీడను తొలిసారిగా ప్రవేశపెట్టనున్నారు."
+          ]
+        },
+        en: {
+          q: "Which medal did the Indian men's team win at the World Team Squash Championship 2026 held in Cheongju, South Korea?",
+          ans: "Bronze Medal (India's historic first medal).",
+          points: [
+            "The World Team Squash Championship 2026 was hosted in Cheongju, South Korea.",
+            "In the semifinal on December 18, 2026, India lost 1-2 to France.",
+            "India secured the Bronze Medal with this semifinal finish.",
+            "This marks India's first-ever medal in the history of the World Men's Team Squash Championship.",
+            "Historic 'firsts' in international sports are high-priority exam topics.",
+            "World Squash Federation (WSF) was founded in 1967.",
+            "WSF Headquarters: Hastings, England.",
+            "Squash Rackets Federation of India (SRFI) was founded in 1953, headquartered in Chennai.",
+            "The first World Men's Team Squash Championship took place in 1967 in Melbourne, Australia.",
+            "Squash is set to make its Olympic debut at the 2028 Los Angeles Olympics."
+          ]
+        }
+      },
+      {
+        te: {
+          q: "ప్రజా నాయకత్వ విభాగంలో 29వ SIES శ్రీ చంద్రశేఖరేంద్ర సరస్వతి నేషనల్ ఎమినెన్స్ పురస్కారాన్ని ఎవరు అందుకున్నారు?",
+          ans: "ఓం బిర్లా (లోక్‌సభ స్పీకర్).",
+          points: [
+            "ప్రజా నాయకత్వ విభాగంలో లోక్‌సభ స్పీకర్ ఓం బిర్లా ఈ ప్రతిష్టాత్మక పురస్కారాన్ని అందుకున్నారు.",
+            "మహారాష్ట్రలోని ముంబైలో నిర్వహించిన 29వ ఎడిషన్ కార్యక్రమంలో దీనిని ప్రదానం చేశారు.",
+            "సౌత్ ఇండియన్ ఎడ్యుకేషన్ సొసైటీ (SIES) ఈ పురస్కారాన్ని అందిస్తుంది.",
+            "పి.ఎ. సంగ్మా మరియు సోమనాథ్ ఛటర్జీ తర్వాత ఈ పురస్కారం అందుకున్న 3వ లోక్‌సభ స్పీకర్ ఓం బిర్లా.",
+            "కంచి కామకోటి పీఠం 68వ పీఠాధిపతి శ్రీ చంద్రశేఖరేంద్ర సరస్వతి స్మారకార్థం దీనిని ఏర్పాటు చేశారు.",
+            "నేషనల్ ఎమినెన్స్ పురస్కారాలను 1998లో ప్రారంభించారు.",
+            "SIES సంస్థ 1932లో స్థాపించబడింది, దీని ప్రధాన కార్యాలయం ముంబైలో ఉంది.",
+            "ఓం బిర్లా 2024 జూన్ 26న రెండోసారి లోక్‌సభ స్పీకర్‌గా బాధ్యతలు స్వీకరించారు.",
+            "రాజ్యాంగం ఆర్టికల్ 93 లోక్‌సభ స్పీకర్, డిప్యూటీ స్పీకర్ పదవుల గురించి తెలుపుతుంది.",
+            "ఓం బిర్లా రాజస్థాన్‌లోని కోట నియోజకవర్గానికి ప్రాతినిధ్యం వహిస్తున్నారు."
+          ]
+        },
+        en: {
+          q: "Who received the 29th SIES Sri Chandrasekarendra Saraswati National Eminence Award for Public Leadership?",
+          ans: "Om Birla (Lok Sabha Speaker).",
+          points: [
+            "Lok Sabha Speaker Om Birla received the award in the Public Leadership category.",
+            "Presented during the 29th edition ceremony held in Mumbai, Maharashtra.",
+            "The award is conferred by the South Indian Education Society (SIES).",
+            "Om Birla is the 3rd Lok Sabha Speaker to receive this honor after P.A. Sangma and Somnath Chatterjee.",
+            "Instituted in memory of the 68th Pontiff of Kanchi Kamakoti Peetham, Sri Chandrasekarendra Saraswati.",
+            "The National Eminence Awards were established in 1998.",
+            "SIES was founded in 1932 and is headquartered in Mumbai.",
+            "Om Birla took office for his second consecutive term as Lok Sabha Speaker on June 26, 2024.",
+            "Article 93 of the Indian Constitution deals with the Speaker and Deputy Speaker of the Lok Sabha.",
+            "Om Birla represents the Kota parliamentary constituency in Rajasthan."
+          ]
+        }
+      },
+      {
+        te: {
+          q: "ఐక్యరాజ్యసమితి (UN) తాత్కాలిక ప్రధాన కార్యదర్శిగా జనవరి 1 నుండి ఫిబ్రవరి 28, 2027 వరకు బాధ్యతలు స్వీకరించనున్న వ్యక్తి ఎవరు?",
+          ans: "క్యాథరిన్ పొల్లార్డ్ (Catherine Pollard - గయానా దేశం).",
+          points: [
+            "ఆంటోనియో గుటెర్రస్ వారసుడి ఎంపికలో ప్రతిష్టంభన ఏర్పడటంతో UN భద్రతా మండలి క్యాథరిన్ పొల్లార్డ్‌ను సిఫారసు చేసింది.",
+            "గయానా దేశానికి చెందిన 66 ఏళ్ల క్యాథరిన్ పొల్లార్డ్ 2 నెలల పాటు (జనవరి 1 - ఫిబ్రవరి 28, 2027) తాత్కాలికంగా పనిచేస్తారు.",
+            "ప్రస్తుతం ఆమె UNలో నిర్వహణ వ్యూహం, విధానాలు & నిబంధనల విభాగ అండర్ సెక్రటరీ జనరల్‌గా ఉన్నారు.",
+            "ప్రస్తుత సెక్రటరీ జనరల్ ఆంటోనియో గుటెర్రస్ (పోర్చుగల్) 10 ఏళ్ల పదవీ కాలం డిసెంబర్ 31, 2026 తో ముగియనుంది.",
+            "UN చార్టర్ ఆర్టికల్ 97 ప్రకారం భద్రతా మండలి సిఫారసుతో సాధారణ సభ ప్రధాన కార్యదర్శిని నియమిస్తుంది.",
+            "ఐక్యరాజ్యసమితి (UN) స్థాపన: అక్టోబర్ 24, 1945.",
+            "UN ప్రధాన కార్యాలయం: న్యూయార్క్ (అమెరికా). మొత్తం సభ్యదేశాలు: 193.",
+            "UN తొలి ప్రధాన కార్యదర్శి: ట్రిగ్వే లీ (నార్వే దేశం, 1946-1952).",
+            "ఇతర అంతర్జాతీయ అధిపతులు: WHO DG - టెడ్రోస్ అధనోమ్ (ఇథియోపియా).",
+            "IOC తొలి మహిళా అధ్యక్షురాలు: కిర్స్టీ కోవెంట్రీ (జింబాబ్వే), UNESCO DG: ఖలీద్ ఎల్-ఎనాని (ఈజిప్ట్)."
+          ]
+        },
+        en: {
+          q: "Who has been recommended to serve as the Interim Secretary-General of the United Nations from January 1 to February 28, 2027?",
+          ans: "Catherine Pollard (Guyana).",
+          points: [
+            "Following a deadlock in choosing António Guterres's successor, the UN Security Council recommended Catherine Pollard.",
+            "The 66-year-old diplomat from Guyana will serve for two months (Jan 1 – Feb 28, 2027).",
+            "She currently serves as UN Under-Secretary-General for Management Strategy, Policy and Compliance.",
+            "Incumbent Secretary-General António Guterres (Portugal) completes his 10-year term on December 31, 2026.",
+            "Under Article 97 of the UN Charter, the General Assembly appoints the SG upon the Security Council's recommendation.",
+            "The United Nations (UN) was founded on October 24, 1945.",
+            "UN Headquarters: New York, USA. Total member states: 193.",
+            "First UN Secretary-General: Trygve Lie (Norway, 1946–1952).",
+            "Other global heads: WHO DG - Tedros Adhanom Ghebreyesus (Ethiopia).",
+            "IOC President: Kirsty Coventry (Zimbabwe); UNESCO DG: Khaled El-Enany (Egypt)."
+          ]
+        }
+      },
+      {
+        te: {
+          q: "డొమినికా ప్రధానమంత్రిగా తిరిగి ఎన్నికైన రూజ్వెల్ట్ స్కెరిట్ ఏ రాజకీయ పార్టీకి చెందినవారు?",
+          ans: "డొమినికా లేబర్ పార్టీ (Dominica Labour Party).",
+          points: [
+            "2026 డిసెంబర్ 16న జరిగిన సాధారణ ఎన్నికల్లో రూజ్వెల్ట్ స్కెరిట్ నేతృత్వంలోని డొమినికా లేబర్ పార్టీ విజయం సాధించింది.",
+            "ప్రత్యర్థి పార్టీ అయిన యునైటెడ్ వర్కర్స్ పార్టీ 4 స్థానాలను గెలుచుకుంది.",
+            "రూజ్వెల్ట్ స్కెరిట్ తొలిసారిగా 2004 జనవరి 8న డొమినికా ప్రధానమంత్రిగా బాధ్యతలు చేపట్టారు.",
+            "భారత ప్రధాని నరేంద్ర మోదీ ఆయనకు ప్రత్యేకంగా శుభాకాంక్షలు తెలియజేశారు.",
+            "డొమినికా కరేబియన్ సముద్రంలోని లెస్సర్ యాంటీల్లెస్ ద్వీప సమూహానికి చెందిన దేశం.",
+            "1978 నవంబర్ 3న బ్రిటన్ నుంచి స్వాతంత్ర్యం పొందింది (కామన్వెల్త్ దేశం).",
+            "డొమినికా రాజధాని: రోసో (Roseau).",
+            "డొమినికా కరెన్సీ: ఈస్ట్ కరేబియన్ డాలర్.",
+            "2024 నవంబర్‌లో డొమినికా తన అత్యున్నత పురస్కారం 'డొమినికా అవార్డ్ ఆఫ్ హానర్' ను ప్రధాని మోదీకి ప్రదానం చేసింది.",
+            "డొమినికా (Commonwealth of Dominica) మరియు డొమినికన్ రిపబ్లిక్ రెండూ వేర్వేరు కరేబియన్ దేశాలు."
+          ]
+        },
+        en: {
+          q: "To which political party does Roosevelt Skerrit, who was re-elected as the Prime Minister of Dominica, belong?",
+          ans: "Dominica Labour Party (DLP).",
+          points: [
+            "Roosevelt Skerrit's ruling Dominica Labour Party won the general elections held on December 16, 2026.",
+            "The opposition United Workers' Party won 4 seats.",
+            "Roosevelt Skerrit first took office as Prime Minister of Dominica on January 8, 2004.",
+            "Indian Prime Minister Narendra Modi extended his congratulations on the victory.",
+            "Dominica is an island nation in the Lesser Antilles group of the Caribbean Sea.",
+            "It gained independence from Britain on November 3, 1978 (a Commonwealth nation).",
+            "Capital of Dominica: Roseau.",
+            "Currency: East Caribbean Dollar (XCD).",
+            "In November 2024, Dominica conferred its highest national honor, the 'Dominica Award of Honour', on PM Narendra Modi.",
+            "Note: Dominica and the Dominican Republic are two completely separate Caribbean nations."
+          ]
+        }
+      },
+      {
+        te: {
+          q: "ఇటీవల 71 ఏళ్ల వయసులో లక్నోలో కన్నుమూసిన ప్రముఖ పాత్రికేయుడు ప్రశాంత్ మిశ్రా ఏ పత్రికకు కార్యనిర్వాహక సంపాదకుడిగా పనిచేశారు?",
+          ans: "దైనిక్ జాగరణ్ (Dainik Jagran).",
+          points: [
+            "ప్రముఖ పాత్రికేయుడు ప్రశాంత్ మిశ్రా 2026 డిసెంబర్‌లో 71 ఏళ్ల వయసులో కన్నుమూశారు.",
+            "ఉత్తరప్రదేశ్ రాజధాని లక్నోలో ఆయన తుదిశ్వాస విడిచారు.",
+            "ప్రముఖ హిందీ దినపత్రిక 'దైనిక్ జాగరణ్' కార్యనిర్వాహక సంపాదకుడిగా సేవలందించారు.",
+            "రాజకీయ విభాగ సంపాదకుడిగా కూడా ఆయనకు విశేష అనుభవం ఉంది.",
+            "రాజకీయ, పార్లమెంటరీ జర్నలిజంలో 3 దశాబ్దాలకు పైగా అనుభవం కలిగిన సీనియర్ జర్నలిస్ట్.",
+            "జాతీయ పత్రికా దినోత్సవం (National Press Day): ప్రతి ఏటా నవంబర్ 16.",
+            "ప్రెస్ కౌన్సిల్ ఆఫ్ ఇండియా (PCI) 1966 నవంబర్ 16న ప్రారంభమైన సందర్భాన్ని పురస్కరించుకుని దీనిని జరుపుతారు.",
+            "ప్రపంచ పత్రికా స్వేచ్ఛ దినోత్సవం (World Press Freedom Day): ప్రతి ఏటా మే 3.",
+            "మే 3 సందర్భంగా యునెస్కో గిలెర్మో కానో వరల్డ్ ప్రెస్ ఫ్రీడమ్ అవార్డును ప్రదానం చేస్తుంది.",
+            "రాజ్యాంగం ఆర్టికల్ 19(1)(a) భావ ప్రకటనా స్వేచ్ఛలో పత్రికా స్వేచ్ఛ అంతర్భాగంగా ఉంది."
+          ]
+        },
+        en: {
+          q: "Renowned journalist Prashant Mishra, who recently passed away at 71 in Lucknow, served as Executive Editor of which newspaper?",
+          ans: "Dainik Jagran.",
+          points: [
+            "Veteran journalist Prashant Mishra passed away in December 2026 at the age of 71.",
+            "He breathed his last in Lucknow, Uttar Pradesh.",
+            "He served as the Executive Editor of the prominent Hindi daily 'Dainik Jagran'.",
+            "He also worked as the Political Editor during his career.",
+            "He possessed over three decades of experience in political and parliamentary journalism.",
+            "National Press Day in India is observed every year on November 16.",
+            "It marks the establishment of the Press Council of India (PCI) on November 16, 1966.",
+            "World Press Freedom Day is observed globally every year on May 3.",
+            "On May 3, UNESCO presents the Guillermo Cano World Press Freedom Prize.",
+            "Freedom of the press is implicitly guaranteed under Article 19(1)(a) of the Indian Constitution."
+          ]
+        }
+      }
+    ];
+
+    let currentLang = 'te';
+    let allOpen = false;
+
+    function renderQA() {
+      const container = document.getElementById('qa-container');
+      const t = uiText[currentLang];
+
+      document.getElementById('page-title').innerText = t.title;
+      document.getElementById('page-subtitle').innerText = t.subtitle;
+      document.getElementById('show-all-btn').innerText = allOpen ? t.hideAll : t.showAll;
+
+      let html = '';
+      qaData.forEach((item, index) => {
+        const d = item[currentLang];
+        const pointsHtml = d.points.map(p => `<li>${p}</li>`).join('');
+        const isOpenClass = allOpen ? 'show' : '';
+        const btnOpenClass = allOpen ? 'open' : '';
+        const btnText = allOpen ? t.tapHide : t.tapShow;
+
+        html += `
+          <div class="qa-card">
+            <span class="q-number">${t.qPrefix} ${index + 1}</span>
+            <div class="question-text">${d.q}</div>
+            <button class="tap-btn ${btnOpenClass}" id="btn-${index}" onclick="toggleAnswer(${index})">${btnText}</button>
+            <div class="answer-box ${isOpenClass}" id="ans-${index}">
+              <div class="answer-title">✅ ${t.answerLabel} ${d.ans}</div>
+              <div class="points-heading">${t.pointsHeading}</div>
+              <ol class="answer-points">${pointsHtml}</ol>
+            </div>
+          </div>
+        `;
+      });
+
+      container.innerHTML = html;
+    }
+
+    function setLanguage(lang) {
+      currentLang = lang;
+      document.getElementById('btn-te').classList.toggle('active', lang === 'te');
+      document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+      renderQA();
+    }
+
+    function toggleAnswer(index) {
+      const ansBox = document.getElementById(`ans-${index}`);
+      const btn = document.getElementById(`btn-${index}`);
+      const t = uiText[currentLang];
+
+      const isShowing = ansBox.classList.toggle('show');
+      btn.classList.toggle('open', isShowing);
+      btn.innerText = isShowing ? t.tapHide : t.tapShow;
+    }
+
+    function toggleAllAnswers() {
+      allOpen = !allOpen;
+      const showAllBtn = document.getElementById('show-all-btn');
+      const t = uiText[currentLang];
+
+      showAllBtn.classList.toggle('active', allOpen);
+      showAllBtn.innerText = allOpen ? t.hideAll : t.showAll;
+
+      qaData.forEach((_, index) => {
+        const ansBox = document.getElementById(`ans-${index}`);
+        const btn = document.getElementById(`btn-${index}`);
+        if (allOpen) {
+          ansBox.classList.add('show');
+          btn.classList.add('open');
+          btn.innerText = t.tapHide;
+        } else {
+          ansBox.classList.remove('show');
+          btn.classList.remove('open');
+          btn.innerText = t.tapShow;
+        }
+      });
+    }
+
+    // Initial load (Telugu default)
+    renderQA();
+  </script>
+</body>
+</html>

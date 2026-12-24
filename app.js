@@ -10,6 +10,9 @@ if (window.location.pathname.endsWith("/index.html")) {
 /* ================================ CONFIG & SECURITY ================================ */
 const GITHUB_USER = "Bdhasaradh";
 const GITHUB_REPO = "SSC247.COM";
+const SITE_DATA_FILE = "site-data.json";
+let GITHUB_BRANCH = localStorage.getItem("ssc247_gh_branch") || "main";
+let GITHUB_TOKEN = localStorage.getItem("ssc247_gh_token") || "";
 let POST_FOLDER = localStorage.getItem("ssc247_post_folder") || "Post";
 
 // Block right-click & DevTools shortcuts
@@ -42,19 +45,31 @@ async function initSecurityHashes() {
   }
 }
 
+/* ================================ UTF-8 SAFE BASE64 HELPERS ================================ */
+function utf8ToBase64(str) {
+  const bytes = new TextEncoder().encode(str);
+  let binary = "";
+  bytes.forEach(b => (binary += String.fromCharCode(b)));
+  return btoa(binary);
+}
+
+function base64ToUtf8(b64) {
+  const binary = atob(b64.replace(/\s/g, ""));
+  const bytes = Uint8Array.from(binary, c => c.charCodeAt(0));
+  return new TextDecoder().decode(bytes);
+}
+
 /* ================================ STATE ================================ */
+const DEFAULT_FOLDERS = [
+  { id: "home", title: "Home", subtitle: "", parentId: "" },
+  { id: "exams", title: "Exams", subtitle: "", parentId: "" },
+  { id: "pdfs", title: "PDFs", subtitle: "", parentId: "" }
+];
+
 let allPosts = [];
 let postMeta = JSON.parse(localStorage.getItem("ssc247_post_meta") || "{}");
 let knownPosts = JSON.parse(localStorage.getItem("ssc247_known_posts") || "[]");
-let folders = JSON.parse(
-  localStorage.getItem("ssc247_folders") ||
-    JSON.stringify([
-      { id: "home", title: "Home", subtitle: "", parentId: "" },
-      { id: "exams", title: "Exams", subtitle: "", parentId: "" },
-      { id: "pdfs", title: "PDFs", subtitle: "", parentId: "" }
-    ])
-);
-
+let folders = JSON.parse(localStorage.getItem("ssc247_folders") || JSON.stringify(DEFAULT_FOLDERS));
 let themeColors = JSON.parse(
   localStorage.getItem("ssc247_theme_colors") || '{"primary":"#0d47a1","secondary":"#1976d2"}'
 );
@@ -63,6 +78,7 @@ let profile = JSON.parse(
     '{"name":"SSC247 Admin","bio":"Free Exam & PDF Portal","customInfo":"","avatar":"","menuSide":"left","pagesPlace":"both"}'
 );
 let socials = JSON.parse(localStorage.getItem("ssc247_socials") || "{}");
+let customWidgets = JSON.parse(localStorage.getItem("ssc247_custom_widgets") || "[]");
 let visitors = JSON.parse(localStorage.getItem("ssc247_visitors") || "{}");
 let blockedIPs = JSON.parse(localStorage.getItem("ssc247_blocked_ips") || "[]");
 let loginLogs = JSON.parse(localStorage.getItem("ssc247_login_logs") || "[]");
@@ -71,34 +87,374 @@ let currentIP = "Unknown";
 let currentFolderId = "home";
 let activeAssignFolderId = "";
 let isAdminOpen = false;
+let isSyncing = false;
 const sessionStartTime = Date.now();
 
-/* ================================ HIDE UNWANTED UI (HEADER SLIDES & REMOVE WHITELIST) ================================ */
+/* ================================ TOAST & UI HELPERS ================================ */
+function showToast(msg) {
+  const t = document.getElementById("toast");
+  if (!t) return;
+  t.textContent = msg;
+  t.style.display = "block";
+  clearTimeout(window._toastTimer);
+  window._toastTimer = setTimeout(() => (t.style.display = "none"), 2800);
+}
+
 function hideRemovedFeatures() {
-  // Hide Header Slides wrapper on public header
   const slidesWrap = document.getElementById("headerSlidesWrap");
   if (slidesWrap) slidesWrap.style.display = "none";
 
-  // Hide Header Slides tab & content in Admin Panel
   document.querySelectorAll(".admin-tab").forEach(tab => {
-    if (tab.textContent.toLowerCase().includes("slide") || (tab.dataset.tab || "").toLowerCase().includes("slide")) {
+    if (
+      tab.textContent.toLowerCase().includes("slide") ||
+      (tab.dataset.tab || "").toLowerCase().includes("slide")
+    ) {
       tab.style.display = "none";
       const content = document.getElementById(tab.dataset.tab);
       if (content) content.style.display = "none";
     }
   });
 
-  // Hide Remove Whitelist button
   const revokeBtn = document.getElementById("revokeTrustBtn");
   if (revokeBtn) revokeBtn.style.display = "none";
 }
 
-function showToast(msg) {
-  const t = document.getElementById("toast");
-  if (!t) return;
-  t.textContent = msg;
-  t.style.display = "block";
-  setTimeout(() => (t.style.display = "none"), 2400);
+function securePasswordInput() {
+  const inp = document.getElementById("adminPassInput");
+  if (!inp) return;
+  inp.setAttribute("autocomplete", "new-password");
+  inp.setAttribute("autocorrect", "off");
+  inp.setAttribute("autocapitalize", "off");
+  inp.setAttribute("spellcheck", "false");
+  inp.setAttribute("name", "pass_" + Math.random().toString(36).slice(2));
+  inp.readOnly = true;
+  inp.addEventListener("focus", () => {
+    inp.readOnly = false;
+  });
+}
+
+/* ================================ INJECT GITHUB SYNC & CUSTOM CODE TABS ================================ */
+function injectAdminExtensions() {
+  const tabBar = document.querySelector(".admin-tabs") || document.querySelector(".admin-tab")?.parentElement;
+  const adminView = document.getElementById("adminView");
+  if (!tabBar || !adminView) return;
+
+  // 1. GitHub Token Access & Live Sync Tab
+  if (!document.getElementById("tabGithubSync")) {
+    const ghBtn = document.createElement("button");
+    ghBtn.className = "admin-tab";
+    ghBtn.dataset.tab = "tabGithubSync";
+    ghBtn.textContent = "GitHub Sync";
+    tabBar.appendChild(ghBtn);
+
+    const ghDiv = document.createElement("div");
+    ghDiv.id = "tabGithubSync";
+    ghDiv.className = "admin-tab-content";
+    ghDiv.innerHTML = `
+      <div style="padding:14px; border:1px solid #ddd; border-radius:10px; margin-bottom:14px;">
+        <h3 style="margin-top:0;">GitHub Token Access & Live Sync</h3>
+        <p style="font-size:13px; opacity:0.85; margin-bottom:10px;">
+          ఒక్కసారి GitHub Token ఇచ్చి Verify చేస్తే, మీరు అప్‌డేట్ చేసే ఫోల్డర్లు, పోస్టులు, ప్రొఫైల్ ఫోటో మరియు కస్టమ్ కోడ్ అన్నీ <strong>site-data.json</strong> ద్వారా అందరి యూజర్లకు లైవ్‌లో కనిపిస్తాయి.
+        </p>
+        <div id="ghTokenStatus" style="padding:8px 12px; border-radius:6px; font-size:13px; font-weight:bold; margin-bottom:10px; background:rgba(0,0,0,0.06);">
+          Status: Checking...
+        </div>
+        <label style="display:block; font-size:13px; font-weight:bold; margin-bottom:4px;">GitHub Personal Access Token (PAT):</label>
+        <input type="password" id="ghTokenInput" autocomplete="new-password" placeholder="ghp_xxxxxxxxxxxx లేదా github_pat_xxxx" style="width:100%; padding:9px; border:1px solid #ccc; border-radius:6px; margin-bottom:10px; box-sizing:border-box;">
+        <label style="display:block; font-size:13px; font-weight:bold; margin-bottom:4px;">Branch Name (Default: main):</label>
+        <input type="text" id="ghBranchInput" value="${GITHUB_BRANCH}" placeholder="main" style="width:100%; padding:9px; border:1px solid #ccc; border-radius:6px; margin-bottom:12px; box-sizing:border-box;">
+        <div style="display:flex; flex-wrap:wrap; gap:8px;">
+          <button id="saveVerifyGhTokenBtn" class="btn-primary" style="padding:9px 14px;">Verify & Save Token</button>
+          <button id="scanPostsGhBtn" class="btn-success" style="padding:9px 14px;">Scan Posts (GitHub)</button>
+          <button id="publishLiveBtn" class="btn-primary" style="padding:9px 14px; background:#2e7d32;">Sync Live to All Users</button>
+          <button id="clearGhTokenBtn" class="btn-danger" style="padding:9px 14px;">Remove Token</button>
+        </div>
+      </div>
+    `;
+    adminView.appendChild(ghDiv);
+
+    document.getElementById("saveVerifyGhTokenBtn").addEventListener("click", verifyAndSaveGitHubToken);
+    document.getElementById("scanPostsGhBtn").addEventListener("click", () => loadGitHubPosts(true));
+    document.getElementById("publishLiveBtn").addEventListener("click", () => pushSiteDataToGitHub(true));
+    document.getElementById("clearGhTokenBtn").addEventListener("click", () => {
+      GITHUB_TOKEN = "";
+      localStorage.removeItem("ssc247_gh_token");
+      document.getElementById("ghTokenInput").value = "";
+      updateGitHubStatusUI(false, "Token removed.");
+      showToast("GitHub Token removed.");
+    });
+  }
+
+  // 2. Side Drawer Custom Code / Feature Creator Tab
+  if (!document.getElementById("tabCustomCode")) {
+    const codeBtn = document.createElement("button");
+    codeBtn.className = "admin-tab";
+    codeBtn.dataset.tab = "tabCustomCode";
+    codeBtn.textContent = "Sidebar Code";
+    tabBar.appendChild(codeBtn);
+
+    const codeDiv = document.createElement("div");
+    codeDiv.id = "tabCustomCode";
+    codeDiv.className = "admin-tab-content";
+    codeDiv.innerHTML = `
+      <div style="padding:14px; border:1px solid #ddd; border-radius:10px; margin-bottom:14px;">
+        <h3 style="margin-top:0;">Create Sidebar Feature / Custom Code</h3>
+        <p style="font-size:13px; opacity:0.85;">సైడ్ డ్రాయర్‌లో కొత్త ఫీచర్ లేదా HTML/CSS/JS కోడ్ యాడ్ చేయడానికి ఇక్కడ క్రియేట్ చేయండి.</p>
+        <input type="text" id="widgetTitleInput" placeholder="Feature Title (ఉదా: Daily Notice / Calculator)" style="width:100%; padding:9px; border:1px solid #ccc; border-radius:6px; margin-bottom:8px; box-sizing:border-box;">
+        <textarea id="widgetCodeInput" rows="6" placeholder="HTML / CSS / JS కోడ్ ఇక్కడ పేస్ట్ చేయండి..." style="width:100%; padding:9px; border:1px solid #ccc; border-radius:6px; margin-bottom:10px; font-family:monospace; box-sizing:border-box;"></textarea>
+        <button id="addCustomWidgetBtn" class="btn-primary" style="padding:9px 14px;">+ Create & Publish Feature</button>
+      </div>
+      <div id="customWidgetsList"></div>
+    `;
+    adminView.appendChild(codeDiv);
+
+    document.getElementById("addCustomWidgetBtn").addEventListener("click", () => {
+      const title = document.getElementById("widgetTitleInput").value.trim();
+      const code = document.getElementById("widgetCodeInput").value.trim();
+      if (!title || !code) return showToast("Title మరియు Code రెండూ ఎంటర్ చేయండి!");
+      customWidgets.push({ id: "w_" + Date.now(), title, code });
+      saveLocalState();
+      document.getElementById("widgetTitleInput").value = "";
+      document.getElementById("widgetCodeInput").value = "";
+      renderCustomWidgetsAdmin();
+      renderCustomWidgetsInDrawer();
+      showToast("Custom feature added!");
+      autoSyncIfConnected();
+    });
+  }
+
+  // Re-bind tab switcher for all tabs including newly injected ones
+  document.querySelectorAll(".admin-tab").forEach(tab => {
+    tab.onclick = () => {
+      document.querySelectorAll(".admin-tab").forEach(t => t.classList.remove("active"));
+      document.querySelectorAll(".admin-tab-content").forEach(c => c.classList.remove("active"));
+      tab.classList.add("active");
+      const target = document.getElementById(tab.dataset.tab);
+      if (target) target.classList.add("active");
+    };
+  });
+
+  if (GITHUB_TOKEN) {
+    const inp = document.getElementById("ghTokenInput");
+    if (inp) inp.value = GITHUB_TOKEN;
+    updateGitHubStatusUI(true, "Token Saved & Ready for Live Sync");
+  } else {
+    updateGitHubStatusUI(false, "No Token Connected (Changes stay local until connected)");
+  }
+}
+
+function updateGitHubStatusUI(ok, msg) {
+  const el = document.getElementById("ghTokenStatus");
+  if (!el) return;
+  el.textContent = (ok ? "✅ " : "⚠️ ") + msg;
+  el.style.background = ok ? "rgba(46, 125, 50, 0.15)" : "rgba(230, 81, 0, 0.14)";
+  el.style.color = ok ? "#1b5e20" : "#bf360c";
+}
+
+/* ================================ GITHUB LIVE SYNC (READ & WRITE site-data.json) ================================ */
+function saveLocalState() {
+  localStorage.setItem("ssc247_post_meta", JSON.stringify(postMeta));
+  localStorage.setItem("ssc247_folders", JSON.stringify(folders));
+  localStorage.setItem("ssc247_theme_colors", JSON.stringify(themeColors));
+  localStorage.setItem("ssc247_profile", JSON.stringify(profile));
+  localStorage.setItem("ssc247_socials", JSON.stringify(socials));
+  localStorage.setItem("ssc247_custom_widgets", JSON.stringify(customWidgets));
+}
+
+async function verifyAndSaveGitHubToken() {
+  const token = document.getElementById("ghTokenInput")?.value.trim();
+  const branch = document.getElementById("ghBranchInput")?.value.trim() || "main";
+  if (!token) return showToast("Please enter a GitHub Token.");
+
+  updateGitHubStatusUI(false, "Verifying token with GitHub...");
+  try {
+    const res = await fetch(`https://api.github.com/repos/${GITHUB_USER}/${GITHUB_REPO}`, {
+      headers: {
+        Authorization: `Bearer ${token}`,
+        Accept: "application/vnd.github+json"
+      }
+    });
+    if (!res.ok) throw new Error("Invalid Token or Repo access denied.");
+    const repoData = await res.json();
+    if (repoData.permissions && !repoData.permissions.push) {
+      throw new Error("Token does not have Write/Contents permission.");
+    }
+
+    GITHUB_TOKEN = token;
+    GITHUB_BRANCH = branch || repoData.default_branch || "main";
+    localStorage.setItem("ssc247_gh_token", GITHUB_TOKEN);
+    localStorage.setItem("ssc247_gh_branch", GITHUB_BRANCH);
+
+    updateGitHubStatusUI(true, `Connected to ${GITHUB_USER}/${GITHUB_REPO} (${GITHUB_BRANCH})`);
+    showToast("GitHub Token Verified & Connected!");
+    await pushSiteDataToGitHub(true);
+  } catch (err) {
+    updateGitHubStatusUI(false, err.message);
+    showToast("Verification failed: " + err.message);
+  }
+}
+
+async function fetchLiveSiteData() {
+  const cacheBust = `?t=${Date.now()}`;
+  const rawUrl = `https://raw.githubusercontent.com/${GITHUB_USER}/${GITHUB_REPO}/${GITHUB_BRANCH}/${SITE_DATA_FILE}${cacheBust}`;
+  try {
+    const res = await fetch(rawUrl, { cache: "no-store" });
+    if (!res.ok) return false;
+    const data = await res.json();
+
+    if (Array.isArray(data.folders) && data.folders.length) folders = data.folders;
+    if (data.postMeta && typeof data.postMeta === "object") postMeta = data.postMeta;
+    if (data.themeColors && typeof data.themeColors === "object") themeColors = data.themeColors;
+    if (data.profile && typeof data.profile === "object") profile = { ...profile, ...data.profile };
+    if (data.socials && typeof data.socials === "object") socials = data.socials;
+    if (Array.isArray(data.customWidgets)) customWidgets = data.customWidgets;
+
+    saveLocalState();
+    applyThemeColors();
+    applyProfileUI();
+    renderCustomWidgetsInDrawer();
+    renderNavTabs();
+    renderPosts();
+    if (isAdminOpen) {
+      renderAdminTable();
+      renderFoldersAdmin();
+      renderCustomWidgetsAdmin();
+    }
+    return true;
+  } catch (e) {
+    console.warn("Live site-data.json fetch skipped:", e);
+    return false;
+  }
+}
+
+async function pushSiteDataToGitHub(showFeedback = false) {
+  if (!GITHUB_TOKEN) {
+    if (showFeedback) showToast("First add & verify your GitHub Token in GitHub Sync tab.");
+    return false;
+  }
+  if (isSyncing) return false;
+  isSyncing = true;
+
+  try {
+    const apiUrl = `https://api.github.com/repos/${GITHUB_USER}/${GITHUB_REPO}/contents/${SITE_DATA_FILE}`;
+    let sha = null;
+
+    // Get existing file SHA if it exists
+    const getRes = await fetch(`${apiUrl}?ref=${GITHUB_BRANCH}&t=${Date.now()}`, {
+      headers: {
+        Authorization: `Bearer ${GITHUB_TOKEN}`,
+        Accept: "application/vnd.github+json"
+      }
+    });
+    if (getRes.ok) {
+      const existing = await getRes.json();
+      sha = existing.sha;
+    }
+
+    const payloadObj = {
+      updatedAt: new Date().toISOString(),
+      folders,
+      postMeta,
+      themeColors,
+      profile,
+      socials,
+      customWidgets
+    };
+
+    const body = {
+      message: `Live site sync (${new Date().toLocaleString("en-IN")})`,
+      content: utf8ToBase64(JSON.stringify(payloadObj, null, 2)),
+      branch: GITHUB_BRANCH
+    };
+    if (sha) body.sha = sha;
+
+    const putRes = await fetch(apiUrl, {
+      method: "PUT",
+      headers: {
+        Authorization: `Bearer ${GITHUB_TOKEN}`,
+        Accept: "application/vnd.github+json",
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify(body)
+    });
+
+    if (!putRes.ok) {
+      const errData = await putRes.json().catch(() => ({}));
+      throw new Error(errData.message || "GitHub sync failed.");
+    }
+
+    updateGitHubStatusUI(true, `Synced Live at ${formatDate12Hr().timePart}`);
+    if (showFeedback) showToast("✅ Live data synced to all users!");
+    return true;
+  } catch (err) {
+    updateGitHubStatusUI(false, "Sync Error: " + err.message);
+    if (showFeedback) showToast("Sync Error: " + err.message);
+    return false;
+  } finally {
+    isSyncing = false;
+  }
+}
+
+function autoSyncIfConnected() {
+  if (GITHUB_TOKEN) {
+    clearTimeout(window._autoSyncTimer);
+    window._autoSyncTimer = setTimeout(() => pushSiteDataToGitHub(true), 800);
+  }
+}
+
+/* ================================ CUSTOM WIDGETS RENDERER ================================ */
+function renderCustomWidgetsInDrawer() {
+  const drawer = document.getElementById("sideDrawer");
+  if (!drawer) return;
+
+  let container = document.getElementById("drawerCustomWidgetsBox");
+  if (!container) {
+    container = document.createElement("div");
+    container.id = "drawerCustomWidgetsBox";
+    container.style.cssText = "padding:10px 14px; display:flex; flex-direction:column; gap:10px;";
+    drawer.appendChild(container);
+  }
+
+  container.innerHTML = "";
+  customWidgets.forEach(w => {
+    const wrap = document.createElement("div");
+    wrap.style.cssText = "border:1px solid rgba(0,0,0,0.12); border-radius:8px; padding:10px; background:rgba(0,0,0,0.03);";
+    wrap.innerHTML = `<div style="font-weight:bold; font-size:13px; margin-bottom:6px;">${w.title}</div><div class="cw-body">${w.code}</div>`;
+    container.appendChild(wrap);
+
+    // Execute any <script> tags inside custom code
+    wrap.querySelectorAll("script").forEach(oldScript => {
+      const newScript = document.createElement("script");
+      [...oldScript.attributes].forEach(attr => newScript.setAttribute(attr.name, attr.value));
+      newScript.textContent = oldScript.textContent;
+      oldScript.parentNode.replaceChild(newScript, oldScript);
+    });
+  });
+}
+
+function renderCustomWidgetsAdmin() {
+  const listEl = document.getElementById("customWidgetsList");
+  if (!listEl) return;
+  listEl.innerHTML =
+    customWidgets
+      .map(
+        (w, i) => `
+      <div class="list-item">
+        <span><strong>${w.title}</strong></span>
+        <button class="btn-danger" onclick="deleteCustomWidget(${i})">Delete</button>
+      </div>
+    `
+      )
+      .join("") || `<p style="font-size:13px; opacity:0.7;">No custom sidebar features added yet.</p>`;
+}
+
+function deleteCustomWidget(index) {
+  customWidgets.splice(index, 1);
+  saveLocalState();
+  renderCustomWidgetsAdmin();
+  renderCustomWidgetsInDrawer();
+  showToast("Feature deleted.");
+  autoSyncIfConnected();
 }
 
 /* ================================ DATE, 12-HR TIME & DURATION HELPERS ================================ */
@@ -134,9 +490,7 @@ function updateSessionDuration() {
   visitors[currentIP].lastDuration = durStr;
   if (visitors[currentIP].history && visitors[currentIP].history.length > 0) {
     const first = visitors[currentIP].history[0];
-    if (typeof first === "object") {
-      first.duration = durStr;
-    }
+    if (typeof first === "object") first.duration = durStr;
   }
   localStorage.setItem("ssc247_visitors", JSON.stringify(visitors));
 }
@@ -162,11 +516,7 @@ async function trackVisitorIP() {
   }
 
   const now = formatDate12Hr(new Date());
-  const visitEntry = {
-    date: now.datePart,
-    time: now.timePart,
-    duration: "1s"
-  };
+  const visitEntry = { date: now.datePart, time: now.timePart, duration: "1s" };
 
   if (!visitors[currentIP]) {
     visitors[currentIP] = {
@@ -189,7 +539,6 @@ async function trackVisitorIP() {
   }
   localStorage.setItem("ssc247_visitors", JSON.stringify(visitors));
 
-  // Keep updating user stay duration every 5 seconds & on exit
   setInterval(updateSessionDuration, 5000);
   window.addEventListener("beforeunload", updateSessionDuration);
   document.addEventListener("visibilitychange", () => {
@@ -253,7 +602,7 @@ function getFolderPath(folderId) {
   const path = [];
   let curr = getFolderById(folderId);
   let guard = 0;
-  while (curr && guard < 10) {
+  while (curr && guard < 15) {
     path.unshift(curr);
     curr = curr.parentId ? getFolderById(curr.parentId) : null;
     guard++;
@@ -263,7 +612,7 @@ function getFolderPath(folderId) {
 
 function getFolderPathString(folderId) {
   const path = getFolderPath(folderId);
-  return path.length ? path.map(f => f.title).join(" > ") : folderId;
+  return path.length ? path.map(f => f.title).join(" › ") : folderId;
 }
 
 function getTopParentId(folderId) {
@@ -276,7 +625,7 @@ function postBelongsToFolder(post, folder) {
   return post.sections.includes(folder.id) || post.sections.includes(folder.title);
 }
 
-/* ================================ FAST GITHUB POSTS LOADER (CACHE-FIRST + LIVE SYNC) ================================ */
+/* ================================ GITHUB POSTS LOADER ================================ */
 function mapFilesToPosts(files) {
   const isFirstRun = knownPosts.length === 0;
   const newlyDetected = [];
@@ -311,7 +660,7 @@ function mapFilesToPosts(files) {
       postMeta[name] = { ...(postMeta[name] || {}), isNewlyAdded: true };
       if (!knownPosts.includes(name)) knownPosts.push(name);
     });
-    saveMeta();
+    saveLocalState();
     localStorage.setItem("ssc247_known_posts", JSON.stringify(knownPosts));
   }
 
@@ -336,17 +685,19 @@ function loadCachedPostsInstantly() {
 async function loadGitHubPosts(showFeedback = false) {
   const grid = document.getElementById("postsGrid");
   const cacheBust = `?t=${Date.now()}`;
+  const headers = GITHUB_TOKEN ? { Authorization: `Bearer ${GITHUB_TOKEN}` } : {};
+
   try {
     let res = await fetch(
       `https://api.github.com/repos/${GITHUB_USER}/${GITHUB_REPO}/contents/${POST_FOLDER}${cacheBust}`,
-      { cache: "no-store" }
+      { cache: "no-store", headers }
     );
 
     if (!res.ok) {
       const altFolder = POST_FOLDER === "Post" ? "post" : "Post";
       res = await fetch(
         `https://api.github.com/repos/${GITHUB_USER}/${GITHUB_REPO}/contents/${altFolder}${cacheBust}`,
-        { cache: "no-store" }
+        { cache: "no-store", headers }
       );
       if (!res.ok) throw new Error("Could not find 'Post' or 'post' folder in GitHub repo.");
       POST_FOLDER = altFolder;
@@ -360,7 +711,7 @@ async function loadGitHubPosts(showFeedback = false) {
     renderNavTabs();
     renderPosts();
     renderAdminTable();
-    if (showFeedback) showToast("GitHub posts synced!");
+    if (showFeedback) showToast("GitHub posts scanned & synced!");
   } catch (err) {
     if (!allPosts.length && grid) {
       grid.innerHTML = `<p class="error-text">Error loading posts: ${err.message}</p>`;
@@ -396,7 +747,6 @@ function renderNavTabs() {
     });
   });
 
-  // Update Assign Checkboxes in Admin Panel with full nested paths
   const assignBox = document.getElementById("assignCheckboxes");
   if (assignBox) {
     assignBox.innerHTML = folders
@@ -425,16 +775,12 @@ function updateBackButton() {
   }
 }
 
-document.getElementById("globalBackBtn").addEventListener("click", () => {
+document.getElementById("globalBackBtn")?.addEventListener("click", () => {
   if (isAdminOpen) {
     closeAdminPanel();
   } else {
     const curr = getFolderById(currentFolderId);
-    if (curr && curr.parentId) {
-      currentFolderId = curr.parentId;
-    } else {
-      currentFolderId = "home";
-    }
+    currentFolderId = curr && curr.parentId ? curr.parentId : "home";
     renderNavTabs();
     renderPosts();
     updateBackButton();
@@ -456,7 +802,6 @@ function renderPosts() {
 
   let html = "";
 
-  // Breadcrumb bar if inside any nested folder
   if (path.length > 1) {
     html += `
       <div style="grid-column:1/-1; display:flex; flex-wrap:wrap; align-items:center; gap:6px; padding:8px 12px; background:rgba(13,71,161,0.08); border-radius:8px; font-size:14px; margin-bottom:6px;">
@@ -471,7 +816,6 @@ function renderPosts() {
     `;
   }
 
-  // Render Sub-Folders as clickable cards
   if (subFolders.length) {
     html += subFolders
       .map(sf => {
@@ -497,7 +841,6 @@ function renderPosts() {
       .join("");
   }
 
-  // Render Posts
   if (visiblePosts.length) {
     html += visiblePosts
       .map(p => {
@@ -539,7 +882,7 @@ function renderPosts() {
 
 function copyPostLink(url) {
   if (navigator.clipboard) {
-    navigator.clipboard.writeText(url).then(() => showToast("Link copied to clipboard!")).catch(() => showToast("Failed to copy link."));
+    navigator.clipboard.writeText(url).then(() => showToast("Link copied!")).catch(() => showToast("Copy failed."));
   } else {
     const temp = document.createElement("input");
     temp.value = url;
@@ -547,7 +890,7 @@ function copyPostLink(url) {
     temp.select();
     document.execCommand("copy");
     document.body.removeChild(temp);
-    showToast("Link copied to clipboard!");
+    showToast("Link copied!");
   }
 }
 
@@ -556,12 +899,11 @@ function shareToWhatsApp(url, encodedTitle) {
   window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, "_blank");
 }
 
-/* ================================ ADMIN TABLES & NEWLY ADDED BADGE ================================ */
+/* ================================ ADMIN TABLES ================================ */
 function renderAdminTable() {
   const tbody = document.getElementById("adminTableBody");
   if (!tbody) return;
 
-  // Show Newly Added posts at the very top of Admin list
   const sorted = [...allPosts].sort((a, b) => (b.isNewlyAdded ? 1 : 0) - (a.isNewlyAdded ? 1 : 0));
 
   tbody.innerHTML = sorted
@@ -591,19 +933,16 @@ function renderAdminTable() {
 
 function dismissNewBadge(name) {
   postMeta[name] = { ...(postMeta[name] || {}), isNewlyAdded: false };
-  saveMeta();
+  saveLocalState();
   const p = allPosts.find(x => x.name === name);
   if (p) p.isNewlyAdded = false;
   renderAdminTable();
-}
-
-function saveMeta() {
-  localStorage.setItem("ssc247_post_meta", JSON.stringify(postMeta));
+  autoSyncIfConnected();
 }
 
 function autoSaveTitle(name, val) {
   postMeta[name] = { ...(postMeta[name] || {}), title: val.trim(), isNewlyAdded: false };
-  saveMeta();
+  saveLocalState();
   const p = allPosts.find(x => x.name === name);
   if (p) {
     p.title = val.trim();
@@ -612,41 +951,45 @@ function autoSaveTitle(name, val) {
   renderPosts();
   renderAdminTable();
   showToast("Title saved!");
+  autoSyncIfConnected();
 }
 
 function toggleVisibility(name) {
   const p = allPosts.find(x => x.name === name);
   const next = p.visibility === "Public" ? "Private" : "Public";
   postMeta[name] = { ...(postMeta[name] || {}), visibility: next, isNewlyAdded: false };
-  saveMeta();
+  saveLocalState();
   p.visibility = next;
   p.isNewlyAdded = false;
   renderPosts();
   renderAdminTable();
+  autoSyncIfConnected();
 }
 
 function toggleTrending(name) {
   const p = allPosts.find(x => x.name === name);
   postMeta[name] = { ...(postMeta[name] || {}), trending: !p.trending };
-  saveMeta();
+  saveLocalState();
   p.trending = !p.trending;
   renderPosts();
   renderAdminTable();
+  autoSyncIfConnected();
 }
 
 function togglePin(name) {
   const p = allPosts.find(x => x.name === name);
   postMeta[name] = { ...(postMeta[name] || {}), pinned: !p.pinned };
-  saveMeta();
+  saveLocalState();
   p.pinned = !p.pinned;
   renderPosts();
   renderAdminTable();
+  autoSyncIfConnected();
 }
 
-document.getElementById("applyTickedBtn").addEventListener("click", () => {
+document.getElementById("applyTickedBtn")?.addEventListener("click", () => {
   const checked = [...document.querySelectorAll(".post-check:checked")].map(el => el.value);
   const secs = [...document.querySelectorAll(".target-sec:checked")].map(el => el.value);
-  const mode = document.getElementById("buttonModeSelect").value;
+  const mode = document.getElementById("buttonModeSelect")?.value || "Open";
   if (!checked.length || !secs.length) return showToast("Select posts & folder(s).");
 
   checked.forEach(name => {
@@ -658,10 +1001,11 @@ document.getElementById("applyTickedBtn").addEventListener("click", () => {
       p.isNewlyAdded = false;
     }
   });
-  saveMeta();
+  saveLocalState();
   renderPosts();
   renderAdminTable();
   showToast("Saved strictly to selected folder(s)!");
+  autoSyncIfConnected();
 });
 
 /* ================================ NESTED FOLDERS ADMIN ================================ */
@@ -683,8 +1027,9 @@ function renderFoldersAdmin() {
             <strong>${getFolderPathString(f.id)}</strong>
             ${f.subtitle ? `<small> (${f.subtitle})</small>` : ""}
           </span>
-          <div>
-            <button class="btn-primary" onclick="openFolderChecklist('${f.id}')">+ Manage Posts</button>
+          <div style="display:flex; gap:5px; flex-wrap:wrap;">
+            <button class="btn-primary" onclick="openFolderChecklist('${f.id}')">+ Posts</button>
+            <button class="btn-success" onclick="quickAddSubFolder('${f.id}')">+ Sub-Folder</button>
             <button class="btn-danger" onclick="deleteFolder('${f.id}')">Delete</button>
           </div>
         </div>
@@ -692,6 +1037,21 @@ function renderFoldersAdmin() {
       )
       .join("");
   }
+}
+
+function quickAddSubFolder(parentId) {
+  const parent = getFolderById(parentId);
+  if (!parent) return;
+  const title = prompt(`"${getFolderPathString(parentId)}" లోపల కొత్త Sub-Folder పేరు ఎంటర్ చేయండి:`);
+  if (!title || !title.trim()) return;
+  const subtitle = prompt("Subtitle / Description (Optional):") || "";
+  folders.push({ id: "f_" + Date.now(), title: title.trim(), subtitle: subtitle.trim(), parentId });
+  saveLocalState();
+  renderFoldersAdmin();
+  renderNavTabs();
+  renderPosts();
+  showToast("Sub-folder created!");
+  autoSyncIfConnected();
 }
 
 function openFolderChecklist(folderId) {
@@ -713,7 +1073,7 @@ function openFolderChecklist(folderId) {
     .join("");
 }
 
-document.getElementById("saveFolderPostsBtn").addEventListener("click", () => {
+document.getElementById("saveFolderPostsBtn")?.addEventListener("click", () => {
   if (!activeAssignFolderId) return;
   const folder = getFolderById(activeAssignFolderId);
   if (!folder) return;
@@ -728,14 +1088,14 @@ document.getElementById("saveFolderPostsBtn").addEventListener("click", () => {
     postMeta[p.name] = { ...(postMeta[p.name] || {}), sections: secs, isNewlyAdded: false };
   });
 
-  saveMeta();
+  saveLocalState();
   renderPosts();
   renderAdminTable();
   showToast(`Posts saved to ${getFolderPathString(folder.id)}!`);
+  autoSyncIfConnected();
 });
 
 function deleteFolder(id) {
-  // Recursively remove folder and its nested children
   const toDelete = new Set([id]);
   let added = true;
   while (added) {
@@ -748,79 +1108,87 @@ function deleteFolder(id) {
     });
   }
   folders = folders.filter(f => !toDelete.has(f.id));
-  localStorage.setItem("ssc247_folders", JSON.stringify(folders));
+  saveLocalState();
   if (toDelete.has(currentFolderId)) currentFolderId = "home";
   renderFoldersAdmin();
   renderNavTabs();
   renderPosts();
+  autoSyncIfConnected();
 }
 
-document.getElementById("addFolderBtn").addEventListener("click", () => {
+document.getElementById("addFolderBtn")?.addEventListener("click", () => {
   const title = document.getElementById("folderTitleInput").value.trim();
   const subtitle = document.getElementById("folderSubtitleInput").value.trim();
   const parentId = document.getElementById("folderParentSelect").value;
   if (!title) return showToast("Enter folder name!");
 
   folders.push({ id: "f_" + Date.now(), title, subtitle, parentId });
-  localStorage.setItem("ssc247_folders", JSON.stringify(folders));
+  saveLocalState();
   document.getElementById("folderTitleInput").value = "";
   document.getElementById("folderSubtitleInput").value = "";
   renderFoldersAdmin();
   renderNavTabs();
   renderPosts();
   showToast("Folder created!");
+  autoSyncIfConnected();
 });
 
 /* ================================ THEME, PROFILE & SOCIALS ================================ */
 document.querySelectorAll(".swatch").forEach(btn => {
   btn.addEventListener("click", () => {
     themeColors = { primary: btn.dataset.primary, secondary: btn.dataset.secondary };
-    localStorage.setItem("ssc247_theme_colors", JSON.stringify(themeColors));
+    saveLocalState();
     applyThemeColors();
     showToast("Color theme updated!");
+    autoSyncIfConnected();
   });
 });
 
-document.getElementById("menuLeftBtn").addEventListener("click", () => {
+document.getElementById("menuLeftBtn")?.addEventListener("click", () => {
   profile.menuSide = "left";
-  localStorage.setItem("ssc247_profile", JSON.stringify(profile));
+  saveLocalState();
   applyProfileUI();
+  autoSyncIfConnected();
 });
 
-document.getElementById("menuRightBtn").addEventListener("click", () => {
+document.getElementById("menuRightBtn")?.addEventListener("click", () => {
   profile.menuSide = "right";
-  localStorage.setItem("ssc247_profile", JSON.stringify(profile));
+  saveLocalState();
   applyProfileUI();
+  autoSyncIfConnected();
 });
 
-document.getElementById("pagesPlacementSelect").addEventListener("change", e => {
+document.getElementById("pagesPlacementSelect")?.addEventListener("change", e => {
   profile.pagesPlace = e.target.value;
-  localStorage.setItem("ssc247_profile", JSON.stringify(profile));
+  saveLocalState();
   applyProfileUI();
+  autoSyncIfConnected();
 });
 
-document.getElementById("saveProfileBtn").addEventListener("click", () => {
+document.getElementById("saveProfileBtn")?.addEventListener("click", () => {
   profile.name = document.getElementById("adminNameInput").value.trim() || profile.name;
   profile.bio = document.getElementById("adminBioInput").value.trim() || profile.bio;
   profile.customInfo = document.getElementById("adminCustomInfoInput").value.trim();
-  const file = document.getElementById("adminImageInput").files[0];
+  const file = document.getElementById("adminImageInput")?.files[0];
   if (file) {
     const r = new FileReader();
     r.onload = () => {
       profile.avatar = r.result;
-      localStorage.setItem("ssc247_profile", JSON.stringify(profile));
+      saveLocalState();
       applyProfileUI();
-      showToast("Profile saved!");
+      showToast("Profile & Photo saved!");
+      autoSyncIfConnected();
     };
     r.readAsDataURL(file);
   } else {
-    localStorage.setItem("ssc247_profile", JSON.stringify(profile));
+    saveLocalState();
     applyProfileUI();
     showToast("Profile saved!");
+    autoSyncIfConnected();
   }
 });
 
-document.getElementById("saveSocialBtn").addEventListener("click", () => {
+document.getElementById("saveSocialBtn")?.addEventListener("click", () => {
   socials = {
     whatsapp: document.getElementById("socWhatsapp").value.trim(),
     youtube: document.getElementById("socYoutube").value.trim(),
@@ -828,28 +1196,28 @@ document.getElementById("saveSocialBtn").addEventListener("click", () => {
     twitter: document.getElementById("socTwitter").value.trim(),
     telegram: document.getElementById("socTelegram").value.trim()
   };
-  localStorage.setItem("ssc247_socials", JSON.stringify(socials));
+  saveLocalState();
   applyProfileUI();
   showToast("Social links updated!");
+  autoSyncIfConnected();
 });
 
-/* ================================ VISITORS (12-HR AM/PM + DURATION) & BLOCKED IPS ================================ */
+/* ================================ VISITORS & BLOCKED IPS ================================ */
 function viewVisitorHistory(ip) {
   const v = visitors[ip];
   if (!v) return;
-  const lines = (v.history || []).map(h => {
-    if (typeof h === "object") {
-      return `Date: ${h.date} | Time: ${h.time} | Stayed: ${h.duration || "1s"}`;
-    }
-    return h;
-  });
+  const lines = (v.history || []).map(h =>
+    typeof h === "object" ? `Date: ${h.date} | Time: ${h.time} | Stayed: ${h.duration || "1s"}` : h
+  );
   alert(`Visit History for ${v.ip}:\n\n` + lines.join("\n"));
 }
 
 function renderVisitors() {
   updateSessionDuration();
+  const tbody = document.getElementById("visitorsTableBody");
+  if (!tbody) return;
   const list = Object.values(visitors);
-  document.getElementById("visitorsTableBody").innerHTML =
+  tbody.innerHTML =
     list
       .map(
         v => `
@@ -869,7 +1237,7 @@ function renderVisitors() {
       .join("") || `<tr><td colspan="5">No visitors recorded yet.</td></tr>`;
 }
 
-document.getElementById("resetVisitorsBtn").addEventListener("click", () => {
+document.getElementById("resetVisitorsBtn")?.addEventListener("click", () => {
   visitors = {};
   localStorage.setItem("ssc247_visitors", "{}");
   renderVisitors();
@@ -889,7 +1257,9 @@ function blockIP(ip, reason) {
 }
 
 function renderBlockedTable() {
-  document.getElementById("blockedTableBody").innerHTML =
+  const tbody = document.getElementById("blockedTableBody");
+  if (!tbody) return;
+  tbody.innerHTML =
     blockedIPs
       .map(
         (b, i) => `
@@ -908,7 +1278,7 @@ function unblockIP(i) {
   renderBlockedTable();
 }
 
-document.getElementById("manualBlockBtn").addEventListener("click", () => {
+document.getElementById("manualBlockBtn")?.addEventListener("click", () => {
   blockIP(
     document.getElementById("manualBlockIpInput").value.trim(),
     document.getElementById("manualBlockReasonInput").value.trim()
@@ -926,18 +1296,18 @@ function openAdminPanel() {
     .map(l => `<div class="list-item"><small>${l}</small></div>`)
     .join("");
 
+  injectAdminExtensions();
   hideRemovedFeatures();
   renderAdminTable();
   renderFoldersAdmin();
+  renderCustomWidgetsAdmin();
   renderVisitors();
   renderBlockedTable();
   renderNavTabs();
   updateBackButton();
 
   const newCount = allPosts.filter(p => p.isNewlyAdded).length;
-  if (newCount > 0) {
-    showToast(`✨ ${newCount} Newly Added post(s) from GitHub!`);
-  }
+  if (newCount > 0) showToast(`✨ ${newCount} Newly Added post(s) from GitHub!`);
 }
 
 function closeAdminPanel() {
@@ -949,23 +1319,26 @@ function closeAdminPanel() {
   updateBackButton();
 }
 
-document.getElementById("openAdminBtn").addEventListener("click", () => {
+document.getElementById("openAdminBtn")?.addEventListener("click", () => {
   const adminIP = localStorage.getItem("ssc247_admin_ip");
   if (adminIP && adminIP === currentIP) {
     openAdminPanel();
   } else {
     document.getElementById("loginModal").style.display = "flex";
     const inp = document.getElementById("adminPassInput");
-    inp.value = "";
-    setTimeout(() => inp.focus(), 100);
+    if (inp) {
+      inp.value = "";
+      inp.readOnly = true;
+      setTimeout(() => inp.focus(), 100);
+    }
   }
 });
 
-document.getElementById("loginCancelBtn").addEventListener("click", () => {
+document.getElementById("loginCancelBtn")?.addEventListener("click", () => {
   document.getElementById("loginModal").style.display = "none";
 });
 
-document.getElementById("adminPassInput").addEventListener("input", async function () {
+document.getElementById("adminPassInput")?.addEventListener("input", async function () {
   const val = this.value.trim();
   if (val.length === 8) {
     await initSecurityHashes();
@@ -973,6 +1346,7 @@ document.getElementById("adminPassInput").addEventListener("input", async functi
     if (h === localStorage.getItem("ssc247_pass_hash")) {
       document.getElementById("loginModal").style.display = "none";
       document.getElementById("loginError").textContent = "";
+      this.value = "";
       loginLogs.unshift(`Login: ${formatDate12Hr().full} | IP: ${currentIP}`);
       localStorage.setItem("ssc247_login_logs", JSON.stringify(loginLogs));
       openAdminPanel();
@@ -983,14 +1357,14 @@ document.getElementById("adminPassInput").addEventListener("input", async functi
   }
 });
 
-document.getElementById("adminLogoutBtn").addEventListener("click", () => {
+document.getElementById("adminLogoutBtn")?.addEventListener("click", () => {
   loginLogs.unshift(`Logout: ${formatDate12Hr().full} | IP: ${currentIP}`);
   localStorage.setItem("ssc247_login_logs", JSON.stringify(loginLogs));
   closeAdminPanel();
   showToast("Logged out securely.");
 });
 
-document.getElementById("whitelistMyIpBtn").addEventListener("click", () => {
+document.getElementById("whitelistMyIpBtn")?.addEventListener("click", () => {
   if (!currentIP || currentIP === "Unknown") return showToast("IP not detected yet.");
   if (confirm(`Confirm whitelisting your Admin IP: ${currentIP}?`)) {
     localStorage.setItem("ssc247_admin_ip", currentIP);
@@ -998,14 +1372,14 @@ document.getElementById("whitelistMyIpBtn").addEventListener("click", () => {
   }
 });
 
-document.getElementById("resetLoginCountBtn").addEventListener("click", () => {
+document.getElementById("resetLoginCountBtn")?.addEventListener("click", () => {
   loginLogs = [];
   localStorage.setItem("ssc247_login_logs", "[]");
   document.getElementById("loginCountDisplay").textContent = "0";
   document.getElementById("loginHistoryBox").innerHTML = "";
 });
 
-document.getElementById("updatePassBtn").addEventListener("click", async () => {
+document.getElementById("updatePassBtn")?.addEventListener("click", async () => {
   await initSecurityHashes();
   const np = document.getElementById("newPassInput").value.trim();
   const rec = document.getElementById("confirmRecInput").value.trim();
@@ -1019,52 +1393,50 @@ document.getElementById("updatePassBtn").addEventListener("click", async () => {
   showToast("Admin password updated!");
 });
 
-// Admin Sub-Tab Switcher
-document.querySelectorAll(".admin-tab").forEach(tab => {
-  tab.addEventListener("click", () => {
-    document.querySelectorAll(".admin-tab").forEach(t => t.classList.remove("active"));
-    document.querySelectorAll(".admin-tab-content").forEach(c => c.classList.remove("active"));
-    tab.classList.add("active");
-    const target = document.getElementById(tab.dataset.tab);
-    if (target) target.classList.add("active");
-  });
-});
-
 // Drawer & Day/Night
 const drawer = document.getElementById("sideDrawer");
 const backdrop = document.getElementById("drawerBackdrop");
-document.getElementById("menuToggleBtn").addEventListener("click", () => {
-  drawer.classList.add("open");
-  backdrop.style.display = "block";
+document.getElementById("menuToggleBtn")?.addEventListener("click", () => {
+  drawer?.classList.add("open");
+  if (backdrop) backdrop.style.display = "block";
 });
 const closeDrawer = () => {
-  drawer.classList.remove("open");
-  backdrop.style.display = "none";
+  drawer?.classList.remove("open");
+  if (backdrop) backdrop.style.display = "none";
 };
-document.getElementById("closeDrawerBtn").addEventListener("click", closeDrawer);
-backdrop.addEventListener("click", closeDrawer);
+document.getElementById("closeDrawerBtn")?.addEventListener("click", closeDrawer);
+backdrop?.addEventListener("click", closeDrawer);
 
-document.getElementById("themeToggle").addEventListener("click", function () {
+document.getElementById("themeToggle")?.addEventListener("click", function () {
   document.body.classList.toggle("dark-mode");
   this.textContent = document.body.classList.contains("dark-mode") ? "Night" : "Day";
 });
 
-document.getElementById("selectAllPosts").addEventListener("change", function () {
+document.getElementById("selectAllPosts")?.addEventListener("change", function () {
   document.querySelectorAll(".post-check").forEach(cb => (cb.checked = this.checked));
 });
 
-document.getElementById("refreshGithubBtn").addEventListener("click", () => loadGitHubPosts(true));
+document.getElementById("refreshGithubBtn")?.addEventListener("click", () => loadGitHubPosts(true));
 
-// Auto-sync when user switches back to tab
 document.addEventListener("visibilitychange", () => {
-  if (document.visibilityState === "visible") loadGitHubPosts(false);
+  if (document.visibilityState === "visible") {
+    fetchLiveSiteData();
+    loadGitHubPosts(false);
+  }
 });
 
 /* ================================ FAST BOOT ================================ */
-hideRemovedFeatures();
-initSecurityHashes();
-applyThemeColors();
-applyProfileUI();
-loadCachedPostsInstantly(); // Instant UI render from cache
-trackVisitorIP();           // Non-blocking background IP tracking
-loadGitHubPosts(false);     // Fresh GitHub sync in background
+(async function bootApp() {
+  securePasswordInput();
+  hideRemovedFeatures();
+  initSecurityHashes();
+  applyThemeColors();
+  applyProfileUI();
+  renderCustomWidgetsInDrawer();
+  loadCachedPostsInstantly();
+  trackVisitorIP();
+
+  // Fetch live shared data first so all users see latest folders/posts/profile
+  await fetchLiveSiteData();
+  await loadGitHubPosts(false);
+})();

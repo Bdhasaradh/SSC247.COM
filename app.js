@@ -154,13 +154,13 @@ function injectAdminExtensions() {
       <div style="padding:14px; border:1px solid #ddd; border-radius:10px; margin-bottom:14px;">
         <h3 style="margin-top:0;">GitHub Token Access & Live Sync</h3>
         <p style="font-size:13px; opacity:0.85; margin-bottom:10px;">
-          ఒక్కసారి GitHub Token ఇచ్చి Verify చేస్తే, మీరు అప్‌డేట్ చేసే ఫోల్డర్లు, పోస్టులు, ప్రొఫైల్ ఫోటో మరియు కస్టమ్ కోడ్ అన్నీ <strong>site-data.json</strong> ద్వారా అందరి యూజర్లకు లైవ్‌లో కనిపిస్తాయి.
+          Verify your GitHub Token once to sync all folders, posts, profile photos, and custom code live to all users via <strong>site-data.json</strong>.
         </p>
         <div id="ghTokenStatus" style="padding:8px 12px; border-radius:6px; font-size:13px; font-weight:bold; margin-bottom:10px; background:rgba(0,0,0,0.06);">
           Status: Checking...
         </div>
         <label style="display:block; font-size:13px; font-weight:bold; margin-bottom:4px;">GitHub Personal Access Token (PAT):</label>
-        <input type="password" id="ghTokenInput" autocomplete="new-password" placeholder="ghp_xxxxxxxxxxxx లేదా github_pat_xxxx" style="width:100%; padding:9px; border:1px solid #ccc; border-radius:6px; margin-bottom:10px; box-sizing:border-box;">
+        <input type="password" id="ghTokenInput" autocomplete="new-password" placeholder="ghp_xxxxxxxxxxxx or github_pat_xxxx" style="width:100%; padding:9px; border:1px solid #ccc; border-radius:6px; margin-bottom:10px; box-sizing:border-box;">
         <label style="display:block; font-size:13px; font-weight:bold; margin-bottom:4px;">Branch Name (Default: main):</label>
         <input type="text" id="ghBranchInput" value="${GITHUB_BRANCH}" placeholder="main" style="width:100%; padding:9px; border:1px solid #ccc; border-radius:6px; margin-bottom:12px; box-sizing:border-box;">
         <div style="display:flex; flex-wrap:wrap; gap:8px;">
@@ -199,9 +199,9 @@ function injectAdminExtensions() {
     codeDiv.innerHTML = `
       <div style="padding:14px; border:1px solid #ddd; border-radius:10px; margin-bottom:14px;">
         <h3 style="margin-top:0;">Create Sidebar Feature / Custom Code</h3>
-        <p style="font-size:13px; opacity:0.85;">సైడ్ డ్రాయర్‌లో కొత్త ఫీచర్ లేదా HTML/CSS/JS కోడ్ యాడ్ చేయడానికి ఇక్కడ క్రియేట్ చేయండి.</p>
-        <input type="text" id="widgetTitleInput" placeholder="Feature Title (ఉదా: Daily Notice / Calculator)" style="width:100%; padding:9px; border:1px solid #ccc; border-radius:6px; margin-bottom:8px; box-sizing:border-box;">
-        <textarea id="widgetCodeInput" rows="6" placeholder="HTML / CSS / JS కోడ్ ఇక్కడ పేస్ట్ చేయండి..." style="width:100%; padding:9px; border:1px solid #ccc; border-radius:6px; margin-bottom:10px; font-family:monospace; box-sizing:border-box;"></textarea>
+        <p style="font-size:13px; opacity:0.85;">Add custom HTML, CSS, or JavaScript widgets directly to the side drawer for all users.</p>
+        <input type="text" id="widgetTitleInput" placeholder="Feature Title (e.g., Daily Notice / Calculator)" style="width:100%; padding:9px; border:1px solid #ccc; border-radius:6px; margin-bottom:8px; box-sizing:border-box;">
+        <textarea id="widgetCodeInput" rows="6" placeholder="Paste your HTML / CSS / JS code here..." style="width:100%; padding:9px; border:1px solid #ccc; border-radius:6px; margin-bottom:10px; font-family:monospace; box-sizing:border-box;"></textarea>
         <button id="addCustomWidgetBtn" class="btn-primary" style="padding:9px 14px;">+ Create & Publish Feature</button>
       </div>
       <div id="customWidgetsList"></div>
@@ -211,7 +211,7 @@ function injectAdminExtensions() {
     document.getElementById("addCustomWidgetBtn").addEventListener("click", () => {
       const title = document.getElementById("widgetTitleInput").value.trim();
       const code = document.getElementById("widgetCodeInput").value.trim();
-      if (!title || !code) return showToast("Title మరియు Code రెండూ ఎంటర్ చేయండి!");
+      if (!title || !code) return showToast("Please enter both Title and Code!");
       customWidgets.push({ id: "w_" + Date.now(), title, code });
       saveLocalState();
       document.getElementById("widgetTitleInput").value = "";
@@ -246,12 +246,12 @@ function injectAdminExtensions() {
 function updateGitHubStatusUI(ok, msg) {
   const el = document.getElementById("ghTokenStatus");
   if (!el) return;
-  el.textContent = (ok ? "✅ " : "⚠️ ") + msg;
+  el.textContent = (ok ? "OK: " : "Warning: ") + msg;
   el.style.background = ok ? "rgba(46, 125, 50, 0.15)" : "rgba(230, 81, 0, 0.14)";
   el.style.color = ok ? "#1b5e20" : "#bf360c";
 }
 
-/* ================================ GITHUB LIVE SYNC (READ & WRITE site-data.json) ================================ */
+/* ================================ GITHUB LIVE SYNC (SAFE READ & WRITE site-data.json) ================================ */
 function saveLocalState() {
   localStorage.setItem("ssc247_post_meta", JSON.stringify(postMeta));
   localStorage.setItem("ssc247_folders", JSON.stringify(folders));
@@ -274,7 +274,7 @@ async function verifyAndSaveGitHubToken() {
         Accept: "application/vnd.github+json"
       }
     });
-    if (!res.ok) throw new Error("Invalid Token or Repo access denied.");
+    if (!res.ok) throw new Error("Invalid Token or Repository access denied.");
     const repoData = await res.json();
     if (repoData.permissions && !repoData.permissions.push) {
       throw new Error("Token does not have Write/Contents permission.");
@@ -285,9 +285,14 @@ async function verifyAndSaveGitHubToken() {
     localStorage.setItem("ssc247_gh_token", GITHUB_TOKEN);
     localStorage.setItem("ssc247_gh_branch", GITHUB_BRANCH);
 
+    // Pull existing live data first so nothing on GitHub gets erased
+    const hasExistingData = await fetchLiveSiteData();
+    if (!hasExistingData) {
+      await pushSiteDataToGitHub(true);
+    }
+
     updateGitHubStatusUI(true, `Connected to ${GITHUB_USER}/${GITHUB_REPO} (${GITHUB_BRANCH})`);
-    showToast("GitHub Token Verified & Connected!");
-    await pushSiteDataToGitHub(true);
+    showToast("GitHub Token Verified & Existing Data Preserved!");
   } catch (err) {
     updateGitHubStatusUI(false, err.message);
     showToast("Verification failed: " + err.message);
@@ -296,11 +301,34 @@ async function verifyAndSaveGitHubToken() {
 
 async function fetchLiveSiteData() {
   const cacheBust = `?t=${Date.now()}`;
-  const rawUrl = `https://raw.githubusercontent.com/${GITHUB_USER}/${GITHUB_REPO}/${GITHUB_BRANCH}/${SITE_DATA_FILE}${cacheBust}`;
   try {
-    const res = await fetch(rawUrl, { cache: "no-store" });
-    if (!res.ok) return false;
-    const data = await res.json();
+    let data = null;
+
+    // Prefer authenticated GitHub API (zero CDN cache delay) if token is available
+    if (GITHUB_TOKEN) {
+      const apiUrl = `https://api.github.com/repos/${GITHUB_USER}/${GITHUB_REPO}/contents/${SITE_DATA_FILE}?ref=${GITHUB_BRANCH}&t=${Date.now()}`;
+      const apiRes = await fetch(apiUrl, {
+        cache: "no-store",
+        headers: {
+          Authorization: `Bearer ${GITHUB_TOKEN}`,
+          Accept: "application/vnd.github+json"
+        }
+      });
+      if (apiRes.ok) {
+        const fileObj = await apiRes.json();
+        if (fileObj.content) {
+          data = JSON.parse(base64ToUtf8(fileObj.content));
+        }
+      }
+    }
+
+    // Fallback to public raw URL for visitors
+    if (!data) {
+      const rawUrl = `https://raw.githubusercontent.com/${GITHUB_USER}/${GITHUB_REPO}/${GITHUB_BRANCH}/${SITE_DATA_FILE}${cacheBust}`;
+      const res = await fetch(rawUrl, { cache: "no-store" });
+      if (!res.ok) return false;
+      data = await res.json();
+    }
 
     if (Array.isArray(data.folders) && data.folders.length) folders = data.folders;
     if (data.postMeta && typeof data.postMeta === "object") postMeta = data.postMeta;
@@ -329,7 +357,7 @@ async function fetchLiveSiteData() {
 
 async function pushSiteDataToGitHub(showFeedback = false) {
   if (!GITHUB_TOKEN) {
-    if (showFeedback) showToast("First add & verify your GitHub Token in GitHub Sync tab.");
+    if (showFeedback) showToast("First add & verify your GitHub Token in the GitHub Sync tab.");
     return false;
   }
   if (isSyncing) return false;
@@ -339,8 +367,9 @@ async function pushSiteDataToGitHub(showFeedback = false) {
     const apiUrl = `https://api.github.com/repos/${GITHUB_USER}/${GITHUB_REPO}/contents/${SITE_DATA_FILE}`;
     let sha = null;
 
-    // Get existing file SHA if it exists
+    // Fetch existing file SHA to update safely without conflicts
     const getRes = await fetch(`${apiUrl}?ref=${GITHUB_BRANCH}&t=${Date.now()}`, {
+      cache: "no-store",
       headers: {
         Authorization: `Bearer ${GITHUB_TOKEN}`,
         Accept: "application/vnd.github+json"
@@ -353,7 +382,7 @@ async function pushSiteDataToGitHub(showFeedback = false) {
 
     const payloadObj = {
       updatedAt: new Date().toISOString(),
-      folders,
+      folders: folders.length ? folders : DEFAULT_FOLDERS,
       postMeta,
       themeColors,
       profile,
@@ -384,7 +413,7 @@ async function pushSiteDataToGitHub(showFeedback = false) {
     }
 
     updateGitHubStatusUI(true, `Synced Live at ${formatDate12Hr().timePart}`);
-    if (showFeedback) showToast("✅ Live data synced to all users!");
+    if (showFeedback) showToast("Live data synced to all users!");
     return true;
   } catch (err) {
     updateGitHubStatusUI(false, "Sync Error: " + err.message);
@@ -612,7 +641,7 @@ function getFolderPath(folderId) {
 
 function getFolderPathString(folderId) {
   const path = getFolderPath(folderId);
-  return path.length ? path.map(f => f.title).join(" › ") : folderId;
+  return path.length ? path.map(f => f.title).join(" > ") : folderId;
 }
 
 function getTopParentId(folderId) {
@@ -809,7 +838,7 @@ function renderPosts() {
           .map((f, i) =>
             i === path.length - 1
               ? `<strong>${f.title}</strong>`
-              : `<span onclick="openFolder('${f.id}')" style="cursor:pointer; color:var(--primary); text-decoration:underline;">${f.title}</span> <span>›</span>`
+              : `<span onclick="openFolder('${f.id}')" style="cursor:pointer; color:var(--primary); text-decoration:underline;">${f.title}</span> <span>&rsaquo;</span>`
           )
           .join(" ")}
       </div>
@@ -825,7 +854,7 @@ function renderPosts() {
           <div class="post-card" onclick="openFolder('${sf.id}')" style="cursor:pointer; border-left:4px solid var(--primary);">
             <div>
               <div class="card-top-meta">
-                <span class="badge">📁 FOLDER</span>
+                <span class="badge">FOLDER</span>
                 ${childCount ? `<small style="opacity:0.75;">${childCount} Sub-folders</small>` : ""}
               </div>
               <div class="post-title">${sf.title}</div>
@@ -833,7 +862,7 @@ function renderPosts() {
             </div>
             <div class="card-footer" style="display:flex; justify-content:space-between; align-items:center; margin-top:10px;">
               <small style="opacity:0.75;">${count} Post(s)</small>
-              <span class="open-btn" style="padding:6px 12px; font-size:13px;">Open Folder →</span>
+              <span class="open-btn" style="padding:6px 12px; font-size:13px;">Open Folder &rarr;</span>
             </div>
           </div>
         `;
@@ -846,7 +875,7 @@ function renderPosts() {
       .map(p => {
         const isPdf = p.mode === "PDF";
         const isExam = p.mode === "Exam";
-        const btnText = isPdf ? "Open PDF →" : isExam ? "Start Exam →" : "Open →";
+        const btnText = isPdf ? "Open PDF &rarr;" : isExam ? "Start Exam &rarr;" : "Open &rarr;";
         const shareUrl = `${window.location.origin}/${p.url}`;
 
         return `
@@ -854,7 +883,7 @@ function renderPosts() {
             <div>
               <div class="card-top-meta">
                 <div>
-                  <span class="badge">${p.pinned ? "PIN • " : ""}${currentFolder.title}</span>
+                  <span class="badge">${p.pinned ? "PIN - " : ""}${currentFolder.title}</span>
                   ${p.trending ? `<span class="badge-trending">NEW</span>` : ""}
                 </div>
               </div>
@@ -915,11 +944,11 @@ function renderAdminTable() {
         <td>
           ${
             p.isNewlyAdded
-              ? `<span onclick="dismissNewBadge('${p.name}')" title="Click to dismiss" style="display:inline-block; background:#e65100; color:#fff; font-size:10px; font-weight:bold; padding:2px 6px; border-radius:4px; margin-bottom:4px; cursor:pointer;">✨ NEWLY ADDED</span><br>`
+              ? `<span onclick="dismissNewBadge('${p.name}')" title="Click to dismiss" style="display:inline-block; background:#e65100; color:#fff; font-size:10px; font-weight:bold; padding:2px 6px; border-radius:4px; margin-bottom:4px; cursor:pointer;">NEWLY ADDED</span><br>`
               : ""
           }
           <input type="text" class="inline-edit-title" value="${p.title.replace(/"/g, "&quot;")}" onchange="autoSaveTitle('${p.name}', this.value)" style="width:100%; padding:5px; border:1px solid #ccc; border-radius:4px;">
-          <span class="meta-date">${p.releaseDate} • ${p.url}</span>
+          <span class="meta-date">${p.releaseDate} | ${p.url}</span>
         </td>
         <td><button class="toggle-btn ${p.visibility === "Public" ? "toggle-public" : "toggle-private"}" onclick="toggleVisibility('${p.name}')">${p.visibility}</button></td>
         <td><button class="toggle-btn ${p.trending ? "toggle-private" : ""}" onclick="toggleTrending('${p.name}')">${p.trending ? "ON" : "Mark"}</button></td>
@@ -1042,7 +1071,7 @@ function renderFoldersAdmin() {
 function quickAddSubFolder(parentId) {
   const parent = getFolderById(parentId);
   if (!parent) return;
-  const title = prompt(`"${getFolderPathString(parentId)}" లోపల కొత్త Sub-Folder పేరు ఎంటర్ చేయండి:`);
+  const title = prompt(`Enter new Sub-Folder name inside "${getFolderPathString(parentId)}":`);
   if (!title || !title.trim()) return;
   const subtitle = prompt("Subtitle / Description (Optional):") || "";
   folders.push({ id: "f_" + Date.now(), title: title.trim(), subtitle: subtitle.trim(), parentId });
@@ -1228,7 +1257,7 @@ function renderVisitors() {
         <td>
           <strong>${v.lastDate || ""}</strong><br>
           <small>${v.lastTime || v.lastSeen || ""}</small><br>
-          <span style="font-size:11px; color:var(--primary); font-weight:bold;">⏱ ${v.lastDuration || "1s"}</span>
+          <span style="font-size:11px; color:var(--primary); font-weight:bold;">Time: ${v.lastDuration || "1s"}</span>
         </td>
         <td><button class="btn-danger" onclick="blockIP('${v.ip}','Manual Block')">Block</button></td>
       </tr>
@@ -1307,7 +1336,7 @@ function openAdminPanel() {
   updateBackButton();
 
   const newCount = allPosts.filter(p => p.isNewlyAdded).length;
-  if (newCount > 0) showToast(`✨ ${newCount} Newly Added post(s) from GitHub!`);
+  if (newCount > 0) showToast(`${newCount} Newly Added post(s) from GitHub!`);
 }
 
 function closeAdminPanel() {

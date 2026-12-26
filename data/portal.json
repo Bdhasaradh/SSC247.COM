@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updatedAt": 1798141339989,
+  "updatedAt": 1798302690170,
   "site": {
     "title": "Document & PDF Portal",
     "profilePhoto": "",
@@ -29,5 +29,27 @@
       "topics": []
     }
   ],
-  "posts": []
+  "posts": [
+    {
+      "id": 1798302685658,
+      "title": "APPSC ASO MPSO  300 Questions",
+      "desc": "",
+      "date": "26/12/2026",
+      "sectionId": "sec_home",
+      "topicId": "",
+      "subTopicId": "",
+      "subSubTopicId": "",
+      "postType": "file",
+      "customCode": "",
+      "fileName": "APPSC_ASO_2026_Telugu_300_Solved_MCQs.pdf",
+      "fileExt": "PDF",
+      "fileSize": "302.78 KB",
+      "mimeType": "application/pdf",
+      "symbol": "📄",
+      "showSymbol": true,
+      "isNew": true,
+      "isPinned": false,
+      "url": "https://raw.githubusercontent.com/Bdhasaradh/SSC247.COM/main/uploads/1798302685658.pdf"
+    }
+  ]
 }

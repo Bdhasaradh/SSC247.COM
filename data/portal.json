@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updatedAt": 1798303137504,
+  "updatedAt": 1798303285435,
   "site": {
     "title": "Document & PDF Portal",
     "profilePhoto": "",
@@ -30,6 +30,27 @@
     }
   ],
   "posts": [
+    {
+      "id": 1798303281046,
+      "title": "APPSC ASO MPSO  300 Questions GS + STATICS",
+      "desc": "",
+      "date": "26/12/2026",
+      "sectionId": "sec_home",
+      "topicId": "",
+      "subTopicId": "",
+      "subSubTopicId": "",
+      "postType": "file",
+      "customCode": "",
+      "fileName": "APPSC_ASO_MPSO_2026_NEW_300_Hard_English.pdf",
+      "fileExt": "PDF",
+      "fileSize": "582.09 KB",
+      "mimeType": "application/pdf",
+      "symbol": "📄",
+      "showSymbol": true,
+      "isNew": true,
+      "isPinned": false,
+      "url": "https://raw.githubusercontent.com/Bdhasaradh/SSC247.COM/main/uploads/1798303281046.pdf"
+    },
     {
       "id": 1798303107562,
       "title": "APPSC ASO MPSO  GS English medium",

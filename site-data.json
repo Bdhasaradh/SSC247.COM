@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-26T06:23:20.562Z",
+  "updatedAt": "2026-12-26T06:23:25.496Z",
   "folders": [
     {
       "id": "home",
@@ -213,8 +213,8 @@
     }
   },
   "themeColors": {
-    "primary": "#065f46",
-    "secondary": "#10b981"
+    "primary": "#991b1b",
+    "secondary": "#dc2626"
   },
   "profile": {
     "name": "SSC247 Admin",

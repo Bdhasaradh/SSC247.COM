@@ -1,229 +1,455 @@
 {
-  "updatedAt": "2026-12-26T06:23:34.777Z",
+  "schema": "ssc247-public-v1",
+  "updatedAt": "2026-12-26T14:56:48.181Z",
   "folders": [
     {
       "id": "home",
       "title": "Home",
       "subtitle": "",
-      "parentId": ""
+      "parentId": "",
+      "paid": true
     },
     {
       "id": "exams",
       "title": "Exams",
       "subtitle": "",
-      "parentId": ""
+      "parentId": "",
+      "paid": true
     },
     {
       "id": "pdfs",
       "title": "PDFs",
       "subtitle": "",
-      "parentId": ""
+      "parentId": "",
+      "paid": true
     },
     {
       "id": "f_1798163254041",
       "title": "Daily Current affairs",
       "subtitle": "",
-      "parentId": ""
+      "parentId": "",
+      "paid": true
     },
     {
       "id": "f_1798163275710",
       "title": "December",
       "subtitle": "22-12-2026",
-      "parentId": "f_1798163254041"
+      "parentId": "f_1798163254041",
+      "paid": true
     },
     {
-      "id": "f_1798265724528",
-      "title": "TSPSC",
-      "subtitle": "polity",
-      "parentId": "home"
-    },
-    {
-      "id": "f_1798265923210",
-      "title": "maths",
-      "subtitle": "maths",
-      "parentId": "home"
-    },
-    {
-      "id": "f_1798266032609",
-      "title": "maths",
+      "id": "folder_367f4bf1-8cde-4443-8de8-1e59e12027f4",
+      "title": "MPSO / ASO 👉 TG & AP",
       "subtitle": "",
-      "parentId": "home"
+      "parentId": "",
+      "paid": false
+    },
+    {
+      "id": "folder_d6a82f6b-26a8-4d79-8cde-1462cac96f57",
+      "title": "APPSC",
+      "subtitle": "",
+      "parentId": "folder_367f4bf1-8cde-4443-8de8-1e59e12027f4",
+      "paid": false
+    },
+    {
+      "id": "folder_1f69cfd2-dbca-4f27-a6f2-3c8845d11aa1",
+      "title": "TGPSC",
+      "subtitle": "",
+      "parentId": "folder_367f4bf1-8cde-4443-8de8-1e59e12027f4",
+      "paid": false
     }
   ],
+  "plans": [
+    {
+      "id": "plan_096ef5f7-b305-459e-af23-2e600d8dcb11",
+      "name": "Premium",
+      "details": "Good",
+      "price": 99,
+      "days": 30,
+      "folders": [
+        "home",
+        "exams",
+        "pdfs",
+        "f_1798163254041",
+        "f_1798163275710"
+      ],
+      "visible": true
+    },
+    {
+      "id": "plan_047b84d9-3ba3-4925-a2c6-134c5384d282",
+      "name": "Starter",
+      "details": "Good",
+      "price": 9,
+      "days": 3,
+      "folders": [
+        "exams",
+        "pdfs",
+        "f_1798163254041",
+        "f_1798163275710"
+      ],
+      "visible": true
+    },
+    {
+      "id": "plan_3e14913d-40a5-40ed-9bec-0c23a4923e74",
+      "name": "Basic",
+      "details": "Good",
+      "price": 49,
+      "days": 15,
+      "folders": [
+        "home",
+        "exams",
+        "pdfs",
+        "f_1798163254041",
+        "f_1798163275710"
+      ],
+      "visible": true
+    },
+    {
+      "id": "plan_df6475b1-9e91-4193-a72c-8845650313db",
+      "name": "Starter",
+      "details": "Good",
+      "price": 10,
+      "days": 7,
+      "folders": [
+        "home"
+      ],
+      "visible": true
+    }
+  ],
+  "contactSettings": {
+    "phone": "",
+    "whatsapp": "+918328130731",
+    "group": "",
+    "approvalMinutes": 10,
+    "guidance": ""
+  },
+  "themeColors": {
+    "primary": "#1c1917",
+    "secondary": "#57534e"
+  },
+  "profile": {
+    "name": "SSC247 Admin",
+    "bio": "Independent Exam Preparation Platform",
+    "customInfo": "",
+    "menuSide": "left",
+    "pagesPlace": "both",
+    "avatar": ""
+  },
+  "socials": {},
+  "slides": [],
   "postMeta": {
-    "Pdf.html": {
+    "2026-current-polity-elections-collegium-ucc-delimitation-top-100-mcqs.html": {
+      "title": "2026 current polity elections collegium ucc delimitation top 100 mcqs",
       "sections": [
         "pdfs"
       ],
       "mode": "Open",
-      "isNewlyAdded": false
-    },
-    "2026-current-polity-elections-collegium-ucc-delimitation-top-100-mcqs.html": {
-      "sections": [
-        "pdfs"
-      ],
-      "isNewlyAdded": false
+      "hidden": false,
+      "pinned": false,
+      "trending": false,
+      "freeSample": true,
+      "date": ""
     },
     "22-december-2026-current-affairs-telugu-english.html": {
+      "title": "22 december 2026 current affairs telugu english",
       "sections": [
         "f_1798163275710",
-        "pdfs",
-        "f_1798265724528"
+        "pdfs"
       ],
-      "isNewlyAdded": false
+      "mode": "Open",
+      "hidden": false,
+      "pinned": false,
+      "trending": false,
+      "freeSample": false,
+      "date": ""
     },
     "Aso.html": {
+      "title": "Aso",
       "sections": [
-        "pdfs",
-        "f_1798265724528"
+        "pdfs"
       ],
-      "isNewlyAdded": false
+      "mode": "Open",
+      "hidden": false,
+      "pinned": false,
+      "trending": false,
+      "freeSample": false,
+      "date": ""
     },
     "Current-Affairs-1000.html": {
+      "title": "Current Affairs 1000",
       "sections": [
         "pdfs"
       ],
-      "isNewlyAdded": false
+      "mode": "Open",
+      "hidden": false,
+      "pinned": false,
+      "trending": false,
+      "freeSample": false,
+      "date": ""
     },
     "Friends.html": {
+      "title": "Friends",
       "sections": [
         "pdfs"
       ],
-      "isNewlyAdded": false
+      "mode": "Open",
+      "hidden": false,
+      "pinned": false,
+      "trending": false,
+      "freeSample": false,
+      "date": ""
     },
     "INDIAN-GEOGRAPHY.html": {
+      "title": "INDIAN GEOGRAPHY",
       "sections": [
         "pdfs"
       ],
-      "isNewlyAdded": false
+      "mode": "Open",
+      "hidden": false,
+      "pinned": false,
+      "trending": false,
+      "freeSample": false,
+      "date": ""
+    },
+    "Pdf.html": {
+      "title": "Pdf",
+      "sections": [
+        "pdfs"
+      ],
+      "mode": "Open",
+      "hidden": false,
+      "pinned": false,
+      "trending": false,
+      "freeSample": false,
+      "date": ""
     },
     "Telangana-History.html": {
+      "title": "Telangana History",
       "sections": [
         "pdfs"
       ],
-      "isNewlyAdded": false
+      "mode": "Open",
+      "hidden": false,
+      "pinned": false,
+      "trending": false,
+      "freeSample": false,
+      "date": ""
     },
     "Telangana-police-2026.html": {
+      "title": "Telangana police 2026",
       "sections": [
         "pdfs"
       ],
-      "isNewlyAdded": false
+      "mode": "Open",
+      "hidden": false,
+      "pinned": false,
+      "trending": false,
+      "freeSample": false,
+      "date": ""
     },
     "biology-quick-revision-table-tgpsc-tslprb-2026.html": {
+      "title": "Biology quick revision table tgpsc tslprb 2026",
       "sections": [
         "pdfs"
       ],
-      "isNewlyAdded": false
+      "mode": "Open",
+      "hidden": false,
+      "pinned": false,
+      "trending": false,
+      "freeSample": false,
+      "date": ""
     },
     "indian-telangana-geography-500-exam-oriented-questions-units-1-12-2026.html": {
+      "title": "Indian telangana geography 500 exam oriented questions units 1 12 2026",
       "sections": [
         "pdfs"
       ],
-      "isNewlyAdded": false
+      "mode": "Open",
+      "hidden": false,
+      "pinned": false,
+      "trending": false,
+      "freeSample": false,
+      "date": ""
     },
     "telangana-police-constable-2026-300-current-affairs-50-wide-scrollable-gk-columns.html": {
+      "title": "Telangana police constable 2026 300 current affairs 50 wide scrollable gk columns",
       "sections": [
         "pdfs"
       ],
-      "isNewlyAdded": false
+      "mode": "Open",
+      "hidden": false,
+      "pinned": false,
+      "trending": false,
+      "freeSample": false,
+      "date": ""
     },
     "telangana-police-constable-2026-english-500-questions-10-grammar-pattern-tables.html": {
+      "title": "Telangana police constable 2026 english 500 questions 10 grammar pattern tables",
       "sections": [
         "pdfs"
       ],
-      "isNewlyAdded": false
+      "mode": "Open",
+      "hidden": false,
+      "pinned": false,
+      "trending": false,
+      "freeSample": false,
+      "date": ""
     },
     "telangana-police-constable-2026-ssc-cgl-level-mock-test.html": {
+      "title": "Telangana police constable 2026 ssc cgl level mock test",
       "sections": [
         "pdfs"
       ],
-      "isNewlyAdded": false
+      "mode": "Open",
+      "hidden": false,
+      "pinned": false,
+      "trending": false,
+      "freeSample": false,
+      "date": ""
     },
     "telangana-police-constable-300-current-affairs-2026-modi-awards-governors-tables.html": {
+      "title": "Telangana police constable 300 current affairs 2026 modi awards governors tables",
       "sections": [
         "pdfs"
       ],
-      "isNewlyAdded": false
+      "mode": "Open",
+      "hidden": false,
+      "pinned": false,
+      "trending": false,
+      "freeSample": false,
+      "date": ""
     },
     "telangana-police-constable-hard-model-paper-2026-with-solutions-pdf.html": {
+      "title": "Telangana police constable hard model paper 2026 with solutions pdf",
       "sections": [
         "pdfs"
       ],
-      "isNewlyAdded": false
+      "mode": "Open",
+      "hidden": false,
+      "pinned": false,
+      "trending": false,
+      "freeSample": false,
+      "date": ""
     },
     "telangana-police-constable-si-2026-extreme-hard-only-gk-200-questions.html": {
+      "title": "Telangana police constable si 2026 extreme hard only gk 200 questions",
       "sections": [
         "pdfs"
       ],
-      "isNewlyAdded": false
+      "mode": "Open",
+      "hidden": false,
+      "pinned": false,
+      "trending": false,
+      "freeSample": false,
+      "date": ""
     },
     "telangana-police-constable-si-2026-only-gk-200-questions-aee-pcb-dcb-level.html": {
+      "title": "Telangana police constable si 2026 only gk 200 questions aee pcb dcb level",
       "sections": [
         "pdfs"
       ],
-      "isNewlyAdded": false
+      "mode": "Open",
+      "hidden": false,
+      "pinned": false,
+      "trending": false,
+      "freeSample": false,
+      "date": ""
     },
     "telangana-police-constable-tgslprb-2026-200-questions-model-paper.html": {
+      "title": "Telangana police constable tgslprb 2026 200 questions model paper",
       "sections": [
         "pdfs"
       ],
-      "isNewlyAdded": false
+      "mode": "Open",
+      "hidden": false,
+      "pinned": false,
+      "trending": false,
+      "freeSample": false,
+      "date": ""
     },
     "telangana-police-constable-ultra-hard-paper-2-2026-jan-dec-gk.html": {
+      "title": "Telangana police constable ultra hard paper 2 2026 jan dec gk",
       "sections": [
         "pdfs"
       ],
-      "isNewlyAdded": false
+      "mode": "Open",
+      "hidden": false,
+      "pinned": false,
+      "trending": false,
+      "freeSample": false,
+      "date": ""
     },
     "telangana-si-prelims-cbt-portal (1).html": {
+      "title": "Telangana si prelims cbt portal (1)",
       "sections": [
         "pdfs"
       ],
-      "isNewlyAdded": false
+      "mode": "Open",
+      "hidden": false,
+      "pinned": false,
+      "trending": false,
+      "freeSample": false,
+      "date": ""
     },
     "telangana-states-national-world-summits-current-affairs-2026-200-questions.html": {
+      "title": "Telangana states national world summits current affairs 2026 200 questions",
       "sections": [
         "pdfs"
       ],
-      "isNewlyAdded": false
+      "mode": "Open",
+      "hidden": false,
+      "pinned": false,
+      "trending": false,
+      "freeSample": false,
+      "date": ""
     },
     "telangana.html": {
+      "title": "Telangana",
       "sections": [
         "pdfs"
       ],
-      "isNewlyAdded": false
+      "mode": "Open",
+      "hidden": false,
+      "pinned": false,
+      "trending": false,
+      "freeSample": false,
+      "date": ""
     },
     "tgpsc-tgslprb-ssc-chsl-2026-general-science-400-questions-28-revision-tables.html": {
+      "title": "Tgpsc tgslprb ssc chsl 2026 general science 400 questions 28 revision tables",
       "sections": [
         "pdfs"
       ],
-      "isNewlyAdded": false
+      "mode": "Open",
+      "hidden": false,
+      "pinned": false,
+      "trending": false,
+      "freeSample": false,
+      "date": ""
     },
     "tgslprb-constable-200-questions-paper-2026-telugu-solutions.html": {
+      "title": "Tgslprb constable 200 questions paper 2026 telugu solutions",
       "sections": [
         "pdfs"
       ],
-      "isNewlyAdded": false
+      "mode": "Open",
+      "hidden": false,
+      "pinned": false,
+      "trending": false,
+      "freeSample": false,
+      "date": ""
     },
     "శాతవాహనులు.html": {
+      "title": "శాతవాహనులు",
       "sections": [
         "pdfs"
       ],
-      "isNewlyAdded": false
+      "mode": "Open",
+      "hidden": false,
+      "pinned": false,
+      "trending": false,
+      "freeSample": false,
+      "date": ""
     }
-  },
-  "themeColors": {
-    "primary": "#0f172a",
-    "secondary": "#334155"
-  },
-  "profile": {
-    "name": "SSC247 Admin",
-    "bio": "Free Exam & PDF Portal",
-    "customInfo": "",
-    "avatar": "",
-    "menuSide": "left",
-    "pagesPlace": "both"
-  },
-  "socials": {},
-  "customWidgets": []
+  }
 }

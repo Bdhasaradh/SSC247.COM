@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updatedAt": 1798303610110,
+  "updatedAt": 1798303697187,
   "site": {
     "title": "Document & PDF Portal",
     "profilePhoto": "",
@@ -41,6 +41,27 @@
     }
   ],
   "posts": [
+    {
+      "id": 1798303692936,
+      "title": "TGPSC ASO MPSO  English medium",
+      "desc": "",
+      "date": "26/12/2026",
+      "sectionId": "sec_home",
+      "topicId": "",
+      "subTopicId": "",
+      "subSubTopicId": "",
+      "postType": "file",
+      "customCode": "",
+      "fileName": "TGPSC_ASO_MPSO_2026_Business_Statistics_I_II_150_Hard_English.pdf",
+      "fileExt": "PDF",
+      "fileSize": "325.50 KB",
+      "mimeType": "application/pdf",
+      "symbol": "📄",
+      "showSymbol": true,
+      "isNew": false,
+      "isPinned": false,
+      "url": "https://raw.githubusercontent.com/Bdhasaradh/SSC247.COM/main/uploads/1798303692936.pdf"
+    },
     {
       "id": 1798303604314,
       "title": "TGPSC ASO MPSO  Paper 2",

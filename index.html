@@ -3,8 +3,47 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>SSC247.com — state & Cental Jobs Portal & PDFs</title>
+  <title>SSC247 | Smart Study Centre 24/7 | Independent Exam Preparation Platform</title>
+  <meta name="description" content="SSC247 (Smart Study Centre 24/7) is an independent exam preparation platform offering study resources, PDFs and mock tests for state and central competitive examinations. Not affiliated with the Staff Selection Commission or any government authority.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="SSC247">
+  <meta property="og:title" content="SSC247 | Smart Study Centre 24/7 | Independent Exam Preparation Platform">
+  <meta property="og:description" content="Independent exam preparation platform for study resources, PDFs and mock tests. Not affiliated with the Staff Selection Commission or any government authority.">
+  <meta property="og:url" content="https://ssc247.com/">
   <link rel="stylesheet" href="style.css">
+  <style>
+    /* Scoped branding styles: preserve the existing site stylesheet. */
+    .ssc247-full-name {
+      margin: 4px 0;
+      font-size: clamp(15px, 3.5vw, 20px);
+      font-weight: 700;
+      line-height: 1.4;
+      overflow-wrap: anywhere;
+    }
+    .ssc247-disclaimer {
+      box-sizing: border-box;
+      width: 100%;
+      max-width: 900px;
+      margin: 12px auto;
+      padding: 12px 14px;
+      border: 1px solid #94a3b8;
+      border-radius: 10px;
+      background: #f8fafc;
+      color: #172033;
+      text-align: left;
+      font-size: 14px;
+      line-height: 1.5;
+      overflow-wrap: anywhere;
+    }
+    .ssc247-disclaimer strong { display: block; margin-bottom: 4px; }
+    .ssc247-disclaimer p { margin: 0; }
+    .ssc247-footer-brand { margin: 6px 0; font-weight: 700; line-height: 1.5; }
+    body.dark-mode .ssc247-disclaimer {
+      background: #1e293b;
+      color: #f8fafc;
+      border-color: #64748b;
+    }
+  </style>
 </head>
 <body class="light-mode">
 
@@ -28,7 +67,7 @@
         <img id="drawerAvatar" src="https://via.placeholder.com/64?text=Admin" alt="Admin">
         <div>
           <h3 id="drawerAdminName">SSC247 Admin</h3>
-          <p id="drawerAdminBio">Free Exam & PDF Portal</p>
+          <p id="drawerAdminBio">Independent Exam Preparation Platform</p>
         </div>
       </div>
       <button id="closeDrawerBtn" class="close-icon">✕</button>
@@ -39,7 +78,7 @@
       <a href="about.html">About Us</a>
       <a href="contact.html">Contact Us</a>
       <a href="privacy-policy.html">Privacy Policy</a>
-      <a href="terms.html">Terms & Conditions</a>
+      <a href="terms.html">Terms &amp; Conditions</a>
       <a href="disclaimer.html">Disclaimer</a>
     </nav>
   </aside>
@@ -47,9 +86,16 @@
   <!-- Main Header -->
   <header class="site-header" id="siteHeader">
     <div class="brand-wrap">
-      <h1 class="brand-logo"><span class="brand-main">SSC247</span><span class="brand-dot">.com</span></h1>
-      <p class="brand-tagline">State & Central Exam Portal • PDF Downloads • Daily Mock Tests</p>
+      <h1 class="brand-logo"><span class="brand-main">SSC</span><span class="brand-dot">247</span></h1>
+      <p class="ssc247-full-name">Smart Study Centre 24/7</p>
+      <p class="brand-tagline">Independent Exam Preparation Platform</p>
     </div>
+
+    <!-- Homepage Disclaimer -->
+    <aside id="homeDisclaimer" class="ssc247-disclaimer" aria-label="Platform disclaimer">
+      <strong>Important Disclaimer</strong>
+      <p>SSC247 is an independent educational platform. It is not affiliated with the Staff Selection Commission or any government authority.</p>
+    </aside>
 
     <!-- Header Slides Banner -->
     <div id="headerSlidesWrap" class="header-slides"></div>
@@ -92,7 +138,7 @@
     <div class="admin-shell">
       <div class="admin-topbar">
         <div>
-          <h2>SSC247.com Private Admin Console</h2>
+          <h2>SSC247 Private Admin Console</h2>
           <span class="sub-info">Tap any top section tab above to close Admin and view live posts.</span>
         </div>
         <div class="admin-topbar-btns">
@@ -103,12 +149,12 @@
       <!-- Admin Sub-Tabs -->
       <div class="admin-tabs">
         <button class="admin-tab active" data-tab="tab-posts">📄 GitHub Posts</button>
-        <button class="admin-tab" data-tab="tab-folders">📁 Folders & Posts</button>
+        <button class="admin-tab" data-tab="tab-folders">📁 Folders &amp; Posts</button>
         <button class="admin-tab" data-tab="tab-slides">🖼️ Header Slides</button>
         <button class="admin-tab" data-tab="tab-theme">🎨 Colors</button>
-        <button class="admin-tab" data-tab="tab-profile">👤 Profile & Social</button>
-        <button class="admin-tab" data-tab="tab-visitors">🌐 Visitors & IP</button>
-        <button class="admin-tab" data-tab="tab-security">🛡️ Security & Blocked</button>
+        <button class="admin-tab" data-tab="tab-profile">👤 Profile &amp; Social</button>
+        <button class="admin-tab" data-tab="tab-visitors">🌐 Visitors &amp; IP</button>
+        <button class="admin-tab" data-tab="tab-security">🛡️ Security &amp; Blocked</button>
       </div>
 
       <!-- TAB 1: GitHub Posts Manager -->
@@ -135,7 +181,7 @@
               <tr>
                 <th><input type="checkbox" id="selectAllPosts"></th>
                 <th>#</th>
-                <th>Title (Auto-saves) & Date</th>
+                <th>Title (Auto-saves) &amp; Date</th>
                 <th>Visibility</th>
                 <th>🔥 Trending</th>
                 <th>Pin</th>
@@ -186,7 +232,7 @@
       <!-- TAB 4: Website Colors -->
       <div class="admin-tab-content" id="tab-theme">
         <div class="card-panel">
-          <h3>Tap a Color Theme (Applies & Saves Live)</h3>
+          <h3>Tap a Color Theme (Applies &amp; Saves Live)</h3>
           <div class="color-swatches">
             <button class="swatch" data-primary="#0d47a1" data-secondary="#1976d2" style="background:linear-gradient(135deg,#0d47a1,#1976d2)">Royal Blue</button>
             <button class="swatch" data-primary="#0f172a" data-secondary="#334155" style="background:linear-gradient(135deg,#0f172a,#334155)">Midnight Dark</button>
@@ -200,12 +246,12 @@
       <!-- TAB 5: Profile, Social Links & Pages Placement -->
       <div class="admin-tab-content" id="tab-profile">
         <div class="card-panel">
-          <h3>Menu & Policy Pages Placement</h3>
+          <h3>Menu &amp; Policy Pages Placement</h3>
           <div class="inline-checks">
             <button id="menuLeftBtn" class="btn-secondary">⬅️ 3-Bar Left</button>
             <button id="menuRightBtn" class="btn-secondary">3-Bar Right ➡️</button>
             <select id="pagesPlacementSelect">
-              <option value="both">Pages: Both Footer & 3-Bar Menu</option>
+              <option value="both">Pages: Both Footer &amp; 3-Bar Menu</option>
               <option value="footer">Pages: Footer Only</option>
               <option value="drawer">Pages: 3-Bar Menu Only</option>
             </select>
@@ -213,7 +259,7 @@
         </div>
 
         <div class="card-panel">
-          <h3>Admin Profile & Custom Info</h3>
+          <h3>Admin Profile &amp; Custom Info</h3>
           <div class="form-grid">
             <input type="text" id="adminNameInput" placeholder="Admin Display Name">
             <input type="text" id="adminBioInput" placeholder="Bio / Role">
@@ -240,7 +286,7 @@
       <div class="admin-tab-content" id="tab-visitors">
         <div class="card-panel">
           <div class="admin-topbar">
-            <h3>Visitor IP Tracker & History</h3>
+            <h3>Visitor IP Tracker &amp; History</h3>
             <button id="resetVisitorsBtn" class="btn-danger">Reset All Visitors</button>
           </div>
           <p class="sub-info">Each unique IP is grouped. Click a row to view full visit timestamps.</p>
@@ -264,7 +310,7 @@
       <!-- TAB 7: Security, IP Whitelist & Blocked -->
       <div class="admin-tab-content" id="tab-security">
         <div class="card-panel">
-          <h3>Admin Device & IP Whitelist</h3>
+          <h3>Admin Device &amp; IP Whitelist</h3>
           <p>Current IP: <strong id="currentIpDisplay">Detecting...</strong> | Admin Logins: <strong id="loginCountDisplay">0</strong></p>
           <p class="sub-info">Whitelisted Admin IP can log in without a password and cannot be blocked.</p>
           <div class="inline-checks" style="margin-top:10px;">
@@ -314,14 +360,23 @@
 
   <!-- Footer -->
   <footer class="site-footer" id="siteFooter">
+    <p class="ssc247-footer-brand">SSC247 — Smart Study Centre 24/7</p>
+    <p>Independent Exam Preparation Platform</p>
+
+    <!-- Payment-related notice: also place this notice in any future checkout view. -->
+    <aside id="paymentDisclaimer" class="ssc247-disclaimer" aria-label="Payment and subscription disclaimer">
+      <strong>Payment &amp; Subscription Notice</strong>
+      <p>SSC247 is an independent educational platform. It is not affiliated with the Staff Selection Commission or any government authority.</p>
+    </aside>
+
     <div class="footer-links" id="footerPagesNav">
       <a href="about.html">About Us</a>
       <a href="contact.html">Contact Us</a>
       <a href="privacy-policy.html">Privacy Policy</a>
-      <a href="terms.html">Terms & Conditions</a>
+      <a href="terms.html">Terms &amp; Conditions</a>
       <a href="disclaimer.html">Disclaimer</a>
     </div>
-    <p class="copyright">© 2026 SSC247.com — All Rights Reserved</p>
+    <p class="copyright">© 2026 SSC247.com — Smart Study Centre 24/7. All Rights Reserved.</p>
   </footer>
 
   <script src="app.js"></script>

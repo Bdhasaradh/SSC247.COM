@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-26T06:20:34.212Z",
+  "updatedAt": "2026-12-26T06:21:09.084Z",
   "folders": [
     {
       "id": "home",
@@ -67,13 +67,15 @@
     "22-december-2026-current-affairs-telugu-english.html": {
       "sections": [
         "f_1798163275710",
-        "pdfs"
+        "pdfs",
+        "f_1798265724528"
       ],
       "isNewlyAdded": false
     },
     "Aso.html": {
       "sections": [
-        "pdfs"
+        "pdfs",
+        "f_1798265724528"
       ],
       "isNewlyAdded": false
     },

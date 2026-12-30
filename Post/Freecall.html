@@ -2,16 +2,16 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Free Call Without Phone Number — Private Browser Audio &amp; Video Call</title>
-  <meta name="description" content="Make free 1-on-1 private audio and video calls without a phone number or SIM card. No data stored — all chat and files are erased after the call." />
-  <meta name="keywords" content="free call without phone number, private browser audio call, no data stored call, free online video call, webrtc call" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Free Call Without Phone Number — Private Audio &amp; Video Call</title>
+  <meta name="description" content="Make free 1-on-1 private audio and video calls without a phone number or SIM card. No data stored — all chat and files erase after the call." />
+  <meta name="keywords" content="free call without phone number, private browser call, no data stored call, free video call, screen share" />
   <meta property="og:title" content="Free Call Without Phone Number — No Data Stored" />
-  <meta property="og:description" content="Instant 1-on-1 browser audio &amp; video calls with ephemeral chat, file sharing, and screen share. All data erases after the call." />
+  <meta property="og:description" content="Instant 1-on-1 browser audio &amp; video calls. No login, no database, all data erases after the call." />
   <meta property="og:type" content="website" />
   <meta name="theme-color" content="#ffffff" />
 
-  <!-- PeerJS CDN (Zero-Backend Cloud Signaling) -->
+  <!-- PeerJS CDN (Zero-Backend Free Cloud Signaling) -->
   <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js" defer></script>
 
   <style>
@@ -26,19 +26,32 @@
       --primary-hover: #1d4ed8;
       --success: #16a34a;
       --danger: #dc2626;
-      --warning: #d97706;
-      --radius: 14px;
+      --call-bg: #fff5f5;
+      --call-dock: #fae8e8;
+      --radius: 16px;
       --shadow: 0 8px 24px rgba(15, 23, 42, 0.07);
     }
 
-    * { box-sizing: border-box; }
-    body {
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body {
       margin: 0;
+      padding: 0;
+      width: 100%;
+      min-height: 100dvh;
       font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
       background: var(--bg);
       color: var(--text);
       line-height: 1.5;
-      min-height: 100vh;
+    }
+
+    body.in-call-mode {
+      overflow: hidden;
+      height: 100dvh;
+    }
+
+    /* ==================== LOBBY UI (WHITE THEME) ==================== */
+    #lobbyWrapper {
+      min-height: 100dvh;
       display: flex;
       flex-direction: column;
     }
@@ -50,35 +63,27 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 0.75rem;
       flex-wrap: wrap;
+      gap: 0.6rem;
     }
 
     .brand {
       display: flex;
       align-items: center;
-      gap: 0.55rem;
+      gap: 0.5rem;
       font-weight: 800;
       font-size: 1.15rem;
-      color: var(--text);
     }
 
     .brand-dot {
-      width: 11px;
-      height: 11px;
+      width: 10px;
+      height: 10px;
       border-radius: 50%;
       background: var(--success);
-      box-shadow: 0 0 8px rgba(22, 163, 74, 0.5);
-    }
-
-    .trust-pills {
-      display: flex;
-      gap: 0.4rem;
-      flex-wrap: wrap;
     }
 
     .pill {
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       font-weight: 600;
       padding: 0.25rem 0.65rem;
       border-radius: 999px;
@@ -89,46 +94,22 @@
 
     main {
       width: 100%;
-      max-width: 980px;
+      max-width: 920px;
       margin: 0 auto;
-      padding: 1.5rem 1rem 2.5rem;
+      padding: 1.4rem 1rem 2rem;
       flex: 1;
     }
 
     .hero {
       text-align: center;
-      margin-bottom: 1.5rem;
+      margin-bottom: 1.4rem;
     }
-
-    .hero h1 {
-      margin: 0 0 0.4rem;
-      font-size: clamp(1.45rem, 4vw, 2rem);
-      font-weight: 800;
-      color: var(--text);
-    }
-
-    .hero p {
-      margin: 0;
-      color: var(--muted);
-      font-size: 0.95rem;
-    }
-
-    .alert-box {
-      display: none;
-      padding: 0.8rem 1rem;
-      border-radius: 10px;
-      margin-bottom: 1rem;
-      font-size: 0.92rem;
-      font-weight: 500;
-    }
-    .alert-box.show { display: block; }
-    .alert-box.error { background: #fef2f2; color: #991b1b; border: 1px solid #fecaca; }
-    .alert-box.info { background: #eff6ff; color: #1e40af; border: 1px solid #bfdbfe; }
-    .alert-box.success { background: #f0fdf4; color: #166534; border: 1px solid #bbf7d0; }
+    .hero h1 { margin: 0 0 0.35rem; font-size: clamp(1.4rem, 4vw, 1.95rem); font-weight: 800; }
+    .hero p { margin: 0; color: var(--muted); font-size: 0.94rem; }
 
     .grid-2 {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
       gap: 1.1rem;
     }
 
@@ -139,296 +120,69 @@
       padding: 1.35rem;
       box-shadow: var(--shadow);
     }
+    .card h2 { margin: 0 0 0.3rem; font-size: 1.15rem; }
+    .card p.sub { margin: 0 0 1rem; color: var(--muted); font-size: 0.88rem; }
 
-    .card h2 {
-      margin: 0 0 0.35rem;
-      font-size: 1.15rem;
-    }
-
-    .card p.sub {
-      margin: 0 0 1rem;
-      color: var(--muted);
-      font-size: 0.88rem;
-    }
-
-    label {
-      display: block;
-      font-size: 0.85rem;
-      font-weight: 600;
-      color: var(--muted);
-      margin-bottom: 0.35rem;
-    }
-
+    label { display: block; font-size: 0.85rem; font-weight: 600; color: var(--muted); margin-bottom: 0.35rem; }
     input {
       width: 100%;
-      padding: 0.7rem 0.9rem;
-      border-radius: 10px;
+      padding: 0.75rem 0.9rem;
+      border-radius: 12px;
       border: 1px solid var(--border);
       background: var(--surface);
       color: var(--text);
       font: inherit;
       margin-bottom: 0.85rem;
     }
-
-    input:focus {
-      outline: 2px solid rgba(37, 99, 235, 0.25);
-      border-color: var(--primary);
-      background: #fff;
-    }
+    input:focus { outline: 2px solid rgba(37, 99, 235, 0.25); border-color: var(--primary); background: #fff; }
 
     button {
       font: inherit;
       font-weight: 600;
       cursor: pointer;
-      border-radius: 10px;
+      border-radius: 12px;
       border: 1px solid var(--border);
       background: var(--surface-2);
       color: var(--text);
-      padding: 0.65rem 1rem;
-      transition: background 0.15s ease, transform 0.1s ease;
+      padding: 0.7rem 1rem;
+      transition: transform 0.1s ease, background 0.15s ease;
     }
-
-    button:active:not(:disabled) { transform: scale(0.98); }
+    button:active:not(:disabled) { transform: scale(0.97); }
     button:disabled { opacity: 0.55; cursor: not-allowed; }
-
     .btn-primary { background: var(--primary); border-color: var(--primary); color: #fff; }
-    .btn-primary:hover:not(:disabled) { background: var(--primary-hover); }
     .btn-success { background: var(--success); border-color: var(--success); color: #fff; }
     .btn-danger { background: var(--danger); border-color: var(--danger); color: #fff; }
-    .btn-outline { background: #fff; border-color: var(--border); color: var(--text); }
 
-    .row { display: flex; gap: 0.55rem; flex-wrap: wrap; align-items: center; }
-    .between { display: flex; justify-content: space-between; align-items: center; gap: 0.6rem; flex-wrap: wrap; }
+    .row { display: flex; gap: 0.55rem; align-items: center; flex-wrap: wrap; }
 
-    .badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.35rem;
-      padding: 0.25rem 0.7rem;
-      border-radius: 999px;
-      font-size: 0.82rem;
-      font-weight: 600;
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      color: var(--text);
-    }
-    .badge.ok { background: #dcfce7; color: #166534; border-color: #86efac; }
-    .badge.warn { background: #fef3c7; color: #92400e; border-color: #fde68a; }
-    .badge.err { background: #fee2e2; color: #991b1b; border-color: #fca5a5; }
-
-    /* Active Call Stage */
-    #callStage { display: none; }
-    #callStage.active { display: block; }
-
-    /* 50:50 Split Video Layout (Normal & Fullscreen) */
-    .media-stage {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 0.75rem;
-      background: #0f172a;
-      border-radius: var(--radius);
-      padding: 0.75rem;
-      min-height: 360px;
-      width: 100%;
-    }
-
-    @media (max-width: 720px) {
-      .media-stage {
-        grid-template-columns: 1fr;
-        grid-template-rows: 1fr 1fr;
-        min-height: 460px;
-      }
-    }
-
-    /* Fullscreen 50:50 guarantee */
-    .media-stage:fullscreen {
-      width: 100vw;
-      height: 100vh;
-      border-radius: 0;
-      padding: 0.5rem;
-      gap: 0.5rem;
-      background: #000;
-      grid-template-columns: 1fr 1fr;
-      grid-template-rows: 1fr;
-    }
-
-    @media (max-width: 720px) and (orientation: portrait) {
-      .media-stage:fullscreen {
-        grid-template-columns: 1fr;
-        grid-template-rows: 1fr 1fr;
-      }
-    }
-
-    .tile {
-      position: relative;
-      background: #1e293b;
-      border-radius: 12px;
-      overflow: hidden;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      width: 100%;
-      height: 100%;
-      min-height: 210px;
-    }
-
-    .tile video {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: none;
-    }
-
-    .tile video.visible { display: block; }
-
-    .avatar-circle {
-      width: 76px;
-      height: 76px;
-      border-radius: 50%;
-      background: var(--primary);
-      color: #fff;
-      font-size: 1.4rem;
-      font-weight: 700;
-      display: grid;
-      place-items: center;
-      box-shadow: 0 0 0 10px rgba(37, 99, 235, 0.22);
-    }
-
-    .tile-tag {
-      position: absolute;
-      bottom: 0.65rem;
-      left: 0.65rem;
-      background: rgba(15, 23, 42, 0.78);
-      color: #fff;
-      padding: 0.2rem 0.6rem;
-      border-radius: 8px;
-      font-size: 0.8rem;
-      font-weight: 600;
-    }
-
-    .controls-bar {
-      margin-top: 0.9rem;
-      display: flex;
-      gap: 0.5rem;
-      flex-wrap: wrap;
-      justify-content: center;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      padding: 0.85rem;
-      border-radius: var(--radius);
-    }
-
-    /* Ephemeral Chat & File Sharing */
-    .chat-box {
-      display: none;
-      margin-top: 1rem;
-      background: #fff;
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      flex-direction: column;
-      height: 320px;
-      box-shadow: var(--shadow);
-    }
-    .chat-box.open { display: flex; }
-
-    .chat-header {
-      padding: 0.65rem 0.9rem;
-      border-bottom: 1px solid var(--border);
-      font-size: 0.85rem;
-      font-weight: 600;
-      color: var(--muted);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-
-    .chat-messages {
-      flex: 1;
-      overflow-y: auto;
-      padding: 0.85rem;
-      display: flex;
-      flex-direction: column;
-      gap: 0.55rem;
-      background: var(--surface);
-    }
-
-    .msg {
-      max-width: 82%;
-      padding: 0.55rem 0.8rem;
-      border-radius: 12px;
-      background: #ffffff;
-      border: 1px solid var(--border);
-      word-break: break-word;
-      font-size: 0.92rem;
-    }
-
-    .msg.me {
-      align-self: flex-end;
-      background: var(--primary);
-      color: #fff;
-      border-color: var(--primary);
-    }
-
-    .msg-meta {
-      font-size: 0.72rem;
-      opacity: 0.75;
-      margin-top: 0.25rem;
-    }
-
-    .file-link {
-      display: inline-block;
-      margin-top: 0.3rem;
-      padding: 0.35rem 0.65rem;
-      border-radius: 8px;
-      background: rgba(15, 23, 42, 0.12);
-      color: inherit;
-      text-decoration: none;
-      font-weight: 600;
-      font-size: 0.84rem;
-    }
-    .msg.me .file-link { background: rgba(255, 255, 255, 0.22); }
-
-    .chat-form {
-      display: flex;
-      gap: 0.45rem;
-      padding: 0.65rem;
-      border-top: 1px solid var(--border);
-      background: #fff;
-      align-items: center;
-    }
-    .chat-form input[type="text"] { margin: 0; flex: 1; }
-
-    /* Modal (Incoming Call, Video Request, Privacy Policy) */
-    .modal-backdrop {
+    .toast {
       position: fixed;
-      inset: 0;
-      background: rgba(15, 23, 42, 0.55);
+      top: 1rem;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 200;
+      padding: 0.75rem 1.15rem;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.18);
       display: none;
-      place-items: center;
-      z-index: 90;
-      padding: 1rem;
+      max-width: 92vw;
+      text-align: center;
     }
-    .modal-backdrop.open { display: grid; }
-    .modal {
-      background: #ffffff;
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 1.5rem;
-      max-width: 480px;
-      width: 100%;
-      box-shadow: 0 20px 50px rgba(15, 23, 42, 0.2);
-    }
+    .toast.show { display: block; }
+    .toast.info { background: #1e293b; color: #fff; }
+    .toast.error { background: #dc2626; color: #fff; }
+    .toast.success { background: #16a34a; color: #fff; }
 
     footer {
       text-align: center;
-      padding: 1.1rem;
+      padding: 1rem;
       border-top: 1px solid var(--border);
       background: var(--surface);
       color: var(--muted);
-      font-size: 0.86rem;
+      font-size: 0.85rem;
     }
-
     .footer-link {
       background: none;
       border: none;
@@ -436,137 +190,527 @@
       text-decoration: underline;
       padding: 0.2rem 0.4rem;
       font-weight: 600;
-      cursor: pointer;
+    }
+
+    /* ==================== 100% FULL-SCREEN CALL SCREEN ==================== */
+    #callOverlay {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100dvh;
+      z-index: 100;
+      display: none;
+      flex-direction: column;
+      background: var(--call-bg);
+      overflow: hidden;
+    }
+    #callOverlay.active { display: flex; }
+
+    /* ---- AUDIO CALL VIEW (NATIVE PHONE DIALER STYLE) ---- */
+    #audioCallView {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 2.2rem 1.25rem 1.5rem;
+      width: 100%;
+      height: 100%;
+    }
+
+    .audio-top { text-align: center; }
+    .audio-status {
+      font-size: 1rem;
+      font-weight: 600;
+      color: #64748b;
+      margin-bottom: 0.3rem;
+    }
+    .audio-title {
+      font-size: 2rem;
+      font-weight: 700;
+      color: #0f172a;
+      margin: 0;
+    }
+    .audio-timer {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-top: 0.35rem;
+      min-height: 1.5rem;
+    }
+
+    .audio-avatar {
+      width: 128px;
+      height: 128px;
+      border-radius: 50%;
+      background: #fbcfe8;
+      color: #831843;
+      display: grid;
+      place-items: center;
+      font-size: 3rem;
+      box-shadow: 0 0 0 14px rgba(244, 114, 182, 0.16);
+      margin: 1rem 0;
+    }
+
+    .wait-share-bar {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.6rem;
+      width: 100%;
+      max-width: 340px;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      padding: 0.9rem;
+      border-radius: 16px;
+      box-shadow: var(--shadow);
+    }
+    .wait-share-bar.visible { display: flex; }
+
+    .call-dock {
+      width: 100%;
+      max-width: 440px;
+      background: var(--call-dock);
+      border-radius: 28px;
+      padding: 1.1rem 1rem 1.25rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1.1rem;
+    }
+
+    .dock-grid {
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.5rem;
+      text-align: center;
+    }
+
+    .circle-btn-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.35rem;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: #334155;
+    }
+
+    .circle-btn {
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      border: none;
+      background: #ffffff;
+      color: #0f172a;
+      font-size: 1.35rem;
+      display: grid;
+      place-items: center;
+      padding: 0;
+      position: relative;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.06);
+    }
+    .circle-btn.active-state { background: var(--primary); color: #ffffff; }
+
+    .unread-dot {
+      position: absolute;
+      top: -2px;
+      right: -2px;
+      background: var(--danger);
+      color: #fff;
+      font-size: 0.7rem;
+      min-width: 20px;
+      height: 20px;
+      border-radius: 999px;
+      display: none;
+      place-items: center;
+      padding: 0 4px;
+    }
+
+    .end-pill-btn {
+      width: 160px;
+      height: 56px;
+      border-radius: 999px;
+      border: none;
+      background: #dc2626;
+      color: #ffffff;
+      font-size: 1.35rem;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 6px 18px rgba(220, 38, 38, 0.35);
+    }
+
+    /* ---- 100% FULL-SCREEN VIDEO (50:50) & SCREEN-SHARE VIEW ---- */
+    #videoCallView {
+      position: relative;
+      width: 100vw;
+      height: 100dvh;
+      background: #000000;
+      display: none;
+    }
+    #videoCallView.active { display: block; }
+
+    .split-stage {
+      width: 100vw;
+      height: 100dvh;
+      display: grid;
+      grid-template-columns: 1fr;
+      grid-template-rows: 1fr 1fr;
+      gap: 2px;
+      background: #000;
+    }
+
+    @media (orientation: landscape) {
+      .split-stage {
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: 1fr;
+      }
+    }
+
+    .v-pane {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #111827;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .v-pane video { width: 100%; height: 100%; object-fit: cover; }
+
+    .v-tag {
+      position: absolute;
+      top: 0.75rem;
+      left: 0.75rem;
+      background: rgba(0, 0, 0, 0.55);
+      color: #fff;
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      z-index: 5;
+    }
+
+    .split-stage.screen-share-mode { display: block; position: relative; }
+    .split-stage.screen-share-mode #remotePane {
+      position: absolute;
+      inset: 0;
+      width: 100vw;
+      height: 100dvh;
+      z-index: 1;
+    }
+    .split-stage.screen-share-mode #remotePane video { object-fit: contain; background: #000; }
+    .split-stage.screen-share-mode #localPane {
+      position: absolute;
+      right: 12px;
+      bottom: 92px;
+      width: 112px;
+      height: 152px;
+      border-radius: 14px;
+      border: 2px solid rgba(255, 255, 255, 0.85);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55);
+      z-index: 10;
+    }
+
+    .video-top-bar {
+      position: absolute;
+      top: 0.75rem;
+      right: 0.75rem;
+      z-index: 20;
+      background: rgba(0, 0, 0, 0.6);
+      color: #fff;
+      padding: 0.3rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+
+    .video-bottom-dock {
+      position: absolute;
+      left: 50%;
+      bottom: 16px;
+      transform: translateX(-50%);
+      z-index: 20;
+      display: flex;
+      gap: 0.55rem;
+      background: rgba(15, 23, 42, 0.75);
+      backdrop-filter: blur(8px);
+      padding: 0.55rem 0.85rem;
+      border-radius: 999px;
+      max-width: 96vw;
+      overflow-x: auto;
+    }
+
+    .v-btn {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(255, 255, 255, 0.18);
+      color: #fff;
+      font-size: 1.15rem;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      padding: 0;
+      position: relative;
+    }
+    .v-btn.active-state { background: var(--primary); }
+    .v-btn.end { background: var(--danger); }
+
+    /* ==================== EPHEMERAL CHAT & 30MB FILE DRAWER ==================== */
+    #chatDrawer {
+      position: fixed;
+      inset: 0;
+      z-index: 150;
+      background: rgba(15, 23, 42, 0.45);
+      display: none;
+      justify-content: flex-end;
+      flex-direction: column;
+    }
+    #chatDrawer.open { display: flex; }
+
+    .chat-sheet {
+      background: #ffffff;
+      height: 72dvh;
+      width: 100%;
+      max-width: 540px;
+      margin: 0 auto;
+      border-radius: 20px 20px 0 0;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.2);
+    }
+
+    .chat-head {
+      padding: 0.85rem 1rem;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 700;
+    }
+
+    .chat-list {
+      flex: 1;
+      overflow-y: auto;
+      padding: 0.9rem;
+      background: var(--surface);
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+    }
+
+    .c-msg {
+      max-width: 82%;
+      padding: 0.55rem 0.85rem;
+      border-radius: 14px;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      word-break: break-word;
+      font-size: 0.92rem;
+    }
+    .c-msg.me { align-self: flex-end; background: var(--primary); color: #fff; border-color: var(--primary); }
+    .c-meta { font-size: 0.7rem; opacity: 0.75; margin-top: 0.2rem; }
+    .file-dl {
+      display: inline-block;
+      margin-top: 0.35rem;
+      padding: 0.35rem 0.7rem;
+      border-radius: 8px;
+      background: rgba(15, 23, 42, 0.1);
+      color: inherit;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.82rem;
+    }
+    .c-msg.me .file-dl { background: rgba(255, 255, 255, 0.22); }
+
+    .chat-input-row {
+      display: flex;
+      gap: 0.45rem;
+      padding: 0.65rem;
+      border-top: 1px solid var(--border);
+      background: #fff;
+      align-items: center;
+    }
+    .chat-input-row input[type="text"] { margin: 0; flex: 1; }
+
+    /* ==================== MODALS ==================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      display: none;
+      place-items: center;
+      z-index: 180;
+      padding: 1rem;
+    }
+    .modal-backdrop.open { display: grid; }
+    .modal {
+      background: #ffffff;
+      color: var(--text);
+      border-radius: 18px;
+      padding: 1.4rem;
+      max-width: 440px;
+      width: 100%;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.22);
     }
   </style>
 </head>
 <body>
-  <header>
-    <div class="brand">
-      <span class="brand-dot" aria-hidden="true"></span>
-      <span>Free Private Call</span>
-    </div>
-    <div class="trust-pills">
-      <span class="pill">No Phone Number</span>
-      <span class="pill">No Data Stored</span>
-      <span class="pill">All Data Erased After Call</span>
-    </div>
-  </header>
+  <div id="toast" class="toast" role="alert"></div>
 
-  <main>
-    <section class="hero">
-      <h1>Free Call Without Phone Number</h1>
-      <p>Private 1-on-1 browser audio &amp; video calling. No login, no database — all messages and files erase automatically after the call.</p>
-    </section>
+  <!-- ==================== 1. LOBBY SCREEN ==================== -->
+  <div id="lobbyWrapper">
+    <header>
+      <div class="brand">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>Free Private Call</span>
+      </div>
+      <div class="row">
+        <span class="pill">No Phone Number</span>
+        <span class="pill">No Data Stored</span>
+      </div>
+    </header>
 
-    <div id="alertBox" class="alert-box" role="alert"></div>
+    <main>
+      <section class="hero">
+        <h1>Free Call Without Phone Number</h1>
+        <p>Instant 1-on-1 audio &amp; video calls. No login, no database — all data erases automatically after the call.</p>
+      </section>
 
-    <!-- LOBBY (Create or Join) -->
-    <section id="lobbyArea" class="grid-2">
-      <!-- Create Call -->
-      <div class="card">
-        <h2>Create Free Call</h2>
-        <p class="sub">Pick any 4-digit room code (unlimited rooms) and share the link.</p>
-        <label for="createCodeInput">4-Digit Room Code (0000–9999)</label>
-        <div class="row" style="align-items:stretch;">
-          <input id="createCodeInput" type="text" inputmode="numeric" maxlength="4" placeholder="e.g. 4829" style="flex:1;" />
-          <button id="randomCodeBtn" type="button" style="margin-bottom:0.85rem;">Random</button>
-        </div>
-        <button id="createRoomBtn" class="btn-primary" style="width:100%;">Create Free Audio Call</button>
-
-        <div id="shareBox" style="display:none; margin-top:1rem; padding-top:1rem; border-top:1px solid var(--border);">
-          <div class="between" style="margin-bottom:0.5rem;">
-            <strong>Room: <span id="hostRoomLabel"></span></strong>
-            <span id="hostWaitBadge" class="badge warn">Waiting for peer…</span>
+      <section class="grid-2">
+        <div class="card">
+          <h2>Create Free Call</h2>
+          <p class="sub">Enter any 4-digit room code (unlimited rooms) and share the link.</p>
+          <label for="createCodeInput">4-Digit Room Code (0000–9999)</label>
+          <div class="row" style="align-items:stretch;">
+            <input id="createCodeInput" type="text" inputmode="numeric" maxlength="4" placeholder="e.g. 4829" style="flex:1;" />
+            <button id="randomCodeBtn" type="button" style="margin-bottom:0.85rem;">Random</button>
           </div>
-          <label for="shareLinkInput">Shareable Call Link</label>
-          <input id="shareLinkInput" type="text" readonly />
-          <div class="row">
-            <button id="copyLinkBtn" class="btn-primary" type="button">Copy Call Link</button>
-            <button id="waShareBtn" class="btn-success" type="button">WhatsApp Share</button>
-            <button id="closeRoomBtn" class="btn-danger" type="button">Cancel</button>
+          <button id="createRoomBtn" class="btn-primary" style="width:100%;">Create Free Call</button>
+        </div>
+
+        <div class="card">
+          <h2>Join a Call</h2>
+          <p class="sub">Enter the 4-digit code shared with you, or tap the WhatsApp invite link.</p>
+          <label for="joinCodeInput">4-Digit Room Code</label>
+          <input id="joinCodeInput" type="text" inputmode="numeric" maxlength="4" placeholder="0000 - 9999" />
+          <button id="joinRoomBtn" class="btn-success" style="width:100%;">Join Call</button>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <span>Free Call Without Phone Number • No Data Stored • All Data Erased After Call</span>
+      &nbsp;|&nbsp;
+      <button id="openPrivacyBtn" class="footer-link" type="button">Privacy Policy</button>
+    </footer>
+  </div>
+
+  <!-- ==================== 2. 100% FULL-SCREEN CALL OVERLAY ==================== -->
+  <div id="callOverlay" aria-label="Active Call Screen">
+    <audio id="remoteAudio" autoplay playsinline></audio>
+
+    <!-- A. NATIVE PHONE AUDIO CALL VIEW -->
+    <div id="audioCallView">
+      <div class="audio-top">
+        <div id="audioStatusText" class="audio-status">Waiting for peer…</div>
+        <h2 id="audioRoomTitle" class="audio-title">Room 0000</h2>
+        <div id="audioTimerText" class="audio-timer"></div>
+      </div>
+
+      <div class="audio-avatar" aria-hidden="true">📞</div>
+
+      <div id="waitShareBar" class="wait-share-bar">
+        <div style="font-size:0.85rem; font-weight:600; color:var(--muted);">Share this room to connect</div>
+        <div class="row" style="width:100%;">
+          <button id="waShareBtn" class="btn-success" type="button" style="flex:1;">WhatsApp Share</button>
+          <button id="copyLinkBtn" class="btn-primary" type="button" style="flex:1;">Copy Link</button>
+        </div>
+      </div>
+
+      <div class="call-dock">
+        <div class="dock-grid">
+          <div class="circle-btn-wrap">
+            <button id="aMuteBtn" class="circle-btn" type="button" aria-label="Mute">🎙️</button>
+            <span id="aMuteLabel">Mute</span>
+          </div>
+          <div class="circle-btn-wrap">
+            <button id="aVideoBtn" class="circle-btn" type="button" aria-label="Video Call">📹</button>
+            <span>Video</span>
+          </div>
+          <div class="circle-btn-wrap">
+            <button id="aScreenBtn" class="circle-btn" type="button" aria-label="Screen Share">🖥️</button>
+            <span>Screen</span>
+          </div>
+          <div class="circle-btn-wrap">
+            <button id="aChatBtn" class="circle-btn" type="button" aria-label="Chat and Files">
+              💬
+              <span id="aUnread" class="unread-dot">0</span>
+            </button>
+            <span>Chat</span>
           </div>
         </div>
+        <button id="aEndBtn" class="end-pill-btn" type="button" aria-label="End Call">📵</button>
       </div>
+    </div>
 
-      <!-- Join Call -->
-      <div class="card">
-        <h2>Join a Call</h2>
-        <p class="sub">Enter the 4-digit room code shared with you, or open the invite link.</p>
-        <label for="joinCodeInput">4-Digit Room Code</label>
-        <input id="joinCodeInput" type="text" inputmode="numeric" maxlength="4" placeholder="0000 - 9999" />
-        <button id="joinRoomBtn" class="btn-success" style="width:100%;">Join Call</button>
-      </div>
-    </section>
+    <!-- B. 100% FULL-SCREEN VIDEO (50:50) & SCREEN-SHARE VIEW -->
+    <div id="videoCallView">
+      <div id="videoTimerBadge" class="video-top-bar">00:00</div>
 
-    <!-- ACTIVE CALL STAGE -->
-    <section id="callStage" aria-label="Active Call">
-      <div class="between" style="margin-bottom:0.7rem;">
-        <div class="row">
-          <span id="callStatusBadge" class="badge warn">Connecting…</span>
-          <span id="callTimer" class="badge">00:00</span>
-        </div>
-        <span class="pill">No Data Stored • Ephemeral Session</span>
-      </div>
-
-      <!-- 50:50 Split Stage -->
-      <div id="mediaStage" class="media-stage">
-        <div class="tile">
-          <video id="localVideo" autoplay muted playsinline></video>
-          <div id="localAvatar" class="avatar-circle">You</div>
-          <span class="tile-tag">You</span>
-        </div>
-        <div class="tile">
+      <div id="splitStage" class="split-stage">
+        <div id="remotePane" class="v-pane">
           <video id="remoteVideo" autoplay playsinline></video>
-          <div id="remoteAvatar" class="avatar-circle">Peer</div>
-          <span class="tile-tag" id="remoteTag">Remote Participant</span>
+          <span id="remoteTag" class="v-tag">Remote</span>
+        </div>
+        <div id="localPane" class="v-pane">
+          <video id="localVideo" autoplay muted playsinline></video>
+          <span class="v-tag">You</span>
         </div>
       </div>
 
-      <!-- Dedicated Remote Audio Element (fixes one-way / muted audio on mobile) -->
-      <audio id="remoteAudio" autoplay playsinline></audio>
-
-      <!-- Call Controls -->
-      <div class="controls-bar">
-        <button id="muteBtn" type="button">Mute Mic</button>
-        <button id="requestVideoBtn" class="btn-primary" type="button">Request Video Call</button>
-        <button id="audioOnlyBtn" type="button" style="display:none;">Audio Only</button>
-        <button id="switchCamBtn" type="button" style="display:none;">Switch Camera</button>
-        <button id="screenShareBtn" type="button">Share Screen</button>
-        <button id="fullscreenBtn" type="button">Fullscreen (50:50)</button>
-        <button id="chatToggleBtn" type="button">Chat <span id="unreadBadge" class="badge err" style="display:none;">0</span></button>
-        <button id="endCallBtn" class="btn-danger" type="button">End Call</button>
+      <div class="video-bottom-dock">
+        <button id="vMuteBtn" class="v-btn" type="button" title="Mute / Unmute">🎙️</button>
+        <button id="vFlipBtn" class="v-btn" type="button" title="Flip Front / Back Camera">🔄</button>
+        <button id="vScreenBtn" class="v-btn" type="button" title="Share Screen">🖥️</button>
+        <button id="vAudioOnlyBtn" class="v-btn" type="button" title="Back to Audio Call">🎧</button>
+        <button id="vChatBtn" class="v-btn" type="button" title="Chat & Files">
+          💬
+          <span id="vUnread" class="unread-dot">0</span>
+        </button>
+        <button id="vEndBtn" class="v-btn end" type="button" title="End Call">📵</button>
       </div>
+    </div>
+  </div>
 
-      <!-- Ephemeral In-Call Chat & File Sharing -->
-      <div id="chatBox" class="chat-box">
-        <div class="chat-header">
-          <span>Ephemeral Chat &amp; File Sharing (Erased after call)</span>
-          <button id="clearChatBtn" type="button" style="padding:0.25rem 0.6rem; font-size:0.78rem;">Clear</button>
-        </div>
-        <div id="chatMessages" class="chat-messages"></div>
-        <form id="chatForm" class="chat-form">
-          <input id="fileInput" type="file" style="display:none;" accept=".pdf,video/*,image/*,.doc,.docx,.txt,.zip" />
-          <button id="attachFileBtn" type="button" title="Send PDF, Video, or Image">📎 File</button>
-          <input id="chatInput" type="text" maxlength="1000" placeholder="Type message (English, తెలుగు, 😊)…" autocomplete="off" />
-          <button type="submit" class="btn-primary">Send</button>
-        </form>
+  <!-- ==================== 3. EPHEMERAL CHAT & 30MB FILE DRAWER ==================== -->
+  <div id="chatDrawer" aria-label="In-Call Chat">
+    <div class="chat-sheet">
+      <div class="chat-head">
+        <span>In-Call Chat &amp; Files (Max 30 MB • Erased after call)</span>
+        <button id="closeChatBtn" type="button" style="padding:0.3rem 0.7rem;">Close</button>
       </div>
-    </section>
-  </main>
+      <div id="chatList" class="chat-list"></div>
+      <form id="chatForm" class="chat-input-row">
+        <input id="fileInput" type="file" style="display:none;" accept=".pdf,video/*,image/*,.doc,.docx,.txt,.zip" />
+        <button id="attachBtn" type="button" title="Send PDF, Video, or Image (up to 30 MB)">📎</button>
+        <input id="chatInput" type="text" maxlength="1000" placeholder="Type message (English, తెలుగు, 😊)…" autocomplete="off" />
+        <button type="submit" class="btn-primary">Send</button>
+      </form>
+    </div>
+  </div>
 
-  <!-- Footer with Hidden-Until-Clicked Privacy Policy -->
-  <footer>
-    <span>Free Call Without Phone Number • No Data Stored • All Data Erased After Call</span>
-    &nbsp;|&nbsp;
-    <button id="openPrivacyBtn" class="footer-link" type="button">Privacy Policy</button>
-  </footer>
-
-  <!-- Action Modal (Incoming Call / Video Request) -->
+  <!-- ==================== 4. MODALS ==================== -->
   <div id="actionModal" class="modal-backdrop" role="dialog" aria-modal="true">
     <div class="modal" style="text-align:center;">
-      <h3 id="actionModalTitle" style="margin-top:0;">Incoming Request</h3>
-      <p id="actionModalText" style="color:var(--muted);"></p>
+      <h3 id="actionTitle" style="margin-top:0;">Incoming Request</h3>
+      <p id="actionText" style="color:var(--muted);"></p>
       <div class="row" style="justify-content:center; margin-top:1.1rem;">
         <button id="actionAcceptBtn" class="btn-success" type="button">Accept</button>
         <button id="actionDeclineBtn" class="btn-danger" type="button">Decline</button>
@@ -574,19 +718,17 @@
     </div>
   </div>
 
-  <!-- Privacy Policy Modal (Hidden until clicked) -->
-  <div id="privacyModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="Privacy Policy">
+  <div id="privacyModal" class="modal-backdrop" role="dialog" aria-modal="true">
     <div class="modal">
-      <div class="between" style="margin-bottom:0.6rem;">
+      <div class="row" style="justify-content:space-between; margin-bottom:0.6rem;">
         <h3 style="margin:0;">Privacy Policy</h3>
-        <button id="closePrivacyBtn" type="button" style="padding:0.3rem 0.65rem;">Close</button>
+        <button id="closePrivacyBtn" type="button" style="padding:0.3rem 0.7rem;">Close</button>
       </div>
       <ul style="padding-left:1.2rem; color:var(--muted); font-size:0.9rem; margin:0;">
-        <li><strong>No Data Stored:</strong> Calls, chat messages, and shared files travel peer-to-peer via WebRTC. Nothing is saved to any database.</li>
-        <li><strong>All Data Erased After Call:</strong> Closing or ending a call immediately clears all local chat messages and temporary file links from browser memory.</li>
-        <li><strong>Consent First:</strong> Microphone, camera, and screen sharing activate only with your explicit permission.</li>
-        <li><strong>No Phone Number Needed:</strong> No account, SIM card, or personal phone number is required.</li>
-        <li><strong>Browser Limits:</strong> Ordinary websites cannot prevent screenshots or OS-level screen recording on the other participant's device.</li>
+        <li><strong>No Data Stored:</strong> Calls, messages, and shared files travel peer-to-peer via WebRTC. Nothing is stored on any server.</li>
+        <li><strong>All Data Erased After Call:</strong> Ending the call clears all chat messages and temporary file links immediately.</li>
+        <li><strong>Consent Only:</strong> Microphone, camera, and screen sharing activate only with your explicit permission.</li>
+        <li><strong>No Phone Number Required:</strong> Works over Wi-Fi and mobile data without a SIM card or login.</li>
       </ul>
     </div>
   </div>
@@ -596,11 +738,15 @@
     'use strict';
     const $ = (id) => document.getElementById(id);
 
-    const ROOM_PREFIX = 'freecall-room-v1-';
+    const ROOM_PREFIX = 'freecall-v3-';
+    const SESSION_KEY = 'freecall_active_session';
+    const MAX_FILE_BYTES = 30 * 1024 * 1024; // 30 MB
+    const CHUNK_SIZE = 64 * 1024; // 64 KB
     const ICE_CONFIG = {
       iceServers: [
         { urls: 'stun:stun.l.google.com:19302' },
-        { urls: 'stun:stun1.l.google.com:19302' }
+        { urls: 'stun:stun1.l.google.com:19302' },
+        { urls: 'stun:stun2.l.google.com:19302' }
       ]
     };
 
@@ -611,132 +757,245 @@
       localStream: null,
       screenStream: null,
       remotePeerId: null,
+      roomCode: null,
+      shareUrl: '',
       isHost: false,
       inCall: false,
-      isVideoActive: false,
+      hasEverConnected: false,
+      isConnected: false,
+      explicitlyEnded: false,
       isMuted: false,
+      isVideoMode: false,
       isScreenSharing: false,
+      remoteScreenSharing: false,
       facingMode: 'user',
       timerInterval: null,
+      reconnectTimer: null,
+      hostRetryCount: 0,
+      wakeLock: null,
       seconds: 0,
-      unread: 0
+      unread: 0,
+      incomingFiles: new Map()
     };
 
-    /* ---------- UI Helpers ---------- */
-    function showAlert(msg, type = 'info') {
-      const box = $('alertBox');
-      box.textContent = msg;
-      box.className = `alert-box show ${type}`;
-      clearTimeout(box._t);
-      box._t = setTimeout(() => { box.className = 'alert-box'; }, 6000);
+    /* ---------- Session Persistence (Survives Refresh!) ---------- */
+    function saveSession(roomCode, isHost) {
+      try {
+        sessionStorage.setItem(SESSION_KEY, JSON.stringify({ roomCode, isHost }));
+      } catch {}
+    }
+
+    function clearSession() {
+      try { sessionStorage.removeItem(SESSION_KEY); } catch {}
+    }
+
+    function getSavedSession() {
+      try {
+        const raw = sessionStorage.getItem(SESSION_KEY);
+        return raw ? JSON.parse(raw) : null;
+      } catch { return null; }
+    }
+
+    /* ---------- Screen Wake Lock (Helps Keep Call Alive) ---------- */
+    async function requestWakeLock() {
+      try {
+        if ('wakeLock' in navigator && !app.wakeLock) {
+          app.wakeLock = await navigator.wakeLock.request('screen');
+          app.wakeLock.addEventListener('release', () => { app.wakeLock = null; });
+        }
+      } catch {}
+    }
+
+    function releaseWakeLock() {
+      try { app.wakeLock?.release(); } catch {}
+      app.wakeLock = null;
+    }
+
+    /* ---------- Helpers ---------- */
+    function showToast(msg, type = 'info') {
+      const t = $('toast');
+      t.textContent = msg;
+      t.className = `toast show ${type}`;
+      clearTimeout(t._id);
+      t._id = setTimeout(() => { t.className = 'toast'; }, 4500);
     }
 
     function formatTime(sec) {
       return `${String(Math.floor(sec / 60)).padStart(2, '0')}:${String(sec % 60).padStart(2, '0')}`;
     }
 
+    function unlockAudioPlayback() {
+      const a = $('remoteAudio');
+      a.muted = false;
+      a.play().catch(() => {});
+    }
+
+    // Any tap on call screen ensures mobile browser audio is unlocked
+    $('callOverlay').addEventListener('touchstart', unlockAudioPlayback, { passive: true });
+    $('callOverlay').addEventListener('click', unlockAudioPlayback);
+
     function startTimerOnce() {
-      if (app.timerInterval) return; // Starts ONLY when call is actually answered & connected
+      if (app.timerInterval) return;
       app.seconds = 0;
-      $('callTimer').textContent = '00:00';
+      $('audioTimerText').textContent = '00:00';
+      $('videoTimerBadge').textContent = '00:00';
       app.timerInterval = setInterval(() => {
         app.seconds += 1;
-        $('callTimer').textContent = formatTime(app.seconds);
+        const formatted = formatTime(app.seconds);
+        $('audioTimerText').textContent = formatted;
+        $('videoTimerBadge').textContent = formatted;
       }, 1000);
     }
 
     function openActionModal(title, text, onAccept, onDecline) {
-      $('actionModalTitle').textContent = title;
-      $('actionModalText').textContent = text;
+      $('actionTitle').textContent = title;
+      $('actionText').textContent = text;
       $('actionModal').classList.add('open');
-      $('actionAcceptBtn').onclick = () => { $('actionModal').classList.remove('open'); onAccept(); };
-      $('actionDeclineBtn').onclick = () => { $('actionModal').classList.remove('open'); onDecline(); };
+      $('actionAcceptBtn').onclick = () => {
+        $('actionModal').classList.remove('open');
+        unlockAudioPlayback();
+        onAccept();
+      };
+      $('actionDeclineBtn').onclick = () => {
+        $('actionModal').classList.remove('open');
+        onDecline();
+      };
     }
 
-    // Privacy Policy Modal (hidden until bottom link is clicked)
+    // Privacy modal
     $('openPrivacyBtn').addEventListener('click', () => $('privacyModal').classList.add('open'));
     $('closePrivacyBtn').addEventListener('click', () => $('privacyModal').classList.remove('open'));
     $('privacyModal').addEventListener('click', (e) => {
       if (e.target === $('privacyModal')) $('privacyModal').classList.remove('open');
     });
 
-    /* ---------- Media Acquisition (Fixes One-Way Audio) ---------- */
-    async function getAudioStream() {
+    /* ---------- Refresh & Back Button Protection ---------- */
+    window.addEventListener('beforeunload', (e) => {
+      if (app.inCall && !app.explicitlyEnded) {
+        e.preventDefault();
+        e.returnValue = ''; // Triggers browser's "Leave site?" warning
+      }
+    });
+
+    window.addEventListener('popstate', () => {
+      if (app.inCall && !app.explicitlyEnded) {
+        // Trap Back button so user stays in call
+        history.pushState({ inCall: true }, '');
+        showToast('కాల్ లైవ్‌లో ఉంది. కట్ చేయడానికి రెడ్ బటన్ నొక్కండి.', 'info');
+      }
+    });
+
+    // When returning from WhatsApp or another app, restore signaling & audio
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'visible' && app.inCall && !app.explicitlyEnded) {
+        unlockAudioPlayback();
+        requestWakeLock();
+        if (app.peer && app.peer.disconnected && !app.peer.destroyed) {
+          app.peer.reconnect();
+        }
+        if (!app.isHost && (!app.dataConn || !app.dataConn.open)) {
+          scheduleGuestReconnect();
+        }
+      }
+    });
+
+    /* ---------- Media Management ---------- */
+    async function acquireFreshAudio() {
       try {
-        return await navigator.mediaDevices.getUserMedia({
-          audio: {
-            echoCancellation: true,
-            noiseSuppression: true,
-            autoGainControl: true
-          },
+        const stream = await navigator.mediaDevices.getUserMedia({
+          audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true },
           video: false
         });
-      } catch (err) {
-        showAlert('Microphone permission denied or unavailable. Please allow mic access.', 'error');
+        stream.getAudioTracks().forEach((t) => { t.enabled = !app.isMuted; });
+        return stream;
+      } catch {
+        showToast('Microphone permission denied. Please allow mic access.', 'error');
         return null;
       }
     }
 
-    async function getAudioVideoStream() {
+    async function ensureLiveLocalAudio() {
+      const tracks = app.localStream ? app.localStream.getAudioTracks() : [];
+      const hasLive = tracks.some((t) => t.readyState === 'live' && !t.muted);
+      if (hasLive) {
+        tracks.forEach((t) => { t.enabled = !app.isMuted; });
+        return app.localStream;
+      }
+      if (app.localStream) app.localStream.getTracks().forEach((t) => t.stop());
+      app.localStream = await acquireFreshAudio();
+      return app.localStream;
+    }
+
+    async function acquireAudioVideo() {
       try {
-        return await navigator.mediaDevices.getUserMedia({
-          audio: {
-            echoCancellation: true,
-            noiseSuppression: true,
-            autoGainControl: true
-          },
-          video: {
-            facingMode: app.facingMode,
-            width: { ideal: 1280 },
-            height: { ideal: 720 }
-          }
+        const stream = await navigator.mediaDevices.getUserMedia({
+          audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true },
+          video: { facingMode: app.facingMode, width: { ideal: 1280 }, height: { ideal: 720 } }
         });
-      } catch (err) {
-        showAlert('Camera or microphone permission denied.', 'error');
+        stream.getAudioTracks().forEach((t) => { t.enabled = !app.isMuted; });
+        return stream;
+      } catch {
+        showToast('Camera or microphone permission denied.', 'error');
         return null;
+      }
+    }
+
+    function replaceLocalStream(newStream) {
+      if (app.localStream && app.localStream !== newStream) {
+        app.localStream.getTracks().forEach((t) => t.stop());
+      }
+      app.localStream = newStream;
+      $('localVideo').srcObject = newStream;
+      $('localVideo').muted = true;
+      $('localVideo').play().catch(() => {});
+    }
+
+    /* ---------- View Switching ---------- */
+    function enterFullScreenCall(roomCode, statusText, showShare) {
+      app.inCall = true;
+      app.explicitlyEnded = false;
+      app.roomCode = roomCode;
+      history.pushState({ inCall: true }, '');
+      requestWakeLock();
+
+      document.body.classList.add('in-call-mode');
+      $('lobbyWrapper').style.display = 'none';
+      $('callOverlay').classList.add('active');
+      $('audioCallView').style.display = 'flex';
+      $('videoCallView').classList.remove('active');
+      $('audioRoomTitle').textContent = `Room ${roomCode}`;
+      $('audioStatusText').textContent = statusText;
+      $('waitShareBar').classList.toggle('visible', showShare);
+    }
+
+    function updateCallLayout() {
+      const stage = $('splitStage');
+      const useVideoView = app.isVideoMode || app.isScreenSharing || app.remoteScreenSharing;
+      if (useVideoView) {
+        $('audioCallView').style.display = 'none';
+        $('videoCallView').classList.add('active');
+        stage.classList.toggle('screen-share-mode', app.remoteScreenSharing || app.isScreenSharing);
+      } else {
+        $('videoCallView').classList.remove('active');
+        $('audioCallView').style.display = 'flex';
       }
     }
 
     function attachRemoteStream(stream) {
-      const hasVideo = stream.getVideoTracks().some((t) => t.readyState === 'live');
-      // Always attach to dedicated <audio> so voice is never muted or blocked on mobile
       const remoteAudio = $('remoteAudio');
       remoteAudio.srcObject = stream;
       remoteAudio.muted = false;
       remoteAudio.play().catch(() => {});
 
+      const hasVideo = stream.getVideoTracks().some((t) => t.readyState === 'live');
       const remoteVideo = $('remoteVideo');
       if (hasVideo) {
         remoteVideo.srcObject = stream;
-        remoteVideo.muted = true; // Audio plays via remoteAudio to avoid double echo
-        remoteVideo.classList.add('visible');
+        remoteVideo.muted = true;
         remoteVideo.play().catch(() => {});
-        $('remoteAvatar').style.display = 'none';
       } else {
         remoteVideo.srcObject = null;
-        remoteVideo.classList.remove('visible');
-        $('remoteAvatar').style.display = 'grid';
       }
-    }
-
-    function attachLocalStream(stream) {
-      const hasVideo = stream.getVideoTracks().some((t) => t.readyState === 'live');
-      const localVideo = $('localVideo');
-      if (hasVideo) {
-        localVideo.srcObject = stream;
-        localVideo.muted = true;
-        localVideo.classList.add('visible');
-        localVideo.play().catch(() => {});
-        $('localAvatar').style.display = 'none';
-      } else {
-        localVideo.srcObject = null;
-        localVideo.classList.remove('visible');
-        $('localAvatar').style.display = 'grid';
-      }
-      app.isVideoActive = hasVideo;
-      $('requestVideoBtn').style.display = hasVideo ? 'none' : 'inline-block';
-      $('audioOnlyBtn').style.display = hasVideo ? 'inline-block' : 'none';
-      $('switchCamBtn').style.display = hasVideo ? 'inline-block' : 'none';
     }
 
     function bindMediaCall(call) {
@@ -746,26 +1005,57 @@
       app.mediaCall = call;
 
       call.on('stream', (remoteStream) => {
+        app.isConnected = true;
+        app.hasEverConnected = true;
+        clearInterval(app.reconnectTimer);
+        app.reconnectTimer = null;
+
         attachRemoteStream(remoteStream);
-        $('callStatusBadge').textContent = 'Connected';
-        $('callStatusBadge').className = 'badge ok';
-        startTimerOnce(); // Timer starts ONLY when connected!
+        $('audioStatusText').textContent = 'Connected';
+        $('waitShareBar').classList.remove('visible');
+        startTimerOnce();
       });
 
       call.on('close', () => {
-        // Only end full session if this is the active call (not replaced during video upgrade)
-        if (app.mediaCall === call && app.inCall) {
-          showAlert('Call ended.', 'info');
-          endCall(false);
+        // NEVER end the call automatically on drop/refresh — wait for reconnect!
+        if (app.mediaCall === call && app.inCall && !app.explicitlyEnded) {
+          app.isConnected = false;
+          $('audioStatusText').textContent = 'Reconnecting…';
+          if (!app.isHost) scheduleGuestReconnect();
         }
       });
 
-      call.on('error', (err) => {
-        showAlert(`Media error: ${err.message || err}`, 'error');
+      call.on('error', () => {
+        if (app.inCall && !app.explicitlyEnded) {
+          $('audioStatusText').textContent = 'Reconnecting…';
+          if (!app.isHost) scheduleGuestReconnect();
+        }
       });
     }
 
-    /* ---------- DataConnection (Room Full, Video Request, Chat, Files) ---------- */
+    /* ---------- Auto-Reconnect Loop for Guest ---------- */
+    function scheduleGuestReconnect() {
+      if (app.reconnectTimer || app.isHost || !app.inCall || app.explicitlyEnded) return;
+      app.reconnectTimer = setInterval(() => {
+        if (!app.inCall || app.explicitlyEnded || app.isConnected) {
+          clearInterval(app.reconnectTimer);
+          app.reconnectTimer = null;
+          return;
+        }
+        if (app.peer && !app.peer.destroyed) {
+          if (app.peer.disconnected) app.peer.reconnect();
+          try {
+            const conn = app.peer.connect(ROOM_PREFIX + app.roomCode, {
+              reliable: true,
+              metadata: { reconnect: true }
+            });
+            bindDataConnection(conn);
+          } catch {}
+        }
+      }, 2500);
+    }
+
+    /* ---------- DataConnection ---------- */
     function bindDataConnection(conn) {
       app.dataConn = conn;
       app.remotePeerId = conn.peer;
@@ -775,34 +1065,34 @@
 
         switch (payload.type) {
           case 'room-full':
-            showAlert('This Room is Full. Please try another 4-digit room number.', 'error');
+            showToast('This Room is Full. Try another 4-digit number.', 'error');
             endCall(false);
             break;
 
           case 'call-accepted': {
-            // Guest starts media call ONLY after host accepts, ensuring both streams are ready
-            enterCallStage();
-            const call = app.peer.call(conn.peer, app.localStream, { metadata: { mode: 'audio' } });
+            const liveStream = await ensureLiveLocalAudio();
+            if (!liveStream) return endCall(true);
+            $('audioStatusText').textContent = 'Connecting audio…';
+            const call = app.peer.call(conn.peer, liveStream);
             bindMediaCall(call);
             break;
           }
 
           case 'call-declined':
-            showAlert('Host declined the call request.', 'error');
+            showToast('Host declined the call.', 'error');
             endCall(false);
             break;
 
           case 'video-request':
             openActionModal(
               'Video Call Request',
-              'The other person wants to switch to a Video Call. Accept to turn on both cameras.',
+              'The other person wants to switch to a 50:50 Video Call. Accept?',
               async () => {
-                const vidStream = await getAudioVideoStream();
-                if (!vidStream) {
-                  conn.send({ type: 'video-declined' });
-                  return;
-                }
+                const vidStream = await acquireAudioVideo();
+                if (!vidStream) { conn.send({ type: 'video-declined' }); return; }
                 replaceLocalStream(vidStream);
+                app.isVideoMode = true;
+                updateCallLayout();
                 conn.send({ type: 'video-accepted' });
               },
               () => conn.send({ type: 'video-declined' })
@@ -810,107 +1100,119 @@
             break;
 
           case 'video-accepted': {
-            const vidStream = await getAudioVideoStream();
+            const vidStream = await acquireAudioVideo();
             if (!vidStream) return;
             replaceLocalStream(vidStream);
-            // Place upgraded video MediaConnection so both faces appear cleanly
-            const upgraded = app.peer.call(conn.peer, app.localStream, { metadata: { mode: 'video-upgrade' } });
+            app.isVideoMode = true;
+            updateCallLayout();
+            const upgraded = app.peer.call(conn.peer, app.localStream);
             bindMediaCall(upgraded);
-            showAlert('Video call active!', 'success');
+            showToast('Video call started!', 'success');
             break;
           }
 
           case 'video-declined':
-            showAlert('Video call request was declined. Continuing audio call.', 'info');
+            showToast('Video request declined. Continuing audio call.', 'info');
             break;
 
-          case 'audio-only':
-            await switchToAudioOnly(false);
-            showAlert('Switched back to Audio-Only mode.', 'info');
+          case 'audio-only': {
+            const audioStream = await acquireFreshAudio();
+            if (audioStream) replaceLocalStream(audioStream);
+            app.isVideoMode = false;
+            app.isScreenSharing = false;
+            app.remoteScreenSharing = false;
+            updateCallLayout();
+            showToast('Switched to Audio Call.', 'info');
             break;
+          }
 
           case 'screen-status':
-            $('remoteTag').textContent = payload.active ? 'Remote (Sharing Screen)' : 'Remote Participant';
-            showAlert(payload.active ? 'Peer started screen sharing.' : 'Peer stopped screen sharing.', 'info');
+            app.remoteScreenSharing = Boolean(payload.active);
+            $('remoteTag').textContent = payload.active ? 'Shared Screen' : 'Remote';
+            updateCallLayout();
+            showToast(payload.active ? 'Peer is sharing their screen.' : 'Peer stopped screen sharing.', 'info');
             break;
 
           case 'chat':
             appendChat(payload.text, false, payload.ts);
-            notifyUnread();
+            bumpUnread();
             break;
 
-          case 'file':
-            appendFileMessage(payload.name, payload.mime, payload.data, false, payload.ts);
-            notifyUnread();
+          case 'file-meta':
+            app.incomingFiles.set(payload.id, {
+              name: payload.name,
+              mime: payload.mime,
+              totalChunks: payload.totalChunks,
+              ts: payload.ts,
+              chunks: []
+            });
+            showToast(`Receiving file: ${payload.name}…`, 'info');
             break;
+
+          case 'file-chunk': {
+            const entry = app.incomingFiles.get(payload.id);
+            if (!entry) return;
+            entry.chunks[payload.index] = payload.data;
+            if (entry.chunks.filter(Boolean).length === entry.totalChunks) {
+              const blob = new Blob(entry.chunks, { type: entry.mime || 'application/octet-stream' });
+              appendFileMsg(entry.name, blob, false, entry.ts);
+              app.incomingFiles.delete(payload.id);
+              bumpUnread();
+              showToast(`File received: ${entry.name}`, 'success');
+            }
+            break;
+          }
 
           case 'end-call':
-            showAlert('The other participant ended the call.', 'info');
+            showToast('Call ended by peer.', 'info');
             endCall(false);
             break;
         }
       });
 
       conn.on('close', () => {
-        if (app.inCall) {
-          showAlert('Participant disconnected.', 'info');
-          endCall(false);
+        // Do NOT cut the call on temporary drop/refresh — keep alive & reconnect!
+        if (app.inCall && !app.explicitlyEnded) {
+          app.isConnected = false;
+          if (app.dataConn === conn) app.dataConn = null;
+          $('audioStatusText').textContent = 'Peer reconnecting…';
+          if (!app.isHost) scheduleGuestReconnect();
         }
       });
     }
 
-    function replaceLocalStream(newStream) {
-      if (app.localStream) {
-        app.localStream.getTracks().forEach((t) => t.stop());
-      }
-      app.localStream = newStream;
-      if (app.isMuted) {
-        app.localStream.getAudioTracks().forEach((t) => { t.enabled = false; });
-      }
-      attachLocalStream(app.localStream);
-    }
-
-    function enterCallStage() {
-      app.inCall = true;
-      $('lobbyArea').style.display = 'none';
-      $('callStage').classList.add('active');
-      $('callStatusBadge').textContent = 'Connecting…';
-      $('callStatusBadge').className = 'badge warn';
-    }
-
-    /* ---------- Host: Create Room ---------- */
-    $('randomCodeBtn').addEventListener('click', () => {
-      $('createCodeInput').value = String(Math.floor(Math.random() * 10000)).padStart(4, '0');
-    });
-
-    $('createRoomBtn').addEventListener('click', async () => {
-      const code = $('createCodeInput').value.trim();
-      if (!/^\d{4}$/.test(code)) {
-        return showAlert('Please enter a valid 4-digit room code (0000–9999).', 'error');
-      }
-      if (typeof window.Peer !== 'function') {
-        return showAlert('PeerJS is still loading. Please wait 2 seconds and try again.', 'error');
-      }
-
-      const stream = await getAudioStream();
+    /* ---------- HOST: START / RESUME ROOM ---------- */
+    async function startHostRoom(code, isResume = false) {
+      if (typeof window.Peer !== 'function') return showToast('Loading network… try again in 2 seconds.', 'info');
+      unlockAudioPlayback();
+      const stream = await acquireFreshAudio();
       if (!stream) return;
+
       app.localStream = stream;
       app.isHost = true;
+      app.hasEverConnected = isResume;
+      saveSession(code, true);
+
+      const url = new URL(location.href);
+      url.search = `?room=${encodeURIComponent(code)}`;
+      app.shareUrl = url.toString();
+
+      enterFullScreenCall(code, isResume ? 'Reconnecting room…' : 'Waiting for peer to join…', !isResume);
 
       const peer = new window.Peer(ROOM_PREFIX + code, { config: ICE_CONFIG });
       app.peer = peer;
 
       peer.on('open', () => {
-        const link = new URL(location.href);
-        link.search = `?room=${encodeURIComponent(code)}`;
-        $('hostRoomLabel').textContent = code;
-        $('shareLinkInput').value = link.toString();
-        $('shareBox').style.display = 'block';
-        $('createRoomBtn').disabled = true;
-        showAlert(`Room ${code} created! Share the link to start your free call.`, 'success');
+        app.hostRetryCount = 0;
+        if (isResume) $('audioStatusText').textContent = 'Waiting for peer to reconnect…';
       });
 
-      // Enforce 2-participant limit: reject 3rd user with "Room is Full"
+      peer.on('disconnected', () => {
+        if (app.inCall && !app.explicitlyEnded && !peer.destroyed) {
+          setTimeout(() => { try { peer.reconnect(); } catch {} }, 1500);
+        }
+      });
+
       peer.on('connection', (incomingConn) => {
         if (app.dataConn && app.dataConn.open) {
           incomingConn.on('open', () => {
@@ -920,14 +1222,28 @@
           return;
         }
 
-        incomingConn.on('open', () => {
+        incomingConn.on('open', async () => {
+          const isReconnect = Boolean(incomingConn.metadata?.reconnect) || app.hasEverConnected;
+          if (isReconnect) {
+            // Auto-accept seamlessly when peer refreshes or returns from another app
+            const liveStream = await ensureLiveLocalAudio();
+            if (!liveStream) return;
+            bindDataConnection(incomingConn);
+            $('audioStatusText').textContent = 'Reconnecting…';
+            $('waitShareBar').classList.remove('visible');
+            incomingConn.send({ type: 'call-accepted' });
+            return;
+          }
+
           openActionModal(
-            'Incoming Audio Call',
-            `Someone wants to join Room ${code}. Accept to connect?`,
-            () => {
+            'Incoming Call',
+            `Someone wants to join Room ${code}. Accept to talk?`,
+            async () => {
+              const liveStream = await ensureLiveLocalAudio();
+              if (!liveStream) { incomingConn.send({ type: 'call-declined' }); return; }
               bindDataConnection(incomingConn);
-              attachLocalStream(app.localStream);
-              enterCallStage();
+              $('audioStatusText').textContent = 'Connecting…';
+              $('waitShareBar').classList.remove('visible');
               incomingConn.send({ type: 'call-accepted' });
             },
             () => {
@@ -938,216 +1254,247 @@
         });
       });
 
-      peer.on('call', (incomingMediaCall) => {
-        // Answer with current localStream (audio or upgraded video)
-        incomingMediaCall.answer(app.localStream);
+      peer.on('call', async (incomingMediaCall) => {
+        const liveStream = await ensureLiveLocalAudio();
+        incomingMediaCall.answer(liveStream || app.localStream);
         bindMediaCall(incomingMediaCall);
       });
 
       peer.on('error', (err) => {
         if (err.type === 'unavailable-id') {
-          showAlert('This room number is already in use. Please try another 4-digit code.', 'error');
-        } else {
-          showAlert(`Connection error: ${err.type || err.message}`, 'error');
+          // If host refreshed, PeerJS cloud may take 2-4s to release old ID -> retry!
+          if (isResume && app.hostRetryCount < 6) {
+            app.hostRetryCount += 1;
+            setTimeout(() => startHostRoom(code, true), 2000);
+            return;
+          }
+          showToast('This room number is already in use. Try another code.', 'error');
+          endCall(false);
+        } else if (app.inCall && !app.explicitlyEnded) {
+          $('audioStatusText').textContent = 'Reconnecting…';
         }
-        endCall(false);
       });
-    });
+    }
 
-    /* ---------- Guest: Join Room ---------- */
-    $('joinRoomBtn').addEventListener('click', async () => {
-      const code = $('joinCodeInput').value.trim();
-      if (!/^\d{4}$/.test(code)) {
-        return showAlert('Please enter a valid 4-digit room code.', 'error');
-      }
-      if (typeof window.Peer !== 'function') {
-        return showAlert('PeerJS is still loading. Please wait 2 seconds and try again.', 'error');
-      }
-
-      const stream = await getAudioStream();
+    /* ---------- GUEST: JOIN / RESUME ROOM ---------- */
+    async function startGuestRoom(code, isResume = false) {
+      if (typeof window.Peer !== 'function') return showToast('Loading network… try again in 2 seconds.', 'info');
+      unlockAudioPlayback();
+      const stream = await acquireFreshAudio();
       if (!stream) return;
+
       app.localStream = stream;
       app.isHost = false;
-      attachLocalStream(app.localStream);
+      app.hasEverConnected = isResume;
+      saveSession(code, false);
+
+      enterFullScreenCall(code, isResume ? 'Reconnecting to call…' : 'Calling… Waiting for host', false);
 
       const peer = new window.Peer(undefined, { config: ICE_CONFIG });
       app.peer = peer;
 
       peer.on('open', () => {
-        showAlert(`Ringing Room ${code}… Waiting for host to accept.`, 'info');
-        const conn = peer.connect(ROOM_PREFIX + code, { reliable: true });
+        const conn = peer.connect(ROOM_PREFIX + code, {
+          reliable: true,
+          metadata: { reconnect: isResume }
+        });
         bindDataConnection(conn);
+        if (isResume) scheduleGuestReconnect();
       });
 
-      peer.on('call', (incomingMediaCall) => {
-        // Handles video upgrade or screen share calls initiated by host
-        incomingMediaCall.answer(app.localStream);
+      peer.on('disconnected', () => {
+        if (app.inCall && !app.explicitlyEnded && !peer.destroyed) {
+          setTimeout(() => { try { peer.reconnect(); } catch {} }, 1500);
+        }
+      });
+
+      peer.on('call', async (incomingMediaCall) => {
+        const liveStream = await ensureLiveLocalAudio();
+        incomingMediaCall.answer(liveStream || app.localStream);
         bindMediaCall(incomingMediaCall);
       });
 
       peer.on('error', (err) => {
         if (err.type === 'peer-unavailable') {
-          showAlert('Room not found. Check the 4-digit code and try again.', 'error');
-        } else {
-          showAlert(`Could not join room: ${err.type || err.message}`, 'error');
+          if (app.hasEverConnected || isResume) {
+            // Host might be refreshing — keep retrying automatically!
+            $('audioStatusText').textContent = 'Host reconnecting…';
+            scheduleGuestReconnect();
+            return;
+          }
+          showToast('Room not found. Check the 4-digit code.', 'error');
+          endCall(false);
         }
-        endCall(false);
       });
+    }
+
+    $('randomCodeBtn').addEventListener('click', () => {
+      $('createCodeInput').value = String(Math.floor(Math.random() * 10000)).padStart(4, '0');
     });
 
-    /* ---------- Share Link Controls ---------- */
-    $('copyLinkBtn').addEventListener('click', async () => {
-      try {
-        await navigator.clipboard.writeText($('shareLinkInput').value);
-        $('copyLinkBtn').textContent = 'Copied!';
-        setTimeout(() => { $('copyLinkBtn').textContent = 'Copy Call Link'; }, 2000);
-      } catch {
-        showAlert('Copy failed. Please copy the link manually.', 'error');
-      }
+    $('createRoomBtn').addEventListener('click', () => {
+      const code = $('createCodeInput').value.trim();
+      if (!/^\d{4}$/.test(code)) return showToast('Enter a valid 4-digit room code (0000–9999).', 'error');
+      startHostRoom(code, false);
     });
 
+    $('joinRoomBtn').addEventListener('click', () => {
+      const code = $('joinCodeInput').value.trim();
+      if (!/^\d{4}$/.test(code)) return showToast('Enter a valid 4-digit room code.', 'error');
+      startGuestRoom(code, false);
+    });
+
+    /* ---------- SHARE LINK BUTTONS ---------- */
     $('waShareBtn').addEventListener('click', () => {
-      const link = $('shareLinkInput').value;
-      const text = encodeURIComponent(`Join my free private call (No phone number needed): ${link}`);
+      const text = encodeURIComponent(`Join my free private call (Room ${app.roomCode}): ${app.shareUrl}`);
       window.open(`https://wa.me/?text=${text}`, '_blank', 'noopener');
     });
 
-    $('closeRoomBtn').addEventListener('click', () => endCall(false));
+    $('copyLinkBtn').addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(app.shareUrl);
+        $('copyLinkBtn').textContent = 'Copied!';
+        setTimeout(() => { $('copyLinkBtn').textContent = 'Copy Link'; }, 2000);
+      } catch {
+        showToast('Could not copy link automatically.', 'error');
+      }
+    });
 
-    /* ---------- In-Call Controls ---------- */
-    $('muteBtn').addEventListener('click', () => {
+    /* ---------- IN-CALL CONTROLS ---------- */
+    function toggleMute() {
       if (!app.localStream) return;
       app.isMuted = !app.isMuted;
       app.localStream.getAudioTracks().forEach((t) => { t.enabled = !app.isMuted; });
-      $('muteBtn').textContent = app.isMuted ? 'Unmute Mic' : 'Mute Mic';
-    });
-
-    $('requestVideoBtn').addEventListener('click', () => {
-      if (!app.dataConn?.open) return;
-      app.dataConn.send({ type: 'video-request' });
-      showAlert('Video call request sent. Waiting for acceptance…', 'info');
-    });
-
-    async function switchToAudioOnly(notifyPeer = true) {
-      const audioStream = await getAudioStream();
-      if (!audioStream) return;
-      replaceLocalStream(audioStream);
-      if (notifyPeer && app.dataConn?.open) {
-        app.dataConn.send({ type: 'audio-only' });
-        const call = app.peer.call(app.remotePeerId, app.localStream, { metadata: { mode: 'audio-downgrade' } });
-        bindMediaCall(call);
-      }
+      $('aMuteBtn').classList.toggle('active-state', app.isMuted);
+      $('vMuteBtn').classList.toggle('active-state', app.isMuted);
+      $('aMuteLabel').textContent = app.isMuted ? 'Unmute' : 'Mute';
     }
-    $('audioOnlyBtn').addEventListener('click', () => switchToAudioOnly(true));
+    $('aMuteBtn').addEventListener('click', toggleMute);
+    $('vMuteBtn').addEventListener('click', toggleMute);
 
-    $('switchCamBtn').addEventListener('click', async () => {
+    $('aVideoBtn').addEventListener('click', () => {
+      if (!app.isConnected || !app.dataConn?.open) return showToast('Wait until the call connects first.', 'info');
+      app.dataConn.send({ type: 'video-request' });
+      showToast('Video call request sent…', 'info');
+    });
+
+    $('vFlipBtn').addEventListener('click', async () => {
       app.facingMode = app.facingMode === 'user' ? 'environment' : 'user';
-      const newStream = await getAudioVideoStream();
+      const newStream = await acquireAudioVideo();
       if (!newStream) return;
       replaceLocalStream(newStream);
-      const call = app.peer.call(app.remotePeerId, app.localStream, { metadata: { mode: 'cam-switch' } });
+      const call = app.peer.call(app.remotePeerId, app.localStream);
       bindMediaCall(call);
     });
 
-    $('screenShareBtn').addEventListener('click', async () => {
-      if (!navigator.mediaDevices?.getDisplayMedia) {
-        return showAlert('Screen sharing is not supported on this browser/device.', 'error');
-      }
-      if (app.isScreenSharing) {
-        stopScreenShare();
-        return;
-      }
+    async function toggleScreenShare() {
+      if (!app.isConnected || !app.dataConn?.open) return showToast('Connect to a call first to share screen.', 'info');
+      if (!navigator.mediaDevices?.getDisplayMedia) return showToast('Screen sharing is not supported on this browser.', 'error');
+      if (app.isScreenSharing) { stopScreenShare(); return; }
       try {
         const screen = await navigator.mediaDevices.getDisplayMedia({ video: true });
         app.screenStream = screen;
         const screenTrack = screen.getVideoTracks()[0];
-        const combined = new MediaStream([
-          ...app.localStream.getAudioTracks(),
-          screenTrack
-        ]);
-        $('localVideo').srcObject = combined;
-        $('localVideo').classList.add('visible');
-        $('localAvatar').style.display = 'none';
+        const combined = new MediaStream([...app.localStream.getAudioTracks(), screenTrack]);
         app.isScreenSharing = true;
-        $('screenShareBtn').textContent = 'Stop Sharing';
-        app.dataConn?.send({ type: 'screen-status', active: true });
+        $('aScreenBtn').classList.add('active-state');
+        $('vScreenBtn').classList.add('active-state');
+        $('localVideo').srcObject = combined;
+        $('localVideo').play().catch(() => {});
+        updateCallLayout();
 
-        const call = app.peer.call(app.remotePeerId, combined, { metadata: { mode: 'screen' } });
+        app.dataConn.send({ type: 'screen-status', active: true });
+        const call = app.peer.call(app.remotePeerId, combined);
         bindMediaCall(call);
         screenTrack.onended = () => stopScreenShare();
-      } catch (err) {
-        showAlert('Screen sharing cancelled or denied.', 'info');
+      } catch {
+        showToast('Screen sharing cancelled.', 'info');
       }
-    });
+    }
 
     function stopScreenShare() {
       if (!app.isScreenSharing) return;
       app.screenStream?.getTracks().forEach((t) => t.stop());
       app.screenStream = null;
       app.isScreenSharing = false;
-      $('screenShareBtn').textContent = 'Share Screen';
+      $('aScreenBtn').classList.remove('active-state');
+      $('vScreenBtn').classList.remove('active-state');
       app.dataConn?.send({ type: 'screen-status', active: false });
-      attachLocalStream(app.localStream);
-      const call = app.peer.call(app.remotePeerId, app.localStream, { metadata: { mode: 'restore' } });
-      bindMediaCall(call);
-    }
-
-    $('fullscreenBtn').addEventListener('click', () => {
-      const stage = $('mediaStage');
-      if (!document.fullscreenElement) stage.requestFullscreen?.().catch(() => {});
-      else document.exitFullscreen?.().catch(() => {});
-    });
-
-    /* ---------- Ephemeral Chat & File Sharing ---------- */
-    $('chatToggleBtn').addEventListener('click', () => {
-      $('chatBox').classList.toggle('open');
-      if ($('chatBox').classList.contains('open')) {
-        app.unread = 0;
-        $('unreadBadge').style.display = 'none';
+      $('localVideo').srcObject = app.localStream;
+      updateCallLayout();
+      if (app.remotePeerId && app.peer) {
+        const call = app.peer.call(app.remotePeerId, app.localStream);
+        bindMediaCall(call);
       }
+    }
+    $('aScreenBtn').addEventListener('click', toggleScreenShare);
+    $('vScreenBtn').addEventListener('click', toggleScreenShare);
+
+    $('vAudioOnlyBtn').addEventListener('click', async () => {
+      if (app.isScreenSharing) stopScreenShare();
+      const audioStream = await acquireFreshAudio();
+      if (audioStream) replaceLocalStream(audioStream);
+      app.isVideoMode = false;
+      updateCallLayout();
+      app.dataConn?.send({ type: 'audio-only' });
+      const call = app.peer.call(app.remotePeerId, app.localStream);
+      bindMediaCall(call);
     });
 
-    $('clearChatBtn').addEventListener('click', () => { $('chatMessages').innerHTML = ''; });
+    /* ---------- EPHEMERAL CHAT & 30MB FILE SHARING ---------- */
+    function openChat() {
+      $('chatDrawer').classList.add('open');
+      app.unread = 0;
+      $('aUnread').style.display = 'none';
+      $('vUnread').style.display = 'none';
+    }
+    $('aChatBtn').addEventListener('click', openChat);
+    $('vChatBtn').addEventListener('click', openChat);
+    $('closeChatBtn').addEventListener('click', () => $('chatDrawer').classList.remove('open'));
+    $('chatDrawer').addEventListener('click', (e) => {
+      if (e.target === $('chatDrawer')) $('chatDrawer').classList.remove('open');
+    });
 
-    function notifyUnread() {
-      if (!$('chatBox').classList.contains('open')) {
+    function bumpUnread() {
+      if (!$('chatDrawer').classList.contains('open')) {
         app.unread += 1;
-        $('unreadBadge').textContent = String(app.unread);
-        $('unreadBadge').style.display = 'inline-flex';
+        $('aUnread').textContent = String(app.unread);
+        $('vUnread').textContent = String(app.unread);
+        $('aUnread').style.display = 'grid';
+        $('vUnread').style.display = 'grid';
       }
     }
 
     function appendChat(text, isMe, ts = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })) {
       const div = document.createElement('div');
-      div.className = 'msg' + (isMe ? ' me' : '');
+      div.className = 'c-msg' + (isMe ? ' me' : '');
       const body = document.createElement('div');
       body.textContent = text;
       const meta = document.createElement('div');
-      meta.className = 'msg-meta';
+      meta.className = 'c-meta';
       meta.textContent = `${isMe ? 'You' : 'Peer'} • ${ts}`;
       div.append(body, meta);
-      $('chatMessages').appendChild(div);
-      $('chatMessages').scrollTop = $('chatMessages').scrollHeight;
+      $('chatList').appendChild(div);
+      $('chatList').scrollTop = $('chatList').scrollHeight;
     }
 
-    function appendFileMessage(name, mime, arrayBuffer, isMe, ts = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })) {
-      const blob = new Blob([arrayBuffer], { type: mime || 'application/octet-stream' });
+    function appendFileMsg(name, blob, isMe, ts = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })) {
       const url = URL.createObjectURL(blob);
       const div = document.createElement('div');
-      div.className = 'msg' + (isMe ? ' me' : '');
+      div.className = 'c-msg' + (isMe ? ' me' : '');
       const label = document.createElement('div');
       label.textContent = `📎 ${name}`;
       const a = document.createElement('a');
       a.href = url;
       a.download = name;
-      a.className = 'file-link';
+      a.className = 'file-dl';
       a.textContent = 'Download File';
       const meta = document.createElement('div');
-      meta.className = 'msg-meta';
+      meta.className = 'c-meta';
       meta.textContent = `${isMe ? 'You' : 'Peer'} • ${ts}`;
       div.append(label, a, meta);
-      $('chatMessages').appendChild(div);
-      $('chatMessages').scrollTop = $('chatMessages').scrollHeight;
+      $('chatList').appendChild(div);
+      $('chatList').scrollTop = $('chatList').scrollHeight;
     }
 
     $('chatForm').addEventListener('submit', (e) => {
@@ -1160,27 +1507,40 @@
       $('chatInput').value = '';
     });
 
-    $('attachFileBtn').addEventListener('click', () => $('fileInput').click());
+    $('attachBtn').addEventListener('click', () => $('fileInput').click());
     $('fileInput').addEventListener('change', async (e) => {
       const file = e.target.files?.[0];
       e.target.value = '';
       if (!file || !app.dataConn?.open) return;
-      if (file.size > 15 * 1024 * 1024) {
-        return showAlert('File too large. Maximum size is 15 MB for peer-to-peer transfer.', 'error');
-      }
+      if (file.size > MAX_FILE_BYTES) return showToast('File too large! Max 30 MB.', 'error');
+
+      const fileId = `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`;
       const buffer = await file.arrayBuffer();
+      const totalChunks = Math.ceil(buffer.byteLength / CHUNK_SIZE);
       const ts = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
-      app.dataConn.send({ type: 'file', name: file.name, mime: file.type, data: buffer, ts });
-      appendFileMessage(file.name, file.type, buffer, true, ts);
+
+      app.dataConn.send({ type: 'file-meta', id: fileId, name: file.name, mime: file.type, totalChunks, ts });
+      showToast(`Sending ${file.name}…`, 'info');
+      for (let i = 0; i < totalChunks; i++) {
+        app.dataConn.send({ type: 'file-chunk', id: fileId, index: i, data: buffer.slice(i * CHUNK_SIZE, (i + 1) * CHUNK_SIZE) });
+      }
+      appendFileMsg(file.name, file, true, ts);
+      showToast(`Sent: ${file.name}`, 'success');
     });
 
-    /* ---------- End Call & Cleanup ---------- */
+    /* ---------- EXPLICIT END CALL ONLY ---------- */
     function endCall(notifyPeer = true) {
+      app.explicitlyEnded = true;
+      clearSession();
+      releaseWakeLock();
+
       if (notifyPeer && app.dataConn?.open) {
         try { app.dataConn.send({ type: 'end-call' }); } catch {}
       }
       clearInterval(app.timerInterval);
+      clearInterval(app.reconnectTimer);
       app.timerInterval = null;
+      app.reconnectTimer = null;
       app.seconds = 0;
 
       try { app.mediaCall?.close(); } catch {}
@@ -1196,46 +1556,61 @@
       app.localStream = null;
       app.screenStream = null;
       app.inCall = false;
-      app.isVideoActive = false;
+      app.isConnected = false;
+      app.hasEverConnected = false;
       app.isMuted = false;
+      app.isVideoMode = false;
       app.isScreenSharing = false;
+      app.remoteScreenSharing = false;
       app.unread = 0;
+      app.incomingFiles.clear();
 
       $('remoteAudio').srcObject = null;
       $('localVideo').srcObject = null;
       $('remoteVideo').srcObject = null;
-      $('localVideo').classList.remove('visible');
-      $('remoteVideo').classList.remove('visible');
-      $('localAvatar').style.display = 'grid';
-      $('remoteAvatar').style.display = 'grid';
-      $('callTimer').textContent = '00:00';
-      $('muteBtn').textContent = 'Mute Mic';
-      $('screenShareBtn').textContent = 'Share Screen';
-      $('chatMessages').innerHTML = ''; // All data erased after call
-      $('chatBox').classList.remove('open');
-      $('unreadBadge').style.display = 'none';
-      $('callStage').classList.remove('active');
-      $('lobbyArea').style.display = 'grid';
-      $('shareBox').style.display = 'none';
-      $('createRoomBtn').disabled = false;
+      $('chatList').innerHTML = '';
+      $('chatDrawer').classList.remove('open');
       $('actionModal').classList.remove('open');
+      $('aMuteBtn').classList.remove('active-state');
+      $('vMuteBtn').classList.remove('active-state');
+      $('aScreenBtn').classList.remove('active-state');
+      $('vScreenBtn').classList.remove('active-state');
+      $('aMuteLabel').textContent = 'Mute';
+      $('aUnread').style.display = 'none';
+      $('vUnread').style.display = 'none';
 
-      // Clean URL query parameters
+      $('callOverlay').classList.remove('active');
+      document.body.classList.remove('in-call-mode');
+      $('lobbyWrapper').style.display = 'flex';
+
       const clean = new URL(location.href);
       clean.searchParams.delete('room');
       history.replaceState({}, '', clean.pathname + clean.search);
     }
 
-    $('endCallBtn').addEventListener('click', () => endCall(true));
-    window.onbeforeunload = () => endCall(true);
+    $('aEndBtn').addEventListener('click', () => endCall(true));
+    $('vEndBtn').addEventListener('click', () => endCall(true));
 
-    /* ---------- Auto-Fill Room from Share Link ---------- */
+    /* ---------- BOOTSTRAP: AUTO-RESUME AFTER REFRESH OR LOAD INVITE ---------- */
     window.addEventListener('DOMContentLoaded', () => {
+      const saved = getSavedSession();
+      if (saved && /^\d{4}$/.test(saved.roomCode)) {
+        const waitPeer = setInterval(() => {
+          if (typeof window.Peer === 'function') {
+            clearInterval(waitPeer);
+            if (saved.isHost) startHostRoom(saved.roomCode, true);
+            else startGuestRoom(saved.roomCode, true);
+          }
+        }, 120);
+        setTimeout(() => clearInterval(waitPeer), 6000);
+        return;
+      }
+
       const params = new URLSearchParams(location.search);
       const room = params.get('room');
       if (room && /^\d{4}$/.test(room)) {
         $('joinCodeInput').value = room;
-        showAlert(`Room ${room} loaded from invite link. Click "Join Call" to connect.`, 'info');
+        showToast(`Room ${room} ready! Tap "Join Call" to connect.`, 'success');
       }
     });
   })();

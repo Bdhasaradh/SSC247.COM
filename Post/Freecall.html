@@ -1,0 +1,1675 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PulseLink — Free Private 1-on-1 WebRTC Audio &amp; Video Calling</title>
+  <meta name="description" content="Free, encrypted, real-time 1-on-1 browser audio and video calling with private 4-digit rooms, screen sharing, in-call chat, and zero-backend quick audio links." />
+  <meta property="og:title" content="PulseLink — Private 1-on-1 WebRTC Audio &amp; Video Calling" />
+  <meta property="og:description" content="Connect peer-to-peer directly in your browser. No phone number, no SIM card, no permanent chat storage." />
+  <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#0f172a" />
+
+  <!-- PeerJS CDN for Zero-Backend Quick Audio Call mode -->
+  <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js" defer></script>
+
+  <!-- Structured FAQ Data for SEO -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {"@type": "Question", "name": "Do I need a phone number or SIM card to make calls?", "acceptedAnswer": {"@type": "Answer", "text": "No. PulseLink runs entirely in modern web browsers over Wi-Fi or mobile data using WebRTC."}},
+      {"@type": "Question", "name": "How many people can join a private room?", "acceptedAnswer": {"@type": "Answer", "text": "Exactly two participants. Room capacity is enforced on the signaling server so a third person receives a 'Room is Full' notice."}},
+      {"@type": "Question", "name": "Can I use audio calling without running a backend server?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Use the Quick Audio (Zero-Backend) tab to generate a ?call= link powered by PeerJS cloud signaling and Google STUN."}},
+      {"@type": "Question", "name": "Are my audio, video, and chat messages encrypted?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. WebRTC encrypts media and DataChannel messages in transit using DTLS and SRTP."}},
+      {"@type": "Question", "name": "Are in-call chat messages saved on a server?", "acceptedAnswer": {"@type": "Answer", "text": "No. Chat messages travel directly peer-to-peer via WebRTC DataChannel and are cleared from memory when the call ends."}},
+      {"@type": "Question", "name": "Can I switch from an audio call to a video call?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Press Request Video Call during an active audio call. Video only starts after the other person accepts and grants camera permission."}},
+      {"@type": "Question", "name": "Will my call stay connected if I close my browser or lock my phone?", "acceptedAnswer": {"@type": "Answer", "text": "Navigating inside this website keeps the call active, but closing the browser tab or mobile OS background suspension can terminate WebRTC connections."}},
+      {"@type": "Question", "name": "Can this website block screenshots or screen recording?", "acceptedAnswer": {"@type": "Answer", "text": "No. Ordinary websites cannot reliably prevent operating-system screenshots, screen recording, or browser developer tools."}},
+      {"@type": "Question", "name": "Does screen sharing work on all devices?", "acceptedAnswer": {"@type": "Answer", "text": "Screen sharing works on modern desktop browsers supporting getDisplayMedia. Most mobile browsers do not support web screen sharing and will show an unsupported notice."}},
+      {"@type": "Question", "name": "Why might a call fail on strict corporate or mobile networks?", "acceptedAnswer": {"@type": "Answer", "text": "Symmetric NATs and strict firewalls can block direct peer-to-peer media. Configuring a TURN server in the backend .env file resolves these cases."}}
+    ]
+  }
+  </script>
+
+  <style>
+    :root {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-2: #1e293b;
+      --border: #334155;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --primary: #3b82f6;
+      --primary-hover: #2563eb;
+      --success: #10b981;
+      --danger: #ef4444;
+      --warning: #f59e0b;
+      --radius: 14px;
+      --shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+    }
+
+    [data-theme="light"] {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --surface-2: #e2e8f0;
+      --border: #cbd5e1;
+      --text: #0f172a;
+      --muted: #475569;
+      --shadow: 0 10px 25px rgba(15, 23, 42, 0.08);
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 0.75rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-weight: 700;
+      font-size: 1.15rem;
+    }
+
+    .brand-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--success);
+      box-shadow: 0 0 10px var(--success);
+    }
+
+    nav {
+      display: flex;
+      gap: 0.4rem;
+      flex-wrap: wrap;
+    }
+
+    .nav-btn, button {
+      font: inherit;
+      cursor: pointer;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      padding: 0.5rem 0.9rem;
+      transition: transform 0.12s ease, background 0.15s ease, border-color 0.15s ease;
+    }
+
+    button:hover:not(:disabled) { border-color: var(--primary); }
+    button:active:not(:disabled) { transform: scale(0.98); }
+    button:disabled { opacity: 0.5; cursor: not-allowed; }
+    .nav-btn.active { background: var(--primary); border-color: var(--primary); color: #fff; }
+    .btn-primary { background: var(--primary); border-color: var(--primary); color: #fff; font-weight: 600; }
+    .btn-primary:hover:not(:disabled) { background: var(--primary-hover); }
+    .btn-success { background: var(--success); border-color: var(--success); color: #fff; font-weight: 600; }
+    .btn-danger { background: var(--danger); border-color: var(--danger); color: #fff; font-weight: 600; }
+    .btn-warning { background: var(--warning); border-color: var(--warning); color: #111; font-weight: 600; }
+
+    main {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 1.25rem;
+      flex: 1;
+    }
+
+    .section { display: none; }
+    .section.active { display: block; animation: fadeIn 0.2s ease; }
+
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes pulseRing {
+      0% { box-shadow: 0 0 0 0 rgba(59, 130, 246, 0.55); }
+      70% { box-shadow: 0 0 0 18px rgba(59, 130, 246, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(59, 130, 246, 0); }
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 1rem;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.25rem;
+      box-shadow: var(--shadow);
+    }
+
+    .mode-card {
+      cursor: pointer;
+      border: 2px solid var(--border);
+      transition: border-color 0.2s ease;
+    }
+    .mode-card.selected { border-color: var(--primary); }
+
+    label { display: block; font-size: 0.88rem; color: var(--muted); margin-bottom: 0.35rem; }
+    input, select {
+      width: 100%;
+      padding: 0.65rem 0.85rem;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font: inherit;
+      margin-bottom: 0.85rem;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+    }
+    .badge.ok { color: var(--success); border-color: var(--success); }
+    .badge.warn { color: var(--warning); border-color: var(--warning); }
+    .badge.err { color: var(--danger); border-color: var(--danger); }
+
+    .row { display: flex; gap: 0.6rem; flex-wrap: wrap; align-items: center; }
+    .between { display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; flex-wrap: wrap; }
+
+    /* 50:50 Split Video Stage */
+    .stage-wrap {
+      display: none;
+      margin-top: 1rem;
+    }
+    .stage-wrap.active { display: block; }
+
+    .video-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.75rem;
+      background: #020617;
+      border-radius: var(--radius);
+      padding: 0.75rem;
+      min-height: 360px;
+    }
+
+    @media (max-width: 720px) {
+      .video-grid { grid-template-columns: 1fr; grid-template-rows: 1fr 1fr; min-height: 480px; }
+    }
+
+    .video-tile {
+      position: relative;
+      background: #0f172a;
+      border-radius: 12px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 220px;
+    }
+
+    .video-tile video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .tile-label {
+      position: absolute;
+      bottom: 0.6rem;
+      left: 0.6rem;
+      background: rgba(2, 6, 23, 0.75);
+      color: #fff;
+      padding: 0.2rem 0.55rem;
+      border-radius: 8px;
+      font-size: 0.8rem;
+    }
+
+    .ringing-avatar {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      background: var(--primary);
+      display: grid;
+      place-items: center;
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: #fff;
+      animation: pulseRing 1.6s infinite;
+    }
+
+    .controls-bar {
+      margin-top: 0.85rem;
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      justify-content: center;
+      background: var(--surface);
+      padding: 0.85rem;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+    }
+
+    /* In-Call Chat */
+    .chat-panel {
+      margin-top: 1rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      display: none;
+      flex-direction: column;
+      height: 300px;
+    }
+    .chat-panel.open { display: flex; }
+    .chat-messages {
+      flex: 1;
+      overflow-y: auto;
+      padding: 0.85rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+    .chat-msg {
+      max-width: 80%;
+      padding: 0.5rem 0.75rem;
+      border-radius: 12px;
+      background: var(--surface-2);
+      word-break: break-word;
+    }
+    .chat-msg.me { align-self: flex-end; background: var(--primary); color: #fff; }
+    .chat-meta { font-size: 0.72rem; opacity: 0.75; margin-top: 0.2rem; }
+    .chat-form {
+      display: flex;
+      gap: 0.5rem;
+      padding: 0.65rem;
+      border-top: 1px solid var(--border);
+    }
+    .chat-form input { margin-bottom: 0; }
+
+    /* Floating Continuity Panel */
+    .floating-bar {
+      position: fixed;
+      right: 1rem;
+      bottom: 1rem;
+      z-index: 60;
+      background: var(--surface);
+      border: 2px solid var(--primary);
+      border-radius: var(--radius);
+      padding: 0.75rem 1rem;
+      box-shadow: var(--shadow);
+      display: none;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+    .floating-bar.visible { display: flex; }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.72);
+      display: none;
+      place-items: center;
+      z-index: 80;
+      padding: 1rem;
+    }
+    .modal-backdrop.open { display: grid; }
+    .modal {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      max-width: 420px;
+      width: 100%;
+      text-align: center;
+    }
+
+    details {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.85rem 1rem;
+      margin-bottom: 0.65rem;
+    }
+    summary { font-weight: 600; cursor: pointer; }
+
+    footer {
+      text-align: center;
+      padding: 1rem;
+      color: var(--muted);
+      font-size: 0.85rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .status-banner {
+      padding: 0.7rem 0.9rem;
+      border-radius: 10px;
+      margin-bottom: 1rem;
+      display: none;
+      font-size: 0.92rem;
+    }
+    .status-banner.show { display: block; }
+    .status-banner.error { background: rgba(239, 68, 68, 0.16); border: 1px solid var(--danger); }
+    .status-banner.info { background: rgba(59, 130, 246, 0.16); border: 1px solid var(--primary); }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <span class="brand-dot" aria-hidden="true"></span>
+      <span>PulseLink WebRTC</span>
+    </div>
+    <nav aria-label="Primary Navigation">
+      <button class="nav-btn active" data-tab="room-call">Private Room (A/V)</button>
+      <button class="nav-btn" data-tab="quick-audio">Quick Audio (Zero-Backend)</button>
+      <button class="nav-btn" data-tab="privacy">Privacy &amp; Rules</button>
+      <button class="nav-btn" data-tab="faq">FAQ</button>
+      <button id="themeToggle" aria-label="Toggle dark or light theme">Light Theme</button>
+    </nav>
+  </header>
+
+  <main>
+    <div id="globalAlert" class="status-banner" role="alert"></div>
+
+    <!-- ==================== SECTION 1: FULL PRIVATE ROOM CALL ==================== -->
+    <section id="tab-room-call" class="section active" aria-label="Private Room Audio and Video Call">
+      <div class="between" style="margin-bottom:1rem;">
+        <div>
+          <h1 style="margin:0; font-size:1.5rem;">Private 1-on-1 Audio &amp; Video Rooms</h1>
+          <p style="margin:0.2rem 0 0; color:var(--muted);">Max 2 participants enforced server-side • Host approval required • No phone number needed</p>
+        </div>
+        <span id="wsStatusBadge" class="badge warn">Signaling: Connecting…</span>
+      </div>
+
+      <div id="lobbyArea">
+        <div class="grid-2" style="margin-bottom:1rem;">
+          <div class="card mode-card selected" id="cardAudioMode" tabindex="0" role="button" aria-pressed="true">
+            <h2 style="margin:0 0 0.3rem; font-size:1.1rem;">Audio Call</h2>
+            <p style="margin:0; color:var(--muted); font-size:0.9rem;">Echo cancellation, noise suppression, auto gain control. Upgrade to video anytime with consent.</p>
+          </div>
+          <div class="card mode-card" id="cardVideoMode" tabindex="0" role="button" aria-pressed="false">
+            <h2 style="margin:0 0 0.3rem; font-size:1.1rem;">Video Call</h2>
+            <p style="margin:0; color:var(--muted); font-size:0.9rem;">Equal 50:50 split layout, camera switch, low-bandwidth mode, and automatic audio fallback.</p>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <!-- Create Room -->
+          <div class="card">
+            <h2 style="margin-top:0; font-size:1.1rem;">Create Private Room</h2>
+            <label for="createRoomInput">4-Digit Room Number (0000–9999)</label>
+            <div class="row" style="align-items:stretch;">
+              <input id="createRoomInput" type="text" inputmode="numeric" maxlength="4" placeholder="e.g. 4829" style="flex:1;" />
+              <button id="randomRoomBtn" type="button" style="margin-bottom:0.85rem;">Random</button>
+            </div>
+            <button id="createRoomBtn" class="btn-primary" style="width:100%;">Create Room</button>
+
+            <div id="inviteBox" style="display:none; margin-top:1rem; padding-top:1rem; border-top:1px solid var(--border);">
+              <div class="between" style="margin-bottom:0.5rem;">
+                <strong>Room <span id="activeRoomNumber"></span></strong>
+                <span class="badge ok">Waiting for Guest</span>
+              </div>
+              <label for="inviteLinkInput">Secure Invitation Link (includes cryptographic token)</label>
+              <input id="inviteLinkInput" type="text" readonly />
+              <div class="row">
+                <button id="copyInviteBtn" class="btn-primary" type="button">Copy Invite Link</button>
+                <button id="whatsappShareBtn" class="btn-success" type="button">Share on WhatsApp</button>
+                <button id="cancelRoomBtn" class="btn-danger" type="button">Close Room</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Join Room -->
+          <div class="card">
+            <h2 style="margin-top:0; font-size:1.1rem;">Join Private Room</h2>
+            <label for="joinNameInput">Display Name (optional)</label>
+            <input id="joinNameInput" type="text" maxlength="32" placeholder="Your name" />
+            <label for="joinRoomInput">4-Digit Room Number</label>
+            <input id="joinRoomInput" type="text" inputmode="numeric" maxlength="4" placeholder="0000 - 9999" />
+            <label for="joinTokenInput">Invitation Token</label>
+            <input id="joinTokenInput" type="text" placeholder="Paste secure token or open invite link" />
+            <button id="joinRoomBtn" class="btn-success" style="width:100%;">Request to Join Room</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Active Call Stage -->
+      <div id="callStage" class="stage-wrap">
+        <div class="between" style="margin-bottom:0.65rem;">
+          <div class="row">
+            <span id="callStatusBadge" class="badge ok">Connecting…</span>
+            <span id="callTimer" class="badge">00:00</span>
+            <span id="qualityBadge" class="badge">Quality: Measuring…</span>
+          </div>
+          <div class="row">
+            <select id="speakerSelect" aria-label="Audio output device" style="width:auto; margin:0; display:none;"></select>
+            <button id="minimizeCallBtn" type="button">Minimize</button>
+          </div>
+        </div>
+
+        <div id="videoGrid" class="video-grid">
+          <div class="video-tile" id="localTile">
+            <video id="localVideo" autoplay muted playsinline></video>
+            <div id="localAvatar" class="ringing-avatar" style="display:none;">You</div>
+            <span class="tile-label">You</span>
+          </div>
+          <div class="video-tile" id="remoteTile">
+            <video id="remoteVideo" autoplay playsinline></video>
+            <div id="remoteAvatar" class="ringing-avatar">Peer</div>
+            <span class="tile-label" id="remoteLabel">Remote Participant</span>
+          </div>
+        </div>
+
+        <div class="controls-bar">
+          <button id="muteBtn" type="button">Mute Mic</button>
+          <button id="camToggleBtn" type="button" style="display:none;">Camera Off</button>
+          <button id="switchCamBtn" type="button" style="display:none;">Switch Camera</button>
+          <button id="requestVideoBtn" type="button" class="btn-primary">Request Video Call</button>
+          <button id="audioOnlyBtn" type="button" style="display:none;">Return to Audio-Only</button>
+          <button id="screenShareBtn" type="button">Share Screen</button>
+          <button id="lowBandwidthBtn" type="button">Low Bandwidth: Off</button>
+          <button id="fullscreenBtn" type="button">Fullscreen</button>
+          <button id="toggleChatBtn" type="button">Chat <span id="unreadBadge" class="badge err" style="display:none;">0</span></button>
+          <button id="blockReportBtn" type="button" class="btn-warning">Block &amp; Report</button>
+          <button id="endCallBtn" type="button" class="btn-danger">End Call</button>
+        </div>
+
+        <!-- Ephemeral WebRTC DataChannel Chat -->
+        <div id="chatPanel" class="chat-panel" aria-label="In-call chat">
+          <div class="between" style="padding:0.55rem 0.85rem; border-bottom:1px solid var(--border); font-size:0.85rem;">
+            <span>In-Call Chat (Peer-to-Peer • Not stored on server • Telugu/English/Emoji)</span>
+            <button id="clearChatBtn" type="button" style="padding:0.25rem 0.6rem; font-size:0.8rem;">Clear Local Chat</button>
+          </div>
+          <div id="chatMessages" class="chat-messages"></div>
+          <form id="chatForm" class="chat-form">
+            <input id="chatInput" type="text" maxlength="1000" placeholder="Type a message (English, తెలుగు, 😊)…" autocomplete="off" />
+            <button type="submit" class="btn-primary">Send</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 2: ZERO-BACKEND PEERJS QUICK AUDIO ==================== -->
+    <section id="tab-quick-audio" class="section" aria-label="Zero-Backend Free Audio Call">
+      <div class="card" style="max-width:560px; margin:0 auto;">
+        <div class="between" style="margin-bottom:0.75rem;">
+          <h2 style="margin:0; font-size:1.25rem;">Free 1-on-1 Browser Audio Call</h2>
+          <span id="pjsStatusBadge" class="badge">Ready</span>
+        </div>
+        <p style="color:var(--muted); margin-top:0; font-size:0.92rem;">
+          Zero backend or database required. Connects peer-to-peer using PeerJS cloud signaling and Google STUN (<code>stun:stun.l.google.com:19302</code>). Works directly on Netlify, Vercel, or GitHub Pages.
+        </p>
+
+        <div id="pjsErrorBox" class="status-banner error"></div>
+
+        <div class="row" style="margin-bottom:1rem;">
+          <button id="pjsCreateBtn" class="btn-primary" type="button">Create Free Audio Call</button>
+          <span id="pjsTimer" class="badge" style="display:none;">00:00</span>
+        </div>
+
+        <div id="pjsLinkBox" style="display:none; margin-bottom:1rem;">
+          <label for="pjsShareInput">Shareable Call Link</label>
+          <div class="row">
+            <input id="pjsShareInput" type="text" readonly style="flex:1; margin-bottom:0;" />
+            <button id="pjsCopyBtn" class="btn-success" type="button">Copy Call Link</button>
+          </div>
+        </div>
+
+        <div id="pjsControls" class="row" style="display:none;">
+          <button id="pjsMuteBtn" type="button">Mute Mic</button>
+          <button id="pjsEndBtn" class="btn-danger" type="button">End Call</button>
+        </div>
+
+        <audio id="pjsRemoteAudio" autoplay playsinline style="display:none;"></audio>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 3: PRIVACY, SECURITY & PLATFORM RULES ==================== -->
+    <section id="tab-privacy" class="section" aria-label="Privacy Policy and Platform Rules">
+      <div class="card">
+        <h2 style="margin-top:0;">Privacy Policy, Security Disclosures &amp; Platform Rules</h2>
+        <ul>
+          <li><strong>Educational &amp; Non-Commercial Use:</strong> Provided free where infrastructure permits. Harassment, illegal activity, or unauthorized recording is prohibited.</li>
+          <li><strong>Permissions &amp; Consent:</strong> Microphone, camera, screen sharing, and notifications are requested only when you initiate an action. No hidden recording or unauthorized media activation exists.</li>
+          <li><strong>Ephemeral Chat:</strong> In-call messages travel directly over WebRTC DataChannel and are not persisted on the server. Clearing chat removes messages from your browser only; <em>no website can guarantee deletion from the other participant's device</em>.</li>
+          <li><strong>Mobile Background Limits:</strong> Navigating between tabs inside this page keeps your call alive via the floating call bar. However, closing the browser, locking the screen, or mobile OS battery suspension can disconnect WebRTC calls.</li>
+          <li><strong>Browser Security Honesty:</strong> Ordinary web applications cannot reliably block screenshots, OS screen capture, or browser developer tools. Accessibility shortcuts and OS controls are never disabled.</li>
+          <li><strong>Block &amp; Report:</strong> Use the in-call Block &amp; Report button to immediately terminate the peer connection and clear local session chat.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 4: 10 FAQS ==================== -->
+    <section id="tab-faq" class="section" aria-label="Frequently Asked Questions">
+      <h2 style="margin-top:0;">Frequently Asked Questions</h2>
+      <details open><summary>1. Do I need a phone number or SIM card?</summary><p>No. Calls work over Wi-Fi or mobile internet directly inside your browser.</p></details>
+      <details><summary>2. How is the 2-participant room limit enforced?</summary><p>The WebSocket signaling server validates room capacity atomically. A third person attempting to join receives a "Room is Full" message.</p></details>
+      <details><summary>3. How does the Zero-Backend Quick Audio mode work?</summary><p>It uses PeerJS (<code>peerjs@1.5.4</code>) public cloud signaling and Google's free STUN server with a shareable <code>?call=&lt;peer-id&gt;</code> URL.</p></details>
+      <details><summary>4. Are calls encrypted?</summary><p>Yes. WebRTC encrypts all audio, video, and DataChannel traffic in transit using DTLS and SRTP.</p></details>
+      <details><summary>5. Can I upgrade an audio call to a video call?</summary><p>Yes. Click "Request Video Call". Your camera and video stream only activate if the other participant clicks Accept.</p></details>
+      <details><summary>6. Are in-call chat messages stored?</summary><p>No. Messages are sent peer-to-peer over WebRTC DataChannel and exist only in volatile browser memory until the call ends.</p></details>
+      <details><summary>7. Why does my call stay active when switching tabs on this site?</summary><p>This app uses single-page section switching so the active <code>RTCPeerConnection</code> stays intact and accessible via the floating bar.</p></details>
+      <details><summary>8. Will calls continue if I close my browser or lock my phone?</summary><p>No. Operating systems suspend or terminate background browser tabs, which stops WebRTC media.</p></details>
+      <details><summary>9. Can this website stop the other person from taking screenshots?</summary><p>No. Standard websites cannot reliably prevent OS screenshots or external recording.</p></details>
+      <details><summary>10. What if a call fails to connect on mobile data or office Wi-Fi?</summary><p>Strict NAT firewalls may block direct peer-to-peer UDP traffic. Configure a TURN server in <code>.env</code> so the backend supplies relay credentials via <code>/api/ice-config</code>.</p></details>
+    </section>
+  </main>
+
+  <!-- Floating Active Call Continuity Bar -->
+  <div id="floatingBar" class="floating-bar" aria-live="polite">
+    <strong id="floatingStatus">Active Call</strong>
+    <span id="floatingTimer" class="badge">00:00</span>
+    <button id="floatingMuteBtn" type="button">Mute</button>
+    <button id="floatingRestoreBtn" class="btn-primary" type="button">Maximize</button>
+    <button id="floatingEndBtn" class="btn-danger" type="button">End</button>
+  </div>
+
+  <!-- Host Approval / Incoming Video Request Modal -->
+  <div id="modalBackdrop" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal">
+      <div class="ringing-avatar" style="margin:0 auto 1rem;">📞</div>
+      <h3 id="modalTitle" style="margin:0 0 0.4rem;">Incoming Request</h3>
+      <p id="modalBody" style="color:var(--muted); margin:0 0 1.2rem;"></p>
+      <div class="row" style="justify-content:center;">
+        <button id="modalAcceptBtn" class="btn-success" type="button">Accept</button>
+        <button id="modalDeclineBtn" class="btn-danger" type="button">Decline</button>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    PulseLink WebRTC • Open-Source Peer-to-Peer Calling • HTTPS Required in Production
+  </footer>
+
+  <script>
+  (() => {
+    'use strict';
+
+    /* ============================================================
+       UTILITIES: THEME, NAVIGATION, ALERTS, WEB AUDIO RINGTONES
+       ============================================================ */
+    const $ = (id) => document.getElementById(id);
+
+    // Theme toggle
+    const themeToggle = $('themeToggle');
+    themeToggle.addEventListener('click', () => {
+      const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+      document.documentElement.dataset.theme = next;
+      themeToggle.textContent = next === 'dark' ? 'Light Theme' : 'Dark Theme';
+    });
+
+    // SPA Tab Navigation (preserves active WebRTC call!)
+    const navButtons = document.querySelectorAll('.nav-btn');
+    function switchTab(tabName) {
+      navButtons.forEach((b) => b.classList.toggle('active', b.dataset.tab === tabName));
+      document.querySelectorAll('.section').forEach((s) => s.classList.remove('active'));
+      const target = $('tab-' + tabName);
+      if (target) target.classList.add('active');
+      updateFloatingBarVisibility();
+    }
+    navButtons.forEach((btn) => btn.addEventListener('click', () => switchTab(btn.dataset.tab)));
+
+    function showGlobalAlert(msg, type = 'info') {
+      const el = $('globalAlert');
+      el.textContent = msg;
+      el.className = 'status-banner show ' + type;
+      clearTimeout(el._t);
+      el._t = setTimeout(() => { el.className = 'status-banner'; }, 6000);
+    }
+
+    function formatTime(sec) {
+      const m = String(Math.floor(sec / 60)).padStart(2, '0');
+      const s = String(sec % 60).padStart(2, '0');
+      return `${m}:${s}`;
+    }
+
+    // Synthesized Ringtones & Notification Beep via Web Audio API (zero external audio files)
+    const SoundEngine = {
+      ctx: null,
+      timer: null,
+      ensureCtx() {
+        if (!this.ctx) {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (AudioCtx) this.ctx = new AudioCtx();
+        }
+        if (this.ctx && this.ctx.state === 'suspended') this.ctx.resume().catch(() => {});
+      },
+      tone(freq, durationMs, gainVal = 0.08) {
+        this.ensureCtx();
+        if (!this.ctx) return;
+        const osc = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.value = freq;
+        gain.gain.value = gainVal;
+        osc.connect(gain);
+        gain.connect(this.ctx.destination);
+        osc.start();
+        setTimeout(() => { try { osc.stop(); } catch {} }, durationMs);
+      },
+      startRinging(pattern = 'incoming') {
+        this.stopRinging();
+        const play = () => {
+          if (pattern === 'incoming') {
+            this.tone(660, 260);
+            setTimeout(() => this.tone(880, 260), 300);
+          } else {
+            this.tone(440, 450, 0.06);
+          }
+        };
+        play();
+        this.timer = setInterval(play, 2200);
+      },
+      stopRinging() {
+        if (this.timer) { clearInterval(this.timer); this.timer = null; }
+      },
+      chatBeep() {
+        this.tone(920, 110, 0.05);
+      }
+    };
+
+    // Modal helper
+    function openModal(title, body, onAccept, onDecline) {
+      $('modalTitle').textContent = title;
+      $('modalBody').textContent = body;
+      $('modalBackdrop').classList.add('open');
+      $('modalAcceptBtn').onclick = () => { closeModal(); onAccept(); };
+      $('modalDeclineBtn').onclick = () => { closeModal(); onDecline(); };
+    }
+    function closeModal() {
+      $('modalBackdrop').classList.remove('open');
+      SoundEngine.stopRinging();
+    }
+
+    /* ============================================================
+       MODE 1: FULL PRIVATE ROOM WEBRTC + WEBSOCKET SIGNALING
+       ============================================================ */
+    const state = {
+      ws: null,
+      iceServers: [{ urls: ['stun:stun.l.google.com:19302', 'stun:stun1.l.google.com:19302'] }],
+      selectedMode: 'audio',
+      role: null,
+      roomId: null,
+      token: null,
+      pc: null,
+      dataChannel: null,
+      localStream: null,
+      screenStream: null,
+      remoteStream: null,
+      inCall: false,
+      minimized: false,
+      isMuted: false,
+      isCamOff: false,
+      facingMode: 'user',
+      lowBandwidth: false,
+      isScreenSharing: false,
+      callSeconds: 0,
+      timerInterval: null,
+      statsInterval: null,
+      unreadCount: 0,
+      pendingIce: []
+    };
+
+    // Fetch STUN/TURN from backend if available
+    async function loadIceConfig() {
+      try {
+        const res = await fetch('/api/ice-config', { cache: 'no-store' });
+        if (res.ok) {
+          const data = await res.json();
+          if (Array.isArray(data.iceServers) && data.iceServers.length) {
+            state.iceServers = data.iceServers;
+          }
+        }
+      } catch {
+        // Static hosting fallback: default Google STUN remains active
+      }
+    }
+
+    function connectWebSocket() {
+      if (location.protocol === 'file:') {
+        $('wsStatusBadge').textContent = 'Signaling: Static File (Use Quick Audio Tab)';
+        $('wsStatusBadge').className = 'badge warn';
+        return;
+      }
+      const proto = location.protocol === 'https:' ? 'wss:' : 'ws:';
+      const ws = new WebSocket(`${proto}//${location.host}/ws`);
+      state.ws = ws;
+
+      ws.onopen = () => {
+        $('wsStatusBadge').textContent = 'Signaling: Connected';
+        $('wsStatusBadge').className = 'badge ok';
+      };
+
+      ws.onclose = () => {
+        $('wsStatusBadge').textContent = 'Signaling: Offline (Start server.js or use Quick Audio)';
+        $('wsStatusBadge').className = 'badge warn';
+        setTimeout(() => {
+          if (!state.ws || state.ws.readyState === WebSocket.CLOSED) connectWebSocket();
+        }, 4000);
+      };
+
+      ws.onerror = () => {};
+
+      ws.onmessage = async (event) => {
+        let msg;
+        try { msg = JSON.parse(event.data); } catch { return; }
+        await handleSignalingMessage(msg);
+      };
+    }
+
+    function sendWS(payload) {
+      if (state.ws && state.ws.readyState === WebSocket.OPEN) {
+        state.ws.send(JSON.stringify(payload));
+        return true;
+      }
+      showGlobalAlert('Signaling server is not connected. Run server.js or switch to Quick Audio (Zero-Backend).', 'error');
+      return false;
+    }
+
+    // Mode selection cards
+    function setCallMode(mode) {
+      state.selectedMode = mode;
+      $('cardAudioMode').classList.toggle('selected', mode === 'audio');
+      $('cardVideoMode').classList.toggle('selected', mode === 'video');
+      $('cardAudioMode').setAttribute('aria-pressed', String(mode === 'audio'));
+      $('cardVideoMode').setAttribute('aria-pressed', String(mode === 'video'));
+    }
+    $('cardAudioMode').addEventListener('click', () => setCallMode('audio'));
+    $('cardVideoMode').addEventListener('click', () => setCallMode('video'));
+
+    $('randomRoomBtn').addEventListener('click', () => {
+      $('createRoomInput').value = String(Math.floor(Math.random() * 10000)).padStart(4, '0');
+    });
+
+    $('createRoomBtn').addEventListener('click', () => {
+      const roomId = $('createRoomInput').value.trim();
+      if (!/^\d{4}$/.test(roomId)) {
+        return showGlobalAlert('Enter a valid 4-digit room number (0000–9999).', 'error');
+      }
+      sendWS({ type: 'create-room', roomId, callType: state.selectedMode });
+    });
+
+    $('cancelRoomBtn').addEventListener('click', () => {
+      sendWS({ type: 'leave-room' });
+      $('inviteBox').style.display = 'none';
+      state.roomId = null;
+      state.token = null;
+    });
+
+    $('copyInviteBtn').addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText($('inviteLinkInput').value);
+        $('copyInviteBtn').textContent = 'Copied!';
+        setTimeout(() => { $('copyInviteBtn').textContent = 'Copy Invite Link'; }, 2000);
+      } catch {
+        showGlobalAlert('Copy failed. Please copy the link manually.', 'error');
+      }
+    });
+
+    $('whatsappShareBtn').addEventListener('click', () => {
+      const link = $('inviteLinkInput').value;
+      const text = encodeURIComponent(`Join my private PulseLink call (Room ${state.roomId}): ${link}`);
+      window.open(`https://wa.me/?text=${text}`, '_blank', 'noopener');
+    });
+
+    $('joinRoomBtn').addEventListener('click', () => {
+      const roomId = $('joinRoomInput').value.trim();
+      const token = $('joinTokenInput').value.trim();
+      const name = $('joinNameInput').value.trim() || 'Guest';
+      if (!/^\d{4}$/.test(roomId) || !token) {
+        return showGlobalAlert('Enter both the 4-digit room number and secure invitation token.', 'error');
+      }
+      state.role = 'guest';
+      SoundEngine.startRinging('outgoing');
+      sendWS({ type: 'join-room', roomId, token, name });
+    });
+
+    async function handleSignalingMessage(msg) {
+      switch (msg.type) {
+        case 'error':
+          SoundEngine.stopRinging();
+          showGlobalAlert(msg.message || 'Signaling error.', 'error');
+          break;
+
+        case 'room-full':
+          SoundEngine.stopRinging();
+          showGlobalAlert('Room is Full.', 'error');
+          break;
+
+        case 'room-created': {
+          state.role = 'host';
+          state.roomId = msg.roomId;
+          state.token = msg.token;
+          state.selectedMode = msg.callType;
+          const url = new URL(location.href);
+          url.search = `?room=${encodeURIComponent(msg.roomId)}&token=${encodeURIComponent(msg.token)}`;
+          $('activeRoomNumber').textContent = msg.roomId;
+          $('inviteLinkInput').value = url.toString();
+          $('inviteBox').style.display = 'block';
+          break;
+        }
+
+        case 'waiting-approval':
+          showGlobalAlert(`Ringing Room ${msg.roomId}… Waiting for host approval.`, 'info');
+          break;
+
+        case 'approval-request':
+          SoundEngine.startRinging('incoming');
+          openModal(
+            `Incoming ${msg.callType === 'video' ? 'Video' : 'Audio'} Call`,
+            `${msg.guestName} wants to join Room ${msg.roomId}.`,
+            async () => {
+              const ok = await prepareLocalMedia(msg.callType === 'video');
+              if (!ok) {
+                sendWS({ type: 'approval-response', approved: false });
+                return;
+              }
+              sendWS({ type: 'approval-response', approved: true });
+            },
+            () => sendWS({ type: 'approval-response', approved: false })
+          );
+          break;
+
+        case 'pending-cancelled':
+          closeModal();
+          showGlobalAlert('Caller cancelled the request.', 'info');
+          break;
+
+        case 'join-rejected':
+          SoundEngine.stopRinging();
+          showGlobalAlert(msg.reason || 'Join request was declined.', 'error');
+          break;
+
+        case 'join-approved': {
+          SoundEngine.stopRinging();
+          state.roomId = msg.roomId;
+          state.selectedMode = msg.callType;
+          const ok = await prepareLocalMedia(msg.callType === 'video');
+          if (!ok) {
+            sendWS({ type: 'leave-room' });
+            return;
+          }
+          await startPeerConnection(false);
+          break;
+        }
+
+        case 'peer-joined':
+          await startPeerConnection(true);
+          break;
+
+        case 'peer-left':
+          showGlobalAlert(msg.reason || 'The other participant disconnected.', 'info');
+          endRoomCall(false);
+          break;
+
+        case 'signal':
+          await handleWebRTCSignal(msg.signalType, msg.data);
+          break;
+      }
+    }
+
+    async function prepareLocalMedia(withVideo) {
+      try {
+        const constraints = {
+          audio: {
+            echoCancellation: true,
+            noiseSuppression: true,
+            autoGainControl: true
+          },
+          video: withVideo
+            ? { facingMode: state.facingMode, width: { ideal: 1280 }, height: { ideal: 720 } }
+            : false
+        };
+        state.localStream = await navigator.mediaDevices.getUserMedia(constraints);
+        $('localVideo').srcObject = state.localStream;
+        updateMediaUI(withVideo);
+        populateAudioOutputs();
+        return true;
+      } catch (err) {
+        showGlobalAlert(`Media permission denied or unavailable: ${err.message}`, 'error');
+        return false;
+      }
+    }
+
+    async function populateAudioOutputs() {
+      const sel = $('speakerSelect');
+      if (!navigator.mediaDevices?.enumerateDevices || !('setSinkId' in HTMLMediaElement.prototype)) {
+        sel.style.display = 'none';
+        return;
+      }
+      const devices = await navigator.mediaDevices.enumerateDevices();
+      const outputs = devices.filter((d) => d.kind === 'audiooutput');
+      sel.innerHTML = '';
+      outputs.forEach((d, idx) => {
+        const opt = document.createElement('option');
+        opt.value = d.deviceId;
+        opt.textContent = d.label || `Speaker ${idx + 1}`;
+        sel.appendChild(opt);
+      });
+      sel.style.display = outputs.length > 1 ? 'inline-block' : 'none';
+    }
+
+    $('speakerSelect').addEventListener('change', async (e) => {
+      try {
+        if (typeof $('remoteVideo').setSinkId === 'function') {
+          await $('remoteVideo').setSinkId(e.target.value);
+        }
+      } catch (err) {
+        showGlobalAlert(`Could not switch speaker: ${err.message}`, 'error');
+      }
+    });
+
+    function updateMediaUI(hasVideo) {
+      $('localAvatar').style.display = hasVideo ? 'none' : 'grid';
+      $('camToggleBtn').style.display = hasVideo ? 'inline-block' : 'none';
+      $('switchCamBtn').style.display = hasVideo ? 'inline-block' : 'none';
+      $('requestVideoBtn').style.display = hasVideo ? 'none' : 'inline-block';
+      $('audioOnlyBtn').style.display = hasVideo ? 'inline-block' : 'none';
+    }
+
+    async function startPeerConnection(isInitiator) {
+      $('lobbyArea').style.display = 'none';
+      $('callStage').classList.add('active');
+      state.inCall = true;
+      $('callStatusBadge').textContent = 'Connecting…';
+      $('callStatusBadge').className = 'badge warn';
+
+      const pc = new RTCPeerConnection({ iceServers: state.iceServers });
+      state.pc = pc;
+      state.remoteStream = new MediaStream();
+      $('remoteVideo').srcObject = state.remoteStream;
+
+      state.localStream.getTracks().forEach((track) => pc.addTrack(track, state.localStream));
+
+      if (isInitiator) {
+        setupDataChannel(pc.createDataChannel('chat', { ordered: true }));
+      } else {
+        pc.ondatachannel = (e) => setupDataChannel(e.channel);
+      }
+
+      pc.ontrack = (event) => {
+        event.streams[0]?.getTracks().forEach((t) => {
+          if (!state.remoteStream.getTracks().includes(t)) state.remoteStream.addTrack(t);
+        });
+        if (!event.streams[0] && event.track) state.remoteStream.addTrack(event.track);
+        const hasRemoteVideo = state.remoteStream.getVideoTracks().some((t) => t.readyState === 'live');
+        $('remoteAvatar').style.display = hasRemoteVideo ? 'none' : 'grid';
+      };
+
+      pc.onicecandidate = (event) => {
+        if (event.candidate) {
+          sendWS({ type: 'signal', signalType: 'ice-candidate', data: event.candidate });
+        }
+      };
+
+      pc.onconnectionstatechange = () => {
+        const s = pc.connectionState;
+        if (s === 'connected') {
+          $('callStatusBadge').textContent = 'Connected';
+          $('callStatusBadge').className = 'badge ok';
+          startCallTimer();
+          startQualityMonitor();
+        } else if (s === 'disconnected') {
+          $('callStatusBadge').textContent = 'Reconnecting…';
+          $('callStatusBadge').className = 'badge warn';
+          if (state.role === 'host') attemptIceRestart();
+        } else if (s === 'failed') {
+          showGlobalAlert('Connection failed and could not recover.', 'error');
+          endRoomCall(true);
+        }
+      };
+
+      if (isInitiator) {
+        const offer = await pc.createOffer();
+        await pc.setLocalDescription(offer);
+        sendWS({ type: 'signal', signalType: 'offer', data: pc.localDescription });
+      }
+    }
+
+    async function attemptIceRestart() {
+      if (!state.pc || state.pc.signalingState !== 'stable') return;
+      try {
+        const offer = await state.pc.createOffer({ iceRestart: true });
+        await state.pc.setLocalDescription(offer);
+        sendWS({ type: 'signal', signalType: 'offer', data: state.pc.localDescription });
+      } catch {}
+    }
+
+    async function handleWebRTCSignal(signalType, data) {
+      const pc = state.pc;
+      switch (signalType) {
+        case 'offer': {
+          if (!pc) return;
+          await pc.setRemoteDescription(new RTCSessionDescription(data));
+          for (const c of state.pendingIce) await pc.addIceCandidate(c).catch(() => {});
+          state.pendingIce = [];
+          const answer = await pc.createAnswer();
+          await pc.setLocalDescription(answer);
+          sendWS({ type: 'signal', signalType: 'answer', data: pc.localDescription });
+          break;
+        }
+        case 'answer': {
+          if (!pc) return;
+          await pc.setRemoteDescription(new RTCSessionDescription(data));
+          for (const c of state.pendingIce) await pc.addIceCandidate(c).catch(() => {});
+          state.pendingIce = [];
+          break;
+        }
+        case 'ice-candidate': {
+          if (!pc || !pc.remoteDescription) {
+            state.pendingIce.push(data);
+          } else {
+            await pc.addIceCandidate(new RTCIceCandidate(data)).catch(() => {});
+          }
+          break;
+        }
+        case 'video-upgrade-request': {
+          SoundEngine.startRinging('incoming');
+          openModal(
+            'Video Call Request',
+            'The other participant wants to turn on video. Accept to enable your camera.',
+            async () => {
+              const ok = await enableVideoMidCall();
+              sendWS({ type: 'signal', signalType: 'video-upgrade-response', data: { accepted: ok } });
+            },
+            () => sendWS({ type: 'signal', signalType: 'video-upgrade-response', data: { accepted: false } })
+          );
+          break;
+        }
+        case 'video-upgrade-response': {
+          if (data?.accepted) {
+            await enableVideoMidCall(true);
+            showGlobalAlert('Video call accepted.', 'info');
+          } else {
+            showGlobalAlert('Video request declined. Continuing audio call.', 'info');
+          }
+          break;
+        }
+        case 'video-downgrade': {
+          downgradeToAudioOnly(false);
+          showGlobalAlert('Switched back to audio-only mode.', 'info');
+          break;
+        }
+        case 'screen-share-status': {
+          $('remoteLabel').textContent = data?.active ? 'Remote (Sharing Screen)' : 'Remote Participant';
+          showGlobalAlert(data?.active ? 'Peer started screen sharing.' : 'Peer stopped screen sharing.', 'info');
+          break;
+        }
+        case 'end-call':
+        case 'report-block': {
+          showGlobalAlert('Call ended by peer.', 'info');
+          endRoomCall(false);
+          break;
+        }
+      }
+    }
+
+    async function enableVideoMidCall(sendNewOffer = false) {
+      try {
+        const camStream = await navigator.mediaDevices.getUserMedia({
+          video: { facingMode: state.facingMode, width: { ideal: 1280 }, height: { ideal: 720 } }
+        });
+        const videoTrack = camStream.getVideoTracks()[0];
+        state.localStream.addTrack(videoTrack);
+        $('localVideo').srcObject = state.localStream;
+
+        const sender = state.pc.getSenders().find((s) => s.track && s.track.kind === 'video');
+        if (sender) {
+          await sender.replaceTrack(videoTrack);
+        } else {
+          state.pc.addTrack(videoTrack, state.localStream);
+        }
+        updateMediaUI(true);
+
+        if (sendNewOffer) {
+          const offer = await state.pc.createOffer();
+          await state.pc.setLocalDescription(offer);
+          sendWS({ type: 'signal', signalType: 'offer', data: state.pc.localDescription });
+        }
+        return true;
+      } catch (err) {
+        showGlobalAlert(`Camera access failed: ${err.message}`, 'error');
+        return false;
+      }
+    }
+
+    function downgradeToAudioOnly(notifyPeer = true) {
+      if (state.localStream) {
+        state.localStream.getVideoTracks().forEach((t) => {
+          t.stop();
+          state.localStream.removeTrack(t);
+        });
+      }
+      updateMediaUI(false);
+      $('remoteAvatar').style.display = 'grid';
+      if (notifyPeer) sendWS({ type: 'signal', signalType: 'video-downgrade' });
+    }
+
+    /* ---------- In-Call Controls ---------- */
+    function toggleMute() {
+      if (!state.localStream) return;
+      const track = state.localStream.getAudioTracks()[0];
+      if (!track) return;
+      state.isMuted = !state.isMuted;
+      track.enabled = !state.isMuted;
+      $('muteBtn').textContent = state.isMuted ? 'Unmute Mic' : 'Mute Mic';
+      $('floatingMuteBtn').textContent = state.isMuted ? 'Unmute' : 'Mute';
+    }
+    $('muteBtn').addEventListener('click', toggleMute);
+    $('floatingMuteBtn').addEventListener('click', toggleMute);
+
+    $('camToggleBtn').addEventListener('click', () => {
+      const track = state.localStream?.getVideoTracks()[0];
+      if (!track) return;
+      state.isCamOff = !state.isCamOff;
+      track.enabled = !state.isCamOff;
+      $('camToggleBtn').textContent = state.isCamOff ? 'Camera On' : 'Camera Off';
+      $('localAvatar').style.display = state.isCamOff ? 'grid' : 'none';
+    });
+
+    $('switchCamBtn').addEventListener('click', async () => {
+      state.facingMode = state.facingMode === 'user' ? 'environment' : 'user';
+      try {
+        const nextStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: state.facingMode } });
+        const nextTrack = nextStream.getVideoTracks()[0];
+        const sender = state.pc?.getSenders().find((s) => s.track && s.track.kind === 'video');
+        if (sender) await sender.replaceTrack(nextTrack);
+        state.localStream.getVideoTracks().forEach((t) => { t.stop(); state.localStream.removeTrack(t); });
+        state.localStream.addTrack(nextTrack);
+        $('localVideo').srcObject = state.localStream;
+      } catch (err) {
+        showGlobalAlert(`Camera switch not supported on this device: ${err.message}`, 'error');
+      }
+    });
+
+    $('requestVideoBtn').addEventListener('click', () => {
+      sendWS({ type: 'signal', signalType: 'video-upgrade-request' });
+      showGlobalAlert('Video request sent. Waiting for peer consent…', 'info');
+    });
+
+    $('audioOnlyBtn').addEventListener('click', () => downgradeToAudioOnly(true));
+
+    $('screenShareBtn').addEventListener('click', async () => {
+      if (!navigator.mediaDevices?.getDisplayMedia) {
+        return showGlobalAlert('Screen sharing is not supported by this browser.', 'error');
+      }
+      if (state.isScreenSharing) {
+        stopScreenShare();
+        return;
+      }
+      try {
+        const screen = await navigator.mediaDevices.getDisplayMedia({ video: true });
+        state.screenStream = screen;
+        const screenTrack = screen.getVideoTracks()[0];
+        const sender = state.pc?.getSenders().find((s) => s.track && s.track.kind === 'video');
+        if (sender) {
+          await sender.replaceTrack(screenTrack);
+        } else {
+          state.pc.addTrack(screenTrack, state.localStream);
+          const offer = await state.pc.createOffer();
+          await state.pc.setLocalDescription(offer);
+          sendWS({ type: 'signal', signalType: 'offer', data: state.pc.localDescription });
+        }
+        $('localVideo').srcObject = screen;
+        $('localAvatar').style.display = 'none';
+        state.isScreenSharing = true;
+        $('screenShareBtn').textContent = 'Stop Sharing';
+        sendWS({ type: 'signal', signalType: 'screen-share-status', data: { active: true } });
+        screenTrack.onended = () => stopScreenShare();
+      } catch (err) {
+        showGlobalAlert(`Screen sharing cancelled or denied: ${err.message}`, 'info');
+      }
+    });
+
+    async function stopScreenShare() {
+      if (!state.isScreenSharing) return;
+      state.screenStream?.getTracks().forEach((t) => t.stop());
+      state.screenStream = null;
+      state.isScreenSharing = false;
+      $('screenShareBtn').textContent = 'Share Screen';
+      sendWS({ type: 'signal', signalType: 'screen-share-status', data: { active: false } });
+
+      const camTrack = state.localStream?.getVideoTracks()[0];
+      const sender = state.pc?.getSenders().find((s) => s.track && s.track.kind === 'video');
+      if (sender && camTrack) {
+        await sender.replaceTrack(camTrack);
+        $('localVideo').srcObject = state.localStream;
+      } else {
+        $('localVideo').srcObject = state.localStream;
+        $('localAvatar').style.display = 'grid';
+      }
+    }
+
+    $('lowBandwidthBtn').addEventListener('click', async () => {
+      state.lowBandwidth = !state.lowBandwidth;
+      $('lowBandwidthBtn').textContent = `Low Bandwidth: ${state.lowBandwidth ? 'On' : 'Off'}`;
+      const sender = state.pc?.getSenders().find((s) => s.track && s.track.kind === 'video');
+      if (!sender) return;
+      const params = sender.getParameters();
+      if (!params.encodings || !params.encodings.length) params.encodings = [{}];
+      params.encodings[0].maxBitrate = state.lowBandwidth ? 200000 : 1200000;
+      await sender.setParameters(params).catch(() => {});
+    });
+
+    $('fullscreenBtn').addEventListener('click', () => {
+      const el = $('videoGrid');
+      if (!document.fullscreenElement) el.requestFullscreen?.().catch(() => {});
+      else document.exitFullscreen?.().catch(() => {});
+    });
+
+    /* ---------- In-Call DataChannel Chat ---------- */
+    function setupDataChannel(dc) {
+      state.dataChannel = dc;
+      dc.onmessage = (e) => {
+        try {
+          const payload = JSON.parse(e.data);
+          appendChatMessage(payload.text, false, payload.ts);
+          SoundEngine.chatBeep();
+          if (!$('chatPanel').classList.contains('open')) {
+            state.unreadCount += 1;
+            $('unreadBadge').textContent = String(state.unreadCount);
+            $('unreadBadge').style.display = 'inline-flex';
+          }
+        } catch {}
+      };
+    }
+
+    function appendChatMessage(text, isMe, ts = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })) {
+      const wrap = document.createElement('div');
+      wrap.className = 'chat-msg' + (isMe ? ' me' : '');
+      const body = document.createElement('div');
+      body.textContent = text; // XSS-safe
+      const meta = document.createElement('div');
+      meta.className = 'chat-meta';
+      meta.textContent = `${isMe ? 'You' : 'Peer'} • ${ts}`;
+      wrap.append(body, meta);
+      $('chatMessages').appendChild(wrap);
+      $('chatMessages').scrollTop = $('chatMessages').scrollHeight;
+    }
+
+    $('toggleChatBtn').addEventListener('click', () => {
+      $('chatPanel').classList.toggle('open');
+      if ($('chatPanel').classList.contains('open')) {
+        state.unreadCount = 0;
+        $('unreadBadge').style.display = 'none';
+      }
+    });
+
+    $('clearChatBtn').addEventListener('click', () => {
+      $('chatMessages').innerHTML = '';
+    });
+
+    $('chatForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const text = $('chatInput').value.trim();
+      if (!text) return;
+      if (!state.dataChannel || state.dataChannel.readyState !== 'open') {
+        return showGlobalAlert('Chat channel is not connected yet.', 'error');
+      }
+      const ts = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+      state.dataChannel.send(JSON.stringify({ text, ts }));
+      appendChatMessage(text, true, ts);
+      $('chatInput').value = '';
+    });
+
+    $('blockReportBtn').addEventListener('click', () => {
+      sendWS({ type: 'signal', signalType: 'report-block' });
+      $('chatMessages').innerHTML = '';
+      showGlobalAlert('Participant blocked and call terminated. Local chat cleared.', 'error');
+      endRoomCall(false);
+    });
+
+    /* ---------- Timer, Quality & Continuity ---------- */
+    function startCallTimer() {
+      if (state.timerInterval) return;
+      state.callSeconds = 0;
+      state.timerInterval = setInterval(() => {
+        state.callSeconds += 1;
+        const formatted = formatTime(state.callSeconds);
+        $('callTimer').textContent = formatted;
+        $('floatingTimer').textContent = formatted;
+      }, 1000);
+    }
+
+    function startQualityMonitor() {
+      if (state.statsInterval) clearInterval(state.statsInterval);
+      let poorStreak = 0;
+      state.statsInterval = setInterval(async () => {
+        if (!state.pc) return;
+        try {
+          const stats = await state.pc.getStats();
+          let rttMs = null;
+          stats.forEach((report) => {
+            if (report.type === 'candidate-pair' && report.state === 'succeeded' && report.currentRoundTripTime) {
+              rttMs = Math.round(report.currentRoundTripTime * 1000);
+            }
+          });
+          if (rttMs !== null) {
+            if (rttMs < 150) {
+              $('qualityBadge').textContent = `Quality: Good (${rttMs}ms)`;
+              $('qualityBadge').className = 'badge ok';
+              poorStreak = 0;
+            } else if (rttMs < 350) {
+              $('qualityBadge').textContent = `Quality: Fair (${rttMs}ms)`;
+              $('qualityBadge').className = 'badge warn';
+              poorStreak = 0;
+            } else {
+              $('qualityBadge').textContent = `Quality: Poor (${rttMs}ms)`;
+              $('qualityBadge').className = 'badge err';
+              poorStreak += 1;
+              // Automatic audio-only fallback after sustained poor connectivity
+              if (poorStreak >= 3 && state.localStream?.getVideoTracks().length > 0) {
+                downgradeToAudioOnly(true);
+                showGlobalAlert('Network quality is poor. Automatically switched to audio-only mode.', 'info');
+              }
+            }
+          }
+        } catch {}
+      }, 3000);
+    }
+
+    function updateFloatingBarVisibility() {
+      const onCallTab = $('tab-room-call').classList.contains('active');
+      const show = state.inCall && (!onCallTab || state.minimized);
+      $('floatingBar').classList.toggle('visible', show);
+      if (state.inCall) {
+        $('callStage').style.display = state.minimized ? 'none' : 'block';
+      }
+    }
+
+    $('minimizeCallBtn').addEventListener('click', () => {
+      state.minimized = true;
+      updateFloatingBarVisibility();
+    });
+
+    $('floatingRestoreBtn').addEventListener('click', () => {
+      state.minimized = false;
+      switchTab('room-call');
+      updateFloatingBarVisibility();
+    });
+
+    function endRoomCall(notifyPeer = true) {
+      if (notifyPeer && state.inCall) sendWS({ type: 'signal', signalType: 'end-call' });
+      SoundEngine.stopRinging();
+      closeModal();
+      clearInterval(state.timerInterval);
+      clearInterval(state.statsInterval);
+      state.timerInterval = null;
+      state.statsInterval = null;
+
+      state.dataChannel?.close();
+      state.dataChannel = null;
+      state.pc?.close();
+      state.pc = null;
+
+      state.localStream?.getTracks().forEach((t) => t.stop());
+      state.screenStream?.getTracks().forEach((t) => t.stop());
+      state.localStream = null;
+      state.screenStream = null;
+      state.remoteStream = null;
+
+      $('localVideo').srcObject = null;
+      $('remoteVideo').srcObject = null;
+      $('callStage').classList.remove('active');
+      $('callStage').style.display = '';
+      $('lobbyArea').style.display = 'block';
+      $('inviteBox').style.display = 'none';
+      $('chatPanel').classList.remove('open');
+      $('chatMessages').innerHTML = '';
+      $('callTimer').textContent = '00:00';
+      $('floatingTimer').textContent = '00:00';
+
+      state.inCall = false;
+      state.minimized = false;
+      state.isMuted = false;
+      state.isCamOff = false;
+      state.isScreenSharing = false;
+      state.pendingIce = [];
+      updateFloatingBarVisibility();
+    }
+
+    $('endCallBtn').addEventListener('click', () => endRoomCall(true));
+    $('floatingEndBtn').addEventListener('click', () => endRoomCall(true));
+
+    /* ============================================================
+       MODE 2: ZERO-BACKEND PEERJS AUDIO CALL (?call=<peer-id>)
+       ============================================================ */
+    const pjs = {
+      peer: null,
+      call: null,
+      localStream: null,
+      timer: null,
+      seconds: 0,
+      isMuted: false
+    };
+
+    function setPjsStatus(text, cls = '') {
+      $('pjsStatusBadge').textContent = text;
+      $('pjsStatusBadge').className = 'badge ' + cls;
+    }
+
+    function showPjsError(msg) {
+      const box = $('pjsErrorBox');
+      box.textContent = msg;
+      box.className = 'status-banner error show';
+    }
+
+    function clearPjsError() {
+      $('pjsErrorBox').className = 'status-banner error';
+    }
+
+    function startPjsTimer() {
+      if (pjs.timer) return;
+      pjs.seconds = 0;
+      $('pjsTimer').style.display = 'inline-flex';
+      $('pjsTimer').textContent = '00:00';
+      pjs.timer = setInterval(() => {
+        pjs.seconds += 1;
+        $('pjsTimer').textContent = formatTime(pjs.seconds);
+      }, 1000);
+    }
+
+    function createPeerInstance() {
+      if (typeof window.Peer !== 'function') {
+        showPjsError('PeerJS library failed to load. Check your internet connection.');
+        return null;
+      }
+      return new window.Peer(undefined, {
+        config: {
+          iceServers: [{ urls: 'stun:stun.l.google.com:19302' }]
+        }
+      });
+    }
+
+    function wirePeerCallEvents(mediaCall) {
+      pjs.call = mediaCall;
+      $('pjsControls').style.display = 'flex';
+
+      mediaCall.on('stream', (remoteStream) => {
+        $('pjsRemoteAudio').srcObject = remoteStream;
+        setPjsStatus('Connected', 'ok');
+        startPjsTimer();
+      });
+
+      mediaCall.on('close', () => {
+        setPjsStatus('Call Ended', 'warn');
+        cleanupPjsCall(false);
+      });
+
+      mediaCall.on('error', (err) => {
+        showPjsError(`Call error: ${err.message || err}`);
+        cleanupPjsCall(false);
+      });
+    }
+
+    async function getMicOnlyStream() {
+      try {
+        clearPjsError();
+        return await navigator.mediaDevices.getUserMedia({ audio: true, video: false });
+      } catch (err) {
+        showPjsError('Microphone permission was denied or no microphone was found. Please allow microphone access and try again.');
+        setPjsStatus('Mic Denied', 'err');
+        return null;
+      }
+    }
+
+    $('pjsCreateBtn').addEventListener('click', async () => {
+      cleanupPjsCall(false);
+      const stream = await getMicOnlyStream();
+      if (!stream) return;
+      pjs.localStream = stream;
+
+      const peer = createPeerInstance();
+      if (!peer) return;
+      pjs.peer = peer;
+      setPjsStatus('Initializing…', 'warn');
+
+      peer.on('open', (id) => {
+        const shareUrl = new URL(location.href);
+        shareUrl.search = `?call=${encodeURIComponent(id)}`;
+        $('pjsShareInput').value = shareUrl.toString();
+        $('pjsLinkBox').style.display = 'block';
+        $('pjsControls').style.display = 'flex';
+        setPjsStatus('Waiting for peer…', 'warn');
+      });
+
+      peer.on('call', (incomingCall) => {
+        incomingCall.answer(pjs.localStream);
+        wirePeerCallEvents(incomingCall);
+      });
+
+      peer.on('error', (err) => {
+        showPjsError(`PeerJS error: ${err.type || err.message}`);
+        setPjsStatus('Error', 'err');
+      });
+    });
+
+    async function autoJoinPeerJsCall(hostPeerId) {
+      switchTab('quick-audio');
+      const stream = await getMicOnlyStream();
+      if (!stream) return;
+      pjs.localStream = stream;
+
+      const peer = createPeerInstance();
+      if (!peer) return;
+      pjs.peer = peer;
+      setPjsStatus('Connecting…', 'warn');
+
+      peer.on('open', () => {
+        const outgoing = peer.call(hostPeerId, pjs.localStream);
+        if (!outgoing) {
+          showPjsError('Could not initiate call to host Peer ID.');
+          return;
+        }
+        wirePeerCallEvents(outgoing);
+      });
+
+      peer.on('error', (err) => {
+        showPjsError(`Could not connect to peer: ${err.type || err.message}`);
+        setPjsStatus('Connection Failed', 'err');
+      });
+    }
+
+    $('pjsCopyBtn').addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText($('pjsShareInput').value);
+        $('pjsCopyBtn').textContent = 'Copied!';
+        setTimeout(() => { $('pjsCopyBtn').textContent = 'Copy Call Link'; }, 2000);
+      } catch {
+        showPjsError('Could not copy automatically. Copy the link from the box.');
+      }
+    });
+
+    $('pjsMuteBtn').addEventListener('click', () => {
+      const track = pjs.localStream?.getAudioTracks()[0];
+      if (!track) return;
+      pjs.isMuted = !pjs.isMuted;
+      track.enabled = !pjs.isMuted;
+      $('pjsMuteBtn').textContent = pjs.isMuted ? 'Unmute Mic' : 'Mute Mic';
+    });
+
+    function cleanupPjsCall(resetUrl = true) {
+      clearInterval(pjs.timer);
+      pjs.timer = null;
+      pjs.call?.close();
+      pjs.call = null;
+      pjs.peer?.destroy();
+      pjs.peer = null;
+      pjs.localStream?.getTracks().forEach((t) => t.stop());
+      pjs.localStream = null;
+      pjs.isMuted = false;
+      $('pjsRemoteAudio').srcObject = null;
+      $('pjsMuteBtn').textContent = 'Mute Mic';
+      $('pjsControls').style.display = 'none';
+      $('pjsLinkBox').style.display = 'none';
+      $('pjsTimer').style.display = 'none';
+      if (resetUrl) {
+        const clean = new URL(location.href);
+        clean.searchParams.delete('call');
+        history.replaceState({}, '', clean.pathname + clean.search);
+        setPjsStatus('Call Ended', 'warn');
+      }
+    }
+
+    $('pjsEndBtn').addEventListener('click', () => cleanupPjsCall(true));
+
+    // Clean up both modes on browser tab close
+    window.onbeforeunload = () => {
+      endRoomCall(true);
+      cleanupPjsCall(false);
+    };
+
+    /* ============================================================
+       BOOTSTRAP & URL PARAMETER HANDLING
+       ============================================================ */
+    window.addEventListener('DOMContentLoaded', async () => {
+      await loadIceConfig();
+      connectWebSocket();
+
+      const params = new URLSearchParams(location.search);
+      const quickCallId = params.get('call');
+      const roomParam = params.get('room');
+      const tokenParam = params.get('token');
+
+      if (quickCallId) {
+        // Wait briefly for deferred PeerJS script
+        const waitForPeer = setInterval(() => {
+          if (typeof window.Peer === 'function') {
+            clearInterval(waitForPeer);
+            autoJoinPeerJsCall(quickCallId);
+          }
+        }, 100);
+        setTimeout(() => clearInterval(waitForPeer), 5000);
+      } else if (roomParam && tokenParam) {
+        $('joinRoomInput').value = roomParam;
+        $('joinTokenInput').value = tokenParam;
+        showGlobalAlert(`Invite loaded for Room ${roomParam}. Click "Request to Join Room" to connect.`, 'info');
+      }
+    });
+  })();
+  </script>
+</body>
+</html>

@@ -1,121 +1,62 @@
 {
   "schema": "ssc247-public-v1",
-  "updatedAt": "2026-12-26T14:56:48.181Z",
+  "accessMode": "free",
+  "jobs": {
+    "enabled": true,
+    "includeResources": true,
+    "signupUrl": "",
+    "title": "Free Job Alerts",
+    "description": "24/7 All India job notifications, recruitment updates, official notices and application links. Free subscription, no hidden fees.",
+    "nextSequence": 2,
+    "categories": [
+      {
+        "id": "all-india",
+        "name": "All India Jobs",
+        "signupUrl": ""
+      },
+      {
+        "id": "jobcat_b1072449-f1c2-4d2f-9029-224a00b9fb9d",
+        "name": "TGPSC",
+        "signupUrl": ""
+      }
+    ],
+    "items": [
+      {
+        "id": "job_e3a5ab46-6512-46d7-8357-01e26fee5a39",
+        "title": "TGPSC Recruitment 2026 – 235 Technical Posts | Telangana Jobs",
+        "url": "https://application.tgpsc.gov.in/CandidateEntryG082026?utm_source=chatgpt.com",
+        "applyUrl": "",
+        "fullUrl": "",
+        "details": "",
+        "html": "<div>Telangana Government Jobs • 2026–27</div>\n<h1>TGPSC టెక్నికల్ ఉద్యోగాల నోటిఫికేషన్ 2026</h1>\n<div>235</div>\n<p>వివిధ ప్రభుత్వ శాఖల్లో ఉద్యోగ ఖాళీలు</p>\n<p>నోటిఫికేషన్: 08/G/MS/2026 • 21 డిసెంబర్ 2026<br>సమాచార తేదీ: 28 డిసెంబర్ 2026</p>\n\n<h2>ముఖ్యమైన వివరాలు</h2>\n<div>\n<div>దరఖాస్తు ప్రారంభం<strong>23-12-2026</strong></div>\n<div>దరఖాస్తు చివరి తేదీ<strong>20-01-2027, సా. 5 గంటలు</strong></div>\n<div>వయోపరిమితి (01-07-2026 నాటికి)<strong>18–44 సంవత్సరాలు</strong></div>\n<div>పరీక్ష (తాత్కాలికం)<strong>ఏప్రిల్ 2027</strong></div>\n<div>విద్యార్హత<strong>పోస్టును బట్టి ITI / డిప్లొమా</strong></div>\n<div>ఎంపిక విధానం<strong>ఆబ్జెక్టివ్ రాత పరీక్ష</strong></div>\n</div>\n<h2>పోస్టుల వారీగా ఖాళీలు, వేతనం</h2><div><table><thead><tr><th>పోస్టు</th><th>ఖాళీలు</th><th>వేతన స్కేలు (₹)</th></tr></thead><tbody>\n<tr><td>టెక్నికల్ అసిస్టెంట్</td><td>187</td><td>26,410–78,820</td></tr>\n<tr><td>అసిస్టెంట్ ఆర్కిటెక్చరల్ డ్రాఫ్ట్స్‌మన్</td><td>12</td><td>32,810–96,890</td></tr>\n<tr><td>సబ్ ఓవర్సీర్</td><td>1</td><td>32,810–96,890</td></tr>\n<tr><td>సర్వేయర్</td><td>18</td><td>32,810–96,890</td></tr>\n<tr><td>ట్రేసర్</td><td>13</td><td>24,280–72,850</td></tr>\n<tr><td>అసిస్టెంట్ డ్రిల్లర్</td><td>4</td><td>27,130–80,960</td></tr>\n</tbody><tbody><tr><td>మొత్తం</td><td>235</td><td>పోస్టును బట్టి</td></tr></tbody></table></div>\n<h2>విద్యార్హతలు</h2><p><strong>టెక్నికల్ అసిస్టెంట్:</strong> ITI డ్రాఫ్ట్స్‌మన్ (సివిల్) ట్రేడ్ సర్టిఫికెట్.</p><p><strong>డ్రాఫ్ట్స్‌మన్, సబ్ ఓవర్సీర్, సర్వేయర్:</strong> పదో తరగతి మరియు సివిల్ ఇంజినీరింగ్ డిప్లొమా లేదా నోటిఫికేషన్‌లో పేర్కొన్న సంబంధిత ITI అర్హత, అనుభవం.</p><p><strong>ట్రేసర్:</strong> SSC మరియు ITI డ్రాఫ్ట్స్‌మన్ (సివిల్).</p><p><strong>అసిస్టెంట్ డ్రిల్లర్:</strong> ITI మోటార్ మెకానిక్ లేదా డీజిల్ మెకానిక్.</p><p>ప్రతి పోస్టుకు సంబంధించిన పూర్తి అర్హతలు, అనుభవం, స్థానికత మరియు రిజర్వేషన్ నిబంధనలను అధికారిక నోటిఫికేషన్‌లో పరిశీలించాలి.</p>\n<h2>దరఖాస్తు ఫీజు &amp; వయో సడలింపు</h2><div><table><thead><tr><th>వర్గం</th><th>ప్రాసెసింగ్ ఫీజు</th></tr></thead><tbody><tr><td>OC / BC</td><td>₹1,000</td></tr><tr><td>SC / ST / PwD</td><td>₹500</td></tr><tr><td>పరీక్ష ఫీజు</td><td>₹80 (నిరుద్యోగులకు మినహాయింపు)</td></tr></tbody></table></div><p>SC / ST / BC / EWS వర్గాలకు 5 సంవత్సరాలు, దివ్యాంగులకు 10 సంవత్సరాల వయో సడలింపు వర్తించే నిబంధనల ప్రకారం ఉంటుంది.</p>\n<h2>పరీక్ష విధానం</h2><div><table><thead><tr><th>విషయం</th><th>ప్రశ్నలు</th><th>మార్కులు</th></tr></thead><tbody><tr><td>జనరల్ నాలెడ్జ్</td><td>75</td><td>75</td></tr><tr><td>సంబంధిత ITI ట్రేడ్</td><td>75</td><td>75</td></tr></tbody><tbody><tr><td>మొత్తం</td><td>150</td><td>150</td></tr></tbody></table></div><p>పరీక్ష సమయం: 150 నిమిషాలు. పోస్టు కోడ్ 01–15కు సివిల్ ట్రేడ్; కోడ్ 16కు మోటార్ / డీజిల్ మెకానిజం. పరీక్ష విధానం OMR లేదా CBRT.</p>\n<h2>దరఖాస్తు విధానం</h2><ol><li>TGPSC అధికారిక వెబ్‌సైట్‌లో OTR పూర్తి చేయాలి.</li><li>08/G/MS/2026 దరఖాస్తు లింక్ తెరవాలి.</li><li>TGPSC ID, జన్మతేదీతో లాగిన్ చేసి OTP ధ్రువీకరణ పూర్తి చేయాలి.</li><li>అర్హత ఉన్న పోస్టులను ఎంచుకుని వివరాలు నమోదు చేయాలి.</li><li>వర్తించే ఫీజు చెల్లించి దరఖాస్తు సమర్పించాలి. దరఖాస్తు ప్రతిని భద్రపరచుకోవాలి.</li></ol><p>OTR మాత్రమే పూర్తి చేయడం ఉద్యోగ దరఖాస్తుగా పరిగణించబడదు.</p>\n<h2>అధికారిక లింకులు</h2><div>\n<a href=\"https://application.tgpsc.gov.in/CandidateEntryG082026\" target=\"_blank\" rel=\"noopener noreferrer\">Apply Online – అధికారిక దరఖాస్తు</a>\n<a href=\"https://www.tgpsc.gov.in/\" target=\"_blank\" rel=\"noopener noreferrer\">Official Website – TGPSC / Notification</a>\n</div><p>అధికారిక వెబ్‌సైట్‌లో WEBSITE / Notifications విభాగంలో 08/G/MS/2026 కోసం చూడండి. నేరుగా PDF తెరవడం ఈ పరిశీలనలో నిర్ధారణ కాలేదు.</p>\nఇది స్వతంత్ర ఉద్యోగ సమాచార పేజీ. TGPSC అధికారిక వెబ్‌సైట్ కాదు. మార్పులు, సవరణలు మరియు పూర్తి అర్హతల విషయంలో కమిషన్ ప్రకటనలే తుది ఆధారం.\n\n",
+        "category": "jobcat_b1072449-f1c2-4d2f-9029-224a00b9fb9d",
+        "visible": true,
+        "sequence": 1,
+        "createdAt": "2026-12-28T06:28:22.446Z",
+        "updatedAt": "2026-12-28T06:28:22.446Z"
+      }
+    ]
+  },
+  "updatedAt": "2026-12-30T14:07:22.090Z",
   "folders": [
     {
       "id": "home",
       "title": "Home",
       "subtitle": "",
       "parentId": "",
-      "paid": true
-    },
-    {
-      "id": "exams",
-      "title": "Exams",
-      "subtitle": "",
-      "parentId": "",
-      "paid": true
-    },
-    {
-      "id": "pdfs",
-      "title": "PDFs",
-      "subtitle": "",
-      "parentId": "",
-      "paid": true
-    },
-    {
-      "id": "f_1798163254041",
-      "title": "Daily Current affairs",
-      "subtitle": "",
-      "parentId": "",
-      "paid": true
-    },
-    {
-      "id": "f_1798163275710",
-      "title": "December",
-      "subtitle": "22-12-2026",
-      "parentId": "f_1798163254041",
-      "paid": true
+      "paid": false,
+      "private": false
     },
     {
       "id": "folder_367f4bf1-8cde-4443-8de8-1e59e12027f4",
-      "title": "MPSO / ASO 👉 TG & AP",
+      "title": "ASO MPSO",
       "subtitle": "",
       "parentId": "",
-      "paid": false
-    },
-    {
-      "id": "folder_d6a82f6b-26a8-4d79-8cde-1462cac96f57",
-      "title": "APPSC",
-      "subtitle": "",
-      "parentId": "folder_367f4bf1-8cde-4443-8de8-1e59e12027f4",
-      "paid": false
-    },
-    {
-      "id": "folder_1f69cfd2-dbca-4f27-a6f2-3c8845d11aa1",
-      "title": "TGPSC",
-      "subtitle": "",
-      "parentId": "folder_367f4bf1-8cde-4443-8de8-1e59e12027f4",
-      "paid": false
+      "paid": false,
+      "private": false
     }
   ],
-  "plans": [
-    {
-      "id": "plan_096ef5f7-b305-459e-af23-2e600d8dcb11",
-      "name": "Premium",
-      "details": "Good",
-      "price": 99,
-      "days": 30,
-      "folders": [
-        "home",
-        "exams",
-        "pdfs",
-        "f_1798163254041",
-        "f_1798163275710"
-      ],
-      "visible": true
-    },
-    {
-      "id": "plan_047b84d9-3ba3-4925-a2c6-134c5384d282",
-      "name": "Starter",
-      "details": "Good",
-      "price": 9,
-      "days": 3,
-      "folders": [
-        "exams",
-        "pdfs",
-        "f_1798163254041",
-        "f_1798163275710"
-      ],
-      "visible": true
-    },
-    {
-      "id": "plan_3e14913d-40a5-40ed-9bec-0c23a4923e74",
-      "name": "Basic",
-      "details": "Good",
-      "price": 49,
-      "days": 15,
-      "folders": [
-        "home",
-        "exams",
-        "pdfs",
-        "f_1798163254041",
-        "f_1798163275710"
-      ],
-      "visible": true
-    },
-    {
-      "id": "plan_df6475b1-9e91-4193-a72c-8845650313db",
-      "name": "Starter",
-      "details": "Good",
-      "price": 10,
-      "days": 7,
-      "folders": [
-        "home"
-      ],
-      "visible": true
-    }
-  ],
+  "plans": [],
   "contactSettings": {
     "phone": "",
     "whatsapp": "+918328130731",
@@ -141,315 +82,506 @@
     "2026-current-polity-elections-collegium-ucc-delimitation-top-100-mcqs.html": {
       "title": "2026 current polity elections collegium ucc delimitation top 100 mcqs",
       "sections": [
-        "pdfs"
+        "home"
       ],
       "mode": "Open",
       "hidden": false,
       "pinned": false,
       "trending": false,
       "freeSample": true,
-      "date": ""
+      "date": "",
+      "externalUrl": "",
+      "archived": false,
+      "archiveId": "",
+      "archivedAt": "",
+      "sourceSha": "fef3998486fb0eb6a495a261b6ad7b0a4941598e",
+      "updatedAt": "2026-12-28T06:26:06.027Z"
     },
     "22-december-2026-current-affairs-telugu-english.html": {
       "title": "22 december 2026 current affairs telugu english",
       "sections": [
-        "f_1798163275710",
-        "pdfs"
+        "home"
       ],
       "mode": "Open",
       "hidden": false,
       "pinned": false,
       "trending": false,
       "freeSample": false,
-      "date": ""
+      "date": "",
+      "externalUrl": "",
+      "archived": false,
+      "archiveId": "",
+      "archivedAt": "",
+      "sourceSha": "526643e9664cb6e604107c248deb82eb50327ab3",
+      "updatedAt": "2026-12-28T06:26:06.031Z"
     },
     "Aso.html": {
       "title": "Aso",
       "sections": [
-        "pdfs"
+        "home"
       ],
       "mode": "Open",
       "hidden": false,
       "pinned": false,
       "trending": false,
       "freeSample": false,
-      "date": ""
+      "date": "",
+      "externalUrl": "",
+      "archived": false,
+      "archiveId": "",
+      "archivedAt": "",
+      "sourceSha": "2181d6fbf861cceba55b9d6668d5cf9d18766436",
+      "updatedAt": "2026-12-28T06:26:06.031Z"
     },
     "Current-Affairs-1000.html": {
       "title": "Current Affairs 1000",
       "sections": [
-        "pdfs"
+        "home"
       ],
       "mode": "Open",
       "hidden": false,
       "pinned": false,
       "trending": false,
       "freeSample": false,
-      "date": ""
+      "date": "",
+      "externalUrl": "",
+      "archived": false,
+      "archiveId": "",
+      "archivedAt": "",
+      "sourceSha": "ae4b96e4dab50a6ba768f267935b57a446926fc5",
+      "updatedAt": "2026-12-28T06:26:06.031Z"
     },
     "Friends.html": {
       "title": "Friends",
       "sections": [
-        "pdfs"
+        "home"
       ],
       "mode": "Open",
-      "hidden": false,
+      "hidden": true,
       "pinned": false,
       "trending": false,
       "freeSample": false,
-      "date": ""
+      "date": "",
+      "externalUrl": "",
+      "archived": false,
+      "archiveId": "",
+      "archivedAt": "",
+      "sourceSha": "738c32b0998f4758ecfd0916e8d01048025d8ac3",
+      "updatedAt": "2026-12-28T06:26:06.031Z"
     },
     "INDIAN-GEOGRAPHY.html": {
       "title": "INDIAN GEOGRAPHY",
       "sections": [
-        "pdfs"
+        "home"
       ],
       "mode": "Open",
       "hidden": false,
       "pinned": false,
       "trending": false,
       "freeSample": false,
-      "date": ""
+      "date": "",
+      "externalUrl": "",
+      "archived": false,
+      "archiveId": "",
+      "archivedAt": "",
+      "sourceSha": "f8ad6b72bfd9861258591e36dace1b87d42a6452",
+      "updatedAt": "2026-12-28T06:26:06.031Z"
     },
     "Pdf.html": {
-      "title": "Pdf",
+      "title": "TGPSC & APPSC 👉 ASO MPSO",
       "sections": [
-        "pdfs"
+        "folder_367f4bf1-8cde-4443-8de8-1e59e12027f4"
       ],
       "mode": "Open",
       "hidden": false,
       "pinned": false,
-      "trending": false,
-      "freeSample": false,
-      "date": ""
+      "trending": true,
+      "freeSample": true,
+      "date": "",
+      "externalUrl": "",
+      "archived": false,
+      "archiveId": "",
+      "archivedAt": "",
+      "sourceSha": "78e754c8ce99d079e4eb204f841c2446fac7454f",
+      "updatedAt": "2026-12-28T06:26:06.032Z"
     },
     "Telangana-History.html": {
       "title": "Telangana History",
       "sections": [
-        "pdfs"
+        "home"
       ],
       "mode": "Open",
       "hidden": false,
       "pinned": false,
       "trending": false,
       "freeSample": false,
-      "date": ""
+      "date": "",
+      "externalUrl": "",
+      "archived": false,
+      "archiveId": "",
+      "archivedAt": "",
+      "sourceSha": "c4f8153efd50dea327b56579ab7c9bb7e4c0f7d6",
+      "updatedAt": "2026-12-28T06:26:06.032Z"
     },
     "Telangana-police-2026.html": {
       "title": "Telangana police 2026",
       "sections": [
-        "pdfs"
+        "home"
       ],
       "mode": "Open",
       "hidden": false,
       "pinned": false,
       "trending": false,
       "freeSample": false,
-      "date": ""
+      "date": "",
+      "externalUrl": "",
+      "archived": false,
+      "archiveId": "",
+      "archivedAt": "",
+      "sourceSha": "a3ddbe9fef106f4f64c4f3b289f1f3b919ef3a3b",
+      "updatedAt": "2026-12-28T06:26:06.032Z"
     },
     "biology-quick-revision-table-tgpsc-tslprb-2026.html": {
       "title": "Biology quick revision table tgpsc tslprb 2026",
       "sections": [
-        "pdfs"
+        "home"
       ],
       "mode": "Open",
       "hidden": false,
       "pinned": false,
       "trending": false,
       "freeSample": false,
-      "date": ""
+      "date": "",
+      "externalUrl": "",
+      "archived": false,
+      "archiveId": "",
+      "archivedAt": "",
+      "sourceSha": "31a5d101965d4f7c0f09dce764724ec100b68b2f",
+      "updatedAt": "2026-12-28T06:26:06.032Z"
     },
     "indian-telangana-geography-500-exam-oriented-questions-units-1-12-2026.html": {
       "title": "Indian telangana geography 500 exam oriented questions units 1 12 2026",
       "sections": [
-        "pdfs"
+        "home"
       ],
       "mode": "Open",
       "hidden": false,
       "pinned": false,
       "trending": false,
       "freeSample": false,
-      "date": ""
+      "date": "",
+      "externalUrl": "",
+      "archived": false,
+      "archiveId": "",
+      "archivedAt": "",
+      "sourceSha": "35d9ea7cea369aa1e17cd0965a277a88862cde40",
+      "updatedAt": "2026-12-28T06:26:06.032Z"
     },
     "telangana-police-constable-2026-300-current-affairs-50-wide-scrollable-gk-columns.html": {
       "title": "Telangana police constable 2026 300 current affairs 50 wide scrollable gk columns",
       "sections": [
-        "pdfs"
+        "home"
       ],
       "mode": "Open",
       "hidden": false,
       "pinned": false,
       "trending": false,
       "freeSample": false,
-      "date": ""
+      "date": "",
+      "externalUrl": "",
+      "archived": false,
+      "archiveId": "",
+      "archivedAt": "",
+      "sourceSha": "610830f935e4a3006b1b622541d0f979f2588c7f",
+      "updatedAt": "2026-12-28T06:26:06.032Z"
     },
     "telangana-police-constable-2026-english-500-questions-10-grammar-pattern-tables.html": {
       "title": "Telangana police constable 2026 english 500 questions 10 grammar pattern tables",
       "sections": [
-        "pdfs"
+        "home"
       ],
       "mode": "Open",
       "hidden": false,
       "pinned": false,
       "trending": false,
       "freeSample": false,
-      "date": ""
+      "date": "",
+      "externalUrl": "",
+      "archived": false,
+      "archiveId": "",
+      "archivedAt": "",
+      "sourceSha": "35570441364d337e186e2c2c519b36de829fba80",
+      "updatedAt": "2026-12-28T06:26:06.032Z"
     },
     "telangana-police-constable-2026-ssc-cgl-level-mock-test.html": {
       "title": "Telangana police constable 2026 ssc cgl level mock test",
       "sections": [
-        "pdfs"
+        "home"
       ],
       "mode": "Open",
       "hidden": false,
       "pinned": false,
       "trending": false,
       "freeSample": false,
-      "date": ""
+      "date": "",
+      "externalUrl": "",
+      "archived": false,
+      "archiveId": "",
+      "archivedAt": "",
+      "sourceSha": "a5892fe8354f66bbd8eaad71ebd342464e599bb5",
+      "updatedAt": "2026-12-28T06:26:06.032Z"
     },
     "telangana-police-constable-300-current-affairs-2026-modi-awards-governors-tables.html": {
       "title": "Telangana police constable 300 current affairs 2026 modi awards governors tables",
       "sections": [
-        "pdfs"
+        "home"
       ],
       "mode": "Open",
       "hidden": false,
       "pinned": false,
       "trending": false,
       "freeSample": false,
-      "date": ""
+      "date": "",
+      "externalUrl": "",
+      "archived": false,
+      "archiveId": "",
+      "archivedAt": "",
+      "sourceSha": "47d7ceeb873faa6868cb59a85f9e5099bb7af203",
+      "updatedAt": "2026-12-28T06:26:06.032Z"
     },
     "telangana-police-constable-hard-model-paper-2026-with-solutions-pdf.html": {
       "title": "Telangana police constable hard model paper 2026 with solutions pdf",
       "sections": [
-        "pdfs"
+        "home"
       ],
       "mode": "Open",
       "hidden": false,
       "pinned": false,
       "trending": false,
       "freeSample": false,
-      "date": ""
+      "date": "",
+      "externalUrl": "",
+      "archived": false,
+      "archiveId": "",
+      "archivedAt": "",
+      "sourceSha": "3c18131eccf5613683355672863e445ffeda0215",
+      "updatedAt": "2026-12-28T06:26:06.032Z"
     },
     "telangana-police-constable-si-2026-extreme-hard-only-gk-200-questions.html": {
       "title": "Telangana police constable si 2026 extreme hard only gk 200 questions",
       "sections": [
-        "pdfs"
+        "home"
       ],
       "mode": "Open",
       "hidden": false,
       "pinned": false,
       "trending": false,
       "freeSample": false,
-      "date": ""
+      "date": "",
+      "externalUrl": "",
+      "archived": false,
+      "archiveId": "",
+      "archivedAt": "",
+      "sourceSha": "bb93e8c03ad4f72a5127784827be98a63cc36b80",
+      "updatedAt": "2026-12-28T06:26:06.032Z"
     },
     "telangana-police-constable-si-2026-only-gk-200-questions-aee-pcb-dcb-level.html": {
       "title": "Telangana police constable si 2026 only gk 200 questions aee pcb dcb level",
       "sections": [
-        "pdfs"
+        "home"
       ],
       "mode": "Open",
       "hidden": false,
       "pinned": false,
       "trending": false,
       "freeSample": false,
-      "date": ""
+      "date": "",
+      "externalUrl": "",
+      "archived": false,
+      "archiveId": "",
+      "archivedAt": "",
+      "sourceSha": "22e270f4f014a322aa33887584670346c0a20f1c",
+      "updatedAt": "2026-12-28T06:26:06.032Z"
     },
     "telangana-police-constable-tgslprb-2026-200-questions-model-paper.html": {
       "title": "Telangana police constable tgslprb 2026 200 questions model paper",
       "sections": [
-        "pdfs"
+        "home"
       ],
       "mode": "Open",
       "hidden": false,
       "pinned": false,
       "trending": false,
       "freeSample": false,
-      "date": ""
+      "date": "",
+      "externalUrl": "",
+      "archived": false,
+      "archiveId": "",
+      "archivedAt": "",
+      "sourceSha": "9b953bc4a0d0a058580e14c3c85ef78206c0fd81",
+      "updatedAt": "2026-12-28T06:26:06.032Z"
     },
     "telangana-police-constable-ultra-hard-paper-2-2026-jan-dec-gk.html": {
       "title": "Telangana police constable ultra hard paper 2 2026 jan dec gk",
       "sections": [
-        "pdfs"
+        "home"
       ],
       "mode": "Open",
       "hidden": false,
       "pinned": false,
       "trending": false,
       "freeSample": false,
-      "date": ""
+      "date": "",
+      "externalUrl": "",
+      "archived": false,
+      "archiveId": "",
+      "archivedAt": "",
+      "sourceSha": "ff8f44f50d22c10fe896a89ff2fa4c594f468217",
+      "updatedAt": "2026-12-28T06:26:06.032Z"
     },
     "telangana-si-prelims-cbt-portal (1).html": {
       "title": "Telangana si prelims cbt portal (1)",
       "sections": [
-        "pdfs"
+        "home"
       ],
       "mode": "Open",
       "hidden": false,
       "pinned": false,
       "trending": false,
       "freeSample": false,
-      "date": ""
+      "date": "",
+      "externalUrl": "",
+      "archived": false,
+      "archiveId": "",
+      "archivedAt": "",
+      "sourceSha": "2984b87279395ab54ae19f82fbcb4ea22a997060",
+      "updatedAt": "2026-12-28T06:26:06.032Z"
     },
     "telangana-states-national-world-summits-current-affairs-2026-200-questions.html": {
       "title": "Telangana states national world summits current affairs 2026 200 questions",
       "sections": [
-        "pdfs"
+        "home"
       ],
       "mode": "Open",
       "hidden": false,
       "pinned": false,
       "trending": false,
       "freeSample": false,
-      "date": ""
+      "date": "",
+      "externalUrl": "",
+      "archived": false,
+      "archiveId": "",
+      "archivedAt": "",
+      "sourceSha": "e6184d6bbcf3b4472c4ad517beb94eacbf60ef7e",
+      "updatedAt": "2026-12-28T06:26:06.032Z"
     },
     "telangana.html": {
       "title": "Telangana",
       "sections": [
-        "pdfs"
+        "home"
       ],
       "mode": "Open",
       "hidden": false,
       "pinned": false,
       "trending": false,
       "freeSample": false,
-      "date": ""
+      "date": "",
+      "externalUrl": "",
+      "archived": false,
+      "archiveId": "",
+      "archivedAt": "",
+      "sourceSha": "b6812b32aba5025876c2d46444f07c2688447230",
+      "updatedAt": "2026-12-28T06:26:06.032Z"
     },
     "tgpsc-tgslprb-ssc-chsl-2026-general-science-400-questions-28-revision-tables.html": {
       "title": "Tgpsc tgslprb ssc chsl 2026 general science 400 questions 28 revision tables",
       "sections": [
-        "pdfs"
+        "home"
       ],
       "mode": "Open",
       "hidden": false,
       "pinned": false,
       "trending": false,
       "freeSample": false,
-      "date": ""
+      "date": "",
+      "externalUrl": "",
+      "archived": false,
+      "archiveId": "",
+      "archivedAt": "",
+      "sourceSha": "9cd9f63a1e95ff68d2c472f7832f3f8297f1919b",
+      "updatedAt": "2026-12-28T06:26:06.032Z"
     },
     "tgslprb-constable-200-questions-paper-2026-telugu-solutions.html": {
       "title": "Tgslprb constable 200 questions paper 2026 telugu solutions",
       "sections": [
-        "pdfs"
+        "home"
       ],
       "mode": "Open",
       "hidden": false,
       "pinned": false,
       "trending": false,
       "freeSample": false,
-      "date": ""
+      "date": "",
+      "externalUrl": "",
+      "archived": false,
+      "archiveId": "",
+      "archivedAt": "",
+      "sourceSha": "c110b9a9b4920d0dc7eea97ced182c31d11df9a0",
+      "updatedAt": "2026-12-28T06:26:06.032Z"
     },
     "శాతవాహనులు.html": {
       "title": "శాతవాహనులు",
       "sections": [
-        "pdfs"
+        "home"
       ],
       "mode": "Open",
       "hidden": false,
       "pinned": false,
       "trending": false,
       "freeSample": false,
-      "date": ""
+      "date": "",
+      "externalUrl": "",
+      "archived": false,
+      "archiveId": "",
+      "archivedAt": "",
+      "sourceSha": "7d834f728bb77d8ae49df6658ac5fac0c78fed00",
+      "updatedAt": "2026-12-28T06:26:06.032Z"
+    },
+    "human_body_telugu.html": {
+      "title": "Human body telugu",
+      "sections": [
+        "home"
+      ],
+      "mode": "Open",
+      "hidden": true,
+      "pinned": true,
+      "trending": true,
+      "freeSample": false,
+      "date": "",
+      "externalUrl": "",
+      "archived": false,
+      "archiveId": "",
+      "archivedAt": "",
+      "sourceSha": "0878b3d2dc0a2bfd3ab547314a9087e76a676f80",
+      "updatedAt": "2026-12-28T06:26:06.032Z"
+    },
+    "reproductive_atlas_telugu.html": {
+      "title": "Reproductive atlas telugu",
+      "sections": [
+        "home"
+      ],
+      "mode": "Open",
+      "hidden": true,
+      "pinned": false,
+      "trending": false,
+      "freeSample": false,
+      "date": "",
+      "externalUrl": "",
+      "archived": false,
+      "archiveId": "",
+      "archivedAt": "",
+      "sourceSha": "4b8363ba3aaf2379e166d795b66520c8eea19761",
+      "updatedAt": "2026-12-28T06:26:06.032Z"
     }
   }
 }
